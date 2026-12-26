@@ -132,8 +132,8 @@ function StackedHeadline({
 
 function OverlayHeroCard({
   article,
-  titleClass = "text-[22px] sm:text-[26px]",
-  minHeight = "min-h-[260px]",
+  titleClass = "text-[19px] sm:text-[26px]",
+  minHeight = "min-h-[220px] sm:min-h-[260px]",
   isH1 = false,
 }: {
   article: Article;
@@ -164,7 +164,7 @@ function OverlayHeroCard({
       {isH1 ? (
         <h1
           className={cn(
-            "font-serif absolute bottom-0 left-0 right-0 p-5 font-semibold leading-[1.24] text-white transition group-hover:text-red-100",
+            "font-serif absolute bottom-0 left-0 right-0 p-4 font-semibold leading-[1.24] text-white transition group-hover:text-red-100 sm:p-5",
             titleClass
           )}
         >
@@ -449,14 +449,14 @@ async function HomeContent({ searchParams }: HomePageProps) {
           <section className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8">
             <div className="grid gap-5 lg:grid-cols-12">
               <div className="space-y-5 lg:col-span-9">
-                {/* 3 Stacked Headlines Left + Large Lead Overlay Right */}
+                {/* 3 Stacked Headlines Left + Large Lead Overlay Right (photo-first on mobile) */}
                 <div className="grid gap-4 md:grid-cols-12">
-                  <div className="divide-y divide-black/15 md:col-span-3">
+                  <div className="order-2 divide-y divide-black/15 md:order-1 md:col-span-3">
                     {heroLeft3.map((item) => (
                       <StackedHeadline key={`hl-${item.id}`} article={item} />
                     ))}
                   </div>
-                  <div className="md:col-span-9">
+                  <div className="order-1 md:order-2 md:col-span-9">
                     <HeroLeadCarousel
                       articles={[heroLead, ...heroPool.slice(0, 4)]}
                     />
@@ -637,8 +637,8 @@ async function HomeContent({ searchParams }: HomePageProps) {
                     <div className="md:col-span-8">
                       <OverlayHeroCard
                         article={marketsHero}
-                        minHeight="min-h-[260px]"
-                        titleClass="text-[22px]"
+                        minHeight="min-h-[220px] sm:min-h-[260px]"
+                        titleClass="text-[19px] sm:text-[22px]"
                       />
                     </div>
                     <div className="divide-y divide-black/15 md:col-span-4">
@@ -734,8 +734,8 @@ async function HomeContent({ searchParams }: HomePageProps) {
                 <div className="lg:col-span-6">
                   <OverlayHeroCard
                     article={economyHero}
-                    minHeight="min-h-[290px]"
-                    titleClass="text-[22px]"
+                    minHeight="min-h-[230px] sm:min-h-[290px]"
+                    titleClass="text-[19px] sm:text-[22px]"
                   />
                 </div>
                 <div className="lg:col-span-3">
@@ -854,8 +854,8 @@ async function HomeContent({ searchParams }: HomePageProps) {
                 <div className="lg:col-span-6">
                   <OverlayHeroCard
                     article={stocksHero}
-                    minHeight="min-h-[270px]"
-                    titleClass="text-[22px]"
+                    minHeight="min-h-[220px] sm:min-h-[270px]"
+                    titleClass="text-[19px] sm:text-[22px]"
                   />
                 </div>
                 <div className="lg:col-span-6">
@@ -922,14 +922,18 @@ function HomeSkeleton() {
         </div>
       </div>
 
-      {/* Market Pulse 3-slot strip */}
+      {/* Market Pulse strip */}
       <div className="mx-auto mt-2.5 max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <div className="flex h-[34px] items-stretch overflow-hidden border border-gray-200">
+        <div className="overflow-hidden border border-gray-200 sm:hidden">
+          <div className="h-[28px] bg-[#2d2d55]/25" />
+          <div className="h-[38px] bg-gray-50" />
+        </div>
+        <div className="hidden h-[34px] items-stretch overflow-hidden border border-gray-200 sm:flex">
           <div className="w-[116px] shrink-0 bg-[#2d2d55]/25" />
-          <div className="grid flex-1 grid-cols-1 divide-x divide-gray-200 sm:grid-cols-3">
+          <div className="grid flex-1 grid-cols-2 divide-x divide-gray-200 md:grid-cols-3">
             <div className="h-full bg-gray-50" />
-            <div className="hidden h-full bg-gray-50 sm:block" />
-            <div className="hidden h-full bg-gray-50 sm:block" />
+            <div className="h-full bg-gray-50" />
+            <div className="hidden h-full bg-gray-50 md:block" />
           </div>
         </div>
       </div>
@@ -939,7 +943,7 @@ function HomeSkeleton() {
         <div className="grid gap-5 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-9">
             <div className="grid gap-4 md:grid-cols-12">
-              <div className="space-y-4 md:col-span-3">
+              <div className="order-2 space-y-4 md:order-1 md:col-span-3">
                 {[1, 2, 3].map((k) => (
                   <div key={k} className="space-y-2 border-b border-gray-100 pb-3">
                     <div className="h-3 w-20 rounded bg-gray-200" />
@@ -948,7 +952,7 @@ function HomeSkeleton() {
                   </div>
                 ))}
               </div>
-              <div className="min-h-[300px] rounded-[6px] bg-gray-200 sm:min-h-[340px] md:col-span-9" />
+              <div className="order-1 min-h-[240px] rounded-[6px] bg-gray-200 sm:min-h-[340px] md:order-2 md:col-span-9" />
             </div>
 
             <div className="grid gap-4 border-t border-gray-200 pt-4 sm:grid-cols-2 lg:grid-cols-4">

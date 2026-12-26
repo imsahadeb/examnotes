@@ -67,7 +67,7 @@ export function TrendingStrip({ articles }: { articles: Article[] }) {
               {idx > 0 && <span className="text-black/25">|</span>}
               <Link
                 href={`/articles/${art.slug}`}
-                className="max-w-[230px] truncate text-[#171725] transition hover:text-[#be1f24]"
+                className="max-w-[190px] truncate text-[#171725] transition hover:text-[#be1f24] sm:max-w-[230px]"
                 title={art.title}
               >
                 {art.title}
@@ -123,7 +123,7 @@ export function HeroLeadCarousel({ articles }: { articles: Article[] }) {
 
   return (
     <div
-      className="group relative min-h-[300px] w-full overflow-hidden rounded-[6px] bg-gray-900 sm:min-h-[350px]"
+      className="group relative min-h-[240px] w-full overflow-hidden rounded-[6px] bg-gray-900 sm:min-h-[350px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -162,13 +162,13 @@ export function HeroLeadCarousel({ articles }: { articles: Article[] }) {
             <span className="absolute right-3 top-3 rounded-[2px] bg-[#be1f24] px-2 py-0.5 text-[10px] font-black tracking-wide text-white">
               MD
             </span>
-            <div className="absolute bottom-0 left-0 right-0 p-5 pb-10">
+            <div className="absolute bottom-0 left-0 right-0 p-4 pb-9 sm:p-5 sm:pb-10">
               {idx === 0 ? (
-                <h1 className="font-serif text-[23px] font-semibold leading-[1.24] text-white transition group-hover:text-red-100 sm:text-[28px]">
+                <h1 className="font-serif text-[19px] font-semibold leading-[1.24] text-white transition group-hover:text-red-100 sm:text-[28px]">
                   {slide.title}
                 </h1>
               ) : (
-                <h2 className="font-serif text-[23px] font-semibold leading-[1.24] text-white transition group-hover:text-red-100 sm:text-[28px]">
+                <h2 className="font-serif text-[19px] font-semibold leading-[1.24] text-white transition group-hover:text-red-100 sm:text-[28px]">
                   {slide.title}
                 </h2>
               )}
@@ -184,7 +184,7 @@ export function HeroLeadCarousel({ articles }: { articles: Article[] }) {
             type="button"
             onClick={() => step(-1)}
             aria-label="Previous story"
-            className="absolute left-2.5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition hover:bg-[#be1f24] group-hover:opacity-100"
+            className="absolute left-2.5 top-1/2 z-20 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition hover:bg-[#be1f24] group-hover:opacity-100 sm:flex"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -192,12 +192,12 @@ export function HeroLeadCarousel({ articles }: { articles: Article[] }) {
             type="button"
             onClick={() => step(1)}
             aria-label="Next story"
-            className="absolute right-2.5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition hover:bg-[#be1f24] group-hover:opacity-100"
+            className="absolute right-2.5 top-1/2 z-20 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition hover:bg-[#be1f24] group-hover:opacity-100 sm:flex"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
 
-          <div className="absolute bottom-3 left-5 right-5 z-20 flex items-center justify-between">
+          <div className="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between sm:left-5 sm:right-5">
             <div className="flex items-center gap-1.5">
               {slides.map((s, idx) => (
                 <button
@@ -265,14 +265,14 @@ function PulseSlot({
   return (
     <div
       className={cn(
-        "relative h-[34px] min-w-0 overflow-hidden bg-white",
+        "relative h-[38px] min-w-0 overflow-hidden bg-white sm:h-[34px]",
         className
       )}
     >
       <Link
         key={`${label}-${q.symbol}-${idx}`}
         href={`/markets/${symbolToSlug(q.symbol)}`}
-        className="animate-pulse-reveal-up flex h-[34px] items-center justify-center gap-1.5 px-3 transition-colors hover:bg-gray-50 hover:text-[#be1f24]"
+        className="animate-pulse-reveal-up flex h-[38px] items-center justify-center gap-1.5 px-2.5 text-[11.5px] transition-colors hover:bg-gray-50 hover:text-[#be1f24] sm:h-[34px] sm:px-3 sm:text-[12px]"
       >
         <span className="shrink-0 rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[#475569]">
           {label}
@@ -283,7 +283,7 @@ function PulseSlot({
         </span>
         <span
           className={cn(
-            "shrink-0 font-mono text-[11.5px] font-bold tabular-nums",
+            "shrink-0 font-mono text-[11px] font-bold tabular-nums sm:text-[11.5px]",
             pos ? "text-[#047857]" : "text-[#be1f24]"
           )}
         >
@@ -318,6 +318,7 @@ export function MarketPulseBar({
 }) {
   const [quotes, setQuotes] = useState<MarketQuote[]>(initialQuotes);
   const [paused, setPaused] = useState(false);
+  const [mobileGroup, setMobileGroup] = useState<"nse" | "bse" | "world">("nse");
 
   // Quietly refresh live market prices every 45 seconds
   useEffect(() => {
@@ -353,19 +354,71 @@ export function MarketPulseBar({
     return null;
   }
 
+  const activeMobileItems =
+    mobileGroup === "bse"
+      ? bseList
+      : mobileGroup === "world"
+      ? worldList
+      : nseList;
+  const activeMobileLabel =
+    mobileGroup === "bse" ? "BSE" : mobileGroup === "world" ? "World" : "NSE";
+
   return (
     <div
       className="mx-auto mt-2.5 max-w-[1440px] px-4 sm:px-6 lg:px-8"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="flex items-stretch overflow-hidden border border-black/20 bg-white text-[12px]">
+      {/* Mobile (< sm): stacked 2-row strip with NSE | BSE | World switcher */}
+      <div className="overflow-hidden border border-black/20 bg-white sm:hidden">
+        <div className="flex items-center justify-between gap-2 bg-[#2d2d55] px-2.5 py-1.5 text-white">
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+            Market Pulse
+          </span>
+          <div className="flex items-center gap-1">
+            {(
+              [
+                ["nse", "NSE", nseList.length],
+                ["bse", "BSE", bseList.length],
+                ["world", "World", worldList.length],
+              ] as const
+            )
+              .filter(([, , len]) => len > 0)
+              .map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setMobileGroup(id)}
+                  className={cn(
+                    "rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide transition",
+                    mobileGroup === id
+                      ? "bg-white text-[#2d2d55]"
+                      : "bg-white/15 text-white/85 hover:bg-white/25"
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+          </div>
+        </div>
+        <PulseSlot
+          key={`mobile-${mobileGroup}`}
+          items={activeMobileItems.length > 0 ? activeMobileItems : nseList}
+          label={activeMobileItems.length > 0 ? activeMobileLabel : "NSE"}
+          paused={paused}
+          initialDelayMs={0}
+        />
+      </div>
+
+      {/* Tablet & Desktop (sm+): single-row 3-slot staggered bar */}
+      <div className="hidden items-stretch overflow-hidden border border-black/20 bg-white text-[12px] sm:flex">
         <span className="flex h-[34px] shrink-0 items-center gap-1.5 bg-[#2d2d55] px-3 text-[10.5px] font-bold uppercase tracking-wider text-white">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
           Market Pulse
         </span>
 
-        <div className="grid min-w-0 flex-1 grid-cols-1 divide-black/15 sm:grid-cols-2 sm:divide-x md:grid-cols-3">
+        <div className="grid min-w-0 flex-1 grid-cols-2 divide-x divide-black/15 md:grid-cols-3">
           <PulseSlot
             items={nseList}
             label="NSE"
@@ -377,7 +430,6 @@ export function MarketPulseBar({
             label="BSE"
             paused={paused}
             initialDelayMs={1100}
-            className="hidden sm:block"
           />
           <PulseSlot
             items={worldList}
@@ -654,20 +706,20 @@ export function InsightsDarkBand({
 
   return (
     <section className="relative">
-      <div className="bg-[#171725] pt-7 pb-14 text-white">
-        <div className="mx-auto grid max-w-[1440px] gap-6 px-4 sm:px-6 lg:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+      <div className="bg-[#171725] pt-6 pb-5 text-white lg:pt-7 lg:pb-14">
+        <div className="mx-auto grid max-w-[1440px] gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="min-w-0 lg:col-span-8">
             <div className="mb-4 flex items-center gap-3">
-              <h2 className="inline-flex shrink-0 items-center gap-1.5 text-[24px] font-bold leading-none sm:text-[28px]">
-                <span>
+              <h2 className="inline-flex min-w-0 shrink-0 items-center gap-1.5 text-[21px] font-bold leading-none sm:text-[26px] lg:text-[28px]">
+                <span className="truncate">
                   {siteName} <span className="font-serif italic font-normal">insights</span>
                 </span>
-                <ChevronsRight className="h-5 w-5 shrink-0 text-[#be1f24] translate-y-[1px]" strokeWidth={2.5} />
+                <ChevronsRight className="h-5 w-5 shrink-0 translate-y-[1px] text-[#be1f24]" strokeWidth={2.5} />
               </h2>
               <div className="h-px flex-1 bg-white/25" />
             </div>
 
-            <div className="no-scrollbar flex gap-2 overflow-x-auto">
+            <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:pb-0">
               {pillQuotes.map((q) => {
                 const pos = q.changePercent >= 0;
                 const active = q.symbol === selectedSymbol;
@@ -677,7 +729,7 @@ export function InsightsDarkBand({
                     type="button"
                     onClick={() => setSelectedSymbol(q.symbol)}
                     className={cn(
-                      "flex min-w-[142px] shrink-0 items-center gap-2.5 rounded-t-[6px] px-3 py-2 text-left transition",
+                      "flex min-w-[116px] shrink-0 items-center gap-2 rounded-[6px] px-2.5 py-2 text-left transition sm:min-w-[138px] sm:gap-2.5 sm:px-3 lg:min-w-[142px] lg:rounded-t-[6px] lg:rounded-b-none",
                       active
                         ? "bg-white text-[#171725]"
                         : "bg-white/10 text-white hover:bg-white/20"
@@ -685,12 +737,12 @@ export function InsightsDarkBand({
                   >
                     <StockBadge symbol={q.symbol} size="sm" />
                     <div className="min-w-0">
-                      <div className="truncate text-[12px] font-bold">
+                      <div className="truncate text-[11.5px] font-bold sm:text-[12px]">
                         {q.symbol}
                       </div>
                       <div
                         className={cn(
-                          "font-mono text-[11px] font-semibold tabular-nums",
+                          "font-mono text-[10.5px] font-semibold tabular-nums sm:text-[11px]",
                           pos ? "text-[#16a34a]" : "text-[#ef4444]"
                         )}
                       >
@@ -712,11 +764,11 @@ export function InsightsDarkBand({
         </div>
       </div>
 
-      <div className="mx-auto -mt-10 max-w-[1440px] px-4 pb-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 pt-4 pb-8 sm:px-6 lg:-mt-10 lg:px-8 lg:pt-0">
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-b-[6px] bg-white pt-4 lg:col-span-8">
+          <div className="rounded-b-[6px] bg-white lg:col-span-8 lg:pt-4">
             <div className="grid gap-4 md:grid-cols-12">
-              <div className="divide-y divide-black/15 md:col-span-4">
+              <div className="order-2 divide-y divide-black/15 md:order-1 md:col-span-4">
                 {leftList.map((item) => (
                   <Link
                     key={item.id}
@@ -742,7 +794,7 @@ export function InsightsDarkBand({
               {feature && (
                 <Link
                   href={`/articles/${feature.slug}`}
-                  className="group relative min-h-[250px] overflow-hidden rounded-[6px] bg-gray-900 md:col-span-8"
+                  className="group relative order-1 min-h-[210px] overflow-hidden rounded-[6px] bg-gray-900 sm:min-h-[250px] md:order-2 md:col-span-8"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -753,7 +805,7 @@ export function InsightsDarkBand({
                     className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                  <h3 className="font-serif absolute bottom-0 left-0 right-0 p-4 text-[21px] font-semibold leading-snug text-white group-hover:text-red-100">
+                  <h3 className="font-serif absolute bottom-0 left-0 right-0 p-4 text-[18px] font-semibold leading-snug text-white group-hover:text-red-100 sm:text-[21px]">
                     {feature.title}
                   </h3>
                 </Link>
@@ -762,7 +814,7 @@ export function InsightsDarkBand({
           </div>
 
           {/* Right: Your Weekly Briefing (1, 2, 3) */}
-          <div className="space-y-3 lg:col-span-4">
+          <div className="space-y-3 border-t border-gray-200 pt-5 lg:col-span-4 lg:border-t-0 lg:pt-0">
             <h3 className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#171725] lg:hidden">
               Your Weekly Briefing
             </h3>
@@ -770,7 +822,7 @@ export function InsightsDarkBand({
               <Link
                 key={item.id}
                 href={`/articles/${item.slug}`}
-                className="group relative block h-[88px] overflow-hidden rounded-[6px] bg-slate-900"
+                className="group relative block h-[78px] overflow-hidden rounded-[6px] bg-slate-900 sm:h-[88px]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -782,7 +834,7 @@ export function InsightsDarkBand({
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/35" />
                 <div className="relative z-10 flex h-full items-center gap-3 px-4">
-                  <span className="font-serif text-[42px] font-bold leading-none text-white/95">
+                  <span className="font-serif text-[34px] font-bold leading-none text-white/95 sm:text-[42px]">
                     {idx + 1}
                   </span>
                   <p className="text-[12.5px] font-semibold leading-snug text-white line-clamp-2 group-hover:text-red-100">
@@ -860,7 +912,7 @@ export function MarketMoversTable({
         >
           NSE Market Movers »
         </Link>
-        <div className="flex gap-3 text-[11px] font-bold uppercase">
+        <div className="no-scrollbar flex max-w-full gap-3 overflow-x-auto whitespace-nowrap text-[11px] font-bold uppercase">
           {(
             [
               ["active", "Active"],
@@ -874,7 +926,7 @@ export function MarketMoversTable({
               type="button"
               onClick={() => setTab(id)}
               className={cn(
-                "pb-1 transition",
+                "shrink-0 pb-1 transition",
                 tab === id
                   ? "border-b-2 border-[#be1f24] text-[#171725]"
                   : "text-gray-500 hover:text-[#171725]"
@@ -886,7 +938,7 @@ export function MarketMoversTable({
         </div>
       </div>
       <div className="overflow-x-auto">
-        <table className="mt-1 w-full text-left text-[12.5px]">
+        <table className="mt-1 w-full min-w-[460px] text-left text-[12.5px]">
           <thead>
             <tr className="border-b border-gray-200 text-[11px] text-gray-500">
               <th className="py-2 font-medium">Stock</th>
@@ -1147,7 +1199,7 @@ export function IpoAndEventsPanel({
         <div className="text-[14px] font-bold uppercase tracking-wide text-[#be1f24]">
           IPO &amp; Event Watch »
         </div>
-        <div className="flex gap-3 text-[11px] font-bold uppercase">
+        <div className="no-scrollbar flex max-w-full gap-3 overflow-x-auto whitespace-nowrap text-[11px] font-bold uppercase">
           {(
             [
               ["ipo", `Upcoming IPOs (${ipos.length})`],
@@ -1160,7 +1212,7 @@ export function IpoAndEventsPanel({
               type="button"
               onClick={() => setTab(id)}
               className={cn(
-                "pb-1 transition",
+                "shrink-0 pb-1 transition",
                 tab === id
                   ? "border-b-2 border-[#be1f24] text-[#171725]"
                   : "text-gray-500 hover:text-[#171725]"
@@ -1179,7 +1231,7 @@ export function IpoAndEventsPanel({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-[12.5px]">
+            <table className="w-full min-w-[520px] text-left text-[12.5px]">
               <thead>
                 <tr className="border-b border-gray-200 text-[11px] uppercase text-gray-500">
                   <th className="px-4 py-2.5 font-semibold">Company</th>

@@ -215,7 +215,7 @@ export function SiteHeader({
   return (
     <header className="sticky top-0 z-40 w-full border-t border-b border-black/25 bg-white">
       {/* Row 1: Option E Brand + Date/Time/Weather + Pill Search + Sign In (60px) */}
-      <div className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 shrink-0 items-center gap-3">
           <BrandLogo siteName={siteName} size="sm" />
           <HeaderMetaWidget />
@@ -394,7 +394,7 @@ export function SiteHeader({
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => setMobileSearchOpen((o) => !o)}
@@ -414,7 +414,7 @@ export function SiteHeader({
               setMemberSubmitted(false);
               setSignInOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#be1f24] px-3.5 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#9f191d]"
+            className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#be1f24] px-2.5 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#9f191d] sm:px-3.5"
           >
             <User className="h-3.5 w-3.5" />
             <span>Sign In</span>
