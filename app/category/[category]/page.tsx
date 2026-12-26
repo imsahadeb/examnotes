@@ -8,6 +8,7 @@ import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { CategoryStoryList } from "@/components/CategoryStoryList";
 import { TrendingStrip } from "@/components/HomeInteractiveBands";
+import { MarketSubNav } from "@/components/MarketSubNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
@@ -212,13 +213,21 @@ async function CategoryContent({ params }: CategoryPageProps) {
   const displayPulseQuotes =
     pulseQuotes.length > 0 ? pulseQuotes : marketData.quotes.slice(0, 4);
 
+  const useMarketSubNav =
+    category === "Markets" || category === "Commodities";
+
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#1f2937]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <SiteHeader siteName={settings.siteName} activeCategory={category} />
+      <SiteHeader
+        siteName={settings.siteName}
+        activeCategory={category}
+        hideNavRow={useMarketSubNav}
+      />
+      {useMarketSubNav && <MarketSubNav />}
       <TrendingStrip articles={stripItems} />
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 overflow-x-clip px-4 py-6 sm:px-6 lg:px-8">

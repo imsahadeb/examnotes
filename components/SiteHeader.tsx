@@ -3,17 +3,17 @@
 import { Suspense, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { ArrowRight, Home, Loader2, Search, User, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Home, Loader2, Search, User, X } from "lucide-react";
 import { HeaderMetaWidget } from "@/components/HeaderMetaWidget";
 import { StockBadge } from "@/components/StockBadge";
 import { categoryToSlug, getArticlePath, getCategoryPath } from "@/lib/routes";
-import { NEWS_CATEGORIES } from "@/lib/types";
 import { cn, formatPrice, optimizeImageUrl } from "@/lib/utils";
 import { BrandLogo } from "./BrandLogo";
 
 interface SiteHeaderProps {
   siteName?: string;
   activeCategory?: string;
+  hideNavRow?: boolean;
 }
 
 interface SearchHitInstrument {
@@ -48,6 +48,68 @@ function HeaderNavItems({ activeCategory }: { activeCategory?: string }) {
   return <NavRow pathname={pathname} activeCategory={activeCategory} />;
 }
 
+const MARKETS_DROPDOWN_ITEMS = [
+  { label: "Market Overview", href: "/markets", match: (p: string) => p === "/markets" },
+  {
+    label: "Market News",
+    href: getCategoryPath("Markets"),
+    match: (p: string) =>
+      p.startsWith("/category/markets") || p.startsWith("/article/markets"),
+  },
+  {
+    label: "Stocks",
+    href: "/markets/stocks",
+    match: (p: string) =>
+      p.startsWith("/markets/stocks") ||
+      p.startsWith("/category/stocks") ||
+      p.startsWith("/article/stocks") ||
+      (p.startsWith("/markets/") &&
+        !["/markets/indices", "/markets/crypto", "/markets/forex", "/markets/ipo"].some(
+          (x) => p.startsWith(x)
+        )),
+  },
+  {
+    label: "Indices",
+    href: "/markets/indices",
+    match: (p: string) => p.startsWith("/markets/indices"),
+  },
+  {
+    label: "Commodities",
+    href: getCategoryPath("Commodities"),
+    match: (p: string) =>
+      p.startsWith("/category/commodities") || p.startsWith("/article/commodities"),
+  },
+  {
+    label: "Forex",
+    href: "/markets/forex",
+    match: (p: string) =>
+      p.startsWith("/markets/forex") ||
+      p.startsWith("/category/currencies") ||
+      p.startsWith("/article/currencies"),
+  },
+  {
+    label: "Crypto",
+    href: "/markets/crypto",
+    match: (p: string) =>
+      p.startsWith("/markets/crypto") ||
+      p.startsWith("/category/crypto") ||
+      p.startsWith("/article/crypto"),
+  },
+  {
+    label: "IPO",
+    href: "/markets/ipo",
+    match: (p: string) => p.startsWith("/markets/ipo"),
+  },
+];
+
+const PRIMARY_EXTRA_LINKS = [
+  { label: "Mutual Funds", href: "/mutual-funds", matchPrefix: "/mutual-funds" },
+  { label: "Personal Finance", href: "/personal-finance", matchPrefix: "/personal-finance" },
+  { label: "Brokers", href: "/brokers", matchPrefix: "/brokers" },
+  { label: "Economy", href: getCategoryPath("Economy"), matchPrefix: "/category/economy", altPrefix: "/article/economy" },
+  { label: "Analysis", href: getCategoryPath("Analysis"), matchPrefix: "/category/analysis", altPrefix: "/article/analysis" },
+];
+
 function NavRow({
   pathname,
   activeCategory,
@@ -55,12 +117,74 @@ function NavRow({
   pathname: string;
   activeCategory?: string;
 }) {
+  const [marketsOpen, setMarketsOpen] = useState(false);
+  const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(null);
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openMenu = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    const rect = triggerRef.current?.getBoundingClientRect();
+    if (rect) {
+      const clampedLeft = Math.min(
+        Math.max(8, rect.left),
+        Math.max(8, window.innerWidth - 220)
+      );
+      setMenuPos({ top: rect.bottom, left: clampedLeft });
+    }
+    setMarketsOpen(true);
+  };
+
+  const scheduleClose = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => setMarketsOpen(false), 120);
+  };
+
+  useEffect(() => {
+    if (!marketsOpen) return;
+    const onDocClick = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (
+        !triggerRef.current?.contains(target) &&
+        !menuRef.current?.contains(target)
+      ) {
+        setMarketsOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMarketsOpen(false);
+    };
+    const onScroll = () => setMarketsOpen(false);
+    document.addEventListener("mousedown", onDocClick);
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      document.removeEventListener("mousedown", onDocClick);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [marketsOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
   // Derive active category directly from pathname so header highlights instantly
-  // on /category/<slug> AND /article/<slug>/... without waiting on server props
+  // on /category/<slug>, /article/<slug>/..., AND /markets/*
   const match = pathname.match(/^\/(?:category|article)\/([^/]+)/i);
   const pathCategorySlug = match ? match[1].toLowerCase() : null;
   const propCategorySlug = activeCategory ? categoryToSlug(activeCategory) : null;
   const effectiveCategorySlug = pathCategorySlug ?? propCategorySlug;
+  const isMarketsSection =
+    pathname === "/markets" ||
+    pathname.startsWith("/markets/") ||
+    MARKETS_DROPDOWN_ITEMS.some((item) => item.match(pathname)) ||
+    ["markets", "stocks", "commodities", "currencies", "crypto"].includes(
+      effectiveCategorySlug || ""
+    );
   const isHomeActive =
     pathname === "/" && (!activeCategory || activeCategory === "All");
 
@@ -88,24 +212,70 @@ function NavRow({
           <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
         )}
       </Link>
-      {NEWS_CATEGORIES.map((cat) => {
-        const catSlug = categoryToSlug(cat);
-        const isActive = effectiveCategorySlug === catSlug;
+
+      {/* Markets Dropdown (Market Overview, Market News, Stocks, Indices, Commodities, Forex, Crypto, IPO) */}
+      <span className="inline-flex h-full shrink-0 items-center gap-3">
+        <span className="font-normal text-black/20">|</span>
+        <div
+          ref={triggerRef}
+          className="relative flex h-full items-center"
+          onMouseEnter={openMenu}
+          onMouseLeave={scheduleClose}
+        >
+          <button
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded={marketsOpen}
+            onClick={() => {
+              if (marketsOpen) setMarketsOpen(false);
+              else openMenu();
+            }}
+            className={cn(
+              "relative flex h-full items-center gap-1 uppercase transition hover:text-[#be1f24]",
+              isMarketsSection || marketsOpen ? "text-[#be1f24]" : "text-[#171725]"
+            )}
+          >
+            <span>Markets</span>
+            <ChevronDown
+              className={cn(
+                "h-3.5 w-3.5 transition-transform duration-150",
+                marketsOpen && "rotate-180"
+              )}
+              strokeWidth={2.3}
+            />
+            {isMarketsSection && (
+              <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
+            )}
+          </button>
+        </div>
+      </span>
+
+      {/* Zero-duplicate primary sections */}
+      {PRIMARY_EXTRA_LINKS.map((link) => {
+        const linkCatSlug = link.matchPrefix.startsWith("/category/")
+          ? link.matchPrefix.replace("/category/", "")
+          : null;
+        const isActive =
+          pathname === link.matchPrefix ||
+          pathname.startsWith(`${link.matchPrefix}/`) ||
+          (link.altPrefix ? pathname.startsWith(link.altPrefix) : false) ||
+          (linkCatSlug !== null && effectiveCategorySlug === linkCatSlug);
+
         return (
           <span
-            key={cat}
+            key={link.href}
             className="inline-flex h-full shrink-0 items-center gap-3"
           >
             <span className="font-normal text-black/20">|</span>
             <Link
-              href={getCategoryPath(cat)}
+              href={link.href}
               aria-current={isActive ? "page" : undefined}
               className={cn(
                 "relative flex h-full items-center transition hover:text-[#be1f24]",
                 isActive ? "text-[#be1f24]" : "text-[#171725]"
               )}
             >
-              <span>{cat}</span>
+              <span>{link.label}</span>
               {isActive && (
                 <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
               )}
@@ -113,6 +283,41 @@ function NavRow({
           </span>
         );
       })}
+
+      {/* Fixed dropdown avoids overflow-x clipping on mobile & desktop */}
+      {marketsOpen && menuPos && (
+        <div
+          ref={menuRef}
+          role="menu"
+          aria-label="Markets menu"
+          onMouseEnter={() => {
+            if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+          }}
+          onMouseLeave={scheduleClose}
+          style={{ top: menuPos.top, left: menuPos.left }}
+          className="fixed z-50 w-[208px] overflow-hidden rounded-b-[6px] border border-gray-200 border-t-2 border-t-[#be1f24] bg-white py-1 shadow-xl"
+        >
+          {MARKETS_DROPDOWN_ITEMS.map((item) => {
+            const active = item.match(pathname);
+            return (
+              <Link
+                key={item.href}
+                role="menuitem"
+                href={item.href}
+                onClick={() => setMarketsOpen(false)}
+                className={cn(
+                  "block px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.025em] transition",
+                  active
+                    ? "bg-[#be1f24] text-white"
+                    : "text-[#171725] hover:bg-[#be1f24] hover:text-white"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -120,6 +325,7 @@ function NavRow({
 export function SiteHeader({
   siteName = "ShareMarkets",
   activeCategory,
+  hideNavRow = false,
 }: SiteHeaderProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -456,16 +662,18 @@ export function SiteHeader({
       )}
 
       {/* Row 2: Pipe-separated 36px navigation bar */}
-      <nav
-        aria-label="Primary categories"
-        className="border-t border-black/20 bg-white"
-      >
-        <Suspense
-          fallback={<NavRow pathname="" activeCategory={activeCategory} />}
+      {!hideNavRow && (
+        <nav
+          aria-label="Primary categories"
+          className="border-t border-black/20 bg-white"
         >
-          <HeaderNavItems activeCategory={activeCategory} />
-        </Suspense>
-      </nav>
+          <Suspense
+            fallback={<NavRow pathname="" activeCategory={activeCategory} />}
+          >
+            <HeaderNavItems activeCategory={activeCategory} />
+          </Suspense>
+        </nav>
+      )}
 
       {/* Clean Reader Sign-In Modal */}
       {signInOpen && (

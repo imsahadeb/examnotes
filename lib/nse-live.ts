@@ -28,6 +28,17 @@ export interface NseEventItem {
   date: string;
 }
 
+export interface NseCorporateActionItem {
+  symbol: string;
+  company: string;
+  subject: string;
+  announcementDate: string;
+  exDate: string;
+  recordDate: string;
+  bcStartDate: string;
+  faceVal?: string;
+}
+
 export interface NseLiveSnapshot {
   gainers: NseMoverItem[];
   losers: NseMoverItem[];
@@ -36,6 +47,7 @@ export interface NseLiveSnapshot {
   low52: NseMoverItem[];
   ipos: NseIpoItem[];
   events: NseEventItem[];
+  corporateActions?: NseCorporateActionItem[];
   updatedAt: string;
   source: "NSE Live" | "Cached";
 }
@@ -119,14 +131,49 @@ interface RawEventRow {
   date?: string;
 }
 
+interface RawCorpActionRow {
+  symbol?: string;
+  comp?: string;
+  subject?: string;
+  caBroadcastDate?: string | null;
+  exDate?: string;
+  recDate?: string;
+  bcStartDate?: string;
+  faceVal?: string;
+}
+
+interface RawAnnouncementRow {
+  symbol?: string;
+  desc?: string;
+  attchmntText?: string;
+  an_dt?: string;
+}
+
+function formatAnnDate(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const datePart = raw.trim().split(" ")[0];
+  return datePart && datePart !== "-" ? datePart : null;
+}
+
+function dedupeBySymbol(items: NseMoverItem[]): NseMoverItem[] {
+  const seen = new Set<string>();
+  const out: NseMoverItem[] = [];
+  for (const item of items) {
+    const key = item.symbol.trim().toUpperCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+  }
+  return out;
+}
+
 function mapVariations(
   json: { NIFTY?: { data?: VariationRow[] }; allSec?: { data?: VariationRow[] } } | null,
-  limit = 10
+  limit = 15
 ): NseMoverItem[] {
   const rows = json?.NIFTY?.data ?? json?.allSec?.data ?? [];
-  return rows
+  const mapped = rows
     .filter((r) => Boolean(r.symbol) && typeof r.ltp === "number")
-    .slice(0, limit)
     .map((r) => {
       const price = toNum(r.ltp);
       const prev = toNum(r.prev_price, price);
@@ -142,10 +189,22 @@ function mapVariations(
         volume: r.trade_quantity,
       };
     });
+  return dedupeBySymbol(mapped).slice(0, limit);
+}
+
+function formatNseDate(d: Date): string {
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yyyy = d.getFullYear();
+  return `${dd}-${mm}-${yyyy}`;
 }
 
 async function refreshNseSnapshot(): Promise<NseLiveSnapshot> {
-  const [gainersRaw, losersRaw, activeRaw, high52Raw, low52Raw, ipoRaw, eventsRaw] =
+  const fromDate = formatNseDate(new Date(Date.now() - 30 * 86_400_000));
+  const toDate = formatNseDate(new Date(Date.now() + 30 * 86_400_000));
+  const annFromDate = formatNseDate(new Date(Date.now() - 90 * 86_400_000));
+  const annToDate = formatNseDate(new Date());
+  const [gainersRaw, losersRaw, activeRaw, high52Raw, low52Raw, ipoRaw, eventsRaw, corpActionsRaw, announcementsRaw] =
     await Promise.all([
       fetchNseJson<{ NIFTY?: { data?: VariationRow[] }; allSec?: { data?: VariationRow[] } }>(
         "https://www.nseindia.com/api/live-analysis-variations?index=gainers"
@@ -168,47 +227,56 @@ async function refreshNseSnapshot(): Promise<NseLiveSnapshot> {
       fetchNseJson<RawEventRow[]>(
         "https://www.nseindia.com/api/event-calendar"
       ),
+      fetchNseJson<RawCorpActionRow[]>(
+        `https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=${fromDate}&to_date=${toDate}`
+      ),
+      fetchNseJson<RawAnnouncementRow[]>(
+        `https://www.nseindia.com/api/corporate-announcements?index=equities&from_date=${annFromDate}&to_date=${annToDate}`
+      ),
     ]);
 
   const gainers = mapVariations(gainersRaw, 12);
   const losers = mapVariations(losersRaw, 12);
 
-  const mostActive: NseMoverItem[] = (activeRaw?.data ?? [])
-    .filter((r) => Boolean(r.symbol) && typeof r.lastPrice === "number")
-    .slice(0, 12)
-    .map((r) => ({
-      symbol: String(r.symbol),
-      name: String(r.symbol),
-      price: toNum(r.lastPrice),
-      change: Number(toNum(r.change).toFixed(2)),
-      changePercent: Number(toNum(r.pChange).toFixed(2)),
-      turnover: r.totalTradedValue,
-      volume: r.totalTradedVolume,
-    }));
+  const mostActive: NseMoverItem[] = dedupeBySymbol(
+    (activeRaw?.data ?? [])
+      .filter((r) => Boolean(r.symbol) && typeof r.lastPrice === "number")
+      .map((r) => ({
+        symbol: String(r.symbol),
+        name: String(r.symbol),
+        price: toNum(r.lastPrice),
+        change: Number(toNum(r.change).toFixed(2)),
+        changePercent: Number(toNum(r.pChange).toFixed(2)),
+        turnover: r.totalTradedValue,
+        volume: r.totalTradedVolume,
+      }))
+  ).slice(0, 15);
 
-  const high52: NseMoverItem[] = (high52Raw?.data ?? [])
-    .filter((r) => Boolean(r.symbol) && typeof r.ltp === "number")
-    .slice(0, 12)
-    .map((r) => ({
-      symbol: String(r.symbol),
-      name: String(r.comapnyName || r.companyName || r.symbol),
-      price: toNum(r.ltp),
-      change: Number(toNum(r.change).toFixed(2)),
-      changePercent: Number(toNum(r.pChange).toFixed(2)),
-      high52: r.new52WHL ? toNum(r.new52WHL) : undefined,
-    }));
+  const high52: NseMoverItem[] = dedupeBySymbol(
+    (high52Raw?.data ?? [])
+      .filter((r) => Boolean(r.symbol) && typeof r.ltp === "number")
+      .map((r) => ({
+        symbol: String(r.symbol),
+        name: String(r.comapnyName || r.companyName || r.symbol),
+        price: toNum(r.ltp),
+        change: Number(toNum(r.change).toFixed(2)),
+        changePercent: Number(toNum(r.pChange).toFixed(2)),
+        high52: r.new52WHL ? toNum(r.new52WHL) : undefined,
+      }))
+  ).slice(0, 15);
 
-  const low52: NseMoverItem[] = (low52Raw?.data ?? [])
-    .filter((r) => Boolean(r.symbol) && typeof r.ltp === "number")
-    .slice(0, 12)
-    .map((r) => ({
-      symbol: String(r.symbol),
-      name: String(r.comapnyName || r.companyName || r.symbol),
-      price: toNum(r.ltp),
-      change: Number(toNum(r.change).toFixed(2)),
-      changePercent: Number(toNum(r.pChange).toFixed(2)),
-      high52: r.new52WHL ? toNum(r.new52WHL) : undefined,
-    }));
+  const low52: NseMoverItem[] = dedupeBySymbol(
+    (low52Raw?.data ?? [])
+      .filter((r) => Boolean(r.symbol) && typeof r.ltp === "number")
+      .map((r) => ({
+        symbol: String(r.symbol),
+        name: String(r.comapnyName || r.companyName || r.symbol),
+        price: toNum(r.ltp),
+        change: Number(toNum(r.change).toFixed(2)),
+        changePercent: Number(toNum(r.pChange).toFixed(2)),
+        high52: r.new52WHL ? toNum(r.new52WHL) : undefined,
+      }))
+  ).slice(0, 15);
 
   const ipos: NseIpoItem[] = (Array.isArray(ipoRaw) ? ipoRaw : [])
     .filter((r) => Boolean(r.companyName))
@@ -235,12 +303,63 @@ async function refreshNseSnapshot(): Promise<NseLiveSnapshot> {
       date: String(r.date || ""),
     }));
 
+  // Build announcement-date lookup map from NSE corporate announcements
+  const annDateBySymbol = new Map<string, string>();
+  if (Array.isArray(announcementsRaw)) {
+    for (const a of announcementsRaw) {
+      const sym = String(a.symbol || "").trim().toUpperCase();
+      if (!sym) continue;
+      const text = `${a.desc || ""} ${a.attchmntText || ""}`.toLowerCase();
+      if (!/split|bonus|dividend|right|buy ?back|record date|sub-division|demerger|merger/.test(text)) {
+        continue;
+      }
+      const dt = formatAnnDate(a.an_dt);
+      if (dt && !annDateBySymbol.has(sym)) {
+        annDateBySymbol.set(sym, dt);
+      }
+    }
+  }
+
+  const corporateActions: NseCorporateActionItem[] = (
+    Array.isArray(corpActionsRaw) ? corpActionsRaw : []
+  )
+    .filter((r) => {
+      const sym = String(r.symbol || "").trim().toUpperCase();
+      const subj = String(r.subject || "").trim();
+      if (!sym || !subj) return false;
+      // Exclude Government of India bond interest payment rows
+      if (/^\d+GS\d+$/i.test(sym) || /^interest payment$/i.test(subj)) return false;
+      return true;
+    })
+    .map((r) => {
+      const sym = String(r.symbol || "").trim().toUpperCase();
+      const annDate =
+        formatAnnDate(r.caBroadcastDate) ?? annDateBySymbol.get(sym) ?? "—";
+      return {
+        symbol: sym,
+        company: String(r.comp || sym),
+        subject: String(r.subject || "Corporate Action"),
+        announcementDate: annDate,
+        exDate: String(r.exDate || "—"),
+        recordDate: String(r.recDate && r.recDate !== "-" ? r.recDate : "—"),
+        bcStartDate: String(r.bcStartDate && r.bcStartDate !== "-" ? r.bcStartDate : "—"),
+        faceVal: r.faceVal ? String(r.faceVal) : undefined,
+      };
+    })
+    .sort((a, b) => {
+      const ta = Date.parse(a.exDate) || 0;
+      const tb = Date.parse(b.exDate) || 0;
+      return tb - ta;
+    })
+    .slice(0, 150);
+
   const hasAny =
     gainers.length > 0 ||
     losers.length > 0 ||
     mostActive.length > 0 ||
     ipos.length > 0 ||
-    events.length > 0;
+    events.length > 0 ||
+    corporateActions.length > 0;
 
   if (!hasAny && cachedSnapshot) {
     return { ...cachedSnapshot.data, source: "Cached" };
@@ -255,6 +374,10 @@ async function refreshNseSnapshot(): Promise<NseLiveSnapshot> {
     low52: low52.length > 0 ? low52 : cachedSnapshot?.data.low52 ?? [],
     ipos: ipos.length > 0 ? ipos : cachedSnapshot?.data.ipos ?? [],
     events: events.length > 0 ? events : cachedSnapshot?.data.events ?? [],
+    corporateActions:
+      corporateActions.length > 0
+        ? corporateActions
+        : cachedSnapshot?.data.corporateActions ?? [],
     updatedAt: new Date().toISOString(),
     source: hasAny ? "NSE Live" : "Cached",
   };

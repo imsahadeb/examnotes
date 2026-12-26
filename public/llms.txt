@@ -11,6 +11,9 @@
 - [Currencies](https://sharemarkets.live/category/currencies): USD/INR, DXY, EUR/USD, and FX market trends.
 - [Crypto](https://sharemarkets.live/category/crypto): Digital asset market coverage.
 - [Analysis](https://sharemarkets.live/category/analysis): In-depth explainers and market perspectives.
+- [Mutual Funds](https://sharemarkets.live/mutual-funds): Live AMFI NAV search, Direct Growth schemes, and SIP calculator.
+- [Personal Finance](https://sharemarkets.live/personal-finance): EMI calculator, gold/FX benchmarks, and everyday money guides.
+- [Stock Brokers](https://sharemarkets.live/brokers): Comparison of leading SEBI-registered Indian discount and full-service brokers.
 
 ## Live Market Data & Charts
 - [Live Markets Hub](https://sharemarkets.live/markets): Interactive charts, NSE gainers/losers, 52-week highs/lows, IPOs, and corporate events.

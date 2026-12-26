@@ -110,6 +110,7 @@ async function bootstrapDatabase(): Promise<void> {
         to_regclass('public.site_stats') IS NOT NULL AND
         to_regclass('public.visitor_sessions') IS NOT NULL AND
         to_regclass('public.visitor_events') IS NOT NULL AND
+        to_regclass('public.stock_fundamentals') IS NOT NULL AND
         to_regclass('public.authors') IS NOT NULL AND
         to_regclass('public.site_pages') IS NOT NULL AND
         EXISTS (SELECT 1 FROM app_settings LIMIT 1)
@@ -278,6 +279,12 @@ async function bootstrapDatabase(): Promise<void> {
 
     CREATE INDEX IF NOT EXISTS idx_site_pages_status_order
       ON site_pages (status, sort_order ASC, created_at ASC);
+
+    CREATE TABLE IF NOT EXISTS stock_fundamentals (
+      symbol TEXT PRIMARY KEY,
+      data JSONB NOT NULL,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
 
     CREATE TABLE IF NOT EXISTS trending_cache (
       cache_key TEXT PRIMARY KEY,

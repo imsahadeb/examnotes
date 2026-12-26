@@ -8,7 +8,20 @@ import {
   getSettings,
   getTopViewedArticleSlugs,
 } from "./db";
+import {
+  getBseLiveSnapshot,
+  getCryptoMarketData,
+  getForexMarketData,
+  getStockFundamentals,
+  type BseLiveMovers,
+  type CryptoCoinRow,
+  type StockFundamentals,
+} from "./market-extras";
 import { getMarketQuotes } from "./markets";
+import {
+  getMutualFundAnalysis,
+  type MutualFundAnalysis,
+} from "./mutual-fund-analytics";
 import { getNseLiveSnapshot, type NseLiveSnapshot } from "./nse-live";
 import { withDbRetry } from "./pg";
 import type { Article, AuthorProfile, AutomationSettings } from "./types";
@@ -125,6 +138,57 @@ export async function getCachedNseLiveSnapshot(): Promise<NseLiveSnapshot> {
   cacheLife({ stale: 60, revalidate: 120, expire: 600 });
   cacheTag("markets-nse");
   return withTimeout(getNseLiveSnapshot(), 2500, EMPTY_NSE_FALLBACK);
+}
+
+export async function getCachedBseLiveSnapshot(): Promise<BseLiveMovers> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 120, expire: 600 });
+  cacheTag("markets-bse");
+  return withTimeout(getBseLiveSnapshot(), 4500, {
+    gainers: [],
+    losers: [],
+    mostActive: [],
+    high52: [],
+    low52: [],
+    updatedAt: new Date(0).toISOString(),
+  });
+}
+
+export async function getCachedCryptoMarketData(): Promise<CryptoCoinRow[]> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 120, expire: 600 });
+  cacheTag("markets-crypto");
+  return withTimeout(getCryptoMarketData(), 4000, []);
+}
+
+export async function getCachedForexMarketData() {
+  "use cache";
+  cacheLife({ stale: 120, revalidate: 300, expire: 1800 });
+  cacheTag("markets-forex");
+  return withTimeout(getForexMarketData(), 3500, {
+    inrRates: { INR: 1, USD: 84.9, EUR: 89.2, GBP: 106.8, AED: 23.1, SGD: 62.6 },
+    pairs: [],
+    updatedAt: new Date(0).toISOString(),
+  });
+}
+
+export async function getCachedStockFundamentals(
+  symbol: string,
+  exchange: "NSE" | "BSE" = "NSE"
+): Promise<StockFundamentals | null> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 3600, expire: 43200 });
+  cacheTag("fundamentals", `fund-${symbol.toUpperCase()}`);
+  return withTimeout(getStockFundamentals(symbol, exchange), 4500, null);
+}
+
+export async function getCachedMutualFundAnalysis(
+  code: number
+): Promise<MutualFundAnalysis | null> {
+  "use cache";
+  cacheLife({ stale: 3600, revalidate: 43200, expire: 86400 });
+  cacheTag("mutual-funds", `mf-${code}`);
+  return withTimeout(getMutualFundAnalysis(code), 8000, null);
 }
 
 /**

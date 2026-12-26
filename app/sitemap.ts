@@ -38,6 +38,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "hourly",
       priority: 0.9,
     },
+    ...[
+      "/markets/stocks",
+      "/markets/indices",
+      "/markets/crypto",
+      "/markets/ipo",
+      "/markets/forex",
+      "/mutual-funds",
+      "/personal-finance",
+      "/brokers",
+    ].map(
+      (path) => ({
+        url: `${siteUrl}${path}`,
+        lastModified: new Date(),
+        changeFrequency: "hourly" as const,
+        priority: 0.85,
+      })
+    ),
     {
       url: `${siteUrl}/authors`,
       lastModified: new Date(),
