@@ -58,6 +58,23 @@ export function getPool(): Pool {
   return globalForPg.__marketdeskPool;
 }
 
+export async function withDbRetry<T>(fn: () => Promise<T>, delayMs = 250): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    const code = (err as { code?: string })?.code || "";
+    const msg = err instanceof Error ? err.message : "";
+    const transient =
+      code === "53300" ||
+      code === "57P01" ||
+      code === "ECONNRESET" ||
+      /too many connections|Connection terminated|timeout/i.test(msg);
+    if (!transient) throw err;
+    await new Promise((r) => setTimeout(r, delayMs));
+    return await fn();
+  }
+}
+
 async function loadInitialSeed(): Promise<DatabaseSchema> {
   const legacyPath = path.join(process.cwd(), "data", "store.json");
   try {

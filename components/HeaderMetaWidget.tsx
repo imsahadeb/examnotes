@@ -16,6 +16,11 @@ interface TrafficSummary {
   activeNow: number;
 }
 
+// Module-level cache persists across client-side navigations so the header NEVER flickers
+let cachedStamp = "";
+let cachedWeather: WeatherState | null = null;
+let cachedTraffic: TrafficSummary | null = null;
+
 function formatCompactCount(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
   if (n >= 10_000) return `${(n / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
@@ -49,27 +54,39 @@ function formatIstStamp(now: Date): string {
 }
 
 export function HeaderMetaWidget() {
-  const [stamp, setStamp] = useState<string>("");
-  const [weather, setWeather] = useState<WeatherState | null>(null);
-  const [traffic, setTraffic] = useState<TrafficSummary | null>(null);
+  const [stamp, setStamp] = useState<string>(() => cachedStamp);
+  const [weather, setWeather] = useState<WeatherState | null>(() => cachedWeather);
+  const [traffic, setTraffic] = useState<TrafficSummary | null>(() => cachedTraffic);
 
   useEffect(() => {
-    const updateClock = () => setStamp(formatIstStamp(new Date()));
+    const updateClock = () => {
+      const next = formatIstStamp(new Date());
+      cachedStamp = next;
+      setStamp(next);
+    };
     const raf = window.requestAnimationFrame(updateClock);
     const clockTimer = window.setInterval(updateClock, 30_000);
 
-    fetch("/api/weather")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: WeatherState | null) => {
-        if (data && data.tempC !== null) setWeather(data);
-      })
-      .catch(() => undefined);
+    if (!cachedWeather) {
+      fetch("/api/weather")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: WeatherState | null) => {
+          if (data && data.tempC !== null) {
+            cachedWeather = data;
+            setWeather(data);
+          }
+        })
+        .catch(() => undefined);
+    }
 
     const loadTraffic = () => {
       fetch("/api/analytics/summary", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
         .then((data: TrafficSummary | null) => {
-          if (data && typeof data.totalVisits === "number") setTraffic(data);
+          if (data && typeof data.totalVisits === "number") {
+            cachedTraffic = data;
+            setTraffic(data);
+          }
         })
         .catch(() => undefined);
     };
@@ -88,14 +105,17 @@ export function HeaderMetaWidget() {
 
   if (!stamp) {
     return (
-      <div className="hidden h-4 w-[240px] items-center xl:flex" aria-hidden="true" />
+      <div
+        className="hidden h-[22px] w-[420px] items-center border-l border-black/15 pl-3 lg:flex"
+        aria-hidden="true"
+      />
     );
   }
 
   return (
     <div className="hidden items-center gap-2.5 border-l border-black/15 pl-3 text-[11px] font-medium text-gray-600 whitespace-nowrap lg:flex">
       <span className="font-mono tracking-tight text-[#171725]">{stamp}</span>
-      {weather && weather.tempC !== null && (
+      {weather && weather.tempC !== null ? (
         <>
           <span className="text-black/20">|</span>
           <span
@@ -107,24 +127,29 @@ export function HeaderMetaWidget() {
             <span className="hidden text-gray-500 xl:inline">{weather.city}</span>
           </span>
         </>
+      ) : (
+        <span className="inline-block w-[88px]" aria-hidden="true" />
       )}
-      {traffic && (
-        <>
-          <span className="text-black/20">|</span>
-          <span
-            className="inline-flex h-[22px] items-stretch overflow-hidden rounded-[3px] border border-[#be1f24] text-[10px] font-bold uppercase leading-none tracking-[0.03em]"
-            title={`${traffic.totalVisits.toLocaleString("en-IN")} total site visits · ${traffic.totalPageviews.toLocaleString("en-IN")} pageviews · ${traffic.activeNow} active now`}
-          >
-            <span className="flex items-center gap-1 bg-[#be1f24] px-2 font-mono tabular-nums text-white">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" />
-              {traffic.activeNow} LIVE
-            </span>
-            <span className="flex items-center bg-white px-2 font-mono tabular-nums text-[#be1f24]">
-              {formatCompactCount(traffic.totalVisits)} TOTAL{" "}
-              {traffic.totalVisits === 1 ? "VISIT" : "VISITS"}
-            </span>
+      <span className="text-black/20">|</span>
+      {traffic ? (
+        <span
+          className="inline-flex h-[22px] items-stretch overflow-hidden rounded-[3px] border border-[#be1f24] text-[10px] font-bold uppercase leading-none tracking-[0.03em]"
+          title={`${traffic.totalVisits.toLocaleString("en-IN")} total site visits · ${traffic.totalPageviews.toLocaleString("en-IN")} pageviews · ${traffic.activeNow} active now`}
+        >
+          <span className="flex items-center gap-1 bg-[#be1f24] px-2 font-mono tabular-nums text-white">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" />
+            {traffic.activeNow} LIVE
           </span>
-        </>
+          <span className="flex items-center bg-white px-2 font-mono tabular-nums text-[#be1f24]">
+            {formatCompactCount(traffic.totalVisits)} TOTAL{" "}
+            {traffic.totalVisits === 1 ? "VISIT" : "VISITS"}
+          </span>
+        </span>
+      ) : (
+        <span
+          className="inline-block h-[22px] w-[158px] rounded-[3px] bg-gray-100"
+          aria-hidden="true"
+        />
       )}
     </div>
   );

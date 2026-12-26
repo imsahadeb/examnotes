@@ -33,6 +33,7 @@ import { NEWS_CATEGORIES } from "@/lib/types";
 import { symbolToSlug } from "@/lib/tradingview";
 import type { Article, MarketQuote } from "@/lib/types";
 import type { NseLiveSnapshot } from "@/lib/nse-live";
+import { withDbRetry } from "@/lib/pg";
 import { cn, formatPrice, formatRelativeTime, optimizeImageUrl } from "@/lib/utils";
 
 export const maxDuration = 30;
@@ -239,23 +240,31 @@ async function HomeContent({ searchParams }: HomePageProps) {
 
   const [settings, filteredCards, homeCards, marketData, authors, nseLive, searchedStocks] =
     await Promise.all([
-      getSettings(),
+      withDbRetry(() => getSettings()),
       showHomeLayout
         ? Promise.resolve<Article[] | null>(null)
-        : getPublishedArticleCards({ category: activeCategory, query: searchQuery, limit: 60 }),
-      getPublishedArticleCards({ limit: 80 }),
+        : withDbRetry(() =>
+            getPublishedArticleCards({ category: activeCategory, query: searchQuery, limit: 60 })
+          ),
+      showHomeLayout
+        ? withDbRetry(() => getPublishedArticleCards({ limit: 80 }))
+        : Promise.resolve<Article[]>([]),
       withTimeout(getMarketQuotes(), 2500, {
         quotes: [],
         hasLiveCrypto: false,
         hasLiveStocks: false,
         updatedAt: new Date(0).toISOString(),
       }),
-      getAuthors(),
-      withTimeout(getNseLiveSnapshot(), 2500, EMPTY_NSE_FALLBACK),
-      searchQuery ? withTimeout(searchAllIndianStocks(searchQuery, 8), 2500, []) : Promise.resolve([]),
+      showHomeLayout ? withDbRetry(() => getAuthors()).catch(() => []) : Promise.resolve([]),
+      showHomeLayout
+        ? withTimeout(getNseLiveSnapshot(), 2500, EMPTY_NSE_FALLBACK)
+        : Promise.resolve(EMPTY_NSE_FALLBACK),
+      searchQuery
+        ? withTimeout(searchAllIndianStocks(searchQuery, 8), 2500, [])
+        : Promise.resolve([]),
     ]);
 
-  const allPublished = homeCards;
+  const allPublished = showHomeLayout ? homeCards : (filteredCards ?? []);
   const articles = showHomeLayout ? homeCards : (filteredCards ?? []);
   const quotes = marketData.quotes;
 
