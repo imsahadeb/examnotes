@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { ChevronsRight, Clock, Eye } from "lucide-react";
@@ -36,6 +37,12 @@ import type { Article, MarketQuote } from "@/lib/types";
 import { cn, formatPrice, formatRelativeTime, optimizeImageUrl } from "@/lib/utils";
 
 export const maxDuration = 30;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
   return new Promise<T>((resolve) => {

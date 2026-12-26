@@ -81,18 +81,35 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "NewsMediaOrganization",
-              name: "ShareMarkets",
-              url: siteUrl,
-              logo: {
-                "@type": "ImageObject",
-                url: `${siteUrl}/logo-sharemarkets.png`,
-                width: 1058,
-                height: 180,
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "NewsMediaOrganization",
+                name: "ShareMarkets",
+                url: siteUrl,
+                logo: {
+                  "@type": "ImageObject",
+                  url: `${siteUrl}/logo-sharemarkets.png`,
+                  width: 1058,
+                  height: 180,
+                },
               },
-            }),
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: "ShareMarkets",
+                alternateName: "sharemarkets.live",
+                url: siteUrl,
+                potentialAction: {
+                  "@type": "SearchAction",
+                  target: {
+                    "@type": "EntryPoint",
+                    urlTemplate: `${siteUrl}/?q={search_term_string}`,
+                  },
+                  "query-input": "required name=search_term_string",
+                },
+              },
+            ]),
           }}
         />
         <VisitorTracker />

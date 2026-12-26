@@ -7,7 +7,13 @@ import { MapPin } from "lucide-react";
 import { ArticleCard } from "@/components/ArticleCard";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { getAuthorBySlug, getAuthors, getPublishedArticles, getSettings } from "@/lib/db";
+import { getAuthorBySlug } from "@/lib/db";
+import {
+  getCachedAuthors,
+  getCachedPublishedArticleCards,
+  getCachedSettings,
+} from "@/lib/public-cache";
+import { getSiteUrl } from "@/lib/site-url";
 import { cn, formatShortDate } from "@/lib/utils";
 
 interface AuthorPageProps {
@@ -21,9 +27,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const author = await getAuthorBySlug(slug).catch(() => null);
   if (!author) return { title: "Reporter Not Found" };
+  const siteUrl = getSiteUrl();
   return {
-    title: `${author.name} — ${author.role} | MarketDesk`,
+    title: `${author.name} — ${author.role}`,
     description: author.bio,
+    alternates: {
+      canonical: `${siteUrl}/authors/${author.slug}`,
+    },
   };
 }
 
@@ -35,9 +45,9 @@ async function AuthorProfileInner({ params, searchParams }: AuthorPageProps) {
 
   const [author, allAuthors, allPublished, settings] = await Promise.all([
     getAuthorBySlug(slug),
-    getAuthors(),
-    getPublishedArticles(),
-    getSettings(),
+    getCachedAuthors(),
+    getCachedPublishedArticleCards("All", "", 200),
+    getCachedSettings(),
   ]);
 
   if (!author) {
@@ -81,7 +91,7 @@ async function AuthorProfileInner({ params, searchParams }: AuthorPageProps) {
     else if (nameKey) counts.set(nameKey, (counts.get(nameKey) ?? 0) + 1);
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
@@ -93,7 +103,7 @@ async function AuthorProfileInner({ params, searchParams }: AuthorPageProps) {
       homeLocation: author.location,
       url: `${siteUrl}/authors/${author.slug}`,
       worksFor: {
-        "@type": "Organization",
+        "@type": "NewsMediaOrganization",
         name: settings.siteName,
         url: siteUrl,
       },

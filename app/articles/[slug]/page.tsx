@@ -286,6 +286,18 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
 
   const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}/articles/${article.slug}`;
+  const citationUrls = (article.sources ?? [])
+    .map((s) => sanitizeUrl(s.url))
+    .filter((u): u is string => Boolean(u));
+
+  const aboutEntities = Array.from(
+    new Set(article.tickers.map((t) => t.toUpperCase().trim()).filter(Boolean))
+  ).map((ticker) => ({
+    "@type": "Thing",
+    name: ticker,
+    url: `${siteUrl}/markets/${symbolToSlug(ticker)}`,
+  }));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
@@ -300,6 +312,14 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
     dateModified: article.updatedAt,
     articleSection: article.category,
     keywords: article.tags.join(", "),
+    ...(aboutEntities.length > 0 ? { about: aboutEntities } : {}),
+    ...(citationUrls.length > 0
+      ? { citation: citationUrls, isBasedOn: citationUrls }
+      : {}),
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "article > p"],
+    },
     author: {
       "@type": "Person",
       name: authorName,

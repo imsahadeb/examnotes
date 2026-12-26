@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   title: "Live Markets & Charts",
   description:
     "Interactive TradingView charts, live crypto prices, global indices, equities, commodities, and foreign exchange benchmarks.",
+  alternates: {
+    canonical: "/markets",
+  },
 };
 
 const GROUPS: Array<(typeof INSTRUMENTS)[number]["assetClass"]> = [

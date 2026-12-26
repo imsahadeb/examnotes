@@ -1,0 +1,33 @@
+# ShareMarkets
+
+> ShareMarkets (https://sharemarkets.live) is an independent financial news and market data publication covering Indian share markets (NSE/BSE), Nifty 50, Sensex, equities, IPOs, commodities, currencies, crypto, and macroeconomics. Content is for informational purposes only and is not personalized investment advice.
+
+## Core Sections
+- [Latest News](https://sharemarkets.live/): Breaking share market news, top picks, and daily briefings.
+- [Markets](https://sharemarkets.live/?category=Markets): Broad equity and index market coverage.
+- [Stocks](https://sharemarkets.live/?category=Stocks): Individual stock news, earnings, corporate actions, and movers.
+- [Economy](https://sharemarkets.live/?category=Economy): India and global macroeconomic policy, inflation, and central banks.
+- [Commodities](https://sharemarkets.live/?category=Commodities): Gold, silver, crude oil, and base metals.
+- [Currencies](https://sharemarkets.live/?category=Currencies): USD/INR, DXY, EUR/USD, and FX market trends.
+- [Crypto](https://sharemarkets.live/?category=Crypto): Digital asset market coverage.
+- [Analysis](https://sharemarkets.live/?category=Analysis): In-depth explainers and market perspectives.
+
+## Live Market Data & Charts
+- [Live Markets Hub](https://sharemarkets.live/markets): Interactive charts, NSE gainers/losers, 52-week highs/lows, IPOs, and corporate events.
+- [Nifty 50](https://sharemarkets.live/markets/NIFTY)
+- [Sensex](https://sharemarkets.live/markets/SENSEX)
+- [Nifty Bank](https://sharemarkets.live/markets/BANKNIFTY)
+- [S&P 500](https://sharemarkets.live/markets/SPX)
+- [Gold (XAU/USD)](https://sharemarkets.live/markets/XAU-USD)
+- [Bitcoin (BTC)](https://sharemarkets.live/markets/BTC)
+
+## Editorial Standards & Trust
+- [Reporters & Authors](https://sharemarkets.live/authors): Newsroom author profiles and beat coverage.
+- [Editorial Policy](https://sharemarkets.live/editorial-policy): Sourcing, verification, and editorial guidelines.
+- [About ShareMarkets](https://sharemarkets.live/about)
+- [Disclaimer](https://sharemarkets.live/disclaimer)
+- [Contact](https://sharemarkets.live/contact)
+
+## Sitemaps
+- [XML Sitemap](https://sharemarkets.live/sitemap.xml)
+- [Google News Sitemap](https://sharemarkets.live/news-sitemap.xml)
