@@ -215,6 +215,7 @@ export function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const router = useRouter();
   const [authNeeded, setAuthNeeded] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [adminKey, setAdminKey] = useState("");
 
   const [settings, setSettings] = useState<AutomationSettings | null>(null);
@@ -304,7 +305,13 @@ export function AdminDashboard() {
         }
         setAuthNeeded(false);
 
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data?.settings) {
+          throw new Error(
+            data?.error || `Admin API returned HTTP ${res.status}`
+          );
+        }
+        setLoadError(null);
         setSettings(data.settings);
         setSecretsStatus(data.secrets ?? null);
         if (Array.isArray(data.models)) setDbModels(data.models);
@@ -318,10 +325,9 @@ export function AdminDashboard() {
         setLogs(data.logs ?? []);
         setLlmKeys(data.llmKeys ?? []);
       } catch (err) {
-        showToast(
-          "err",
-          `Failed loading admin data: ${err instanceof Error ? err.message : "Network error"}`
-        );
+        const msg = err instanceof Error ? err.message : "Network error";
+        setLoadError(msg);
+        showToast("err", `Failed loading admin data: ${msg}`);
       } finally {
         setLoading(false);
       }
@@ -350,8 +356,13 @@ export function AdminDashboard() {
         }
         setAuthNeeded(false);
 
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (cancelled) return;
+        if (!res.ok || !data?.settings) {
+          setLoadError(data?.error || `Admin API returned HTTP ${res.status}`);
+          return;
+        }
+        setLoadError(null);
         setSettings(data.settings);
         setSecretsStatus(data.secrets ?? null);
         if (Array.isArray(data.models)) setDbModels(data.models);
@@ -366,9 +377,11 @@ export function AdminDashboard() {
         setLlmKeys(data.llmKeys ?? []);
       } catch (err) {
         if (!cancelled) {
+          const msg = err instanceof Error ? err.message : "Network error";
+          setLoadError(msg);
           setToast({
             type: "err",
-            text: `Failed loading admin data: ${err instanceof Error ? err.message : "Network error"}`,
+            text: `Failed loading admin data: ${msg}`,
           });
         }
       } finally {
@@ -1104,6 +1117,35 @@ export function AdminDashboard() {
           >
             Go to Admin Sign In
           </a>
+        </div>
+      </div>
+    );
+  }
+
+  if (loadError && !settings) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#f5f6fa] px-4 font-sans">
+        <div className="w-full max-w-md rounded-xl border border-[#ebeef3] bg-white p-8 text-center shadow-sm">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-[#be1f24]">
+            <AlertTriangle className="h-6 w-6" />
+          </div>
+          <h1 className="mt-4 text-[20px] font-semibold text-[#111827]">
+            Could Not Load Admin Data
+          </h1>
+          <p className="mt-2 break-words rounded-lg bg-[#f8fafc] px-3 py-2 font-mono text-[12px] text-[#dc2626]">
+            {loadError}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setLoading(true);
+              setLoadError(null);
+              void loadAll();
+            }}
+            className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-[#be1f24] px-4 py-2.5 text-[14px] font-medium text-white hover:bg-[#9f191d]"
+          >
+            Retry
+          </button>
         </div>
       </div>
     );
