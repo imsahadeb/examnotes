@@ -247,6 +247,28 @@ async function bootstrapDatabase(): Promise<void> {
       data JSONB NOT NULL,
       fetched_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+
+    CREATE TABLE IF NOT EXISTS admin_security (
+      id TEXT PRIMARY KEY DEFAULT 'owner',
+      password_hash TEXT NOT NULL,
+      totp_secret_enc TEXT,
+      totp_pending_enc TEXT,
+      totp_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+      last_totp_step BIGINT,
+      recovery_codes_hash JSONB NOT NULL DEFAULT '[]'::jsonb,
+      failed_attempts INT NOT NULL DEFAULT 0,
+      locked_until TIMESTAMPTZ,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS admin_sessions (
+      token_hash TEXT PRIMARY KEY,
+      expires_at TIMESTAMPTZ NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_admin_sessions_expires
+      ON admin_sessions (expires_at);
   `);
 
   // Seed default trust/company pages once (existing edits are preserved)

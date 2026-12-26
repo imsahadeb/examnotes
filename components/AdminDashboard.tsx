@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Activity,
   AlertTriangle,
@@ -44,6 +45,7 @@ import {
   AuthorsAdminPanel,
   type AuthorWithCount,
 } from "@/components/AuthorsAdminPanel";
+import { AdminSecurityCard } from "@/components/AdminSecurityCard";
 import { ArticleEditorPanel, PageEditorPanel } from "@/components/CmsEditorPanel";
 import { LlmKeysPanel, type LlmSection } from "@/components/LlmKeysPanel";
 import { MarketPulseSettingsCard } from "@/components/MarketPulseSettingsCard";
@@ -270,8 +272,8 @@ export function AdminDashboard() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
   const [authNeeded, setAuthNeeded] = useState(false);
-  const [adminKeyInput, setAdminKeyInput] = useState("");
   const [adminKey, setAdminKey] = useState("");
 
   const [settings, setSettings] = useState<AutomationSettings | null>(null);
@@ -571,13 +573,6 @@ export function AdminDashboard() {
         err instanceof Error ? err.message : "Could not delete page."
       );
     }
-  }
-
-  async function handleUnlock(e: React.FormEvent) {
-    e.preventDefault();
-    sessionStorage.setItem("marketdesk_admin_key", adminKeyInput.trim());
-    setAdminKey(adminKeyInput.trim());
-    await loadAll(adminKeyInput.trim());
   }
 
   async function handleManualCleanup() {
@@ -1127,32 +1122,22 @@ export function AdminDashboard() {
   if (authNeeded) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#f5f6fa] px-4 font-sans">
-        <div className="w-full max-w-md rounded-xl border border-[#ebeef3] bg-white p-8 shadow-sm">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8f0ff] text-[#487fff]">
+        <div className="w-full max-w-md rounded-xl border border-[#ebeef3] bg-white p-8 text-center shadow-sm">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-[#be1f24]">
             <KeyRound className="h-6 w-6" />
           </div>
           <h1 className="mt-5 text-[22px] font-semibold text-[#111827]">
-            Admin Access Protected
+            Session Expired
           </h1>
           <p className="mt-1.5 text-[14.5px] text-[#6b7280]">
-            Enter your configured Admin Panel Access Key to unlock MarketDesk Admin.
+            Please sign in again with your password and authenticator code.
           </p>
-          <form onSubmit={handleUnlock} className="mt-6 space-y-4">
-            <input
-              type="password"
-              value={adminKeyInput}
-              onChange={(e) => setAdminKeyInput(e.target.value)}
-              placeholder="Paste admin access key..."
-              className="w-full rounded-lg border border-[#d1d5db] px-4 py-3 text-[15px] text-[#111827] focus:border-[#487fff] focus:outline-none focus:ring-2 focus:ring-[#487fff]/15"
-              required
-            />
-            <button
-              type="submit"
-              className="w-full rounded-lg bg-[#487fff] px-4 py-3 text-[15px] font-medium text-white hover:bg-[#376ee8]"
-            >
-              Unlock Admin Panel
-            </button>
-          </form>
+          <a
+            href="/admin/login"
+            className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-[#be1f24] px-4 py-3 text-[15px] font-medium text-white hover:bg-[#9f191d]"
+          >
+            Go to Admin Sign In
+          </a>
         </div>
       </div>
     );
@@ -1584,7 +1569,7 @@ export function AdminDashboard() {
 
         {/* Bottom Status Footer */}
         {!compact && (
-          <div className="border-t border-[#ebeef3] px-4 py-4 pb-16 lg:pb-4">
+          <div className="space-y-2 border-t border-[#ebeef3] px-4 py-4 pb-16 lg:pb-4">
             <div
               className={cn(
                 "flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium",
@@ -1598,6 +1583,19 @@ export function AdminDashboard() {
                 {envFlags?.dbConnected ? "PostgreSQL Active" : "DB Disconnected"}
               </span>
             </div>
+            <button
+              type="button"
+              onClick={async () => {
+                await fetch("/api/admin/auth/logout", { method: "POST" });
+                sessionStorage.removeItem("marketdesk_admin_key");
+                router.replace("/admin/login");
+                router.refresh();
+              }}
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#ebeef3] bg-[#f8fafc] px-3 py-2 text-[13px] font-medium text-[#4b5563] transition hover:border-red-200 hover:bg-red-50 hover:text-[#dc2626]"
+            >
+              <Lock className="h-3.5 w-3.5" />
+              Sign Out
+            </button>
           </div>
         )}
       </div>
@@ -3782,7 +3780,9 @@ export function AdminDashboard() {
 
           {/* ==================== API KEYS & SECRETS ==================== */}
           {view === "secrets" && (
-            <div className={CARD_CLASS}>
+            <div>
+              <AdminSecurityCard onToast={showToast} />
+              <div className={CARD_CLASS}>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebeef3] px-6 py-4">
                 <div>
                   <h2 className="text-[17px] font-semibold text-[#111827]">
@@ -3882,6 +3882,7 @@ export function AdminDashboard() {
                   })}
                 </div>
               </div>
+            </div>
             </div>
           )}
 

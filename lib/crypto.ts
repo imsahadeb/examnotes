@@ -2,13 +2,34 @@ import crypto from "node:crypto";
 
 const PREFIX = "enc:v1:";
 
+function deriveKey(material: string): Buffer {
+  return crypto.createHash("sha256").update(material).digest();
+}
+
 function getEncryptionKey(): Buffer {
   const material =
     process.env.CREDENTIALS_ENCRYPTION_KEY?.trim() ||
     process.env.ADMIN_API_KEY?.trim() ||
     process.env.DATABASE_URL?.trim() ||
     "marketdesk-local-fallback-key-v1";
-  return crypto.createHash("sha256").update(material).digest();
+  return deriveKey(material);
+}
+
+function getDecryptionKeyCandidates(): Buffer[] {
+  const materials = [
+    process.env.CREDENTIALS_ENCRYPTION_KEY?.trim(),
+    process.env.ADMIN_API_KEY?.trim(),
+    process.env.DATABASE_URL?.trim(),
+    "marketdesk-local-fallback-key-v1",
+  ].filter((v): v is string => Boolean(v));
+  const seen = new Set<string>();
+  const keys: Buffer[] = [];
+  for (const m of materials) {
+    if (seen.has(m)) continue;
+    seen.add(m);
+    keys.push(deriveKey(m));
+  }
+  return keys;
 }
 
 export function encryptSecret(plaintext: string): string {
@@ -39,13 +60,21 @@ export function decryptSecret(payload: string): string {
   const tag = Buffer.from(tagB64, "base64");
   const ciphertext = Buffer.from(ctB64, "base64");
 
-  const decipher = crypto.createDecipheriv("aes-256-gcm", getEncryptionKey(), iv);
-  decipher.setAuthTag(tag);
-  const decrypted = Buffer.concat([
-    decipher.update(ciphertext),
-    decipher.final(),
-  ]);
-  return decrypted.toString("utf8");
+  let lastErr: unknown;
+  for (const key of getDecryptionKeyCandidates()) {
+    try {
+      const decipher = crypto.createDecipheriv("aes-256-gcm", key, iv);
+      decipher.setAuthTag(tag);
+      const decrypted = Buffer.concat([
+        decipher.update(ciphertext),
+        decipher.final(),
+      ]);
+      return decrypted.toString("utf8");
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error("Failed to decrypt secret");
 }
 
 export function buildSecretHint(secret: string): string {

@@ -1,17 +1,47 @@
 import { NextResponse } from "next/server";
+import {
+  isAdminConfigured,
+  isRequestSessionValid,
+  timingSafeEqualStr,
+} from "./admin-auth";
 import { getAllSecretsStatus, getSecret, listLlmKeysPublic } from "./llm-store";
 import { checkDatabaseHealth } from "./pg";
 
 export async function checkAdminAuth(request: Request): Promise<NextResponse | null> {
+  // 1. Accept authenticated HttpOnly admin session cookie (password + TOTP verified)
+  try {
+    if (await isRequestSessionValid(request)) {
+      return null;
+    }
+  } catch {
+    // Fall through to header key check
+  }
+
+  // 2. Accept headless ADMIN_API_KEY header (timing-safe comparison)
   const expected = await getSecret("admin_api_key");
-  if (!expected) return null; // Open in local dev when neither DB nor env sets admin_api_key
-  const headerKey =
+  const headerKey = (
     request.headers.get("x-admin-key") ||
     request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ||
-    "";
-  if (headerKey !== expected) {
+    ""
+  ).trim();
+
+  if (expected && headerKey && timingSafeEqualStr(headerKey, expected)) {
+    return null;
+  }
+
+  // 3. Fail closed in production or whenever admin password / key is configured
+  if (process.env.NODE_ENV === "production" || expected) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+
+  try {
+    if (await isAdminConfigured()) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+  } catch {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   return null;
 }
 
