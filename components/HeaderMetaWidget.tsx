@@ -112,15 +112,16 @@ export function HeaderMetaWidget() {
         <>
           <span className="text-black/20">|</span>
           <span
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/80 px-2 py-0.5 text-[10.5px] font-semibold text-[#047857]"
+            className="inline-flex h-[22px] items-stretch overflow-hidden rounded-[3px] border border-[#be1f24] text-[10px] font-bold uppercase leading-none tracking-[0.03em]"
             title={`${traffic.totalVisits.toLocaleString("en-IN")} total site visits · ${traffic.totalPageviews.toLocaleString("en-IN")} pageviews · ${traffic.activeNow} active now`}
           >
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-            <span className="font-mono tabular-nums">{traffic.activeNow} live</span>
-            <span className="text-emerald-300">·</span>
-            <span className="font-mono tabular-nums text-[#171725]">
-              {formatCompactCount(traffic.totalVisits)}{" "}
-              {traffic.totalVisits === 1 ? "visit" : "visits"}
+            <span className="flex items-center gap-1 bg-[#be1f24] px-2 font-mono tabular-nums text-white">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" />
+              {traffic.activeNow} LIVE
+            </span>
+            <span className="flex items-center bg-white px-2 font-mono tabular-nums text-[#be1f24]">
+              {formatCompactCount(traffic.totalVisits)} TOTAL{" "}
+              {traffic.totalVisits === 1 ? "VISIT" : "VISITS"}
             </span>
           </span>
         </>
