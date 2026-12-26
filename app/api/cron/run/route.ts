@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { checkCronAuth } from "@/lib/auth";
 import { runAutomationPipeline } from "@/lib/pipeline";
 
+export const maxDuration = 60;
+
 async function handleCron(request: Request) {
   const denied = await checkCronAuth(request);
   if (denied) return denied;
