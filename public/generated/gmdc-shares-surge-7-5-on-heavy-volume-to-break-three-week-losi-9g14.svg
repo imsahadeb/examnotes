@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Editorial equities illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#fef2f2" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect x="0" y="0" width="1200" height="8" fill="#b91c1c" />
+  <rect x="0" y="0" width="260" height="8" fill="#1e3a8a" />
+  
+          <circle cx="855" cy="120" r="200" fill="#1e3a8a" fill-opacity="0.06" />
+          <rect x="90" y="174" width="78" height="406" rx="6" fill="#1e3a8a" fill-opacity="0.37" /><rect x="206" y="149" width="78" height="431" rx="6" fill="#b91c1c" fill-opacity="0.24" /><rect x="322" y="273" width="78" height="307" rx="6" fill="#047857" fill-opacity="0.26" /><rect x="438" y="286" width="78" height="294" rx="6" fill="#1e3a8a" fill-opacity="0.40" /><rect x="554" y="330" width="78" height="250" rx="6" fill="#b91c1c" fill-opacity="0.24" /><rect x="670" y="196" width="78" height="384" rx="6" fill="#047857" fill-opacity="0.30" /><rect x="786" y="361" width="78" height="219" rx="6" fill="#1e3a8a" fill-opacity="0.21" /><rect x="902" y="371" width="78" height="209" rx="6" fill="#b91c1c" fill-opacity="0.37" /><rect x="1018" y="270" width="78" height="310" rx="6" fill="#047857" fill-opacity="0.26" />
+          <rect x="0" y="580" width="1200" height="50" fill="#0f172a" fill-opacity="0.05" />
+        
+</svg>

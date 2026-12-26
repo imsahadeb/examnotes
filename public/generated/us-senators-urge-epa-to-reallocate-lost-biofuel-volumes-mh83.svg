@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Editorial energy illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect x="0" y="0" width="1200" height="8" fill="#1e3a8a" />
+  <rect x="0" y="0" width="260" height="8" fill="#d97706" />
+  
+          <circle cx="281" cy="160" r="120" fill="#d97706" fill-opacity="0.18" />
+          
+          <rect x="192" y="237" width="63" height="283" rx="4" fill="#0f172a" fill-opacity="0.12" />
+          <rect x="192" y="261" width="63" height="10" fill="#d97706" fill-opacity="0.45" />
+          <rect x="192" y="299" width="63" height="8" fill="#b91c1c" fill-opacity="0.35" />
+          <ellipse cx="223.5" cy="237" rx="31.5" ry="9" fill="#334155" fill-opacity="0.22" />
+        
+          <rect x="404" y="357" width="69" height="163" rx="4" fill="#0f172a" fill-opacity="0.12" />
+          <rect x="404" y="381" width="69" height="10" fill="#d97706" fill-opacity="0.45" />
+          <rect x="404" y="419" width="69" height="8" fill="#b91c1c" fill-opacity="0.35" />
+          <ellipse cx="438.5" cy="357" rx="34.5" ry="9" fill="#334155" fill-opacity="0.22" />
+        
+          <rect x="632" y="339" width="52" height="181" rx="4" fill="#0f172a" fill-opacity="0.12" />
+          <rect x="632" y="363" width="52" height="10" fill="#d97706" fill-opacity="0.45" />
+          <rect x="632" y="401" width="52" height="8" fill="#b91c1c" fill-opacity="0.35" />
+          <ellipse cx="658" cy="339" rx="26" ry="9" fill="#334155" fill-opacity="0.22" />
+        
+          <rect x="899" y="330" width="63" height="190" rx="4" fill="#0f172a" fill-opacity="0.12" />
+          <rect x="899" y="354" width="63" height="10" fill="#d97706" fill-opacity="0.45" />
+          <rect x="899" y="392" width="63" height="8" fill="#b91c1c" fill-opacity="0.35" />
+          <ellipse cx="930.5" cy="330" rx="31.5" ry="9" fill="#334155" fill-opacity="0.22" />
+        
+          <path d="M0,260 C300,228.7059936048463 600,291.2940063951537 900,238.09419552339241 C1050,260 1140,272.51760255806147 1200,250 L1200,630 L0,630 Z" fill="#b45309" fill-opacity="0.14" /><path d="M0,334 C300,295.6755127883516 600,372.3244872116484 900,307.17285895184614 C1050,334 1140,349.32979488465935 1200,324 L1200,630 L0,630 Z" fill="#1e3a8a" fill-opacity="0.20" /><path d="M0,408 C300,375.93393095908687 600,440.06606904091313 900,385.5537516713608 C1050,408 1140,420.82642761636527 1200,398 L1200,630 L0,630 Z" fill="#b45309" fill-opacity="0.26" /><path d="M0,482 C300,440.6435794089921 600,523.3564205910079 900,453.05050558629443 C1050,482 1140,498.54256823640316 1200,472 L1200,630 L0,630 Z" fill="#1e3a8a" fill-opacity="0.32" /><path d="M0,556 C300,523.4305349211209 600,588.5694650788791 900,533.2013744447846 C1050,556 1140,569.0277860315516 1200,546 L1200,630 L0,630 Z" fill="#b45309" fill-opacity="0.38" />
+        
+</svg>

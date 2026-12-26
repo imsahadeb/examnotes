@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Editorial metals illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fefce8" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect x="0" y="0" width="1200" height="8" fill="#1e3a8a" />
+  <rect x="0" y="0" width="260" height="8" fill="#d97706" />
+  
+          <circle cx="960" cy="145" r="170" fill="#fbbf24" fill-opacity="0.16" />
+          
+          <polygon points="180,390 330,390 365,322 215,322" fill="#f59e0b" fill-opacity="0.42" stroke="#b45309" stroke-opacity="0.3" stroke-width="2" />
+          <polygon points="180,390 330,390 330,442 180,442" fill="#d97706" fill-opacity="0.32" />
+          <polygon points="330,390 365,322 365,374 330,442" fill="#92400e" fill-opacity="0.28" />
+        
+          <polygon points="382,390 532,390 567,322 417,322" fill="#f59e0b" fill-opacity="0.42" stroke="#b45309" stroke-opacity="0.3" stroke-width="2" />
+          <polygon points="382,390 532,390 532,442 382,442" fill="#d97706" fill-opacity="0.32" />
+          <polygon points="532,390 567,322 567,374 532,442" fill="#92400e" fill-opacity="0.28" />
+        
+          <polygon points="595,390 745,390 780,322 630,322" fill="#f59e0b" fill-opacity="0.42" stroke="#b45309" stroke-opacity="0.3" stroke-width="2" />
+          <polygon points="595,390 745,390 745,442 595,442" fill="#d97706" fill-opacity="0.32" />
+          <polygon points="745,390 780,322 780,374 745,442" fill="#92400e" fill-opacity="0.28" />
+        
+          <polygon points="795,390 945,390 980,322 830,322" fill="#f59e0b" fill-opacity="0.42" stroke="#b45309" stroke-opacity="0.3" stroke-width="2" />
+          <polygon points="795,390 945,390 945,442 795,442" fill="#d97706" fill-opacity="0.32" />
+          <polygon points="945,390 980,322 980,374 945,442" fill="#92400e" fill-opacity="0.28" />
+        
+          <polygon points="287,278 437,278 472,210 322,210" fill="#f59e0b" fill-opacity="0.42" stroke="#b45309" stroke-opacity="0.3" stroke-width="2" />
+          <polygon points="287,278 437,278 437,330 287,330" fill="#d97706" fill-opacity="0.32" />
+          <polygon points="437,278 472,210 472,262 437,330" fill="#92400e" fill-opacity="0.28" />
+        
+          <polygon points="481,278 631,278 666,210 516,210" fill="#f59e0b" fill-opacity="0.42" stroke="#b45309" stroke-opacity="0.3" stroke-width="2" />
+          <polygon points="481,278 631,278 631,330 481,330" fill="#d97706" fill-opacity="0.32" />
+          <polygon points="631,278 666,210 666,262 631,330" fill="#92400e" fill-opacity="0.28" />
+        
+          <polygon points="700,278 850,278 885,210 735,210" fill="#f59e0b" fill-opacity="0.42" stroke="#b45309" stroke-opacity="0.3" stroke-width="2" />
+          <polygon points="700,278 850,278 850,330 700,330" fill="#d97706" fill-opacity="0.32" />
+          <polygon points="850,278 885,210 885,262 850,330" fill="#92400e" fill-opacity="0.28" />
+        
+          <rect x="0" y="510" width="1200" height="120" fill="#1e3a8a" fill-opacity="0.06" />
+        
+</svg>

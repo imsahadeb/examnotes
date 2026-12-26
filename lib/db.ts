@@ -1,0 +1,1550 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { saveEditorialSvgCover } from "./cover";
+import { ensureDatabase } from "./pg";
+import { DEFAULT_SETTINGS } from "./seed";
+import type {
+  Article,
+  AuthorProfile,
+  AutomationSettings,
+  DatabaseSchema,
+  NewsCategory,
+  NewsSource,
+  PipelineRunLog,
+  RawFeedItem,
+  SitePage,
+} from "./types";
+
+let seedAssetsPromise: Promise<void> | null = null;
+const READ_CACHE_TTL_MS = 30_000;
+let settingsCache: { data: AutomationSettings; fetchedAt: number } | null = null;
+let authorsCache: { data: AuthorProfile[]; fetchedAt: number } | null = null;
+const cardsCache = new Map<string, { data: Article[]; fetchedAt: number }>();
+
+export function invalidateArticlesCache(): void {
+  cardsCache.clear();
+}
+
+export function invalidateSettingsCache(): void {
+  settingsCache = null;
+}
+
+export function invalidateAuthorsCache(): void {
+  authorsCache = null;
+}
+
+async function ensureSeedCoverImages(articles: Article[]): Promise<void> {
+  if (seedAssetsPromise) return seedAssetsPromise;
+  seedAssetsPromise = (async () => {
+    const dir = path.join(process.cwd(), "public", "generated");
+    await fs.mkdir(dir, { recursive: true });
+    for (const article of articles) {
+      if (!article.imageUrl.startsWith("/generated/") || !article.imageUrl.endsWith(".svg")) {
+        continue;
+      }
+      const target = path.join(process.cwd(), "public", article.imageUrl.replace(/^\//, ""));
+      try {
+        await fs.access(target);
+      } catch {
+        await saveEditorialSvgCover({
+          slug: article.slug,
+          title: article.title,
+          category: article.category,
+          tickers: article.tickers,
+          sentiment: article.sentiment,
+        });
+      }
+    }
+  })().catch(() => {
+    seedAssetsPromise = null;
+  });
+  return seedAssetsPromise;
+}
+
+function mergeSettings(raw: Partial<AutomationSettings> | null | undefined): AutomationSettings {
+  const mergedDefaultModels = {
+    ...(DEFAULT_SETTINGS.defaultModels ?? {}),
+    ...(raw?.defaultModels ?? {}),
+  };
+  const openaiModel =
+    raw?.openaiModel?.trim() ||
+    mergedDefaultModels.openai ||
+    DEFAULT_SETTINGS.openaiModel;
+  const geminiModel =
+    raw?.geminiModel?.trim() ||
+    mergedDefaultModels.gemini ||
+    DEFAULT_SETTINGS.geminiModel;
+
+  return {
+    ...DEFAULT_SETTINGS,
+    ...(raw ?? {}),
+    defaultTextModel: raw?.defaultTextModel ?? "auto",
+    openaiModel,
+    geminiModel,
+    articleUserPromptTemplate:
+      raw?.articleUserPromptTemplate?.trim() ||
+      DEFAULT_SETTINGS.articleUserPromptTemplate,
+    imageStylePrompt:
+      raw?.imageStylePrompt?.trim() || DEFAULT_SETTINGS.imageStylePrompt,
+    defaultModels: {
+      ...mergedDefaultModels,
+      openai: openaiModel,
+      gemini: geminiModel,
+    },
+    qualityGate: {
+      ...DEFAULT_SETTINGS.qualityGate,
+      ...(raw?.qualityGate ?? {}),
+    },
+  };
+}
+
+function mapSourceRow(row: {
+  id: string;
+  name: string;
+  type: NewsSource["type"];
+  url: string;
+  default_category: NewsSource["defaultCategory"];
+  is_primary_source: boolean;
+  enabled: boolean;
+  trust_level: NewsSource["trustLevel"];
+  max_items_per_run: number;
+  last_fetched_at: Date | string | null;
+  last_error: string | null;
+  articles_ingested: number;
+}): NewsSource {
+  return {
+    id: row.id,
+    name: row.name,
+    type: row.type,
+    url: row.url,
+    defaultCategory: row.default_category,
+    isPrimarySource: Boolean(row.is_primary_source),
+    enabled: Boolean(row.enabled),
+    trustLevel: row.trust_level,
+    maxItemsPerRun: Number(row.max_items_per_run),
+    lastFetchedAt: row.last_fetched_at
+      ? new Date(row.last_fetched_at).toISOString()
+      : null,
+    lastError: row.last_error,
+    articlesIngested: Number(row.articles_ingested ?? 0),
+  };
+}
+
+export async function getSettings(): Promise<AutomationSettings> {
+  if (settingsCache && Date.now() - settingsCache.fetchedAt < READ_CACHE_TTL_MS) {
+    return settingsCache.data;
+  }
+  const pool = await ensureDatabase();
+  const res = await pool.query<{ data: Partial<AutomationSettings> }>(
+    `SELECT data FROM app_settings WHERE id = 'default' LIMIT 1`
+  );
+  const merged = mergeSettings(res.rows[0]?.data);
+  settingsCache = { data: merged, fetchedAt: Date.now() };
+  return merged;
+}
+
+export async function saveSettings(
+  patch: Partial<Omit<AutomationSettings, "qualityGate" | "defaultModels">> & {
+    qualityGate?: Partial<AutomationSettings["qualityGate"]>;
+    defaultModels?: Partial<NonNullable<AutomationSettings["defaultModels"]>>;
+  }
+): Promise<AutomationSettings> {
+  const pool = await ensureDatabase();
+  const current = await getSettings();
+  const nextDefaultModels = {
+    ...(DEFAULT_SETTINGS.defaultModels ?? {}),
+    ...(current.defaultModels ?? {}),
+    ...(patch.defaultModels ?? {}),
+  };
+  if (patch.openaiModel?.trim()) nextDefaultModels.openai = patch.openaiModel.trim();
+  if (patch.geminiModel?.trim()) nextDefaultModels.gemini = patch.geminiModel.trim();
+
+  const merged: AutomationSettings = {
+    ...current,
+    ...patch,
+    openaiModel: nextDefaultModels.openai || current.openaiModel || DEFAULT_SETTINGS.openaiModel,
+    geminiModel: nextDefaultModels.gemini || current.geminiModel || DEFAULT_SETTINGS.geminiModel,
+    defaultModels: nextDefaultModels,
+    qualityGate: patch.qualityGate
+      ? { ...current.qualityGate, ...patch.qualityGate }
+      : current.qualityGate,
+  };
+  await pool.query(
+    `INSERT INTO app_settings (id, data, updated_at)
+     VALUES ('default', $1::jsonb, NOW())
+     ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()`,
+    [JSON.stringify(merged)]
+  );
+  invalidateSettingsCache();
+  return merged;
+}
+
+const CARD_PROJECTION_SQL = `jsonb_build_object(
+  'id', id,
+  'slug', slug,
+  'title', data->>'title',
+  'subtitle', COALESCE(data->>'subtitle', ''),
+  'summary', LEFT(COALESCE(data->>'summary', ''), 240),
+  'category', category,
+  'categories', COALESCE(data->'categories', '[]'::jsonb),
+  'tags', COALESCE(data->'tags', '[]'::jsonb),
+  'tickers', COALESCE(data->'tickers', '[]'::jsonb),
+  'imageUrl', COALESCE(data->>'imageUrl', ''),
+  'imageAlt', COALESCE(data->>'imageAlt', ''),
+  'authorLabel', COALESCE(data->>'authorLabel', 'MarketDesk Desk'),
+  'authorSlug', data->>'authorSlug',
+  'readTimeMinutes', COALESCE((data->>'readTimeMinutes')::int, 3),
+  'featured', featured,
+  'isTrending', COALESCE((data->>'isTrending')::boolean, false),
+  'status', status,
+  'publishedAt', published_at,
+  'createdAt', created_at,
+  'updatedAt', updated_at,
+  'sections', '[]'::jsonb,
+  'keyTakeaways', '[]'::jsonb,
+  'sources', '[]'::jsonb
+)`;
+
+export async function getPublishedArticleCards(options?: {
+  category?: string;
+  query?: string;
+  limit?: number;
+  offset?: number;
+}): Promise<Article[]> {
+  const limit = Math.min(200, Math.max(1, options?.limit ?? 120));
+  const offset = Math.max(0, options?.offset ?? 0);
+  const category = options?.category?.trim() || "All";
+  const rawQuery = options?.query?.trim() ?? "";
+  const cacheKey = `${category.toLowerCase()}|${rawQuery.toLowerCase()}|${limit}|${offset}`;
+
+  const cached = cardsCache.get(cacheKey);
+  if (cached && Date.now() - cached.fetchedAt < READ_CACHE_TTL_MS) {
+    return cached.data;
+  }
+
+  const pool = await ensureDatabase();
+  const params: unknown[] = [];
+  let where = `WHERE status = 'published'`;
+
+  if (category !== "All") {
+    params.push(category.toLowerCase());
+    where += ` AND (LOWER(category) = $${params.length} OR EXISTS (SELECT 1 FROM jsonb_array_elements_text(COALESCE(data->'categories', '[]'::jsonb)) AS cat WHERE LOWER(cat) = $${params.length}))`;
+  }
+
+  const queryLower = rawQuery.toLowerCase();
+  const tokens = queryLower
+    .split(/\s+/)
+    .map((t) => t.replace(/^#/, "").trim())
+    .filter((t) => t.length >= 2);
+
+  if (queryLower) {
+    const filterTerms = tokens.length > 0 ? tokens : [queryLower];
+    const tokenClauses = filterTerms.map((term) => {
+      params.push(`%${term}%`);
+      const p = `$${params.length}`;
+      return `(LOWER(category) LIKE ${p} OR LOWER(data::text) LIKE ${p})`;
+    });
+    where += ` AND (${tokenClauses.join(" OR ")})`;
+  }
+
+  params.push(limit, offset);
+  const res = await pool.query<{ data: Article }>(
+    `SELECT ${CARD_PROJECTION_SQL} AS data
+     FROM articles
+     ${where}
+     ORDER BY COALESCE(published_at, created_at) DESC
+     LIMIT $${params.length - 1} OFFSET $${params.length}`,
+    params
+  );
+
+  let list = res.rows.map((r) => r.data);
+
+  if (queryLower && list.length > 1) {
+    const scoreCard = (a: Article): number => {
+      const title = (a.title || "").toLowerCase();
+      const summary = (a.summary || "").toLowerCase();
+      const cats = [a.category, ...(a.categories ?? [])].map((c) => c.toLowerCase());
+      const tags = (a.tags ?? []).map((t) => t.toLowerCase());
+      const tickers = (a.tickers ?? []).map((t) => t.toLowerCase());
+      let score = 0;
+      if (title.includes(queryLower)) score += 16;
+      if (tags.some((t) => t === queryLower)) score += 14;
+      if (tickers.some((t) => t === queryLower)) score += 14;
+      if (cats.some((c) => c === queryLower)) score += 8;
+      if (summary.includes(queryLower)) score += 4;
+      for (const tok of tokens.length > 0 ? tokens : [queryLower]) {
+        if (title.includes(tok)) score += 5;
+        if (tags.some((t) => t.includes(tok))) score += 5;
+        if (tickers.some((t) => t.includes(tok))) score += 5;
+        if (cats.some((c) => c.includes(tok))) score += 3;
+      }
+      return score;
+    };
+    list = list
+      .map((a) => ({ a, s: scoreCard(a) }))
+      .sort((x, y) => y.s - x.s)
+      .map((x) => x.a);
+  }
+
+  cardsCache.set(cacheKey, { data: list, fetchedAt: Date.now() });
+  return list;
+}
+
+export async function getPublishedArticleNeighbors(
+  currentId: string,
+  refIso: string
+): Promise<{ prev: Article | null; next: Article | null }> {
+  const pool = await ensureDatabase();
+  const [olderRes, newerRes] = await Promise.all([
+    pool.query<{ data: Article }>(
+      `SELECT ${CARD_PROJECTION_SQL} AS data
+       FROM articles
+       WHERE status = 'published' AND id <> $1
+         AND COALESCE(published_at, created_at) < $2::timestamptz
+       ORDER BY COALESCE(published_at, created_at) DESC
+       LIMIT 1`,
+      [currentId, refIso]
+    ),
+    pool.query<{ data: Article }>(
+      `SELECT ${CARD_PROJECTION_SQL} AS data
+       FROM articles
+       WHERE status = 'published' AND id <> $1
+         AND COALESCE(published_at, created_at) > $2::timestamptz
+       ORDER BY COALESCE(published_at, created_at) ASC
+       LIMIT 1`,
+      [currentId, refIso]
+    ),
+  ]);
+  return {
+    prev: olderRes.rows[0]?.data ?? null,
+    next: newerRes.rows[0]?.data ?? null,
+  };
+}
+
+export async function getPublishedCategoryCounts(): Promise<Array<[string, number]>> {
+  const pool = await ensureDatabase();
+  const res = await pool.query<{ cat: string; cnt: string }>(
+    `SELECT c.cat, COUNT(DISTINCT a.id)::text AS cnt
+     FROM articles a,
+     LATERAL (
+       SELECT a.category AS cat
+       UNION
+       SELECT jsonb_array_elements_text(COALESCE(a.data->'categories', '[]'::jsonb)) AS cat
+     ) c
+     WHERE a.status = 'published'
+     GROUP BY c.cat`
+  );
+  return res.rows.map((r) => [r.cat, Number(r.cnt)]);
+}
+
+export async function getPublishedArticlesPaginated(options?: {
+  category?: string;
+  query?: string;
+  page?: number;
+  limit?: number;
+}): Promise<{
+  articles: Article[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasMore: boolean;
+}> {
+  const pool = await ensureDatabase();
+  const page = Math.max(1, options?.page ?? 1);
+  const limit = Math.min(100, Math.max(1, options?.limit ?? 30));
+  const offset = (page - 1) * limit;
+  const params: unknown[] = [];
+  let where = `WHERE status = 'published'`;
+
+  if (options?.category && options.category !== "All") {
+    params.push(options.category.toLowerCase());
+    where += ` AND (LOWER(category) = $${params.length} OR EXISTS (SELECT 1 FROM jsonb_array_elements_text(COALESCE(data->'categories', '[]'::jsonb)) AS cat WHERE LOWER(cat) = $${params.length}))`;
+  }
+  const rawQuery = options?.query?.trim() ?? "";
+  if (rawQuery) {
+    params.push(`%${rawQuery.toLowerCase()}%`);
+    where += ` AND (LOWER(category) LIKE $${params.length} OR LOWER(data::text) LIKE $${params.length})`;
+  }
+
+  const countRes = await pool.query<{ cnt: string }>(
+    `SELECT COUNT(*)::text AS cnt FROM articles ${where}`,
+    params
+  );
+  const total = Number(countRes.rows[0]?.cnt ?? 0);
+
+  const articles = await getPublishedArticleCards({
+    category: options?.category,
+    query: options?.query,
+    limit,
+    offset,
+  });
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+  return {
+    articles,
+    total,
+    page,
+    limit,
+    totalPages,
+    hasMore: page < totalPages,
+  };
+}
+
+export async function getPublishedArticles(options?: {
+  category?: string;
+  query?: string;
+  limit?: number;
+}): Promise<Article[]> {
+  const pool = await ensureDatabase();
+  const params: unknown[] = [];
+  let where = `WHERE status = 'published'`;
+
+  if (options?.category && options.category !== "All") {
+    params.push(options.category.toLowerCase());
+    where += ` AND (LOWER(category) = $${params.length} OR EXISTS (SELECT 1 FROM jsonb_array_elements_text(COALESCE(data->'categories', '[]'::jsonb)) AS cat WHERE LOWER(cat) = $${params.length}))`;
+  }
+
+  const rawQuery = options?.query?.trim() ?? "";
+  const queryLower = rawQuery.toLowerCase();
+  const tokens = queryLower
+    .split(/\s+/)
+    .map((t) => t.replace(/^#/, "").trim())
+    .filter((t) => t.length >= 2);
+
+  if (queryLower) {
+    // Fast PostgreSQL pre-filter across headline, summary, category, tags, tickers, author & body
+    const filterTerms = tokens.length > 0 ? tokens : [queryLower];
+    const tokenClauses = filterTerms.map((term) => {
+      params.push(`%${term}%`);
+      const p = `$${params.length}`;
+      return `(LOWER(category) LIKE ${p} OR LOWER(data::text) LIKE ${p})`;
+    });
+    where += ` AND (${tokenClauses.join(" OR ")})`;
+  }
+
+  const res = await pool.query<{ data: Article }>(
+    `SELECT data FROM articles ${where} ORDER BY COALESCE(published_at, created_at) DESC`,
+    params
+  );
+
+  let list = res.rows.map((r) => r.data);
+
+  if (queryLower) {
+    const scoreArticle = (a: Article): number => {
+      const title = (a.title || "").toLowerCase();
+      const subtitle = (a.subtitle || "").toLowerCase();
+      const summary = (a.summary || "").toLowerCase();
+      const author = (a.authorLabel || "").toLowerCase();
+      const cats = [a.category, ...(a.categories ?? [])].map((c) => c.toLowerCase());
+      const tags = (a.tags ?? []).map((t) => t.toLowerCase());
+      const tickers = (a.tickers ?? []).map((t) => t.toLowerCase());
+      const bodyText = (
+        (a.bodyHtml || "") +
+        " " +
+        (a.sections ?? []).map((s) => `${s.heading} ${s.body}`).join(" ")
+      ).toLowerCase();
+
+      let score = 0;
+      if (title.includes(queryLower)) score += 16;
+      if (tags.some((t) => t === queryLower)) score += 14;
+      if (tickers.some((t) => t === queryLower)) score += 14;
+      if (cats.some((c) => c === queryLower)) score += 8;
+      if (summary.includes(queryLower) || subtitle.includes(queryLower)) score += 6;
+      if (author.includes(queryLower)) score += 6;
+      if (bodyText.includes(queryLower)) score += 3;
+
+      const checkTokens = tokens.length > 0 ? tokens : [queryLower];
+      for (const tok of checkTokens) {
+        if (title.includes(tok)) score += 5;
+        if (tags.some((t) => t.includes(tok))) score += 5;
+        if (tickers.some((t) => t.includes(tok))) score += 5;
+        if (cats.some((c) => c.includes(tok))) score += 3;
+        if (summary.includes(tok) || subtitle.includes(tok)) score += 2;
+        if (author.includes(tok)) score += 2;
+        if (bodyText.includes(tok)) score += 1;
+      }
+      return score;
+    };
+
+    list = list
+      .map((article) => ({ article, score: scoreArticle(article) }))
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        const tsA = new Date(a.article.publishedAt ?? a.article.createdAt).getTime();
+        const tsB = new Date(b.article.publishedAt ?? b.article.createdAt).getTime();
+        return tsB - tsA;
+      })
+      .map((entry) => entry.article);
+  }
+
+  if (options?.limit && options.limit > 0) {
+    list = list.slice(0, options.limit);
+  }
+  await ensureSeedCoverImages(list);
+  return list;
+}
+
+export async function getArticles(options?: {
+  includeAll?: boolean;
+  status?: string;
+  category?: string;
+  query?: string;
+}): Promise<Article[]> {
+  if (!options?.includeAll) {
+    return getPublishedArticles({
+      category: options?.category,
+      query: options?.query,
+    });
+  }
+  const pool = await ensureDatabase();
+  const conditions: string[] = [];
+  const params: unknown[] = [];
+
+  if (options.status && options.status !== "all") {
+    params.push(options.status);
+    conditions.push(`status = $${params.length}`);
+  }
+  if (options.category && options.category !== "All") {
+    params.push(options.category.toLowerCase());
+    conditions.push(
+      `(LOWER(category) = $${params.length} OR EXISTS (SELECT 1 FROM jsonb_array_elements_text(COALESCE(data->'categories', '[]'::jsonb)) AS cat WHERE LOWER(cat) = $${params.length}))`
+    );
+  }
+  const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+  const res = await pool.query<{ data: Article }>(
+    `SELECT data FROM articles ${where} ORDER BY COALESCE(published_at, created_at) DESC`,
+    params
+  );
+  let list = res.rows.map((r) => r.data);
+  if (options.query) {
+    const q = options.query.toLowerCase().trim();
+    if (q) {
+      list = list.filter(
+        (a) =>
+          a.title.toLowerCase().includes(q) ||
+          a.summary.toLowerCase().includes(q) ||
+          a.category.toLowerCase().includes(q) ||
+          (a.categories ?? []).some((c) => c.toLowerCase().includes(q)) ||
+          a.tickers.some((t) => t.toLowerCase().includes(q))
+      );
+    }
+  }
+  await ensureSeedCoverImages(list);
+  return list;
+}
+
+export async function getArticleBySlug(slug: string): Promise<Article | null> {
+  const pool = await ensureDatabase();
+  const res = await pool.query<{ data: Article }>(
+    `SELECT data FROM articles WHERE slug = $1 LIMIT 1`,
+    [slug]
+  );
+  const art = res.rows[0]?.data ?? null;
+  if (art) await ensureSeedCoverImages([art]);
+  return art;
+}
+
+export async function getArticleByIdOrSlug(idOrSlug: string): Promise<Article | null> {
+  const pool = await ensureDatabase();
+  const res = await pool.query<{ data: Article }>(
+    `SELECT data FROM articles WHERE id = $1 OR slug = $1 LIMIT 1`,
+    [idOrSlug]
+  );
+  return res.rows[0]?.data ?? null;
+}
+
+export async function createArticle(article: Article): Promise<Article> {
+  const pool = await ensureDatabase();
+  const res = await pool.query<{ data: Article }>(
+    `INSERT INTO articles (id, slug, status, category, featured, published_at, created_at, updated_at, data)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb)
+     RETURNING data`,
+    [
+      article.id,
+      article.slug,
+      article.status,
+      article.category,
+      article.featured,
+      article.publishedAt,
+      article.createdAt,
+      article.updatedAt,
+      JSON.stringify(article),
+    ]
+  );
+  if (article.featured) {
+    await pool.query(
+      `UPDATE articles
+       SET featured = FALSE, data = jsonb_set(data, '{featured}', 'false'::jsonb, true)
+       WHERE id <> $1 AND featured = TRUE`,
+      [article.id]
+    );
+  }
+  invalidateArticlesCache();
+  return res.rows[0].data;
+}
+
+export async function patchArticle(
+  id: string,
+  patch: Partial<
+    Pick<
+      Article,
+      | "status"
+      | "featured"
+      | "slug"
+      | "title"
+      | "subtitle"
+      | "summary"
+      | "category"
+      | "categories"
+      | "tags"
+      | "tickers"
+      | "keyTakeaways"
+      | "bodyHtml"
+      | "whatToWatch"
+      | "imageUrl"
+      | "imageAlt"
+      | "imageProviderUsed"
+      | "stockPhotoId"
+      | "imageCreditName"
+      | "imageCreditUrl"
+      | "imageSourceName"
+      | "imageSourceUrl"
+      | "seoTitle"
+      | "seoDescription"
+      | "readTimeMinutes"
+      | "authorLabel"
+      | "authorSlug"
+      | "authorRole"
+      | "authorBio"
+      | "authorLocation"
+      | "authorAvatarInitials"
+      | "authorAvatarColor"
+      | "sentiment"
+    >
+  >
+): Promise<Article | null> {
+  const pool = await ensureDatabase();
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const res = await client.query<{ data: Article }>(
+      `SELECT data FROM articles WHERE id = $1 LIMIT 1 FOR UPDATE`,
+      [id]
+    );
+    const current = res.rows[0]?.data;
+    if (!current) {
+      await client.query("ROLLBACK");
+      return null;
+    }
+
+    if (patch.featured === true) {
+      await client.query(
+        `UPDATE articles
+         SET featured = FALSE, data = jsonb_set(data, '{featured}', 'false'::jsonb, true)
+         WHERE id <> $1 AND featured = TRUE`,
+        [id]
+      );
+    }
+
+    const nowIso = new Date().toISOString();
+    const nextStatus = patch.status ?? current.status;
+    const updated: Article = {
+      ...current,
+      ...patch,
+      status: nextStatus,
+      publishedAt: nextStatus === "published" ? current.publishedAt ?? nowIso : null,
+      updatedAt: nowIso,
+    };
+
+    await client.query(
+      `UPDATE articles
+       SET
+         slug = $2,
+         status = $3,
+         category = $4,
+         featured = $5,
+         published_at = $6,
+         updated_at = $7,
+         data = $8::jsonb
+       WHERE id = $1`,
+      [
+        id,
+        updated.slug,
+        updated.status,
+        updated.category,
+        updated.featured,
+        updated.publishedAt,
+        updated.updatedAt,
+        JSON.stringify(updated),
+      ]
+    );
+
+    // Keep linked raw_items synchronized:
+    // Mark processed = true ONLY when the generated article is published!
+    const rawIds = updated.rawItemIds ?? [];
+    const sourceUrls = (updated.sources ?? []).map((s) => s.url).filter(Boolean);
+    if (rawIds.length > 0 || sourceUrls.length > 0) {
+      const isPublished = updated.status === "published";
+      await client.query(
+        `UPDATE raw_items
+         SET data = jsonb_set(
+           jsonb_set(
+             jsonb_set(
+               jsonb_set(data, '{processed}', $1::jsonb, true),
+               '{generatedArticleId}', to_jsonb($2::text), true
+             ),
+             '{generatedArticleSlug}', to_jsonb($3::text), true
+           ),
+           '{generatedArticleStatus}', to_jsonb($4::text), true
+         )
+         WHERE id = ANY($5::text[])
+            OR data->>'generatedArticleId' = $2
+            OR (data->>'url' = ANY($6::text[]) AND (data->>'generatedArticleId' IS NULL OR data->>'generatedArticleId' = $2))`,
+        [
+          isPublished ? "true" : "false",
+          updated.id,
+          updated.slug,
+          updated.status,
+          rawIds,
+          sourceUrls,
+        ]
+      );
+    }
+
+    await client.query("COMMIT");
+    invalidateArticlesCache();
+    return updated;
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+export async function deleteArticleById(id: string): Promise<boolean> {
+  const pool = await ensureDatabase();
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const existing = await client.query<{ data: Article }>(
+      `SELECT data FROM articles WHERE id = $1 LIMIT 1`,
+      [id]
+    );
+    const article = existing.rows[0]?.data;
+    const res = await client.query(`DELETE FROM articles WHERE id = $1`, [id]);
+    if ((res.rowCount ?? 0) > 0 && article) {
+      const rawIds = article.rawItemIds ?? [];
+      await client.query(
+        `UPDATE raw_items
+         SET data = (data - 'generatedArticleId' - 'generatedArticleSlug' - 'generatedArticleStatus')
+           || '{"processed": false}'::jsonb
+         WHERE id = ANY($1::text[])
+            OR data->>'generatedArticleId' = $2`,
+        [rawIds, id]
+      );
+    }
+    await client.query("COMMIT");
+    invalidateArticlesCache();
+    return (res.rowCount ?? 0) > 0;
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+export async function getRawItems(options?: {
+  status?: string;
+  query?: string;
+  limit?: number;
+}): Promise<{
+  items: RawFeedItem[];
+  counts: { all: number; unprocessed: number; pendingPublish: number; processed: number };
+}> {
+  const pool = await ensureDatabase();
+  const res = await pool.query<{ data: RawFeedItem }>(
+    `SELECT data FROM raw_items ORDER BY fetched_at DESC LIMIT 500`
+  );
+  // Also cross-reference existing articles by source URL so older rows reflect reality
+  const artRes = await pool.query<{ data: Article }>(
+    `SELECT data FROM articles`
+  );
+  const articleByUrl = new Map<string, Article>();
+  const articleById = new Map<string, Article>();
+  for (const r of artRes.rows) {
+    const a = r.data;
+    articleById.set(a.id, a);
+    for (const s of a.sources ?? []) {
+      if (s.url && !articleByUrl.has(s.url)) {
+        articleByUrl.set(s.url, a);
+      }
+    }
+  }
+
+  const enriched = res.rows.map((r) => {
+    const item = r.data;
+    const linked =
+      (item.generatedArticleId ? articleById.get(item.generatedArticleId) : undefined) ??
+      articleByUrl.get(item.url);
+    if (linked) {
+      return {
+        ...item,
+        processed: linked.status === "published",
+        generatedArticleId: linked.id,
+        generatedArticleSlug: linked.slug,
+        generatedArticleStatus: linked.status,
+      };
+    }
+    return {
+      ...item,
+      processed: Boolean(item.processed),
+      generatedArticleId: null,
+      generatedArticleSlug: null,
+      generatedArticleStatus: null,
+    };
+  });
+
+  const counts = {
+    all: enriched.length,
+    unprocessed: enriched.filter((i) => !i.generatedArticleId && !i.processed).length,
+    pendingPublish: enriched.filter(
+      (i) => Boolean(i.generatedArticleId) && !i.processed
+    ).length,
+    processed: enriched.filter((i) => i.processed).length,
+  };
+
+  let filtered = enriched;
+  if (options?.status === "unprocessed") {
+    filtered = filtered.filter((i) => !i.generatedArticleId && !i.processed);
+  } else if (options?.status === "pending_publish") {
+    filtered = filtered.filter(
+      (i) => Boolean(i.generatedArticleId) && !i.processed
+    );
+  } else if (options?.status === "processed") {
+    filtered = filtered.filter((i) => i.processed);
+  }
+
+  if (options?.query?.trim()) {
+    const q = options.query.trim().toLowerCase();
+    filtered = filtered.filter(
+      (i) =>
+        i.title.toLowerCase().includes(q) ||
+        i.sourceName.toLowerCase().includes(q) ||
+        i.category.toLowerCase().includes(q)
+    );
+  }
+
+  if (options?.limit && options.limit > 0) {
+    filtered = filtered.slice(0, options.limit);
+  }
+
+  return { items: filtered, counts };
+}
+
+export async function getRawItemById(id: string): Promise<RawFeedItem | null> {
+  const pool = await ensureDatabase();
+  const res = await pool.query<{ data: RawFeedItem }>(
+    `SELECT data FROM raw_items WHERE id = $1 LIMIT 1`,
+    [id]
+  );
+  return res.rows[0]?.data ?? null;
+}
+
+export async function deleteRawItemsByIds(ids: string[]): Promise<number> {
+  if (ids.length === 0) return 0;
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `DELETE FROM raw_items WHERE id = ANY($1::text[])`,
+    [ids]
+  );
+  return res.rowCount ?? 0;
+}
+
+export async function setRawItemsProcessed(
+  ids: string[],
+  processed: boolean
+): Promise<number> {
+  if (ids.length === 0) return 0;
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `UPDATE raw_items
+     SET data = jsonb_set(data, '{processed}', $2::jsonb, true)
+     WHERE id = ANY($1::text[])`,
+    [ids, processed ? "true" : "false"]
+  );
+  return res.rowCount ?? 0;
+}
+
+export async function saveSingleGeneratedArticle(params: {
+  article: Article;
+  rawItem: RawFeedItem;
+}): Promise<RawFeedItem> {
+  const pool = await ensureDatabase();
+  const client = await pool.connect();
+  const updatedRaw: RawFeedItem = {
+    ...params.rawItem,
+    processed: params.article.status === "published",
+    generatedArticleId: params.article.id,
+    generatedArticleSlug: params.article.slug,
+    generatedArticleStatus: params.article.status,
+  };
+  try {
+    await client.query("BEGIN");
+    await client.query(
+      `INSERT INTO articles (id, slug, status, category, featured, published_at, created_at, updated_at, data)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb)
+       ON CONFLICT (id) DO NOTHING`,
+      [
+        params.article.id,
+        params.article.slug,
+        params.article.status,
+        params.article.category,
+        params.article.featured,
+        params.article.publishedAt,
+        params.article.createdAt,
+        params.article.updatedAt,
+        JSON.stringify(params.article),
+      ]
+    );
+    await client.query(
+      `INSERT INTO raw_items (id, data, fetched_at)
+       VALUES ($1, $2::jsonb, $3)
+       ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data`,
+      [updatedRaw.id, JSON.stringify(updatedRaw), updatedRaw.fetchedAt]
+    );
+    await client.query("COMMIT");
+    return updatedRaw;
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+export async function getSources(): Promise<NewsSource[]> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `SELECT id, name, type, url, default_category, is_primary_source, enabled, trust_level, max_items_per_run, last_fetched_at, last_error, articles_ingested
+     FROM news_sources
+     ORDER BY sort_order ASC, created_at ASC`
+  );
+  return res.rows.map(mapSourceRow);
+}
+
+export async function createSource(source: NewsSource): Promise<NewsSource> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `INSERT INTO news_sources
+      (id, name, type, url, default_category, is_primary_source, enabled, trust_level, max_items_per_run, last_fetched_at, last_error, articles_ingested, sort_order)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12, (SELECT COALESCE(MAX(sort_order), 0) + 1 FROM news_sources))
+     RETURNING id, name, type, url, default_category, is_primary_source, enabled, trust_level, max_items_per_run, last_fetched_at, last_error, articles_ingested`,
+    [
+      source.id,
+      source.name,
+      source.type,
+      source.url,
+      source.defaultCategory,
+      source.isPrimarySource,
+      source.enabled,
+      source.trustLevel,
+      source.maxItemsPerRun,
+      source.lastFetchedAt,
+      source.lastError,
+      source.articlesIngested,
+    ]
+  );
+  return mapSourceRow(res.rows[0]);
+}
+
+export async function patchSource(
+  id: string,
+  patch: Partial<
+    Pick<
+      NewsSource,
+      "name" | "enabled" | "isPrimarySource" | "trustLevel" | "defaultCategory" | "maxItemsPerRun"
+    >
+  >
+): Promise<NewsSource | null> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `UPDATE news_sources
+     SET
+       name = COALESCE($2, name),
+       enabled = COALESCE($3, enabled),
+       is_primary_source = COALESCE($4, is_primary_source),
+       trust_level = COALESCE($5, trust_level),
+       default_category = COALESCE($6, default_category),
+       max_items_per_run = COALESCE($7, max_items_per_run),
+       updated_at = NOW()
+     WHERE id = $1
+     RETURNING id, name, type, url, default_category, is_primary_source, enabled, trust_level, max_items_per_run, last_fetched_at, last_error, articles_ingested`,
+    [
+      id,
+      patch.name ?? null,
+      patch.enabled ?? null,
+      patch.isPrimarySource ?? null,
+      patch.trustLevel ?? null,
+      patch.defaultCategory ?? null,
+      patch.maxItemsPerRun ?? null,
+    ]
+  );
+  return res.rows[0] ? mapSourceRow(res.rows[0]) : null;
+}
+
+export async function deleteSourceById(id: string): Promise<boolean> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(`DELETE FROM news_sources WHERE id = $1`, [id]);
+  return (res.rowCount ?? 0) > 0;
+}
+
+export async function getLogs(limit = 40): Promise<PipelineRunLog[]> {
+  const pool = await ensureDatabase();
+  const res = await pool.query<{ data: PipelineRunLog }>(
+    `SELECT data FROM pipeline_logs ORDER BY started_at DESC LIMIT $1`,
+    [limit]
+  );
+  return res.rows.map((r) => r.data);
+}
+
+export async function getPipelineSnapshot(): Promise<{
+  settings: AutomationSettings;
+  sources: NewsSource[];
+  existingRawIds: Set<string>;
+  pendingRawItems: RawFeedItem[];
+  existingSlugs: Set<string>;
+}> {
+  const pool = await ensureDatabase();
+  const [settings, sources, rawRes, slugsRes] = await Promise.all([
+    getSettings(),
+    getSources(),
+    pool.query<{ id: string; data: RawFeedItem }>(
+      `SELECT id, data FROM raw_items ORDER BY fetched_at DESC LIMIT 500`
+    ),
+    pool.query<{ slug: string }>(`SELECT slug FROM articles`),
+  ]);
+  const existingRawIds = new Set(rawRes.rows.map((r) => r.id));
+  const pendingRawItems = rawRes.rows
+    .map((r) => r.data)
+    .filter((item) => item && item.processed === false && !item.generatedArticleId);
+  return {
+    settings,
+    sources: sources.filter((s) => s.enabled),
+    existingRawIds,
+    pendingRawItems,
+    existingSlugs: new Set(slugsRes.rows.map((r) => r.slug)),
+  };
+}
+
+export async function persistPipelineResult(params: {
+  sourceUpdates: Map<
+    string,
+    { lastFetchedAt: string; lastError: string | null; ingestedDelta: number }
+  >;
+  rawItems: RawFeedItem[];
+  articles: Article[];
+  log: PipelineRunLog;
+}): Promise<void> {
+  const pool = await ensureDatabase();
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+
+    for (const [srcId, update] of params.sourceUpdates.entries()) {
+      await client.query(
+        `UPDATE news_sources
+         SET
+           last_fetched_at = $2,
+           last_error = $3,
+           articles_ingested = articles_ingested + $4,
+           updated_at = NOW()
+         WHERE id = $1`,
+        [srcId, update.lastFetchedAt, update.lastError, update.ingestedDelta]
+      );
+    }
+
+    for (const item of params.rawItems) {
+      await client.query(
+        `INSERT INTO raw_items (id, data, fetched_at)
+         VALUES ($1, $2::jsonb, $3)
+         ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data`,
+        [item.id, JSON.stringify(item), item.fetchedAt]
+      );
+    }
+
+    // Keep latest 500 raw items
+    await client.query(`
+      DELETE FROM raw_items
+      WHERE id NOT IN (
+        SELECT id FROM raw_items ORDER BY fetched_at DESC LIMIT 500
+      )
+    `);
+
+    for (const a of params.articles) {
+      await client.query(
+        `INSERT INTO articles (id, slug, status, category, featured, published_at, created_at, updated_at, data)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb)
+         ON CONFLICT (id) DO NOTHING`,
+        [
+          a.id,
+          a.slug,
+          a.status,
+          a.category,
+          a.featured,
+          a.publishedAt,
+          a.createdAt,
+          a.updatedAt,
+          JSON.stringify(a),
+        ]
+      );
+    }
+
+    await client.query(
+      `INSERT INTO pipeline_logs (id, started_at, data)
+       VALUES ($1, $2, $3::jsonb)`,
+      [params.log.id, params.log.startedAt, JSON.stringify(params.log)]
+    );
+
+    // Keep latest 60 pipeline logs
+    await client.query(`
+      DELETE FROM pipeline_logs
+      WHERE id NOT IN (
+        SELECT id FROM pipeline_logs ORDER BY started_at DESC LIMIT 60
+      )
+    `);
+
+    await client.query("COMMIT");
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+export async function getDatabase(): Promise<DatabaseSchema> {
+  const pool = await ensureDatabase();
+  const [settings, sources, rawRes, articles, logs] = await Promise.all([
+    getSettings(),
+    getSources(),
+    pool.query<{ data: RawFeedItem }>(
+      `SELECT data FROM raw_items ORDER BY fetched_at DESC LIMIT 500`
+    ),
+    getArticles({ includeAll: true }),
+    getLogs(60),
+  ]);
+  return {
+    version: 2,
+    settings,
+    sources,
+    rawItems: rawRes.rows.map((r) => r.data),
+    articles,
+    logs,
+  };
+}
+
+function mapSitePageRow(row: {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  content_html: string;
+  seo_title: string;
+  seo_description: string;
+  status: SitePage["status"];
+  show_in_footer: boolean;
+  is_system: boolean;
+  sort_order: number;
+  created_at: Date | string;
+  updated_at: Date | string;
+}): SitePage {
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    subtitle: row.subtitle ?? "",
+    contentHtml: row.content_html ?? "",
+    seoTitle: row.seo_title ?? "",
+    seoDescription: row.seo_description ?? "",
+    status: row.status === "draft" ? "draft" : "published",
+    showInFooter: Boolean(row.show_in_footer),
+    isSystem: Boolean(row.is_system),
+    sortOrder: Number(row.sort_order ?? 100),
+    createdAt: new Date(row.created_at).toISOString(),
+    updatedAt: new Date(row.updated_at).toISOString(),
+  };
+}
+
+export async function getSitePages(options?: {
+  includeDrafts?: boolean;
+}): Promise<SitePage[]> {
+  const pool = await ensureDatabase();
+  const where = options?.includeDrafts ? "" : `WHERE status = 'published'`;
+  const res = await pool.query(
+    `SELECT id, slug, title, subtitle, content_html, seo_title, seo_description, status, show_in_footer, is_system, sort_order, created_at, updated_at
+     FROM site_pages
+     ${where}
+     ORDER BY sort_order ASC, created_at ASC`
+  );
+  return res.rows.map(mapSitePageRow);
+}
+
+export async function getFooterSitePages(): Promise<
+  Array<Pick<SitePage, "slug" | "title" | "isSystem" | "sortOrder">>
+> {
+  const pool = await ensureDatabase();
+  const res = await pool.query<{
+    slug: string;
+    title: string;
+    is_system: boolean;
+    sort_order: number;
+  }>(
+    `SELECT slug, title, is_system, sort_order
+     FROM site_pages
+     WHERE status = 'published' AND show_in_footer = TRUE
+     ORDER BY sort_order ASC, created_at ASC`
+  );
+  return res.rows.map((r) => ({
+    slug: r.slug,
+    title: r.title,
+    isSystem: Boolean(r.is_system),
+    sortOrder: Number(r.sort_order ?? 100),
+  }));
+}
+
+export async function getSitePageBySlug(
+  slug: string,
+  options?: { includeDrafts?: boolean }
+): Promise<SitePage | null> {
+  const pool = await ensureDatabase();
+  const params: unknown[] = [slug];
+  let where = `WHERE slug = $1`;
+  if (!options?.includeDrafts) {
+    where += ` AND status = 'published'`;
+  }
+  const res = await pool.query(
+    `SELECT id, slug, title, subtitle, content_html, seo_title, seo_description, status, show_in_footer, is_system, sort_order, created_at, updated_at
+     FROM site_pages
+     ${where}
+     LIMIT 1`,
+    params
+  );
+  return res.rows[0] ? mapSitePageRow(res.rows[0]) : null;
+}
+
+export async function getSitePageByIdOrSlug(idOrSlug: string): Promise<SitePage | null> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `SELECT id, slug, title, subtitle, content_html, seo_title, seo_description, status, show_in_footer, is_system, sort_order, created_at, updated_at
+     FROM site_pages
+     WHERE id = $1 OR slug = $1
+     LIMIT 1`,
+    [idOrSlug]
+  );
+  return res.rows[0] ? mapSitePageRow(res.rows[0]) : null;
+}
+
+export async function createSitePage(page: Omit<SitePage, "createdAt" | "updatedAt">): Promise<SitePage> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `INSERT INTO site_pages
+       (id, slug, title, subtitle, content_html, seo_title, seo_description, status, show_in_footer, is_system, sort_order)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+     RETURNING id, slug, title, subtitle, content_html, seo_title, seo_description, status, show_in_footer, is_system, sort_order, created_at, updated_at`,
+    [
+      page.id,
+      page.slug,
+      page.title,
+      page.subtitle,
+      page.contentHtml,
+      page.seoTitle,
+      page.seoDescription,
+      page.status,
+      page.showInFooter,
+      page.isSystem,
+      page.sortOrder,
+    ]
+  );
+  return mapSitePageRow(res.rows[0]);
+}
+
+export async function patchSitePage(
+  id: string,
+  patch: Partial<
+    Pick<
+      SitePage,
+      | "slug"
+      | "title"
+      | "subtitle"
+      | "contentHtml"
+      | "seoTitle"
+      | "seoDescription"
+      | "status"
+      | "showInFooter"
+      | "sortOrder"
+    >
+  >
+): Promise<SitePage | null> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `UPDATE site_pages
+     SET
+       slug = COALESCE($2, slug),
+       title = COALESCE($3, title),
+       subtitle = COALESCE($4, subtitle),
+       content_html = COALESCE($5, content_html),
+       seo_title = COALESCE($6, seo_title),
+       seo_description = COALESCE($7, seo_description),
+       status = COALESCE($8, status),
+       show_in_footer = COALESCE($9, show_in_footer),
+       sort_order = COALESCE($10, sort_order),
+       updated_at = NOW()
+     WHERE id = $1
+     RETURNING id, slug, title, subtitle, content_html, seo_title, seo_description, status, show_in_footer, is_system, sort_order, created_at, updated_at`,
+    [
+      id,
+      patch.slug ?? null,
+      patch.title ?? null,
+      patch.subtitle ?? null,
+      patch.contentHtml ?? null,
+      patch.seoTitle ?? null,
+      patch.seoDescription ?? null,
+      patch.status ?? null,
+      patch.showInFooter ?? null,
+      patch.sortOrder ?? null,
+    ]
+  );
+  return res.rows[0] ? mapSitePageRow(res.rows[0]) : null;
+}
+
+export async function deleteSitePageById(id: string): Promise<{ deleted: boolean; isSystem?: boolean }> {
+  const pool = await ensureDatabase();
+  const existing = await pool.query<{ is_system: boolean }>(
+    `SELECT is_system FROM site_pages WHERE id = $1 LIMIT 1`,
+    [id]
+  );
+  if (existing.rowCount === 0) return { deleted: false };
+  if (existing.rows[0].is_system) return { deleted: false, isSystem: true };
+  const res = await pool.query(`DELETE FROM site_pages WHERE id = $1`, [id]);
+  return { deleted: (res.rowCount ?? 0) > 0 };
+}
+
+/**
+ * Safely purge expired UNPUBLISHED articles (draft/flagged/rejected) and
+ * expired unprocessed fetched items (`raw_items`).
+ * Published articles and core CMS pages are NEVER deleted.
+ */
+export async function cleanupExpiredStorage(options?: {
+  rawItemRetentionDays?: number;
+  draftArticleRetentionDays?: number;
+}): Promise<{
+  deletedArticles: number;
+  deletedRawItems: number;
+  deletedFiles: number;
+}> {
+  const settings = options?.rawItemRetentionDays !== undefined && options?.draftArticleRetentionDays !== undefined
+    ? {
+        rawItemRetentionDays: options.rawItemRetentionDays,
+        draftArticleRetentionDays: options.draftArticleRetentionDays,
+      }
+    : await getSettings();
+
+  const rawDays = Number(settings.rawItemRetentionDays ?? 7);
+  const draftDays = Number(settings.draftArticleRetentionDays ?? 14);
+
+  const pool = await ensureDatabase();
+  let deletedArticles = 0;
+  let deletedRawItems = 0;
+  let deletedFiles = 0;
+  const candidateImages: string[] = [];
+
+  if (draftDays > 0) {
+    const expiredArtRes = await pool.query<{ id: string; image_url: string | null }>(
+      `DELETE FROM articles
+       WHERE status IN ('draft', 'flagged', 'rejected')
+         AND COALESCE(updated_at, created_at) < NOW() - ($1::int * INTERVAL '1 day')
+       RETURNING id, data->>'imageUrl' AS image_url`,
+      [draftDays]
+    );
+    deletedArticles = expiredArtRes.rowCount ?? 0;
+    const deletedIds = expiredArtRes.rows.map((r) => r.id);
+    for (const r of expiredArtRes.rows) {
+      if (r.image_url && r.image_url.startsWith("/generated/")) {
+        candidateImages.push(r.image_url);
+      }
+    }
+    if (deletedIds.length > 0) {
+      await pool.query(
+        `UPDATE raw_items
+         SET data = (data - 'generatedArticleId' - 'generatedArticleSlug' - 'generatedArticleStatus')
+           || '{"processed": false}'::jsonb
+         WHERE data->>'generatedArticleId' = ANY($1::text[])`,
+        [deletedIds]
+      );
+    }
+  }
+
+  if (rawDays > 0) {
+    // Only delete raw_items older than retentionDays that are NOT linked to a published article
+    const expiredRawRes = await pool.query(
+      `DELETE FROM raw_items
+       WHERE fetched_at < NOW() - ($1::int * INTERVAL '1 day')
+         AND COALESCE((data->>'processed')::boolean, FALSE) = FALSE
+         AND (
+           data->>'generatedArticleId' IS NULL
+           OR NOT EXISTS (
+             SELECT 1 FROM articles a
+             WHERE a.id = raw_items.data->>'generatedArticleId'
+               AND a.status = 'published'
+           )
+         )`,
+      [rawDays]
+    );
+    deletedRawItems = expiredRawRes.rowCount ?? 0;
+  }
+
+  // Safely unlink local cover files in public/generated/ no longer referenced by any article
+  if (candidateImages.length > 0) {
+    const stillUsedRes = await pool.query<{ image_url: string | null }>(
+      `SELECT DISTINCT data->>'imageUrl' AS image_url FROM articles WHERE data->>'imageUrl' = ANY($1::text[])`,
+      [candidateImages]
+    );
+    const stillUsed = new Set(stillUsedRes.rows.map((r) => r.image_url).filter(Boolean));
+    for (const relUrl of Array.from(new Set(candidateImages))) {
+      if (stillUsed.has(relUrl)) continue;
+      const safeName = path.basename(relUrl);
+      if (!safeName || safeName === "." || safeName === "..") continue;
+      const fullPath = path.join(process.cwd(), "public", "generated", safeName);
+      try {
+        await fs.unlink(fullPath);
+        deletedFiles++;
+      } catch {
+        // File already removed or unavailable
+      }
+    }
+  }
+
+  return { deletedArticles, deletedRawItems, deletedFiles };
+}
+
+// =========================================================================
+// DB-Backed Editorial Authors CRUD (prefilled once from lib/pg.ts)
+// =========================================================================
+
+function mapAuthorRow(row: {
+  slug: string;
+  name: string;
+  role: string;
+  bio: string;
+  location: string;
+  categories: NewsCategory[] | string;
+  keywords: string[] | string;
+  avatar_initials: string;
+  avatar_color: string;
+}): AuthorProfile {
+  return {
+    slug: row.slug,
+    name: row.name,
+    role: row.role,
+    bio: row.bio,
+    location: row.location,
+    categories: Array.isArray(row.categories) ? row.categories : [],
+    keywords: Array.isArray(row.keywords) ? row.keywords : [],
+    avatarInitials: row.avatar_initials,
+    avatarColor: row.avatar_color,
+  };
+}
+
+export async function getAuthors(): Promise<AuthorProfile[]> {
+  if (authorsCache && Date.now() - authorsCache.fetchedAt < READ_CACHE_TTL_MS) {
+    return authorsCache.data;
+  }
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `SELECT slug, name, role, bio, location, categories, keywords, avatar_initials, avatar_color
+     FROM authors
+     ORDER BY created_at ASC, name ASC`
+  );
+  const list = res.rows.map(mapAuthorRow);
+  authorsCache = { data: list, fetchedAt: Date.now() };
+  return list;
+}
+
+export async function getAuthorBySlug(slug: string): Promise<AuthorProfile | null> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `SELECT slug, name, role, bio, location, categories, keywords, avatar_initials, avatar_color
+     FROM authors
+     WHERE slug = $1
+     LIMIT 1`,
+    [slug]
+  );
+  return res.rows[0] ? mapAuthorRow(res.rows[0]) : null;
+}
+
+export async function createAuthor(author: AuthorProfile): Promise<AuthorProfile> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `INSERT INTO authors
+       (slug, name, role, bio, location, categories, keywords, avatar_initials, avatar_color)
+     VALUES ($1,$2,$3,$4,$5,$6::jsonb,$7::jsonb,$8,$9)
+     RETURNING slug, name, role, bio, location, categories, keywords, avatar_initials, avatar_color`,
+    [
+      author.slug,
+      author.name,
+      author.role,
+      author.bio,
+      author.location,
+      JSON.stringify(author.categories),
+      JSON.stringify(author.keywords),
+      author.avatarInitials,
+      author.avatarColor,
+    ]
+  );
+  invalidateAuthorsCache();
+  return mapAuthorRow(res.rows[0]);
+}
+
+export async function patchAuthor(
+  slug: string,
+  patch: Partial<Omit<AuthorProfile, "slug">>
+): Promise<AuthorProfile | null> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `UPDATE authors
+     SET
+       name = COALESCE($2, name),
+       role = COALESCE($3, role),
+       bio = COALESCE($4, bio),
+       location = COALESCE($5, location),
+       categories = COALESCE($6::jsonb, categories),
+       keywords = COALESCE($7::jsonb, keywords),
+       avatar_initials = COALESCE($8, avatar_initials),
+       avatar_color = COALESCE($9, avatar_color)
+     WHERE slug = $1
+     RETURNING slug, name, role, bio, location, categories, keywords, avatar_initials, avatar_color`,
+    [
+      slug,
+      patch.name ?? null,
+      patch.role ?? null,
+      patch.bio ?? null,
+      patch.location ?? null,
+      patch.categories ? JSON.stringify(patch.categories) : null,
+      patch.keywords ? JSON.stringify(patch.keywords) : null,
+      patch.avatarInitials ?? null,
+      patch.avatarColor ?? null,
+    ]
+  );
+  invalidateAuthorsCache();
+  return res.rows[0] ? mapAuthorRow(res.rows[0]) : null;
+}
+
+export async function deleteAuthorBySlug(slug: string): Promise<boolean> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(`DELETE FROM authors WHERE slug = $1`, [slug]);
+  invalidateAuthorsCache();
+  return (res.rowCount ?? 0) > 0;
+}
