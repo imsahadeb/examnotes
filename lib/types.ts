@@ -261,6 +261,7 @@ export interface AutomationSettings {
   siteTagline: string;
   publishingMode: PublishingMode;
   maxArticlesPerRun: number;
+  maxArticlesPerDay?: number;
   pollingIntervalMinutes: number;
   textProvider: TextProvider;
   defaultTextModel?: string; // "" or "auto" = rotate all active keys; otherwise "provider::model"

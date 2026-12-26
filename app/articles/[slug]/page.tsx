@@ -25,9 +25,18 @@ import {
 import { injectHeadingAnchors, sanitizeRichHtml } from "@/lib/html-sanitize";
 import { getMarketQuotes } from "@/lib/markets";
 import { withDbRetry } from "@/lib/pg";
+import { getSiteUrl } from "@/lib/site-url";
 import { symbolToSlug } from "@/lib/tradingview";
 import type { Article } from "@/lib/types";
 import { formatShortDate, sanitizeUrl } from "@/lib/utils";
+
+function clampMetaDescription(text: string, max = 158): string {
+  const clean = (text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const slice = clean.slice(0, max - 1);
+  const lastSpace = slice.lastIndexOf(" ");
+  return `${(lastSpace > 80 ? slice.slice(0, lastSpace) : slice).trimEnd()}…`;
+}
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -83,15 +92,29 @@ export async function generateMetadata({
     ogImageUrl = "/og-image.png";
   }
 
+  const siteUrl = getSiteUrl();
+  const canonicalUrl = `${siteUrl}/articles/${article.slug}`;
+  const metaDesc = clampMetaDescription(article.seoDescription || article.summary);
+  const authorUrl = article.authorSlug
+    ? `${siteUrl}/authors/${article.authorSlug}`
+    : `${siteUrl}/authors`;
+
   return {
     title: article.seoTitle || article.title,
-    description: article.seoDescription || article.summary,
+    description: metaDesc,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       type: "article",
+      url: canonicalUrl,
       title: article.title,
-      description: article.summary,
+      description: metaDesc,
       publishedTime: article.publishedAt ?? article.createdAt,
       modifiedTime: article.updatedAt,
+      section: article.category,
+      authors: [authorUrl],
+      tags: article.tags,
       images: [
         { url: ogImageUrl, width: 1200, height: 630, alt: article.imageAlt },
       ],
@@ -99,7 +122,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: article.title,
-      description: article.summary,
+      description: metaDesc,
       images: [ogImageUrl],
     },
   };
@@ -287,13 +310,13 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
     ? injectHeadingAnchors(sanitizeRichHtml(article.bodyHtml))
     : null;
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marketsdaily.live";
+  const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}/articles/${article.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: article.title,
-    description: article.summary,
+    description: clampMetaDescription(article.seoDescription || article.summary),
     image: [
       article.imageUrl.startsWith("http")
         ? article.imageUrl
@@ -302,6 +325,7 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
     datePublished: article.publishedAt ?? article.createdAt,
     dateModified: article.updatedAt,
     articleSection: article.category,
+    keywords: article.tags.join(", "),
     author: {
       "@type": "Person",
       name: authorName,
@@ -309,11 +333,42 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
       url: `${siteUrl}/authors/${authorSlug}`,
     },
     publisher: {
-      "@type": "Organization",
+      "@type": "NewsMediaOrganization",
       name: settings.siteName,
       url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/logo-marketsdaily.png`,
+        width: 1015,
+        height: 180,
+      },
     },
     mainEntityOfPage: canonicalUrl,
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "News",
+        item: siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: article.category,
+        item: `${siteUrl}/?category=${encodeURIComponent(article.category)}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: article.title,
+        item: canonicalUrl,
+      },
+    ],
   };
 
   return (
@@ -321,6 +376,10 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[12px] text-gray-500">

@@ -1,9 +1,22 @@
 import type { MetadataRoute } from "next";
 import { getAuthors, getPublishedArticles, getSitePages } from "@/lib/db";
 import { getPublicPagePath } from "@/lib/default-pages";
+import { getSiteUrl } from "@/lib/site-url";
+
+const CORE_MARKET_SLUGS = [
+  "NIFTY",
+  "SENSEX",
+  "BANKNIFTY",
+  "FINNIFTY",
+  "NIFTYIT",
+  "NIFTYMID50",
+  "SPX",
+  "IXIC",
+  "DJI",
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
   const [articles, pages, authors] = await Promise.all([
     getPublishedArticles(),
     getSitePages({ includeDrafts: false }).catch(() => []),
@@ -18,12 +31,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
+      url: `${siteUrl}/markets`,
+      lastModified: new Date(),
+      changeFrequency: "hourly",
+      priority: 0.9,
+    },
+    {
       url: `${siteUrl}/authors`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.6,
     },
   ];
+
+  const marketRoutes: MetadataRoute.Sitemap = CORE_MARKET_SLUGS.map((sym) => ({
+    url: `${siteUrl}/markets/${sym}`,
+    lastModified: new Date(),
+    changeFrequency: "hourly" as const,
+    priority: 0.7,
+  }));
 
   const cmsRoutes: MetadataRoute.Sitemap =
     pages.length > 0
@@ -61,5 +87,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...homeRoute, ...cmsRoutes, ...authorRoutes, ...articleRoutes];
+  return [...homeRoute, ...marketRoutes, ...cmsRoutes, ...authorRoutes, ...articleRoutes];
 }

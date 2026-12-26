@@ -126,6 +126,7 @@ export const DEFAULT_SETTINGS: AutomationSettings = {
   publishingMode: "auto_publish_gated",
   maxArticlesPerRun: 4,
   pollingIntervalMinutes: 30,
+  maxArticlesPerDay: 15,
   textProvider: "auto",
   defaultTextModel: "auto",
   openaiModel: "gpt-4o-mini",

@@ -12,6 +12,7 @@ import {
 } from "./db";
 import { clusterFeedItems, fetchFromSource } from "./ingestion";
 import { getSecret } from "./llm-store";
+import { ensureDatabase } from "./pg";
 import { evaluateArticleQuality } from "./quality";
 import {
   fetchTrendingSnapshot,
@@ -370,20 +371,93 @@ async function executePipeline(trigger: "manual" | "cron"): Promise<PipelineRunL
     );
   }
 
-  const maxToGenerate = Math.max(1, Math.min(50, settings.maxArticlesPerRun));
+  const maxPerRun = Math.max(1, Math.min(50, settings.maxArticlesPerRun));
+  const maxPerDay = Math.max(1, Math.min(100, settings.maxArticlesPerDay ?? 15));
   const generationMode = settings.pipelineGenerationMode ?? "trending_only";
   const minTrendScore = Math.max(0, Math.min(100, settings.minTrendingScoreForAuto ?? 40));
 
-  let candidateClusters = scoredClusters;
-  if (generationMode === "fetch_only") {
-    candidateClusters = [];
+  // AdSense / SEO safety: enforce rolling 24h cap & skip near-duplicate headlines from last 48h
+  let generatedLast24h = 0;
+  let recentTitleSets: Array<{ title: string; words: Set<string> }> = [];
+  const toWordSet = (s: string) =>
+    new Set(
+      s
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .split(/\s+/)
+        .filter(
+          (w) =>
+            w.length >= 3 &&
+            ![
+              "the",
+              "and",
+              "for",
+              "with",
+              "from",
+              "into",
+              "that",
+              "this",
+              "key",
+              "dec",
+              "nov",
+              "jan",
+              "update",
+              "briefing",
+            ].includes(w)
+        )
+    );
+  const titleSimilarity = (a: Set<string>, b: Set<string>) => {
+    if (a.size === 0 || b.size === 0) return 0;
+    let shared = 0;
+    for (const w of a) if (b.has(w)) shared++;
+    return shared / new Set([...a, ...b]).size;
+  };
+
+  try {
+    const pool = await ensureDatabase();
+    const [cntRes, titlesRes] = await Promise.all([
+      pool.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM articles WHERE created_at >= NOW() - INTERVAL '24 hours'`
+      ),
+      pool.query<{ title: string }>(
+        `SELECT COALESCE(data->>'title', '') AS title
+         FROM articles
+         WHERE created_at >= NOW() - INTERVAL '48 hours' AND status <> 'rejected'
+         LIMIT 200`
+      ),
+    ]);
+    generatedLast24h = cntRes.rows[0]?.n ?? 0;
+    recentTitleSets = titlesRes.rows
+      .map((r) => ({ title: r.title, words: toWordSet(r.title) }))
+      .filter((x) => x.words.size >= 2);
+  } catch {
+    // Non-fatal — fall back to per-run cap only
+  }
+
+  const remainingDailyQuota = Math.max(0, maxPerDay - generatedLast24h);
+  const maxToGenerate = Math.min(maxPerRun, remainingDailyQuota);
+  if (remainingDailyQuota === 0) {
     notes.push(
-      `Fetch-only mode: tagged ${trendingClusterCount} trending topic(s) across ${clusters.length} cluster(s). Skipped LLM generation (0 AI tokens used).`
+      `Daily safety cap reached (${generatedLast24h}/${maxPerDay} articles in last 24h). Skipped new generation to protect SEO & AdSense health.`
     );
     pushProgressEvent(
-      "info",
-      `Fetch-only mode: ${trendingClusterCount} trending found — 0 AI tokens spent.`
+      "warn",
+      `Daily cap reached (${generatedLast24h}/${maxPerDay}). Skipping generation.`
     );
+  }
+
+  let candidateClusters = scoredClusters;
+  if (generationMode === "fetch_only" || remainingDailyQuota === 0) {
+    candidateClusters = [];
+    if (generationMode === "fetch_only") {
+      notes.push(
+        `Fetch-only mode: tagged ${trendingClusterCount} trending topic(s) across ${clusters.length} cluster(s). Skipped LLM generation (0 AI tokens used).`
+      );
+      pushProgressEvent(
+        "info",
+        `Fetch-only mode: ${trendingClusterCount} trending found — 0 AI tokens spent.`
+      );
+    }
   } else if (generationMode === "trending_only") {
     candidateClusters = scoredClusters.filter(
       (s) => s.trending.isTrending || s.trending.trendingScore >= minTrendScore
@@ -398,6 +472,33 @@ async function executePipeline(trigger: "manual" | "cron"): Promise<PipelineRunL
         `Trending filter: ${candidateClusters.length} queued, ${skippedCount} non-trending skipped (saved tokens).`
       );
     }
+  }
+
+  // Filter out clusters whose headline closely duplicates any article from the last 48h
+  if (candidateClusters.length > 0 && recentTitleSets.length > 0) {
+    let dupSkipped = 0;
+    const deduped = candidateClusters.filter((s) => {
+      const hint = s.cluster.items[0]?.title || "";
+      const words = toWordSet(hint);
+      const isDup = recentTitleSets.some(
+        (r) => titleSimilarity(words, r.words) >= 0.58
+      );
+      if (isDup) {
+        dupSkipped++;
+        return false;
+      }
+      return true;
+    });
+    if (dupSkipped > 0) {
+      notes.push(
+        `Duplicate headline guard: skipped ${dupSkipped} topic(s) already covered in the last 48 hours.`
+      );
+      pushProgressEvent(
+        "info",
+        `Duplicate guard skipped ${dupSkipped} already-covered story/stories.`
+      );
+    }
+    candidateClusters = deduped;
   }
 
   const selectedClusters = candidateClusters.slice(0, maxToGenerate);

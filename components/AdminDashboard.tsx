@@ -3396,6 +3396,25 @@ export function AdminDashboard() {
 
                       <label className="block">
                         <span className="text-[14px] font-medium text-[#111827]">
+                          Max Articles / Day (SEO Cap)
+                        </span>
+                        <input
+                          type="number"
+                          min={1}
+                          max={100}
+                          value={settings.maxArticlesPerDay ?? 15}
+                          onChange={(e) =>
+                            setSettings({
+                              ...settings,
+                              maxArticlesPerDay: Number(e.target.value) || 15,
+                            })
+                          }
+                          className={cn(INPUT_CLASS, "tabular-nums")}
+                        />
+                      </label>
+
+                      <label className="block">
+                        <span className="text-[14px] font-medium text-[#111827]">
                           Polling Interval (min)
                         </span>
                         <input

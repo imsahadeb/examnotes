@@ -14,6 +14,7 @@ const PatchSettingsSchema = z.object({
   siteTagline: z.string().min(5).max(120).optional(),
   publishingMode: z.enum(["draft", "auto_publish_gated", "auto_publish"]).optional(),
   maxArticlesPerRun: z.number().int().min(1).max(50).optional(),
+  maxArticlesPerDay: z.number().int().min(1).max(100).optional(),
   pollingIntervalMinutes: z.number().int().min(5).max(1440).optional(),
   textProvider: z
     .enum([
