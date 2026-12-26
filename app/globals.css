@@ -194,3 +194,17 @@ body {
 .animate-pulse-reveal-up {
   animation: pulse-reveal-up 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Exact cap-height vertical centering for condensed display font (Antonio) */
+.brand-cap-center {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  display: inline-block;
+  line-height: 1;
+}
+
+@supports not (text-box-trim: trim-both) {
+  .brand-cap-center {
+    transform: translateY(-0.1em);
+  }
+}

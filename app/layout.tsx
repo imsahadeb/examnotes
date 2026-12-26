@@ -83,6 +83,23 @@ export default function RootLayout({
       className={`${inter.variable} ${sourceSerif.variable} ${antonio.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#1f2937] font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "NewsMediaOrganization",
+              name: "MarketsDaily",
+              url: siteUrl,
+              logo: {
+                "@type": "ImageObject",
+                url: `${siteUrl}/logo-marketsdaily.png`,
+                width: 1015,
+                height: 180,
+              },
+            }),
+          }}
+        />
         <VisitorTracker />
         {children}
       </body>
