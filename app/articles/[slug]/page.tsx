@@ -16,18 +16,16 @@ import { ArticleViewCounter } from "@/components/ArticleViewCounter";
 import { RichArticleBody, RichInlineText } from "@/components/RichArticleBody";
 import { findAuthorInList, pickAuthorFromList } from "@/lib/authors";
 import {
-  getArticleBySlug,
-  getAuthors,
-  getPublishedArticleCards,
-  getPublishedArticleNeighbors,
-  getSettings,
-} from "@/lib/db";
+  getCachedArticleBySlug,
+  getCachedArticleNeighbors,
+  getCachedAuthors,
+  getCachedMarketQuotes,
+  getCachedPublishedArticleCards,
+  getCachedSettings,
+} from "@/lib/public-cache";
 import { injectHeadingAnchors, sanitizeRichHtml } from "@/lib/html-sanitize";
-import { getMarketQuotes } from "@/lib/markets";
-import { withDbRetry } from "@/lib/pg";
 import { getSiteUrl } from "@/lib/site-url";
 import { symbolToSlug } from "@/lib/tradingview";
-import type { Article } from "@/lib/types";
 import { formatShortDate, sanitizeUrl } from "@/lib/utils";
 
 function clampMetaDescription(text: string, max = 158): string {
@@ -52,26 +50,11 @@ const CATEGORY_DEFAULT_TICKERS: Record<string, string[]> = {
   Analysis: ["NIFTY", "SPX", "BTC", "XAU/USD"],
 };
 
-function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
-  return new Promise<T>((resolve) => {
-    const timer = setTimeout(() => resolve(fallback), ms);
-    promise
-      .then((v) => {
-        clearTimeout(timer);
-        resolve(v);
-      })
-      .catch(() => {
-        clearTimeout(timer);
-        resolve(fallback);
-      });
-  });
-}
-
 export async function generateMetadata({
   params,
 }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = await withDbRetry(() => getArticleBySlug(slug)).catch(() => null);
+  const article = await getCachedArticleBySlug(slug).catch(() => null);
   if (!article) {
     return { title: "Article Not Found" };
   }
@@ -134,12 +117,7 @@ async function InThisArticleTickers({
 }: {
   stripSymbols: string[];
 }) {
-  const marketData = await withTimeout(getMarketQuotes(), 2500, {
-    quotes: [],
-    hasLiveCrypto: false,
-    hasLiveStocks: false,
-    updatedAt: new Date(0).toISOString(),
-  });
+  const marketData = await getCachedMarketQuotes();
 
   const quotePool: ArticleTickerQuote[] = marketData.quotes.map((q) => ({
     symbol: q.symbol,
@@ -181,12 +159,8 @@ async function ArticleBottomSection({
   articleTickers: string[];
 }) {
   const [neighbors, recentCards] = await Promise.all([
-    withDbRetry(() => getPublishedArticleNeighbors(articleId, refIso)).catch(
-      () => ({ prev: null, next: null })
-    ),
-    withDbRetry(() => getPublishedArticleCards({ limit: 24 })).catch(
-      () => [] as Article[]
-    ),
+    getCachedArticleNeighbors(articleId, refIso),
+    getCachedPublishedArticleCards("All", "", 24).catch(() => []),
   ]);
 
   const related = recentCards
@@ -267,9 +241,9 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
   const { slug } = await params;
 
   const [article, settings, dbAuthors] = await Promise.all([
-    withDbRetry(() => getArticleBySlug(slug)),
-    withDbRetry(() => getSettings()),
-    withDbRetry(() => getAuthors()).catch(() => []),
+    getCachedArticleBySlug(slug),
+    getCachedSettings(),
+    getCachedAuthors(),
   ]);
 
   if (!article) {

@@ -20,35 +20,22 @@ import {
   TrendingStrip,
 } from "@/components/HomeInteractiveBands";
 import {
-  getAuthors,
-  getPublishedArticleCards,
-  getSettings,
-  getTopViewedArticleSlugs,
-} from "@/lib/db";
-import { getMarketQuotes } from "@/lib/markets";
-import { getNseLiveSnapshot } from "@/lib/nse-live";
+  getCachedAuthors,
+  getCachedMarketQuotes,
+  getCachedNseLiveSnapshot,
+  getCachedPublishedArticleCards,
+  getCachedSettings,
+  getCachedTopViewedArticleSlugs,
+  toCompactHomeCard,
+} from "@/lib/public-cache";
 import { searchAllIndianStocks } from "@/lib/stock-search";
 import { DEFAULT_MARKET_PULSE_GROUPS } from "@/lib/seed";
 import { NEWS_CATEGORIES } from "@/lib/types";
 import { symbolToSlug } from "@/lib/tradingview";
 import type { Article, MarketQuote } from "@/lib/types";
-import type { NseLiveSnapshot } from "@/lib/nse-live";
-import { withDbRetry } from "@/lib/pg";
 import { cn, formatPrice, formatRelativeTime, optimizeImageUrl } from "@/lib/utils";
 
 export const maxDuration = 30;
-
-const EMPTY_NSE_FALLBACK: NseLiveSnapshot = {
-  gainers: [],
-  losers: [],
-  mostActive: [],
-  high52: [],
-  low52: [],
-  ipos: [],
-  events: [],
-  source: "Cached",
-  updatedAt: new Date(0).toISOString(),
-};
 
 function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
   return new Promise<T>((resolve) => {
@@ -240,25 +227,28 @@ async function HomeContent({ searchParams }: HomePageProps) {
 
   const [settings, filteredCards, homeCards, marketData, authors, nseLive, searchedStocks] =
     await Promise.all([
-      withDbRetry(() => getSettings()),
+      getCachedSettings(),
       showHomeLayout
         ? Promise.resolve<Article[] | null>(null)
-        : withDbRetry(() =>
-            getPublishedArticleCards({ category: activeCategory, query: searchQuery, limit: 60 })
-          ),
+        : getCachedPublishedArticleCards(activeCategory, searchQuery, 60),
       showHomeLayout
-        ? withDbRetry(() => getPublishedArticleCards({ limit: 80 }))
+        ? getCachedPublishedArticleCards("All", "", 60)
         : Promise.resolve<Article[]>([]),
-      withTimeout(getMarketQuotes(), 2500, {
-        quotes: [],
-        hasLiveCrypto: false,
-        hasLiveStocks: false,
-        updatedAt: new Date(0).toISOString(),
-      }),
-      showHomeLayout ? withDbRetry(() => getAuthors()).catch(() => []) : Promise.resolve([]),
+      getCachedMarketQuotes(),
+      showHomeLayout ? getCachedAuthors() : Promise.resolve([]),
       showHomeLayout
-        ? withTimeout(getNseLiveSnapshot(), 2500, EMPTY_NSE_FALLBACK)
-        : Promise.resolve(EMPTY_NSE_FALLBACK),
+        ? getCachedNseLiveSnapshot()
+        : Promise.resolve({
+            gainers: [],
+            losers: [],
+            mostActive: [],
+            high52: [],
+            low52: [],
+            ipos: [],
+            events: [],
+            source: "Cached" as const,
+            updatedAt: new Date(0).toISOString(),
+          }),
       searchQuery
         ? withTimeout(searchAllIndianStocks(searchQuery, 8), 2500, [])
         : Promise.resolve([]),
@@ -283,7 +273,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
   const topPicksRule = settings.topPicksRule ?? { mode: "most_visited" as const, days: 7 as const };
   const topViewedRows =
     showHomeLayout && topPicksRule.mode === "most_visited"
-      ? await withTimeout(getTopViewedArticleSlugs(topPicksRule.days, 12), 1500, [])
+      ? await getCachedTopViewedArticleSlugs(topPicksRule.days, 12)
       : [];
 
   const topPicks = (() => {
@@ -445,10 +435,17 @@ async function HomeContent({ searchParams }: HomePageProps) {
       })()
     : [];
 
+  const compactAll = showHomeLayout ? allPublished.slice(0, 48).map(toCompactHomeCard) : [];
+  const compactStrip = stripArticles.map(toCompactHomeCard);
+  const compactHeroSlides = heroLead
+    ? [heroLead, ...heroPool.slice(0, 4)].map(toCompactHomeCard)
+    : [];
+  const compactBriefings = weeklyBriefings.map(toCompactHomeCard);
+
   return (
     <>
       <TickerBar quotes={quotes} />
-      <TrendingStrip articles={stripArticles} />
+      <TrendingStrip articles={compactStrip} />
 
       {/* Category / Search Filtered View */}
       {!showHomeLayout && (
@@ -571,9 +568,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
                     ))}
                   </div>
                   <div className="order-1 md:order-2 md:col-span-9">
-                    <HeroLeadCarousel
-                      articles={[heroLead, ...heroPool.slice(0, 4)]}
-                    />
+                    <HeroLeadCarousel articles={compactHeroSlides} />
                   </div>
                 </div>
 
@@ -842,7 +837,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
           )}
 
           {/* 5. NEWS AT A GLANCE (4×4 Interactive Wire Grid) */}
-          <NewsAtAGlanceBand articles={allPublished} />
+          <NewsAtAGlanceBand articles={compactAll} />
 
           {/* 6. ECONOMY » (3-Column Mirror of ET Now Money) */}
           {economyHero && (
@@ -962,8 +957,8 @@ async function HomeContent({ searchParams }: HomePageProps) {
           <InsightsDarkBand
             siteName={settings.siteName}
             quotes={quotes}
-            articles={allPublished}
-            weeklyBriefings={weeklyBriefings}
+            articles={compactAll}
+            weeklyBriefings={compactBriefings}
           />
 
           {/* 9. STOCKS » (50/50 Table + 5-Col Row) */}

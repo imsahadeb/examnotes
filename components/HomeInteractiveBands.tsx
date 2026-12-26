@@ -6,13 +6,14 @@ import { ChevronLeft, ChevronRight, ChevronsRight, Eye, Flame } from "lucide-rea
 import { StockBadge } from "@/components/StockBadge";
 import type { NseEventItem, NseIpoItem, NseLiveSnapshot } from "@/lib/nse-live";
 import { symbolToSlug } from "@/lib/tradingview";
-import type { Article, MarketQuote, NewsCategory } from "@/lib/types";
+import type { CompactHomeCard } from "@/lib/public-cache";
+import type { MarketQuote, NewsCategory } from "@/lib/types";
 import { NEWS_CATEGORIES } from "@/lib/types";
 import { cn, formatPrice, formatRelativeTime, optimizeImageUrl } from "@/lib/utils";
 
 /* ==================== 1. TRENDING STRIP ==================== */
 
-export function TrendingStrip({ articles }: { articles: Article[] }) {
+export function TrendingStrip({ articles }: { articles: CompactHomeCard[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
 
@@ -101,7 +102,7 @@ export function TrendingStrip({ articles }: { articles: Article[] }) {
 
 /* ==================== 1A. HERO LEAD AUTO-SLIDING CAROUSEL ==================== */
 
-export function HeroLeadCarousel({ articles }: { articles: Article[] }) {
+export function HeroLeadCarousel({ articles }: { articles: CompactHomeCard[] }) {
   const slides = articles.slice(0, 5);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -450,7 +451,7 @@ export function MarketPulseBar({
 
 /* ==================== 2. NEWS AT A GLANCE (4×4 WIRE GRID) ==================== */
 
-export function NewsAtAGlanceBand({ articles }: { articles: Article[] }) {
+export function NewsAtAGlanceBand({ articles }: { articles: CompactHomeCard[] }) {
   const [activeCat, setActiveCat] = useState<"All" | NewsCategory>("All");
   const [page, setPage] = useState(1);
   const pageSize = 16;
@@ -684,8 +685,8 @@ export function InsightsDarkBand({
 }: {
   siteName: string;
   quotes: MarketQuote[];
-  articles: Article[];
-  weeklyBriefings: Article[];
+  articles: CompactHomeCard[];
+  weeklyBriefings: CompactHomeCard[];
 }) {
   const pillQuotes = useMemo(() => {
     const preferred = ["RELIANCE", "NIFTY", "SENSEX", "TCS", "HDFCBANK", "SPX", "XAU/USD"];

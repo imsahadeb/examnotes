@@ -27,19 +27,34 @@ const neighborsCache = new Map<
 >();
 let categoryCountsCache: { data: Array<[string, number]>; fetchedAt: number } | null = null;
 
+function safeRevalidateTag(tag: string): void {
+  try {
+    void import("next/cache")
+      .then((m) => m.revalidateTag(tag, "max"))
+      .catch(() => {
+        // Ignore outside Next.js request context
+      });
+  } catch {
+    // Ignore outside Next.js request context
+  }
+}
+
 export function invalidateArticlesCache(): void {
   cardsCache.clear();
   articleBySlugCache.clear();
   neighborsCache.clear();
   categoryCountsCache = null;
+  safeRevalidateTag("articles");
 }
 
 export function invalidateSettingsCache(): void {
   settingsCache = null;
+  safeRevalidateTag("settings");
 }
 
 export function invalidateAuthorsCache(): void {
   authorsCache = null;
+  safeRevalidateTag("authors");
 }
 
 async function ensureSeedCoverImages(articles: Article[]): Promise<void> {

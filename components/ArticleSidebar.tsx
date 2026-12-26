@@ -1,59 +1,28 @@
 import Link from "next/link";
-import { connection } from "next/server";
+import { cacheLife, cacheTag } from "next/cache";
 import { AdSlot } from "@/components/AdSlot";
 import { ArticleCard } from "@/components/ArticleCard";
 import { HeroMarketSidebar } from "@/components/HomeInteractiveBands";
 import {
-  getPublishedArticleCards,
-  getPublishedCategoryCounts,
-  getSettings,
-} from "@/lib/db";
-import { getMarketQuotes } from "@/lib/markets";
-import { getNseLiveSnapshot, type NseLiveSnapshot } from "@/lib/nse-live";
+  getCachedMarketQuotes,
+  getCachedNseLiveSnapshot,
+  getCachedPublishedArticleCards,
+  getCachedPublishedCategoryCounts,
+  getCachedSettings,
+} from "@/lib/public-cache";
 import { NEWS_CATEGORIES } from "@/lib/types";
 
-const EMPTY_NSE: NseLiveSnapshot = {
-  gainers: [],
-  losers: [],
-  mostActive: [],
-  high52: [],
-  low52: [],
-  ipos: [],
-  events: [],
-  source: "Cached",
-  updatedAt: new Date(0).toISOString(),
-};
-
-function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
-  return new Promise<T>((resolve) => {
-    const timer = setTimeout(() => resolve(fallback), ms);
-    promise
-      .then((v) => {
-        clearTimeout(timer);
-        resolve(v);
-      })
-      .catch(() => {
-        clearTimeout(timer);
-        resolve(fallback);
-      });
-  });
-}
-
 export async function ArticleSidebar() {
-  await connection();
-
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 60, expire: 600 });
+  cacheTag("articles", "settings", "markets");
   const [marketData, nseLive, categoryCountEntries, recentCards, settings] =
     await Promise.all([
-      withTimeout(getMarketQuotes(), 2500, {
-        quotes: [],
-        hasLiveCrypto: false,
-        hasLiveStocks: false,
-        updatedAt: new Date(0).toISOString(),
-      }),
-      withTimeout(getNseLiveSnapshot(), 2500, EMPTY_NSE),
-      getPublishedCategoryCounts().catch(() => [] as Array<[string, number]>),
-      getPublishedArticleCards({ limit: 24 }).catch(() => []),
-      getSettings(),
+      getCachedMarketQuotes(),
+      getCachedNseLiveSnapshot(),
+      getCachedPublishedCategoryCounts(),
+      getCachedPublishedArticleCards("All", "", 24),
+      getCachedSettings(),
     ]);
 
   const categoryCounts = new Map<string, number>(categoryCountEntries);

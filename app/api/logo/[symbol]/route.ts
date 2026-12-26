@@ -44,6 +44,35 @@ async function lookupTradingViewLogoid(symbol: string): Promise<string | null> {
   return null;
 }
 
+const BADGE_PALETTE = [
+  "#0f3d7a",
+  "#b91c1c",
+  "#047857",
+  "#6d28d9",
+  "#0369a1",
+  "#b45309",
+  "#334155",
+];
+
+function buildFallbackMonogramSvg(symbol: string): ArrayBuffer {
+  const letters = symbol.replace(/[^A-Z0-9]/g, "").slice(0, 2) || "MK";
+  let sum = 0;
+  for (let i = 0; i < symbol.length; i++) sum += symbol.charCodeAt(i);
+  const bg = BADGE_PALETTE[sum % BADGE_PALETTE.length];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="32" fill="${bg}"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="-0.5">${letters}</text></svg>`;
+  return new TextEncoder().encode(svg).buffer;
+}
+
+function monogramResponse(symbol: string): NextResponse {
+  return new NextResponse(buildFallbackMonogramSvg(symbol), {
+    status: 200,
+    headers: {
+      "Content-Type": "image/svg+xml; charset=utf-8",
+      "Cache-Control": "public, max-age=86400, s-maxage=86400",
+    },
+  });
+}
+
 export async function GET(
   _req: Request,
   context: { params: Promise<{ symbol: string }> }
@@ -63,7 +92,7 @@ export async function GET(
   if (cached) {
     const ttl = cached.body ? TTL_FOUND_MS : TTL_MISS_MS;
     if (Date.now() - cached.cachedAt < ttl) {
-      if (!cached.body) return new NextResponse(null, { status: 404 });
+      if (!cached.body) return monogramResponse(clean);
       return new NextResponse(cached.body, {
         headers: {
           "Content-Type": "image/svg+xml; charset=utf-8",
@@ -93,10 +122,7 @@ export async function GET(
   const logoid = await lookupTradingViewLogoid(clean);
   if (!logoid) {
     svgCache.set(clean, { body: null, cachedAt: Date.now() });
-    return new NextResponse(null, {
-      status: 404,
-      headers: { "Cache-Control": "public, max-age=1800" },
-    });
+    return monogramResponse(clean);
   }
 
   try {
@@ -106,7 +132,7 @@ export async function GET(
     );
     if (!svgRes.ok) {
       svgCache.set(clean, { body: null, cachedAt: Date.now() });
-      return new NextResponse(null, { status: 404 });
+      return monogramResponse(clean);
     }
     const body = await svgRes.arrayBuffer();
     svgCache.set(clean, { body, cachedAt: Date.now() });
@@ -117,6 +143,6 @@ export async function GET(
       },
     });
   } catch {
-    return new NextResponse(null, { status: 502 });
+    return monogramResponse(clean);
   }
 }
