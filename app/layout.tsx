@@ -25,7 +25,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marketsdaily.live";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://marketsdaily.live");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -42,6 +48,22 @@ export const metadata: Metadata = {
     title: "MarketsDaily — Financial News, Live Markets & Analysis",
     description:
       "Daily Indian & global financial news, live market quotes, and macroeconomic analysis.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "MarketsDaily — Indian & Global Financial News & Live Markets",
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MarketsDaily — Financial News, Live Markets & Analysis",
+    description:
+      "Daily Indian & global financial news, live market quotes, and macroeconomic analysis.",
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,

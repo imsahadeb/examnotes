@@ -52,6 +52,23 @@ export async function generateMetadata({
   if (!article) {
     return { title: "Article Not Found" };
   }
+  let ogImageUrl = article.imageUrl || "/og-image.png";
+  if (ogImageUrl.includes("images.unsplash.com/")) {
+    try {
+      const u = new URL(ogImageUrl);
+      u.searchParams.set("w", "1200");
+      u.searchParams.set("h", "630");
+      u.searchParams.set("fit", "crop");
+      u.searchParams.set("fm", "jpg");
+      u.searchParams.set("q", "80");
+      ogImageUrl = u.toString();
+    } catch {
+      // Keep original URL
+    }
+  } else if (ogImageUrl.endsWith(".svg")) {
+    ogImageUrl = "/og-image.png";
+  }
+
   return {
     title: article.seoTitle || article.title,
     description: article.seoDescription || article.summary,
@@ -62,8 +79,14 @@ export async function generateMetadata({
       publishedTime: article.publishedAt ?? article.createdAt,
       modifiedTime: article.updatedAt,
       images: [
-        { url: article.imageUrl, width: 1200, height: 630, alt: article.imageAlt },
+        { url: ogImageUrl, width: 1200, height: 630, alt: article.imageAlt },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.summary,
+      images: [ogImageUrl],
     },
   };
 }
