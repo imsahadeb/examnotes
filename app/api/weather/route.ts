@@ -112,7 +112,7 @@ export async function GET(request: Request) {
   if (cached && Date.now() - cached.fetchedAt < WEATHER_TTL_MS) {
     return NextResponse.json(cached.data, {
       headers: {
-        "Cache-Control": "private, max-age=300",
+        "Cache-Control": "private, no-store, max-age=0",
       },
     });
   }
@@ -141,13 +141,17 @@ export async function GET(request: Request) {
     };
     weatherCache.set(cacheKey, { data: payload, fetchedAt: Date.now() });
     return NextResponse.json(payload, {
-      headers: { "Cache-Control": "private, max-age=300" },
+      headers: { "Cache-Control": "private, no-store, max-age=0" },
     });
   } catch {
-    if (cached) return NextResponse.json(cached.data);
+    if (cached) {
+      return NextResponse.json(cached.data, {
+        headers: { "Cache-Control": "private, no-store, max-age=0" },
+      });
+    }
     return NextResponse.json(
       { city: geo.city, tempC: null, condition: "", code: 0, updatedAt: new Date().toISOString() },
-      { status: 200 }
+      { status: 200, headers: { "Cache-Control": "private, no-store, max-age=0" } }
     );
   }
 }

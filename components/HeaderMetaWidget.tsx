@@ -19,6 +19,7 @@ interface TrafficSummary {
 // Module-level cache persists across client-side navigations so the header NEVER flickers
 let cachedStamp = "";
 let cachedWeather: WeatherState | null = null;
+let cachedWeatherFetchedAt = 0;
 let cachedTraffic: TrafficSummary | null = null;
 
 function formatCompactCount(n: number): string {
@@ -67,17 +68,38 @@ export function HeaderMetaWidget() {
     const raf = window.requestAnimationFrame(updateClock);
     const clockTimer = window.setInterval(updateClock, 30_000);
 
-    if (!cachedWeather) {
-      fetch("/api/weather")
+    const loadWeather = (force = false) => {
+      if (
+        !force &&
+        cachedWeather &&
+        Date.now() - cachedWeatherFetchedAt < 2 * 60_000
+      ) {
+        return;
+      }
+      fetch("/api/weather", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
         .then((data: WeatherState | null) => {
           if (data && data.tempC !== null) {
             cachedWeather = data;
+            cachedWeatherFetchedAt = Date.now();
             setWeather(data);
           }
         })
         .catch(() => undefined);
-    }
+    };
+    loadWeather();
+    const onOnline = () => loadWeather(true);
+    const onVisibility = () => {
+      if (
+        document.visibilityState === "visible" &&
+        Date.now() - cachedWeatherFetchedAt > 30_000
+      ) {
+        loadWeather(true);
+      }
+    };
+    window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisibility);
+    const weatherTimer = window.setInterval(() => loadWeather(true), 5 * 60_000);
 
     const loadTraffic = () => {
       fetch("/api/analytics/summary", { cache: "no-store" })
@@ -98,7 +120,10 @@ export function HeaderMetaWidget() {
     return () => {
       window.cancelAnimationFrame(raf);
       window.clearInterval(clockTimer);
+      window.clearInterval(weatherTimer);
       window.clearInterval(trafficTimer);
+      window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("md:traffic-updated", onTrafficUpdated);
     };
   }, []);
