@@ -89,6 +89,9 @@ async function bootstrapDatabase(): Promise<void> {
         to_regclass('public.app_settings') IS NOT NULL AND
         to_regclass('public.admin_security') IS NOT NULL AND
         to_regclass('public.admin_sessions') IS NOT NULL AND
+        to_regclass('public.site_stats') IS NOT NULL AND
+        to_regclass('public.visitor_sessions') IS NOT NULL AND
+        to_regclass('public.visitor_events') IS NOT NULL AND
         to_regclass('public.authors') IS NOT NULL AND
         to_regclass('public.site_pages') IS NOT NULL AND
         EXISTS (SELECT 1 FROM app_settings LIMIT 1)
@@ -286,6 +289,56 @@ async function bootstrapDatabase(): Promise<void> {
 
     CREATE INDEX IF NOT EXISTS idx_admin_sessions_expires
       ON admin_sessions (expires_at);
+
+    CREATE TABLE IF NOT EXISTS site_stats (
+      id TEXT PRIMARY KEY DEFAULT 'global',
+      total_visits BIGINT NOT NULL DEFAULT 0,
+      total_pageviews BIGINT NOT NULL DEFAULT 0,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    INSERT INTO site_stats (id, total_visits, total_pageviews)
+    VALUES ('global', 0, 0)
+    ON CONFLICT (id) DO NOTHING;
+
+    CREATE TABLE IF NOT EXISTS visitor_sessions (
+      session_id TEXT PRIMARY KEY,
+      masked_ip TEXT NOT NULL DEFAULT '',
+      ip_hash TEXT NOT NULL DEFAULT '',
+      city TEXT NOT NULL DEFAULT '',
+      region TEXT NOT NULL DEFAULT '',
+      country TEXT NOT NULL DEFAULT '',
+      device_type TEXT NOT NULL DEFAULT 'Desktop',
+      os TEXT NOT NULL DEFAULT 'Other',
+      browser TEXT NOT NULL DEFAULT 'Other',
+      referrer TEXT NOT NULL DEFAULT '',
+      entry_path TEXT NOT NULL DEFAULT '/',
+      last_path TEXT NOT NULL DEFAULT '/',
+      page_count INT NOT NULL DEFAULT 0,
+      started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_visitor_sessions_last_seen
+      ON visitor_sessions (last_seen_at DESC);
+
+    CREATE INDEX IF NOT EXISTS idx_visitor_sessions_started
+      ON visitor_sessions (started_at DESC);
+
+    CREATE TABLE IF NOT EXISTS visitor_events (
+      id BIGSERIAL PRIMARY KEY,
+      session_id TEXT NOT NULL,
+      event_type TEXT NOT NULL,
+      path TEXT NOT NULL,
+      search_query TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_visitor_events_session
+      ON visitor_events (session_id, created_at ASC);
+
+    CREATE INDEX IF NOT EXISTS idx_visitor_events_created
+      ON visitor_events (created_at DESC);
   `);
 
   // Seed default trust/company pages once (existing edits are preserved)

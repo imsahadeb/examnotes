@@ -42,6 +42,7 @@ import {
   AuthorsAdminPanel,
   type AuthorWithCount,
 } from "@/components/AuthorsAdminPanel";
+import { AdminAnalyticsPanel } from "@/components/AdminAnalyticsPanel";
 import { AdminIntegrationsPanel } from "@/components/AdminIntegrationsPanel";
 import { AdminOverviewPanel } from "@/components/AdminOverviewPanel";
 import { AdminSecurityCard } from "@/components/AdminSecurityCard";
@@ -80,6 +81,7 @@ import {
 
 type AdminPageView =
   | "overview"
+  | "analytics"
   | "articles"
   | "authors"
   | "pages"
@@ -1221,6 +1223,9 @@ export function AdminDashboard() {
   } else if (view === "logs") {
     pageTitle = "Pipeline Runs";
     breadcrumbTail = "Pipeline Runs";
+  } else if (view === "analytics") {
+    pageTitle = "Live Traffic & Analytics";
+    breadcrumbTail = "Overview › Live Traffic";
   } else if (view === "site-config") {
     pageTitle = "General & Brand";
     breadcrumbTail = "Site Config › General & Brand";
@@ -1276,6 +1281,13 @@ export function AdminDashboard() {
               icon={<LayoutDashboard className="h-[19px] w-[19px]" />}
               label="Dashboard"
               onClick={() => navigateTo("overview")}
+            />
+            <SidebarItem
+              compact={compact}
+              active={view === "analytics"}
+              icon={<Activity className="h-[19px] w-[19px]" />}
+              label="Live Traffic"
+              onClick={() => navigateTo("analytics")}
             />
           </div>
 
@@ -1832,6 +1844,11 @@ export function AdminDashboard() {
                 navigateTo(target);
               }}
             />
+          )}
+
+          {/* ==================== LIVE TRAFFIC & ANALYTICS ==================== */}
+          {view === "analytics" && (
+            <AdminAnalyticsPanel authHeaders={authHeaders} />
           )}
 
           {/* ==================== LLM KEYS & ROTATION ==================== */}

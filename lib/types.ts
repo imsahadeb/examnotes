@@ -159,6 +159,7 @@ export interface Article {
   status: ArticleStatus;
   featured: boolean;
   readTimeMinutes: number;
+  viewCount?: number;
   sentiment: "bullish" | "bearish" | "neutral";
   authorLabel: string;
   authorSlug?: string;

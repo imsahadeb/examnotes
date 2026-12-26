@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
-import { ChevronsRight, Clock } from "lucide-react";
+import { ChevronsRight, Clock, Eye } from "lucide-react";
 import { StockBadge } from "@/components/StockBadge";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -118,9 +118,15 @@ function StackedHeadline({
         ) : (
           <span />
         )}
-        <span className="inline-flex shrink-0 items-center gap-1 text-[10.5px] text-gray-400">
-          <Clock className="h-3 w-3" />
-          {formatRelativeTime(article.publishedAt ?? article.createdAt)} · {article.readTimeMinutes}m
+        <span className="inline-flex shrink-0 items-center gap-1.5 text-[10.5px] text-gray-400">
+          <span className="inline-flex items-center gap-1">
+            <Clock className="h-3 w-3" />
+            {formatRelativeTime(article.publishedAt ?? article.createdAt)} · {article.readTimeMinutes}m
+          </span>
+          <span className="inline-flex items-center gap-0.5 font-mono font-bold text-[#be1f24] tabular-nums">
+            <Eye className="h-3 w-3" />
+            {(article.viewCount ?? 0).toLocaleString("en-IN")}
+          </span>
         </span>
       </div>
       <h3 className="mt-1 text-[13.5px] font-medium leading-[19px] text-[#171725] transition group-hover:text-[#be1f24] line-clamp-3">
@@ -158,6 +164,10 @@ function OverlayHeroCard({
         className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+      <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[2px] bg-[#be1f24] px-2 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+        <Eye className="h-2.5 w-2.5" />
+        {(article.viewCount ?? 0).toLocaleString("en-IN")}
+      </span>
       <span className="absolute top-3 right-3 rounded-[2px] bg-[#be1f24] px-2 py-0.5 text-[10px] font-black tracking-wide text-white">
         MD
       </span>
@@ -486,13 +496,19 @@ async function HomeContent({ searchParams }: HomePageProps) {
                             className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                           />
                         </div>
-                        <div className="mt-2 flex items-center justify-between text-[11px]">
+                        <div className="mt-2 flex items-center justify-between gap-1 text-[11px]">
                           <span className="font-medium text-[#BF1F24]">
                             {item.category}
                           </span>
-                          <span className="inline-flex shrink-0 items-center gap-1 text-[10.5px] text-gray-400">
-                            <Clock className="h-3 w-3" />
-                            {formatRelativeTime(item.publishedAt ?? item.createdAt)} · {item.readTimeMinutes}m
+                          <span className="inline-flex shrink-0 items-center gap-1.5 text-[10.5px] text-gray-400">
+                            <span className="inline-flex items-center gap-1">
+                              <Clock className="h-3 w-3" />
+                              {formatRelativeTime(item.publishedAt ?? item.createdAt)}
+                            </span>
+                            <span className="inline-flex items-center gap-0.5 font-mono font-bold text-[#be1f24] tabular-nums">
+                              <Eye className="h-3 w-3" />
+                              {(item.viewCount ?? 0).toLocaleString("en-IN")}
+                            </span>
                           </span>
                         </div>
                         <h3 className="mt-1 text-[13.5px] font-medium leading-[19px] text-[#171725] transition group-hover:text-[#be1f24] line-clamp-3">
@@ -564,6 +580,10 @@ async function HomeContent({ searchParams }: HomePageProps) {
                       <h3 className="font-serif mt-2.5 text-[14.5px] font-bold leading-[19px] text-[#171725] transition group-hover:text-[#b45309] line-clamp-3">
                         {item.title}
                       </h3>
+                      <div className="mt-1 inline-flex items-center gap-1 font-mono text-[10.5px] font-bold text-[#be1f24] tabular-nums">
+                        <Eye className="h-3 w-3" />
+                        {(item.viewCount ?? 0).toLocaleString("en-IN")} views
+                      </div>
                     </Link>
                   ))}
                 </div>
@@ -667,9 +687,15 @@ async function HomeContent({ searchParams }: HomePageProps) {
                               className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                             />
                           </div>
-                          <div className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] text-gray-400">
-                            <Clock className="h-3 w-3" />
-                            {formatRelativeTime(item.publishedAt ?? item.createdAt)} · {item.readTimeMinutes}m
+                          <div className="mt-1.5 flex items-center justify-between gap-2 text-[10.5px] text-gray-400">
+                            <span className="inline-flex items-center gap-1">
+                              <Clock className="h-3 w-3" />
+                              {formatRelativeTime(item.publishedAt ?? item.createdAt)} · {item.readTimeMinutes}m
+                            </span>
+                            <span className="inline-flex items-center gap-0.5 font-mono font-bold text-[#be1f24] tabular-nums">
+                              <Eye className="h-3 w-3" />
+                              {(item.viewCount ?? 0).toLocaleString("en-IN")}
+                            </span>
                           </div>
                           <h4 className="mt-0.5 text-[13px] font-medium leading-[18px] text-[#171725] transition group-hover:text-[#be1f24] line-clamp-3">
                             {item.title}
@@ -883,9 +909,15 @@ async function HomeContent({ searchParams }: HomePageProps) {
                           className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                         />
                       </div>
-                      <div className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] text-gray-400">
-                        <Clock className="h-3 w-3" />
-                        {formatRelativeTime(item.publishedAt ?? item.createdAt)} · {item.readTimeMinutes}m
+                      <div className="mt-1.5 flex items-center justify-between gap-2 text-[10.5px] text-gray-400">
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3 w-3" />
+                          {formatRelativeTime(item.publishedAt ?? item.createdAt)} · {item.readTimeMinutes}m
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 font-mono font-bold text-[#be1f24] tabular-nums">
+                          <Eye className="h-3 w-3" />
+                          {(item.viewCount ?? 0).toLocaleString("en-IN")}
+                        </span>
                       </div>
                       <h4 className="mt-0.5 text-[12.5px] font-medium leading-[17px] text-[#171725] transition group-hover:text-[#be1f24] line-clamp-3">
                         {item.title}

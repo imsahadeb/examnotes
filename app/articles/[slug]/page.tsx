@@ -14,6 +14,7 @@ import {
   type ArticleTickerQuote,
 } from "@/components/ArticleLiveTickers";
 import { ArticleReaderShell } from "@/components/ArticleReaderShell";
+import { ArticleViewCounter } from "@/components/ArticleViewCounter";
 import { RichArticleBody, RichInlineText } from "@/components/RichArticleBody";
 import { findAuthorInList, pickAuthorFromList } from "@/lib/authors";
 import {
@@ -290,10 +291,13 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
                   <div className="font-bold text-gray-900 transition group-hover:text-[#b91c1c] group-hover:underline">
                     {authorName}
                   </div>
-                  <div className="mt-0.5 text-[11.5px] text-gray-500">
-                    {authorRole} · {authorLocation} ·{" "}
-                    {formatShortDate(article.publishedAt ?? article.createdAt)} ·{" "}
-                    {article.readTimeMinutes} min read
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-1 text-[11.5px] text-gray-500">
+                    <span>
+                      {authorRole} · {authorLocation} ·{" "}
+                      {formatShortDate(article.publishedAt ?? article.createdAt)} ·{" "}
+                      {article.readTimeMinutes} min read
+                    </span>
+                    <ArticleViewCounter path={`/articles/${article.slug}`} />
                   </div>
                 </div>
               </Link>

@@ -1,6 +1,25 @@
 import Link from "next/link";
+import { Eye } from "lucide-react";
 import type { Article } from "@/lib/types";
 import { formatRelativeTime, optimizeImageUrl } from "@/lib/utils";
+
+function ViewPill({ count, light = false }: { count?: number; light?: boolean }) {
+  const n = count ?? 0;
+  if (light) {
+    return (
+      <span className="inline-flex items-center gap-1 rounded bg-[#be1f24] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+        <Eye className="h-2.5 w-2.5" />
+        {n.toLocaleString("en-IN")}
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-bold text-[#be1f24] tabular-nums">
+      <Eye className="h-3 w-3" />
+      {n.toLocaleString("en-IN")}
+    </span>
+  );
+}
 
 export function ArticleCard({
   article,
@@ -25,8 +44,9 @@ export function ArticleCard({
           <h3 className="font-serif text-[15px] font-medium leading-[1.35] text-gray-900 transition group-hover:text-[#b91c1c] line-clamp-3">
             {article.title}
           </h3>
-          <div className="mt-2 text-[11px] font-medium text-gray-500">
-            {formatRelativeTime(article.publishedAt ?? article.createdAt)}
+          <div className="mt-2 flex items-center gap-2 text-[11px] font-medium text-gray-500">
+            <span>{formatRelativeTime(article.publishedAt ?? article.createdAt)}</span>
+            <ViewPill count={article.viewCount} />
           </div>
         </div>
         <div className="h-[68px] w-[68px] shrink-0 overflow-hidden bg-[#f1f5f9]">
@@ -67,8 +87,9 @@ export function ArticleCard({
           <h2 className="mt-2 font-serif text-[26px] font-medium leading-[1.2] text-white transition group-hover:text-red-100 sm:text-[32px]">
             {article.title}
           </h2>
-          <div className="mt-3 text-[12px] font-medium text-white/85">
-            {article.authorLabel} · {article.readTimeMinutes} min read
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-[12px] font-medium text-white/85">
+            <span>{article.authorLabel} · {article.readTimeMinutes} min read</span>
+            <ViewPill count={article.viewCount} light />
           </div>
         </div>
       </Link>
@@ -92,8 +113,11 @@ export function ArticleCard({
         <h3 className="mt-2.5 font-serif text-[14.5px] font-medium leading-[1.35] text-gray-900 transition group-hover:text-[#b91c1c] line-clamp-3">
           {article.title}
         </h3>
-        <div className="mt-1.5 text-[11px] text-gray-500">
-          By {authorName} · {formatRelativeTime(article.publishedAt ?? article.createdAt)}
+        <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-gray-500">
+          <span className="truncate">
+            By {authorName} · {formatRelativeTime(article.publishedAt ?? article.createdAt)}
+          </span>
+          <ViewPill count={article.viewCount} />
         </div>
       </Link>
     );
@@ -112,8 +136,9 @@ export function ArticleCard({
           <h3 className="mt-0.5 font-serif text-[14.5px] font-medium leading-[1.32] text-gray-900 transition group-hover:text-[#b91c1c] line-clamp-3">
             {article.title}
           </h3>
-          <div className="mt-1 text-[11px] text-gray-500">
-            {formatRelativeTime(article.publishedAt ?? article.createdAt)}
+          <div className="mt-1 flex items-center gap-2 text-[11px] text-gray-500">
+            <span>{formatRelativeTime(article.publishedAt ?? article.createdAt)}</span>
+            <ViewPill count={article.viewCount} />
           </div>
         </div>
         <div className="mt-0.5 h-[62px] w-[88px] shrink-0 overflow-hidden border border-gray-200 bg-[#f1f5f9]">
@@ -163,11 +188,14 @@ export function ArticleCard({
           {article.summary}
         </p>
 
-        <div className="mt-2.5 flex items-center justify-between text-[11.5px] text-gray-500">
+        <div className="mt-2.5 flex items-center justify-between gap-2 text-[11.5px] text-gray-500">
           <span className="truncate font-medium text-gray-700">
             By {authorName}
           </span>
-          <span className="shrink-0">{article.readTimeMinutes} min read</span>
+          <span className="inline-flex shrink-0 items-center gap-2">
+            <span>{article.readTimeMinutes} min read</span>
+            <ViewPill count={article.viewCount} />
+          </span>
         </div>
       </div>
     </Link>

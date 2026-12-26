@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, ChevronsRight, Flame } from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronsRight, Eye, Flame } from "lucide-react";
 import { StockBadge } from "@/components/StockBadge";
 import type { NseEventItem, NseIpoItem, NseLiveSnapshot } from "@/lib/nse-live";
 import { symbolToSlug } from "@/lib/tradingview";
@@ -157,6 +157,10 @@ export function HeroLeadCarousel({ articles }: { articles: Article[] }) {
               <span className="rounded-[2px] bg-black/55 px-2 py-0.5 text-[10px] font-medium text-white/95 backdrop-blur-xs">
                 {formatRelativeTime(slide.publishedAt ?? slide.createdAt)} ·{" "}
                 {slide.readTimeMinutes}m read
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#be1f24] px-2 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+                <Eye className="h-2.5 w-2.5" />
+                {(slide.viewCount ?? 0).toLocaleString("en-IN")}
               </span>
             </div>
             <span className="absolute right-3 top-3 rounded-[2px] bg-[#be1f24] px-2 py-0.5 text-[10px] font-black tracking-wide text-white">
@@ -513,8 +517,12 @@ export function NewsAtAGlanceBand({ articles }: { articles: Article[] }) {
               <h3 className="text-[13.5px] font-bold leading-[19px] text-[#171725] transition group-hover:text-[#be1f24] line-clamp-3">
                 {art.title}
               </h3>
-              <div className="mt-1.5 font-mono text-[11px] text-gray-400">
-                {(art.publishedAt ?? art.createdAt).slice(0, 10)}
+              <div className="mt-1.5 flex items-center justify-between gap-2 font-mono text-[11px] text-gray-400">
+                <span>{(art.publishedAt ?? art.createdAt).slice(0, 10)}</span>
+                <span className="inline-flex items-center gap-1 font-bold text-[#be1f24] tabular-nums">
+                  <Eye className="h-3 w-3" />
+                  {(art.viewCount ?? 0).toLocaleString("en-IN")}
+                </span>
               </div>
             </Link>
           ))}
@@ -775,13 +783,19 @@ export function InsightsDarkBand({
                     href={`/articles/${item.slug}`}
                     className="group block py-3 first:pt-0 last:pb-0"
                   >
-                    <div className="text-[11px]">
-                      <span className="font-medium text-[#BF1F24]">
-                        {item.category}
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span>
+                        <span className="font-medium text-[#BF1F24]">
+                          {item.category}
+                        </span>
+                        <span className="mx-1.5 text-gray-300">·</span>
+                        <span className="text-gray-400">
+                          {formatRelativeTime(item.publishedAt ?? item.createdAt)}
+                        </span>
                       </span>
-                      <span className="mx-1.5 text-gray-300">·</span>
-                      <span className="text-gray-400">
-                        {formatRelativeTime(item.publishedAt ?? item.createdAt)}
+                      <span className="inline-flex items-center gap-0.5 font-mono font-bold text-[#be1f24] tabular-nums">
+                        <Eye className="h-3 w-3" />
+                        {(item.viewCount ?? 0).toLocaleString("en-IN")}
                       </span>
                     </div>
                     <h4 className="mt-1 text-[13.5px] font-medium leading-[19px] text-[#171725] transition group-hover:text-[#be1f24] line-clamp-3">
@@ -805,6 +819,10 @@ export function InsightsDarkBand({
                     className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[2px] bg-[#be1f24] px-2 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+                    <Eye className="h-2.5 w-2.5" />
+                    {(feature.viewCount ?? 0).toLocaleString("en-IN")}
+                  </span>
                   <h3 className="font-serif absolute bottom-0 left-0 right-0 p-4 text-[18px] font-semibold leading-snug text-white group-hover:text-red-100 sm:text-[21px]">
                     {feature.title}
                   </h3>
@@ -840,6 +858,10 @@ export function InsightsDarkBand({
                   <p className="text-[12.5px] font-semibold leading-snug text-white line-clamp-2 group-hover:text-red-100">
                     {item.title}
                   </p>
+                  <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded bg-[#be1f24]/90 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+                    <Eye className="h-2.5 w-2.5" />
+                    {(item.viewCount ?? 0).toLocaleString("en-IN")}
+                  </span>
                 </div>
               </Link>
             ))}

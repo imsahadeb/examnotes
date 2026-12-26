@@ -254,6 +254,31 @@ export async function getRawItemsCount(): Promise<number> {
   return res.rows[0]?.n ?? 0;
 }
 
+let viewCountsCache: { map: Map<string, number>; at: number } | null = null;
+
+async function getArticleViewCountsMap(): Promise<Map<string, number>> {
+  if (viewCountsCache && Date.now() - viewCountsCache.at < 30_000) {
+    return viewCountsCache.map;
+  }
+  const map = new Map<string, number>();
+  try {
+    const pool = await ensureDatabase();
+    const res = await pool.query<{ path: string; n: number }>(
+      `SELECT path, count(*)::int AS n
+       FROM visitor_events
+       WHERE event_type = 'pageview' AND path LIKE '/articles/%'
+       GROUP BY path`
+    );
+    for (const row of res.rows) {
+      map.set(row.path, row.n);
+    }
+    viewCountsCache = { map, at: Date.now() };
+  } catch {
+    // Non-fatal — keep empty map
+  }
+  return map;
+}
+
 export async function getPublishedArticleCards(options?: {
   category?: string;
   query?: string;
@@ -334,6 +359,12 @@ export async function getPublishedArticleCards(options?: {
       .sort((x, y) => y.s - x.s)
       .map((x) => x.a);
   }
+
+  const viewMap = await getArticleViewCountsMap();
+  list = list.map((a) => ({
+    ...a,
+    viewCount: viewMap.get(`/articles/${a.slug}`) ?? 0,
+  }));
 
   cardsCache.set(cacheKey, { data: list, fetchedAt: Date.now() });
   return list;
