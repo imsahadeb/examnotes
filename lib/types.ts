@@ -291,6 +291,10 @@ export interface AutomationSettings {
     bse: string[];
     world: string[];
   };
+  topPicksRule?: {
+    mode: "most_visited" | "trending" | "latest";
+    days: 1 | 7 | 30 | 0;
+  };
   qualityGate: QualityGateConfig;
 }
 

@@ -3078,6 +3078,124 @@ export function AdminDashboard() {
                 saving={savingSettings}
                 cardClass={CARD_CLASS}
               />
+
+              {/* Homepage Top Picks Ranking Rule */}
+              <div className={CARD_CLASS}>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebeef3] px-6 py-4">
+                  <div>
+                    <h2 className="text-[17px] font-semibold text-[#111827]">
+                      Homepage Top Picks Rule
+                    </h2>
+                    <p className="mt-0.5 text-[13.5px] text-[#6b7280]">
+                      Choose how the 4 featured cards in the homepage{" "}
+                      <span className="font-medium text-[#111827]">Top Picks</span> band are selected.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#daf3e4] px-3 py-1 text-[12px] font-medium text-[#15803d]">
+                    <Star className="h-3.5 w-3.5" />
+                    Auto-saved in DB
+                  </span>
+                </div>
+                <div className="space-y-5 p-6">
+                  <div className="grid gap-3 md:grid-cols-3">
+                    {(
+                      [
+                        {
+                          mode: "most_visited",
+                          title: "Most Visited",
+                          desc: "Ranks articles by real pageviews from your visitor analytics (backfills with trending/latest if fewer than 4).",
+                        },
+                        {
+                          mode: "trending",
+                          title: "Trending",
+                          desc: "Shows published stories flagged as trending by the pipeline or editors.",
+                        },
+                        {
+                          mode: "latest",
+                          title: "Latest",
+                          desc: "Always displays the 4 newest published articles (excluding hero lead).",
+                        },
+                      ] as const
+                    ).map((opt) => {
+                      const active =
+                        (settings.topPicksRule?.mode ?? "most_visited") === opt.mode;
+                      return (
+                        <button
+                          key={opt.mode}
+                          type="button"
+                          onClick={() =>
+                            handleSaveSettings({
+                              topPicksRule: {
+                                mode: opt.mode,
+                                days: settings.topPicksRule?.days ?? 7,
+                              },
+                            })
+                          }
+                          className={cn(
+                            "flex flex-col items-start gap-1.5 rounded-lg border p-4 text-left transition",
+                            active
+                              ? "border-[#be1f24] bg-red-50/60"
+                              : "border-[#ebeef3] bg-white hover:bg-[#f8fafc]"
+                          )}
+                        >
+                          <div className="flex w-full items-center justify-between gap-2">
+                            <span className="text-[14.5px] font-semibold text-[#111827]">
+                              {opt.title}
+                            </span>
+                            {active && (
+                              <span className="rounded-full bg-[#be1f24] px-2 py-0.5 text-[10.5px] font-bold text-white">
+                                Active
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[12.5px] leading-relaxed text-[#4b5563]">
+                            {opt.desc}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {(settings.topPicksRule?.mode ?? "most_visited") === "most_visited" && (
+                    <div>
+                      <div className="mb-2 text-[12px] font-semibold uppercase tracking-wide text-[#4b5563]">
+                        Most Visited Time Window
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {(
+                          [
+                            [1, "Last 24 Hours"],
+                            [7, "Last 7 Days"],
+                            [30, "Last 30 Days"],
+                            [0, "All Time"],
+                          ] as const
+                        ).map(([days, label]) => {
+                          const active = (settings.topPicksRule?.days ?? 7) === days;
+                          return (
+                            <button
+                              key={days}
+                              type="button"
+                              onClick={() =>
+                                handleSaveSettings({
+                                  topPicksRule: { mode: "most_visited", days },
+                                })
+                              }
+                              className={cn(
+                                "rounded-lg border px-3.5 py-2 text-[13px] font-medium transition",
+                                active
+                                  ? "border-[#1e3a8a] bg-[#1e3a8a] text-white"
+                                  : "border-[#d1d5db] bg-white text-[#374151] hover:border-[#1e3a8a]"
+                              )}
+                            >
+                              {label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           )}
 

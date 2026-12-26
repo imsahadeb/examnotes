@@ -160,6 +160,10 @@ export const DEFAULT_SETTINGS: AutomationSettings = {
   draftArticleRetentionDays: 14,
   marketPulseSymbols: DEFAULT_MARKET_PULSE_SYMBOLS,
   marketPulseGroups: DEFAULT_MARKET_PULSE_GROUPS,
+  topPicksRule: {
+    mode: "most_visited",
+    days: 7,
+  },
   qualityGate: {
     minWordCount: 300,
     minQualityScore: 70,

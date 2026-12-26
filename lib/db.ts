@@ -279,6 +279,58 @@ async function getArticleViewCountsMap(): Promise<Map<string, number>> {
   return map;
 }
 
+const topViewedCache = new Map<
+  number,
+  { rows: Array<{ slug: string; views: number }>; at: number }
+>();
+
+export async function getTopViewedArticleSlugs(
+  days: number,
+  limit = 12
+): Promise<Array<{ slug: string; views: number }>> {
+  const safeDays = days === 1 || days === 7 || days === 30 ? days : 0;
+  const cached = topViewedCache.get(safeDays);
+  if (cached && Date.now() - cached.at < 30_000) {
+    return cached.rows.slice(0, limit);
+  }
+  try {
+    const pool = await ensureDatabase();
+    const res =
+      safeDays > 0
+        ? await pool.query<{ path: string; n: number }>(
+            `SELECT path, count(*)::int AS n
+             FROM visitor_events
+             WHERE event_type = 'pageview'
+               AND path LIKE '/articles/%'
+               AND created_at >= NOW() - ($1::int * INTERVAL '1 day')
+             GROUP BY path
+             ORDER BY n DESC
+             LIMIT 30`,
+            [safeDays]
+          )
+        : await pool.query<{ path: string; n: number }>(
+            `SELECT path, count(*)::int AS n
+             FROM visitor_events
+             WHERE event_type = 'pageview'
+               AND path LIKE '/articles/%'
+             GROUP BY path
+             ORDER BY n DESC
+             LIMIT 30`
+          );
+
+    const rows = res.rows
+      .map((r) => ({
+        slug: r.path.replace(/^\/articles\//, "").split("?")[0],
+        views: r.n,
+      }))
+      .filter((r) => Boolean(r.slug));
+    topViewedCache.set(safeDays, { rows, at: Date.now() });
+    return rows.slice(0, limit);
+  } catch {
+    return [];
+  }
+}
+
 export async function getPublishedArticleCards(options?: {
   category?: string;
   query?: string;

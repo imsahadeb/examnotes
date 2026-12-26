@@ -19,7 +19,12 @@ import {
   NewsAtAGlanceBand,
   TrendingStrip,
 } from "@/components/HomeInteractiveBands";
-import { getAuthors, getPublishedArticleCards, getSettings } from "@/lib/db";
+import {
+  getAuthors,
+  getPublishedArticleCards,
+  getSettings,
+  getTopViewedArticleSlugs,
+} from "@/lib/db";
 import { getMarketQuotes } from "@/lib/markets";
 import { getNseLiveSnapshot } from "@/lib/nse-live";
 import { searchAllIndianStocks } from "@/lib/stock-search";
@@ -231,11 +236,66 @@ async function HomeContent({ searchParams }: HomePageProps) {
   const heroLeft3 = heroPool.slice(0, 3);
   const heroGrid8 = heroPool.slice(3, 11);
 
-  const topPicks = (
-    allPublished.filter((a) => a.isTrending).length >= 4
-      ? allPublished.filter((a) => a.isTrending)
-      : allPublished.filter((a) => a.id !== heroLead?.id)
-  ).slice(0, 4);
+  const topPicksRule = settings.topPicksRule ?? { mode: "most_visited" as const, days: 7 as const };
+  const topViewedRows =
+    showHomeLayout && topPicksRule.mode === "most_visited"
+      ? await getTopViewedArticleSlugs(topPicksRule.days, 12)
+      : [];
+
+  const topPicks = (() => {
+    const picked: Article[] = [];
+    const seen = new Set<string>();
+    const addUnique = (item: Article | undefined) => {
+      if (!item || seen.has(item.id)) return;
+      seen.add(item.id);
+      picked.push(item);
+    };
+
+    if (topPicksRule.mode === "most_visited") {
+      for (const row of topViewedRows) {
+        if (picked.length >= 4) break;
+        const match = allPublished.find((a) => a.slug === row.slug);
+        if (match) addUnique(match);
+      }
+      // Smoothly backfill any remaining slots with trending, then latest published
+      for (const item of allPublished.filter((a) => a.isTrending)) {
+        if (picked.length >= 4) break;
+        addUnique(item);
+      }
+      for (const item of allPublished.filter((a) => a.id !== heroLead?.id)) {
+        if (picked.length >= 4) break;
+        addUnique(item);
+      }
+      return picked.slice(0, 4);
+    }
+
+    if (topPicksRule.mode === "trending") {
+      for (const item of allPublished.filter((a) => a.isTrending)) {
+        if (picked.length >= 4) break;
+        addUnique(item);
+      }
+      for (const item of allPublished.filter((a) => a.id !== heroLead?.id)) {
+        if (picked.length >= 4) break;
+        addUnique(item);
+      }
+      return picked.slice(0, 4);
+    }
+
+    return allPublished.filter((a) => a.id !== heroLead?.id).slice(0, 4);
+  })();
+
+  const topPicksBadge =
+    topPicksRule.mode === "most_visited"
+      ? topPicksRule.days === 1
+        ? "Most Visited · 24h"
+        : topPicksRule.days === 7
+        ? "Most Visited · 7 Days"
+        : topPicksRule.days === 30
+        ? "Most Visited · 30 Days"
+        : "Most Visited · All Time"
+      : topPicksRule.mode === "trending"
+      ? "Trending Now"
+      : "Latest Stories";
 
   const marketsList = pickByCategory(allPublished, "Markets");
   const marketsHero = marketsList[0] ?? heroLead;
@@ -554,11 +614,16 @@ async function HomeContent({ searchParams }: HomePageProps) {
           {topPicks.length > 0 && (
             <section className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8">
               <div className="et-cream-band rounded-[8px] border border-[#f3e5cc] p-5">
-                <div className="mb-4 flex items-center gap-2">
-                  <span className="text-[18px] text-[#d97706]">★</span>
-                  <h2 className="font-serif italic text-[24px] font-bold text-[#b45309]">
-                    Top Picks
-                  </h2>
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[18px] text-[#d97706]">★</span>
+                    <h2 className="font-serif italic text-[24px] font-bold text-[#b45309]">
+                      Top Picks
+                    </h2>
+                  </div>
+                  <span className="rounded-full border border-[#e5c17b] bg-white/80 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-[#92400e]">
+                    {topPicksBadge}
+                  </span>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {topPicks.map((item) => (

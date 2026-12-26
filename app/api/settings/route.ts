@@ -75,6 +75,12 @@ const PatchSettingsSchema = z.object({
       world: z.array(z.string().trim().min(1).max(20)).min(1).max(10),
     })
     .optional(),
+  topPicksRule: z
+    .object({
+      mode: z.enum(["most_visited", "trending", "latest"]),
+      days: z.union([z.literal(1), z.literal(7), z.literal(30), z.literal(0)]),
+    })
+    .optional(),
   qualityGate: z
     .object({
       minWordCount: z.number().int().min(100).max(1200).optional(),
