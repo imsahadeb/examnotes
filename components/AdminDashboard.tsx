@@ -1291,15 +1291,22 @@ export function AdminDashboard() {
           <button
             type="button"
             onClick={() => navigateTo("overview")}
-            className="flex items-center gap-2.5 overflow-hidden text-left"
+            className="flex items-center overflow-hidden text-left"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#be1f24] text-[13px] font-black tracking-tight text-white">
-              MD
-            </span>
-            {!compact && (
-              <span className="truncate text-[19px] font-bold tracking-[-0.02em] text-[#111827]">
-                Markets<span className="text-[#be1f24]">Daily</span>
+            {compact ? (
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#be1f24] text-[13px] font-black tracking-tight text-white">
+                MD
               </span>
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src="/logo-marketsdaily.svg"
+                alt="MarketsDaily"
+                width={361}
+                height={64}
+                decoding="async"
+                className="h-[28px] w-auto select-none"
+              />
             )}
           </button>
           {isMobile && (
