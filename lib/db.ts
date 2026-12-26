@@ -226,7 +226,7 @@ const ADMIN_CARD_PROJECTION_SQL = `jsonb_build_object(
   'tickers', COALESCE(data->'tickers', '[]'::jsonb),
   'imageUrl', COALESCE(data->>'imageUrl', ''),
   'imageAlt', COALESCE(data->>'imageAlt', ''),
-  'authorLabel', COALESCE(data->>'authorLabel', 'MarketsDaily Desk'),
+  'authorLabel', COALESCE(data->>'authorLabel', 'ShareMarkets Desk'),
   'authorSlug', data->>'authorSlug',
   'readTimeMinutes', COALESCE((data->>'readTimeMinutes')::int, 3),
   'featured', featured,

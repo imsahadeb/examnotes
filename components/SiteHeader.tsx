@@ -109,7 +109,7 @@ function NavRow({
 }
 
 export function SiteHeader({
-  siteName = "MarketsDaily",
+  siteName = "ShareMarkets",
   activeCategory,
 }: SiteHeaderProps) {
   const router = useRouter();
@@ -464,7 +464,7 @@ export function SiteHeader({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Sign in to MarketsDaily"
+          aria-label="Sign in to ShareMarkets"
           onClick={() => setSignInOpen(false)}
         >
           <div

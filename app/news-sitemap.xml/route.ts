@@ -14,7 +14,7 @@ function escapeXml(str: string): string {
 export async function GET() {
   const siteUrl = getSiteUrl();
   const [settings, cards] = await Promise.all([
-    getSettings().catch(() => ({ siteName: "MarketsDaily" })),
+    getSettings().catch(() => ({ siteName: "ShareMarkets" })),
     getPublishedArticleCards({ limit: 100 }).catch(() => []),
   ]);
 
@@ -24,7 +24,7 @@ export async function GET() {
     return Number.isFinite(dt) && dt >= cutoff;
   });
 
-  const pubName = escapeXml(settings.siteName || "MarketsDaily");
+  const pubName = escapeXml(settings.siteName || "ShareMarkets");
   const urls = recent
     .map((a) => {
       const pubDate = new Date(a.publishedAt ?? a.createdAt).toISOString();

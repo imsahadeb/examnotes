@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="64" viewBox="0 0 376 64" role="img" aria-label="ShareMarkets">
+  <defs>
+    <clipPath id="smLogoClip">
+      <rect x="0" y="0" width="376" height="64" rx="6"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#smLogoClip)">
+    <rect x="0" y="0" width="160" height="64" fill="#be1f24"/>
+    <rect x="160" y="0" width="216" height="64" fill="#ffffff"/>
+    <path d="M10.2 36.6C3.5 36.6 0 32.8 0 25.4V24.6H5.7V25.6C5.7 29.4 7.1 31.2 10.1 31.2C13 31.2 14.3 29.6 14.3 26.6C14.3 23.8 13.2 22.1 9.6 20.4L7.2 19.3C2.5 17.1 0.3 14.2 0.3 9.2C0.3 3.2 4.1 -0.6 10.1 -0.6C16.2 -0.6 19.7 3 19.7 9.7V10.6H14.1V9.6C14.1 6.4 12.8 4.8 10.1 4.8C7.4 4.8 6.1 6.3 6.1 9C6.1 11.7 7.1 13.1 10.5 14.7L12.9 15.8C17.8 18.1 20 21 20 26.4C20 32.8 16.4 36.6 10.2 36.6Z" transform="translate(19.8,14)" fill="#ffffff" fill-rule="evenodd"/>
+    <path d="M0 36V0H5.8V15H15.2V0H21V36H15.2V20.5H5.8V36Z" transform="translate(44.4,14)" fill="#ffffff" fill-rule="evenodd"/>
+    <path d="M0 36L8.2 0H13.8L22 36H16L14.4 28H7.6L6 36ZM8.8 22.4H13.2L11 10.6Z" transform="translate(70.0,14)" fill="#ffffff" fill-rule="evenodd"/>
+    <path d="M0 36V0H11.5C17.2 0 20.5 3.4 20.5 9.8C20.5 14.8 18.6 18 14.8 19.2L21 36H14.8L9.3 20.2H5.8V36ZM5.8 14.8H10.8C13.6 14.8 14.8 13.1 14.8 9.9C14.8 6.8 13.6 5.4 10.8 5.4H5.8Z" transform="translate(96.6,14)" fill="#ffffff" fill-rule="evenodd"/>
+    <path d="M0 36V0H17.6V5.5H5.8V14.8H15.8V20.2H5.8V30.5H17.8V36Z" transform="translate(122.2,14)" fill="#ffffff" fill-rule="evenodd"/>
+    <path d="M0 36V0H6.2L13 18L19.8 0H26V36H20.4V12.5L14.8 27H11.2L5.6 12.5V36Z" transform="translate(180.2,14)" fill="#be1f24" fill-rule="evenodd"/>
+    <path d="M0 36L8.2 0H13.8L22 36H16L14.4 28H7.6L6 36ZM8.8 22.4H13.2L11 10.6Z" transform="translate(210.8,14)" fill="#be1f24" fill-rule="evenodd"/>
+    <path d="M0 36V0H11.5C17.2 0 20.5 3.4 20.5 9.8C20.5 14.8 18.6 18 14.8 19.2L21 36H14.8L9.3 20.2H5.8V36ZM5.8 14.8H10.8C13.6 14.8 14.8 13.1 14.8 9.9C14.8 6.8 13.6 5.4 10.8 5.4H5.8Z" transform="translate(237.4,14)" fill="#be1f24" fill-rule="evenodd"/>
+    <path d="M0 36V0H5.8V15.5L14.4 0H20.8L11.6 15.8L21.2 36H14.8L7.6 20.4L5.8 23.4V36Z" transform="translate(263.0,14)" fill="#be1f24" fill-rule="evenodd"/>
+    <path d="M0 36V0H17.6V5.5H5.8V14.8H15.8V20.2H5.8V30.5H17.8V36Z" transform="translate(288.6,14)" fill="#be1f24" fill-rule="evenodd"/>
+    <path d="M7 36V5.6H0V0H20V5.6H13V36Z" transform="translate(311.2,14)" fill="#be1f24" fill-rule="evenodd"/>
+    <path d="M10.2 36.6C3.5 36.6 0 32.8 0 25.4V24.6H5.7V25.6C5.7 29.4 7.1 31.2 10.1 31.2C13 31.2 14.3 29.6 14.3 26.6C14.3 23.8 13.2 22.1 9.6 20.4L7.2 19.3C2.5 17.1 0.3 14.2 0.3 9.2C0.3 3.2 4.1 -0.6 10.1 -0.6C16.2 -0.6 19.7 3 19.7 9.7V10.6H14.1V9.6C14.1 6.4 12.8 4.8 10.1 4.8C7.4 4.8 6.1 6.3 6.1 9C6.1 11.7 7.1 13.1 10.5 14.7L12.9 15.8C17.8 18.1 20 21 20 26.4C20 32.8 16.4 36.6 10.2 36.6Z" transform="translate(335.8,14)" fill="#be1f24" fill-rule="evenodd"/>
+  </g>
+  <rect x="1.25" y="1.25" width="373.5" height="61.5" rx="5" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="2.5"/>
+</svg>

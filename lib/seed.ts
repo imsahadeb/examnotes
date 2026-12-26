@@ -121,8 +121,8 @@ export const DEFAULT_MARKET_PULSE_GROUPS = {
 };
 
 export const DEFAULT_SETTINGS: AutomationSettings = {
-  siteName: "MarketsDaily",
-  siteTagline: "Independent Market Briefings & Global Financial Data",
+  siteName: "ShareMarkets",
+  siteTagline: "Live Share Market News, NSE/BSE & Analysis",
   publishingMode: "auto_publish_gated",
   maxArticlesPerRun: 4,
   pollingIntervalMinutes: 30,

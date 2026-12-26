@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export function BrandLogo({
-  siteName = "MarketsDaily",
+  siteName = "ShareMarkets",
   size = "md",
   variant = "light",
   surfaceBorder,
@@ -15,12 +15,17 @@ export function BrandLogo({
   const isDark = variant === "dark";
   const borderOnLight = surfaceBorder === "light";
   const lower = siteName.toLowerCase();
-  const isMarketsDaily = lower === "marketsdaily" || lower === "markets daily";
+  const isShareMarkets =
+    lower === "sharemarkets" ||
+    lower === "share markets" ||
+    lower === "sharemarkets.live" ||
+    lower === "marketsdaily" ||
+    lower === "markets daily";
   const heightClass = size === "sm" ? "h-[30px]" : "h-[36px]";
   const src =
     isDark && !borderOnLight
-      ? "/logo-marketsdaily-dark.svg"
-      : "/logo-marketsdaily.svg";
+      ? "/logo-sharemarkets-dark.svg"
+      : "/logo-sharemarkets.svg";
 
   return (
     <Link
@@ -28,12 +33,12 @@ export function BrandLogo({
       className="group inline-flex shrink-0 items-center"
       aria-label={siteName}
     >
-      {isMarketsDaily ? (
+      {isShareMarkets ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
-          alt="MarketsDaily"
-          width={361}
+          alt="ShareMarkets"
+          width={376}
           height={64}
           decoding="async"
           className={cn(heightClass, "w-auto select-none")}

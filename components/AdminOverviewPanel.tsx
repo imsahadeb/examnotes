@@ -184,7 +184,7 @@ export function AdminOverviewPanel({
       {/* Quick Actions Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#ebeef3] bg-white px-5 py-3.5 shadow-[0_2px_10px_rgba(16,24,40,0.03)]">
         <div className="text-[13.5px] text-[#4b5563]">
-          <span className="font-semibold text-[#111827]">MarketsDaily Newsroom</span>{" "}
+          <span className="font-semibold text-[#111827]">ShareMarkets Newsroom</span>{" "}
           · Live analytics, content throughput, and system readiness.
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -419,7 +419,7 @@ export function AdminOverviewPanel({
                         )}
                       </div>
                       <div className="text-[11.5px] text-[#6b7280]">
-                        {art.authorLabel || "MarketsDaily Desk"}
+                        {art.authorLabel || "ShareMarkets Desk"}
                       </div>
                     </td>
                     <td className="px-3 py-3 text-[12.5px] font-medium text-[#1e3a8a]">

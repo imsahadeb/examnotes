@@ -77,7 +77,13 @@ export function cleanReferrer(raw: string): string {
   try {
     const url = new URL(trimmed);
     const host = url.hostname.replace(/^www\./, "").toLowerCase();
-    if (!host || host === "localhost" || host.endsWith("marketsdaily.live") || host.endsWith("vercel.app")) {
+    if (
+      !host ||
+      host === "localhost" ||
+      host.endsWith("sharemarkets.live") ||
+      host.endsWith("marketsdaily.live") ||
+      host.endsWith("vercel.app")
+    ) {
       return "Internal";
     }
     return host.slice(0, 80);

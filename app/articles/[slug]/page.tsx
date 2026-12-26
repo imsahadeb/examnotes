@@ -338,8 +338,8 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/logo-marketsdaily.png`,
-        width: 1015,
+        url: `${siteUrl}/logo-sharemarkets.png`,
+        width: 1058,
         height: 180,
       },
     },

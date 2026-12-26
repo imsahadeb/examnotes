@@ -6,7 +6,7 @@ import { AdminDashboard } from "@/components/AdminDashboard";
 import { isServerSessionValid } from "@/lib/admin-auth";
 
 export const metadata: Metadata = {
-  title: "Admin Panel — MarketsDaily",
+  title: "Admin Panel — ShareMarkets",
   robots: { index: false, follow: false },
 };
 

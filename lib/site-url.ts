@@ -5,6 +5,6 @@ export function getSiteUrl(): string {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim()}`
       : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL.trim()}`
-      : "https://marketsdaily.live");
+      : "https://sharemarkets.live");
   return raw.replace(/\/+$/, "");
 }
