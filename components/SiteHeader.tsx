@@ -414,7 +414,7 @@ export function SiteHeader({
               setMemberSubmitted(false);
               setSignInOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#171725] px-3.5 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#be1f24]"
+            className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#be1f24] px-3.5 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#9f191d]"
           >
             <User className="h-3.5 w-3.5" />
             <span>Sign In</span>
