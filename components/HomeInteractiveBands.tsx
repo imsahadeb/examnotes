@@ -926,7 +926,7 @@ export function MarketMoversTable({
   }, [quotes, nse, tab]);
 
   return (
-    <div>
+    <div className="min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 pb-2">
         <Link
           href="/markets"
@@ -960,12 +960,12 @@ export function MarketMoversTable({
         </div>
       </div>
       <div className="overflow-x-auto">
-        <table className="mt-1 w-full min-w-[460px] text-left text-[12.5px]">
+        <table className="mt-1 w-full min-w-0 text-left text-[12px] sm:min-w-[460px] sm:text-[12.5px]">
           <thead>
             <tr className="border-b border-gray-200 text-[11px] text-gray-500">
               <th className="py-2 font-medium">Stock</th>
-              <th className="py-2 font-medium">Price</th>
-              <th className="py-2 font-medium">Change</th>
+              <th className="py-2 text-right font-medium sm:text-left">Price</th>
+              <th className="hidden py-2 font-medium sm:table-cell">Change</th>
               <th className="py-2 text-right font-medium">Chg %</th>
             </tr>
           </thead>
@@ -974,28 +974,28 @@ export function MarketMoversTable({
               const pos = q.changePercent >= 0;
               return (
                 <tr key={`${tab}-${q.symbol}`} className={i % 2 === 1 ? "bg-[#f8f9fa]" : "bg-white"}>
-                  <td className="py-2 pr-2 font-semibold text-[#171725]">
+                  <td className="max-w-[175px] py-2 pr-2 font-semibold text-[#171725] sm:max-w-none">
                     <Link
                       href={`/markets/${symbolToSlug(q.symbol)}`}
-                      className="flex items-center gap-2 hover:text-[#be1f24]"
+                      className="flex min-w-0 items-center gap-2 hover:text-[#be1f24]"
                     >
                       <StockBadge symbol={q.symbol} size="sm" />
                       <div className="min-w-0">
                         <div className="truncate leading-tight">{q.name}</div>
                         {q.meta && (
-                          <div className="font-mono text-[10px] font-normal text-gray-400">
+                          <div className="truncate font-mono text-[10px] font-normal text-gray-400">
                             {q.meta}
                           </div>
                         )}
                       </div>
                     </Link>
                   </td>
-                  <td className="py-2 font-mono tabular-nums">
+                  <td className="whitespace-nowrap py-2 text-right font-mono tabular-nums sm:text-left">
                     {formatPrice(q.price, q.assetClass, q.isInr ? "INR" : undefined)}
                   </td>
                   <td
                     className={cn(
-                      "py-2 font-mono tabular-nums",
+                      "hidden whitespace-nowrap py-2 font-mono tabular-nums sm:table-cell",
                       pos ? "text-[#047857]" : "text-[#be1f24]"
                     )}
                   >
@@ -1004,7 +1004,7 @@ export function MarketMoversTable({
                   </td>
                   <td
                     className={cn(
-                      "py-2 text-right font-mono font-bold tabular-nums",
+                      "whitespace-nowrap py-2 pl-2 text-right font-mono font-bold tabular-nums",
                       pos ? "text-[#047857]" : "text-[#be1f24]"
                     )}
                   >
@@ -1216,7 +1216,7 @@ export function IpoAndEventsPanel({
   if (ipos.length === 0 && events.length === 0) return null;
 
   return (
-    <div className="mt-8 rounded-[6px] border border-gray-200 bg-white">
+    <div className="mt-8 min-w-0 overflow-hidden rounded-[6px] border border-gray-200 bg-white">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 bg-[#f8fafc] px-4 py-3">
         <div className="text-[14px] font-bold uppercase tracking-wide text-[#be1f24]">
           IPO &amp; Event Watch »

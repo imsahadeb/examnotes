@@ -451,7 +451,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
 
       {/* ==================== ET NOW–MATCHED HOMEPAGE ==================== */}
       {showHomeLayout && heroLead && (
-        <main className="flex-1">
+        <main className="flex-1 overflow-x-clip">
           {/* Live 3-Slot Vertical Market Pulse Bar (NSE | BSE | World — editable in Admin) */}
           <MarketPulseBar quotes={quotes} groups={pulseGroups} />
 
@@ -877,14 +877,14 @@ async function HomeContent({ searchParams }: HomePageProps) {
               </div>
 
               <div className="grid gap-5 lg:grid-cols-12">
-                <div className="lg:col-span-6">
+                <div className="min-w-0 lg:col-span-6">
                   <OverlayHeroCard
                     article={stocksHero}
                     minHeight="min-h-[220px] sm:min-h-[270px]"
                     titleClass="text-[19px] sm:text-[22px]"
                   />
                 </div>
-                <div className="lg:col-span-6">
+                <div className="min-w-0 lg:col-span-6">
                   <MarketMoversTable quotes={quotes} nse={nseLive} />
                 </div>
               </div>
