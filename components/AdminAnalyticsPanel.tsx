@@ -194,7 +194,7 @@ export function AdminAnalyticsPanel({
           </span>
           <span className="hidden text-[#9ca3af] sm:inline">·</span>
           <span className="hidden sm:inline">
-            30-min sessions, masked IPs, 30-day rolling retention
+            30-min sessions, full IPs (admin-only), 30-day rolling retention
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -307,7 +307,7 @@ export function AdminAnalyticsPanel({
               <thead>
                 <tr className="border-b border-[#ebeef3] bg-[#f8fafc] text-[11.5px] font-semibold uppercase tracking-wide text-[#6b7280]">
                   <th className="px-5 py-2.5">Status / Last Seen</th>
-                  <th className="px-3 py-2.5">Location &amp; Masked IP</th>
+                  <th className="px-3 py-2.5">Location &amp; IP Address</th>
                   <th className="px-3 py-2.5">Device</th>
                   <th className="px-3 py-2.5">Entry → Current Page</th>
                   <th className="px-3 py-2.5">Search / Source</th>

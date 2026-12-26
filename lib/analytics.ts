@@ -55,15 +55,7 @@ export function maskIp(ip: string): string {
   const trimmed = ip.trim();
   if (!trimmed) return "Unknown";
   if (trimmed === "::1" || trimmed === "127.0.0.1") return "Localhost";
-  if (trimmed.includes(":")) {
-    const parts = trimmed.split(":").filter(Boolean);
-    return `${parts.slice(0, 3).join(":")}:xxxx`;
-  }
-  const octets = trimmed.split(".");
-  if (octets.length === 4) {
-    return `${octets[0]}.${octets[1]}.xxx.xxx`;
-  }
-  return "Masked";
+  return trimmed.slice(0, 64);
 }
 
 export function hashIpDaily(ip: string): string {
