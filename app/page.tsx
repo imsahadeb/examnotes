@@ -32,7 +32,37 @@ import { DEFAULT_MARKET_PULSE_GROUPS } from "@/lib/seed";
 import { NEWS_CATEGORIES } from "@/lib/types";
 import { symbolToSlug } from "@/lib/tradingview";
 import type { Article, MarketQuote } from "@/lib/types";
+import type { NseLiveSnapshot } from "@/lib/nse-live";
 import { cn, formatPrice, formatRelativeTime, optimizeImageUrl } from "@/lib/utils";
+
+export const maxDuration = 30;
+
+const EMPTY_NSE_FALLBACK: NseLiveSnapshot = {
+  gainers: [],
+  losers: [],
+  mostActive: [],
+  high52: [],
+  low52: [],
+  ipos: [],
+  events: [],
+  source: "Cached",
+  updatedAt: new Date(0).toISOString(),
+};
+
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise<T>((resolve) => {
+    const timer = setTimeout(() => resolve(fallback), ms);
+    promise
+      .then((val) => {
+        clearTimeout(timer);
+        resolve(val);
+      })
+      .catch(() => {
+        clearTimeout(timer);
+        resolve(fallback);
+      });
+  });
+}
 
 interface HomePageProps {
   searchParams: Promise<{ category?: string; q?: string }>;
@@ -214,10 +244,15 @@ async function HomeContent({ searchParams }: HomePageProps) {
         ? Promise.resolve<Article[] | null>(null)
         : getPublishedArticleCards({ category: activeCategory, query: searchQuery, limit: 60 }),
       getPublishedArticleCards({ limit: 80 }),
-      getMarketQuotes(),
+      withTimeout(getMarketQuotes(), 2500, {
+        quotes: [],
+        hasLiveCrypto: false,
+        hasLiveStocks: false,
+        updatedAt: new Date(0).toISOString(),
+      }),
       getAuthors(),
-      getNseLiveSnapshot(),
-      searchQuery ? searchAllIndianStocks(searchQuery, 8) : Promise.resolve([]),
+      withTimeout(getNseLiveSnapshot(), 2500, EMPTY_NSE_FALLBACK),
+      searchQuery ? withTimeout(searchAllIndianStocks(searchQuery, 8), 2500, []) : Promise.resolve([]),
     ]);
 
   const allPublished = homeCards;
@@ -239,7 +274,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
   const topPicksRule = settings.topPicksRule ?? { mode: "most_visited" as const, days: 7 as const };
   const topViewedRows =
     showHomeLayout && topPicksRule.mode === "most_visited"
-      ? await getTopViewedArticleSlugs(topPicksRule.days, 12)
+      ? await withTimeout(getTopViewedArticleSlugs(topPicksRule.days, 12), 1500, [])
       : [];
 
   const topPicks = (() => {

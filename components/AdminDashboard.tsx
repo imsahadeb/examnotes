@@ -1770,6 +1770,7 @@ export function AdminDashboard() {
 
             <Link
               href="/"
+              prefetch={false}
               title="View live site"
               className="flex h-10 items-center gap-1.5 rounded-full bg-[#f5f6fa] px-3.5 text-[14px] font-medium text-[#374151] hover:bg-[#ebeef3]"
             >

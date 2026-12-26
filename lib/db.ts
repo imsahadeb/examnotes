@@ -16,13 +16,22 @@ import type {
 } from "./types";
 
 let seedAssetsPromise: Promise<void> | null = null;
-const READ_CACHE_TTL_MS = 30_000;
+const READ_CACHE_TTL_MS = 60_000;
 let settingsCache: { data: AutomationSettings; fetchedAt: number } | null = null;
 let authorsCache: { data: AuthorProfile[]; fetchedAt: number } | null = null;
 const cardsCache = new Map<string, { data: Article[]; fetchedAt: number }>();
+const articleBySlugCache = new Map<string, { data: Article | null; fetchedAt: number }>();
+const neighborsCache = new Map<
+  string,
+  { data: { prev: Article | null; next: Article | null }; fetchedAt: number }
+>();
+let categoryCountsCache: { data: Array<[string, number]>; fetchedAt: number } | null = null;
 
 export function invalidateArticlesCache(): void {
   cardsCache.clear();
+  articleBySlugCache.clear();
+  neighborsCache.clear();
+  categoryCountsCache = null;
 }
 
 export function invalidateSettingsCache(): void {
@@ -426,6 +435,10 @@ export async function getPublishedArticleNeighbors(
   currentId: string,
   refIso: string
 ): Promise<{ prev: Article | null; next: Article | null }> {
+  const cached = neighborsCache.get(currentId);
+  if (cached && Date.now() - cached.fetchedAt < READ_CACHE_TTL_MS) {
+    return cached.data;
+  }
   const pool = await ensureDatabase();
   const [olderRes, newerRes] = await Promise.all([
     pool.query<{ data: Article }>(
@@ -447,13 +460,22 @@ export async function getPublishedArticleNeighbors(
       [currentId, refIso]
     ),
   ]);
-  return {
+  const result = {
     prev: olderRes.rows[0]?.data ?? null,
     next: newerRes.rows[0]?.data ?? null,
   };
+  if (neighborsCache.size > 200) neighborsCache.clear();
+  neighborsCache.set(currentId, { data: result, fetchedAt: Date.now() });
+  return result;
 }
 
 export async function getPublishedCategoryCounts(): Promise<Array<[string, number]>> {
+  if (
+    categoryCountsCache &&
+    Date.now() - categoryCountsCache.fetchedAt < READ_CACHE_TTL_MS
+  ) {
+    return categoryCountsCache.data;
+  }
   const pool = await ensureDatabase();
   const res = await pool.query<{ cat: string; cnt: string }>(
     `SELECT c.cat, COUNT(DISTINCT a.id)::text AS cnt
@@ -466,7 +488,9 @@ export async function getPublishedCategoryCounts(): Promise<Array<[string, numbe
      WHERE a.status = 'published'
      GROUP BY c.cat`
   );
-  return res.rows.map((r) => [r.cat, Number(r.cnt)]);
+  const data: Array<[string, number]> = res.rows.map((r) => [r.cat, Number(r.cnt)]);
+  categoryCountsCache = { data, fetchedAt: Date.now() };
+  return data;
 }
 
 export async function getPublishedArticlesPaginated(options?: {
@@ -667,6 +691,10 @@ export async function getArticles(options?: {
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
+  const cached = articleBySlugCache.get(slug);
+  if (cached && Date.now() - cached.fetchedAt < READ_CACHE_TTL_MS) {
+    return cached.data;
+  }
   const pool = await ensureDatabase();
   const res = await pool.query<{ data: Article }>(
     `SELECT data FROM articles WHERE slug = $1 LIMIT 1`,
@@ -674,6 +702,8 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
   );
   const art = res.rows[0]?.data ?? null;
   if (art) await ensureSeedCoverImages([art]);
+  if (articleBySlugCache.size > 200) articleBySlugCache.clear();
+  articleBySlugCache.set(slug, { data: art, fetchedAt: Date.now() });
   return art;
 }
 

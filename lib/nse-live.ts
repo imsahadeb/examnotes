@@ -60,7 +60,7 @@ async function fetchNseJson<T>(url: string): Promise<T | null> {
   try {
     const res = await fetch(url, {
       headers: NSE_HEADERS,
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(2500),
       cache: "no-store",
     });
     if (!res.ok) return null;

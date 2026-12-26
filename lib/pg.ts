@@ -46,7 +46,7 @@ function buildPoolConfig() {
     ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
     max: process.env.VERCEL ? 2 : 3,
     idleTimeoutMillis: 10_000,
-    connectionTimeoutMillis: 15_000,
+    connectionTimeoutMillis: 8_000,
     allowExitOnIdle: true,
   };
 }
