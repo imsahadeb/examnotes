@@ -123,7 +123,7 @@ function StackedHeadline({
             <Clock className="h-3 w-3" />
             {formatRelativeTime(article.publishedAt ?? article.createdAt)} · {article.readTimeMinutes}m
           </span>
-          <span className="inline-flex items-center gap-0.5 font-mono font-bold text-[#be1f24] tabular-nums">
+          <span className="inline-flex items-center gap-0.5 font-mono font-medium text-gray-400 tabular-nums">
             <Eye className="h-3 w-3" />
             {(article.viewCount ?? 0).toLocaleString("en-IN")}
           </span>
@@ -164,7 +164,7 @@ function OverlayHeroCard({
         className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-      <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[2px] bg-[#be1f24] px-2 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+      <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[2px] bg-black/55 px-2 py-0.5 font-mono text-[10px] font-medium text-white/95 backdrop-blur-xs tabular-nums">
         <Eye className="h-2.5 w-2.5" />
         {(article.viewCount ?? 0).toLocaleString("en-IN")}
       </span>
@@ -505,7 +505,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
                               <Clock className="h-3 w-3" />
                               {formatRelativeTime(item.publishedAt ?? item.createdAt)}
                             </span>
-                            <span className="inline-flex items-center gap-0.5 font-mono font-bold text-[#be1f24] tabular-nums">
+                            <span className="inline-flex items-center gap-0.5 font-mono font-medium text-gray-400 tabular-nums">
                               <Eye className="h-3 w-3" />
                               {(item.viewCount ?? 0).toLocaleString("en-IN")}
                             </span>
@@ -580,7 +580,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
                       <h3 className="font-serif mt-2.5 text-[14.5px] font-bold leading-[19px] text-[#171725] transition group-hover:text-[#b45309] line-clamp-3">
                         {item.title}
                       </h3>
-                      <div className="mt-1 inline-flex items-center gap-1 font-mono text-[10.5px] font-bold text-[#be1f24] tabular-nums">
+                      <div className="mt-1 inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-gray-500 tabular-nums">
                         <Eye className="h-3 w-3" />
                         {(item.viewCount ?? 0).toLocaleString("en-IN")} views
                       </div>
@@ -692,7 +692,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
                               <Clock className="h-3 w-3" />
                               {formatRelativeTime(item.publishedAt ?? item.createdAt)} · {item.readTimeMinutes}m
                             </span>
-                            <span className="inline-flex items-center gap-0.5 font-mono font-bold text-[#be1f24] tabular-nums">
+                            <span className="inline-flex items-center gap-0.5 font-mono font-medium text-gray-400 tabular-nums">
                               <Eye className="h-3 w-3" />
                               {(item.viewCount ?? 0).toLocaleString("en-IN")}
                             </span>
@@ -914,7 +914,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
                           <Clock className="h-3 w-3" />
                           {formatRelativeTime(item.publishedAt ?? item.createdAt)} · {item.readTimeMinutes}m
                         </span>
-                        <span className="inline-flex items-center gap-0.5 font-mono font-bold text-[#be1f24] tabular-nums">
+                        <span className="inline-flex items-center gap-0.5 font-mono font-medium text-gray-400 tabular-nums">
                           <Eye className="h-3 w-3" />
                           {(item.viewCount ?? 0).toLocaleString("en-IN")}
                         </span>

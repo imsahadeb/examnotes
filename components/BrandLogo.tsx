@@ -5,13 +5,16 @@ export function BrandLogo({
   siteName = "MarketsDaily",
   size = "md",
   variant = "light",
+  surfaceBorder,
 }: {
   siteName?: string;
   size?: "sm" | "md";
   variant?: "light" | "dark";
+  surfaceBorder?: "light" | "dark";
 }) {
   const iconSize = size === "sm" ? 30 : 36;
   const isDark = variant === "dark";
+  const borderOnLight = surfaceBorder === "light";
   const lower = siteName.toLowerCase();
   const isMarketsDaily = lower === "marketsdaily" || lower === "markets daily";
 
@@ -69,7 +72,11 @@ export function BrandLogo({
           className={cn(
             "inline-flex items-stretch overflow-hidden rounded-[3px] border",
             size === "sm" ? "h-[30px]" : "h-[36px]",
-            isDark ? "border-white/25" : "border-[#171725]"
+            borderOnLight
+              ? "border-[#be1f24]"
+              : isDark
+              ? "border-white/25"
+              : "border-[#171725]"
           )}
         >
           <span

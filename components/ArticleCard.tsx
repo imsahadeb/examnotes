@@ -7,14 +7,14 @@ function ViewPill({ count, light = false }: { count?: number; light?: boolean })
   const n = count ?? 0;
   if (light) {
     return (
-      <span className="inline-flex items-center gap-1 rounded bg-[#be1f24] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+      <span className="inline-flex items-center gap-1 rounded bg-black/55 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white/95 backdrop-blur-xs tabular-nums">
         <Eye className="h-2.5 w-2.5" />
         {n.toLocaleString("en-IN")}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-bold text-[#be1f24] tabular-nums">
+    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-gray-500 tabular-nums">
       <Eye className="h-3 w-3" />
       {n.toLocaleString("en-IN")}
     </span>

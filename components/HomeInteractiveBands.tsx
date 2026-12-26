@@ -158,7 +158,7 @@ export function HeroLeadCarousel({ articles }: { articles: Article[] }) {
                 {formatRelativeTime(slide.publishedAt ?? slide.createdAt)} ·{" "}
                 {slide.readTimeMinutes}m read
               </span>
-              <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#be1f24] px-2 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+              <span className="inline-flex items-center gap-1 rounded-[2px] bg-black/55 px-2 py-0.5 font-mono text-[10px] font-medium text-white/95 backdrop-blur-xs tabular-nums">
                 <Eye className="h-2.5 w-2.5" />
                 {(slide.viewCount ?? 0).toLocaleString("en-IN")}
               </span>
@@ -519,7 +519,7 @@ export function NewsAtAGlanceBand({ articles }: { articles: Article[] }) {
               </h3>
               <div className="mt-1.5 flex items-center justify-between gap-2 font-mono text-[11px] text-gray-400">
                 <span>{(art.publishedAt ?? art.createdAt).slice(0, 10)}</span>
-                <span className="inline-flex items-center gap-1 font-bold text-[#be1f24] tabular-nums">
+                <span className="inline-flex items-center gap-1 font-medium text-gray-400 tabular-nums">
                   <Eye className="h-3 w-3" />
                   {(art.viewCount ?? 0).toLocaleString("en-IN")}
                 </span>
@@ -793,7 +793,7 @@ export function InsightsDarkBand({
                           {formatRelativeTime(item.publishedAt ?? item.createdAt)}
                         </span>
                       </span>
-                      <span className="inline-flex items-center gap-0.5 font-mono font-bold text-[#be1f24] tabular-nums">
+                      <span className="inline-flex items-center gap-0.5 font-mono font-medium text-gray-400 tabular-nums">
                         <Eye className="h-3 w-3" />
                         {(item.viewCount ?? 0).toLocaleString("en-IN")}
                       </span>
@@ -819,7 +819,7 @@ export function InsightsDarkBand({
                     className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[2px] bg-[#be1f24] px-2 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[2px] bg-black/55 px-2 py-0.5 font-mono text-[10px] font-medium text-white/95 backdrop-blur-xs tabular-nums">
                     <Eye className="h-2.5 w-2.5" />
                     {(feature.viewCount ?? 0).toLocaleString("en-IN")}
                   </span>
@@ -858,7 +858,7 @@ export function InsightsDarkBand({
                   <p className="text-[12.5px] font-semibold leading-snug text-white line-clamp-2 group-hover:text-red-100">
                     {item.title}
                   </p>
-                  <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded bg-[#be1f24]/90 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+                  <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded bg-black/55 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white/95 backdrop-blur-xs tabular-nums">
                     <Eye className="h-2.5 w-2.5" />
                     {(item.viewCount ?? 0).toLocaleString("en-IN")}
                   </span>

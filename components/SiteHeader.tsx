@@ -217,7 +217,7 @@ export function SiteHeader({
       {/* Row 1: Option E Brand + Date/Time/Weather + Pill Search + Sign In (60px) */}
       <div className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 shrink-0 items-center gap-3">
-          <BrandLogo siteName={siteName} size="sm" />
+          <BrandLogo siteName={siteName} size="sm" variant="dark" surfaceBorder="light" />
           <HeaderMetaWidget />
         </div>
 
@@ -472,7 +472,7 @@ export function SiteHeader({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
-              <BrandLogo siteName={siteName} size="sm" />
+              <BrandLogo siteName={siteName} size="sm" variant="dark" surfaceBorder="light" />
               <button
                 type="button"
                 onClick={() => setSignInOpen(false)}
