@@ -13,6 +13,7 @@ import type {
   SitePage,
 } from "@/lib/types";
 import { getPublicPagePath } from "@/lib/default-pages";
+import { categoryToSlug, getArticlePath } from "@/lib/routes";
 import { sectionsToHtml } from "@/lib/html-utils";
 import { NEWS_CATEGORIES } from "@/lib/types";
 import { cn, slugify } from "@/lib/utils";
@@ -204,7 +205,7 @@ export function ArticleEditorPanel({
           </span>
           {!isNew && article.slug && (
             <Link
-              href={`/articles/${article.slug}`}
+              href={getArticlePath(category, article.slug)}
               target="_blank"
               className="inline-flex items-center gap-1 rounded-full bg-[#e8f0ff] px-3 py-1 text-[12.5px] font-medium text-[#487fff] hover:bg-[#d9e7ff]"
             >
@@ -356,7 +357,7 @@ export function ArticleEditorPanel({
                 className={cn(INPUT_CLASS, "font-mono text-[13px]")}
               />
               <p className="mt-1 text-[12px] text-[#6b7280] truncate">
-                /articles/{slug || "..."}
+                /article/{categoryToSlug(category)}/{slug || "..."}
               </p>
             </div>
 

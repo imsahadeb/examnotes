@@ -10,6 +10,7 @@ import {
   getCachedPublishedCategoryCounts,
   getCachedSettings,
 } from "@/lib/public-cache";
+import { getCategoryPath } from "@/lib/routes";
 import { NEWS_CATEGORIES } from "@/lib/types";
 
 export async function ArticleSidebar() {
@@ -60,7 +61,7 @@ export async function ArticleSidebar() {
           {NEWS_CATEGORIES.map((cat) => (
             <li key={cat}>
               <Link
-                href={`/?category=${encodeURIComponent(cat)}`}
+                href={getCategoryPath(cat)}
                 className="flex items-center justify-between py-2 text-gray-700 transition hover:text-[#b91c1c]"
               >
                 <span className="font-medium">{cat}</span>

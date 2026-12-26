@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPublishedArticleCards, getSettings } from "@/lib/db";
+import { getArticlePath } from "@/lib/routes";
 import { getSiteUrl } from "@/lib/site-url";
 
 function escapeXml(str: string): string {
@@ -28,7 +29,7 @@ export async function GET() {
   const urls = recent
     .map((a) => {
       const pubDate = new Date(a.publishedAt ?? a.createdAt).toISOString();
-      const loc = `${siteUrl}/articles/${encodeURIComponent(a.slug)}`;
+      const loc = `${siteUrl}${getArticlePath(a.category, a.slug)}`;
       return `  <url>
     <loc>${escapeXml(loc)}</loc>
     <news:news>

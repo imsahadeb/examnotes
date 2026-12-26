@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { getArticlePath } from "@/lib/routes";
 import {
   Activity,
   AlertTriangle,
@@ -2249,7 +2250,7 @@ export function AdminDashboard() {
                                   <Pencil className="h-4 w-4" />
                                 </button>
                                 <Link
-                                  href={`/articles/${art.slug}`}
+                                  href={getArticlePath(art.category, art.slug)}
                                   title="Preview article"
                                   className="rounded-lg bg-[#e8f0ff] p-1.5 text-[#487fff] hover:bg-[#d9e7ff]"
                                 >

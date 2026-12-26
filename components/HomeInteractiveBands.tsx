@@ -7,6 +7,7 @@ import { StockBadge } from "@/components/StockBadge";
 import type { NseEventItem, NseIpoItem, NseLiveSnapshot } from "@/lib/nse-live";
 import { symbolToSlug } from "@/lib/tradingview";
 import type { CompactHomeCard } from "@/lib/public-cache";
+import { getArticlePath } from "@/lib/routes";
 import type { MarketQuote, NewsCategory } from "@/lib/types";
 import { NEWS_CATEGORIES } from "@/lib/types";
 import { cn, formatPrice, formatRelativeTime, optimizeImageUrl } from "@/lib/utils";
@@ -67,7 +68,7 @@ export function TrendingStrip({ articles }: { articles: CompactHomeCard[] }) {
             <span key={art.id} className="inline-flex shrink-0 items-center gap-2.5">
               {idx > 0 && <span className="text-black/25">|</span>}
               <Link
-                href={`/articles/${art.slug}`}
+                href={getArticlePath(art.category, art.slug)}
                 className="max-w-[190px] truncate text-[#171725] transition hover:text-[#be1f24] sm:max-w-[230px]"
                 title={art.title}
               >
@@ -133,7 +134,7 @@ export function HeroLeadCarousel({ articles }: { articles: CompactHomeCard[] }) 
         return (
           <Link
             key={slide.id}
-            href={`/articles/${slide.slug}`}
+            href={getArticlePath(slide.category, slide.slug)}
             aria-hidden={!isCurrent}
             tabIndex={isCurrent ? 0 : -1}
             className={cn(
@@ -509,7 +510,7 @@ export function NewsAtAGlanceBand({ articles }: { articles: CompactHomeCard[] })
           {pageItems.map((art, i) => (
             <Link
               key={art.id}
-              href={`/articles/${art.slug}`}
+              href={getArticlePath(art.category, art.slug)}
               className={cn(
                 "group block border-b border-gray-200 pb-3.5",
                 i % 4 !== 3 && "lg:border-r lg:border-r-gray-200 lg:pr-4"
@@ -781,7 +782,7 @@ export function InsightsDarkBand({
                 {leftList.map((item) => (
                   <Link
                     key={item.id}
-                    href={`/articles/${item.slug}`}
+                    href={getArticlePath(item.category, item.slug)}
                     className="group block py-3 first:pt-0 last:pb-0"
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px]">
@@ -808,7 +809,7 @@ export function InsightsDarkBand({
 
               {feature && (
                 <Link
-                  href={`/articles/${feature.slug}`}
+                  href={getArticlePath(feature.category, feature.slug)}
                   className="group relative order-1 min-h-[210px] overflow-hidden rounded-[6px] bg-gray-900 sm:min-h-[250px] md:order-2 md:col-span-8"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -840,7 +841,7 @@ export function InsightsDarkBand({
             {weeklyBriefings.slice(0, 3).map((item, idx) => (
               <Link
                 key={item.id}
-                href={`/articles/${item.slug}`}
+                href={getArticlePath(item.category, item.slug)}
                 className="group relative block h-[78px] overflow-hidden rounded-[6px] bg-slate-900 sm:h-[88px]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}

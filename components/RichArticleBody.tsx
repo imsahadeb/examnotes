@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import type { Article, ArticleSection, SourceReference } from "@/lib/types";
 import type { ArticleTickerQuote } from "./ArticleLiveTickers";
+import { getArticlePath } from "@/lib/routes";
 import { symbolToSlug } from "@/lib/tradingview";
 import { cn, sanitizeUrl } from "@/lib/utils";
 
@@ -332,13 +333,13 @@ export function RichArticleBody({
             {idx === 0 && inlineRelated.length > 0 && (
               <aside className="border-y border-gray-200 bg-[#f8fafc] px-5 py-4">
                 <div className="text-[11px] font-bold uppercase tracking-[0.07em] text-[#b91c1c]">
-                  Read Also on MarketDesk
+                  Read Also on ShareMarkets
                 </div>
                 <ul className="mt-2.5 space-y-2">
                   {inlineRelated.map((rel) => (
                     <li key={rel.id}>
                       <Link
-                        href={`/articles/${rel.slug}`}
+                        href={getArticlePath(rel.category, rel.slug)}
                         className="group inline-flex items-start gap-2 text-[14.5px] font-medium text-[#1e3a8a] transition hover:text-[#b91c1c]"
                       >
                         <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[#b91c1c] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

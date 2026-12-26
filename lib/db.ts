@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { saveEditorialSvgCover } from "./cover";
 import { ensureDatabase } from "./pg";
+import { extractArticleSlugFromPath } from "./routes";
 import { DEFAULT_SETTINGS } from "./seed";
 import type {
   Article,
@@ -290,11 +291,15 @@ async function getArticleViewCountsMap(): Promise<Map<string, number>> {
     const res = await pool.query<{ path: string; n: number }>(
       `SELECT path, count(*)::int AS n
        FROM visitor_events
-       WHERE event_type = 'pageview' AND path LIKE '/articles/%'
+       WHERE event_type = 'pageview'
+         AND (path LIKE '/articles/%' OR path LIKE '/article/%/%')
        GROUP BY path`
     );
     for (const row of res.rows) {
-      map.set(row.path, row.n);
+      const slug = extractArticleSlugFromPath(row.path);
+      if (slug) {
+        map.set(slug, (map.get(slug) ?? 0) + row.n);
+      }
     }
     viewCountsCache = { map, at: Date.now() };
   } catch {
@@ -325,29 +330,33 @@ export async function getTopViewedArticleSlugs(
             `SELECT path, count(*)::int AS n
              FROM visitor_events
              WHERE event_type = 'pageview'
-               AND path LIKE '/articles/%'
+               AND (path LIKE '/articles/%' OR path LIKE '/article/%/%')
                AND created_at >= NOW() - ($1::int * INTERVAL '1 day')
              GROUP BY path
              ORDER BY n DESC
-             LIMIT 30`,
+             LIMIT 60`,
             [safeDays]
           )
         : await pool.query<{ path: string; n: number }>(
             `SELECT path, count(*)::int AS n
              FROM visitor_events
              WHERE event_type = 'pageview'
-               AND path LIKE '/articles/%'
+               AND (path LIKE '/articles/%' OR path LIKE '/article/%/%')
              GROUP BY path
              ORDER BY n DESC
-             LIMIT 30`
+             LIMIT 60`
           );
 
-    const rows = res.rows
-      .map((r) => ({
-        slug: r.path.replace(/^\/articles\//, "").split("?")[0],
-        views: r.n,
-      }))
-      .filter((r) => Boolean(r.slug));
+    const bySlug = new Map<string, number>();
+    for (const r of res.rows) {
+      const slug = extractArticleSlugFromPath(r.path);
+      if (slug) {
+        bySlug.set(slug, (bySlug.get(slug) ?? 0) + r.n);
+      }
+    }
+    const rows = Array.from(bySlug.entries())
+      .map(([slug, views]) => ({ slug, views }))
+      .sort((a, b) => b.views - a.views);
     topViewedCache.set(safeDays, { rows, at: Date.now() });
     return rows.slice(0, limit);
   } catch {
@@ -439,7 +448,7 @@ export async function getPublishedArticleCards(options?: {
   const viewMap = await getArticleViewCountsMap();
   list = list.map((a) => ({
     ...a,
-    viewCount: viewMap.get(`/articles/${a.slug}`) ?? 0,
+    viewCount: viewMap.get(a.slug) ?? 0,
   }));
 
   cardsCache.set(cacheKey, { data: list, fetchedAt: Date.now() });

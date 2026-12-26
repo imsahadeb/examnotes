@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getAuthors, getPublishedArticles, getSitePages } from "@/lib/db";
 import { getPublicPagePath } from "@/lib/default-pages";
+import { getArticlePath, getCategoryPath } from "@/lib/routes";
 import { getSiteUrl } from "@/lib/site-url";
+import { NEWS_CATEGORIES } from "@/lib/types";
 
 const CORE_MARKET_SLUGS = [
   "NIFTY",
@@ -80,12 +82,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  const categoryRoutes: MetadataRoute.Sitemap = NEWS_CATEGORIES.map((cat) => ({
+    url: `${siteUrl}${getCategoryPath(cat)}`,
+    lastModified: new Date(),
+    changeFrequency: "hourly" as const,
+    priority: 0.85,
+  }));
+
   const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${siteUrl}/articles/${article.slug}`,
+    url: `${siteUrl}${getArticlePath(article.category, article.slug)}`,
     lastModified: new Date(article.updatedAt),
     changeFrequency: "daily",
     priority: 0.8,
   }));
 
-  return [...homeRoute, ...marketRoutes, ...cmsRoutes, ...authorRoutes, ...articleRoutes];
+  return [...homeRoute, ...categoryRoutes, ...marketRoutes, ...cmsRoutes, ...authorRoutes, ...articleRoutes];
 }

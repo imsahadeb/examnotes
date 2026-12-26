@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { getFooterSitePages } from "@/lib/db";
 import { DEFAULT_SITE_PAGES, getPublicPagePath } from "@/lib/default-pages";
+import { getCategoryPath } from "@/lib/routes";
 import { BrandLogo } from "./BrandLogo";
 
 function DefaultCompanyLinks() {
@@ -115,7 +116,7 @@ export function SiteFooter({ siteName = "ShareMarkets" }: { siteName?: string })
                 (cat) => (
                   <li key={cat}>
                     <Link
-                      href={`/?category=${encodeURIComponent(cat)}`}
+                      href={getCategoryPath(cat)}
                       className="transition hover:text-white"
                     >
                       › {cat}

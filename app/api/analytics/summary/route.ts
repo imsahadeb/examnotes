@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCachedSummary, setCachedSummary } from "@/lib/analytics";
 import { ensureDatabase } from "@/lib/pg";
+import { extractArticleSlugFromPath } from "@/lib/routes";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -34,20 +35,41 @@ export async function GET(request: Request) {
     let readingNow: number | undefined;
     if (pathParam && pathParam.startsWith("/")) {
       const cleanPath = pathParam.slice(0, 240);
-      const [pvRes, rnRes] = await Promise.all([
-        pool.query<{ n: number }>(
-          `SELECT count(*)::int AS n
-           FROM visitor_events
-           WHERE event_type = 'pageview' AND path = $1`,
-          [cleanPath]
-        ),
-        pool.query<{ n: number }>(
-          `SELECT count(*)::int AS n
-           FROM visitor_sessions
-           WHERE last_path = $1 AND last_seen_at >= NOW() - INTERVAL '2 minutes'`,
-          [cleanPath]
-        ),
-      ]);
+      const articleSlug = extractArticleSlugFromPath(cleanPath);
+      const legacyPath = articleSlug ? `/articles/${articleSlug}` : null;
+      const slugPattern = articleSlug ? `/article/%/${articleSlug}` : null;
+
+      const [pvRes, rnRes] = articleSlug
+        ? await Promise.all([
+            pool.query<{ n: number }>(
+              `SELECT count(*)::int AS n
+               FROM visitor_events
+               WHERE event_type = 'pageview'
+                 AND (path = $1 OR path = $2 OR path LIKE $3)`,
+              [cleanPath, legacyPath, slugPattern]
+            ),
+            pool.query<{ n: number }>(
+              `SELECT count(*)::int AS n
+               FROM visitor_sessions
+               WHERE (last_path = $1 OR last_path = $2 OR last_path LIKE $3)
+                 AND last_seen_at >= NOW() - INTERVAL '2 minutes'`,
+              [cleanPath, legacyPath, slugPattern]
+            ),
+          ])
+        : await Promise.all([
+            pool.query<{ n: number }>(
+              `SELECT count(*)::int AS n
+               FROM visitor_events
+               WHERE event_type = 'pageview' AND path = $1`,
+              [cleanPath]
+            ),
+            pool.query<{ n: number }>(
+              `SELECT count(*)::int AS n
+               FROM visitor_sessions
+               WHERE last_path = $1 AND last_seen_at >= NOW() - INTERVAL '2 minutes'`,
+              [cleanPath]
+            ),
+          ]);
       pageViews = pvRes.rows[0]?.n ?? 0;
       readingNow = rnRes.rows[0]?.n ?? 0;
     }

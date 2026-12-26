@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
+import { getArticlePath } from "@/lib/routes";
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -409,7 +410,7 @@ export function AdminOverviewPanel({
                         </span>
                         {art.status === "published" && (
                           <Link
-                            href={`/articles/${art.slug}`}
+                            href={getArticlePath(art.category, art.slug)}
                             target="_blank"
                             className="shrink-0 text-[#9ca3af] hover:text-[#be1f24]"
                             aria-label="Open live article"

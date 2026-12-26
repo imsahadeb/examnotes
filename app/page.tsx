@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
+import { permanentRedirect } from "next/navigation";
 import { ChevronsRight, Clock, Eye } from "lucide-react";
 import { StockBadge } from "@/components/StockBadge";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -30,6 +31,7 @@ import {
   toCompactHomeCard,
 } from "@/lib/public-cache";
 import { searchAllIndianStocks } from "@/lib/stock-search";
+import { getArticlePath, getCategoryPath } from "@/lib/routes";
 import { DEFAULT_MARKET_PULSE_GROUPS } from "@/lib/seed";
 import { NEWS_CATEGORIES } from "@/lib/types";
 import { symbolToSlug } from "@/lib/tradingview";
@@ -139,7 +141,7 @@ function StackedHeadline({
 }) {
   return (
     <Link
-      href={`/articles/${article.slug}`}
+      href={getArticlePath(article.category, article.slug)}
       className="group block py-3 first:pt-0 last:pb-0"
     >
       <div className="flex items-center justify-between gap-2 text-[11px]">
@@ -179,7 +181,7 @@ function OverlayHeroCard({
 }) {
   return (
     <Link
-      href={`/articles/${article.slug}`}
+      href={getArticlePath(article.category, article.slug)}
       className={cn(
         "group relative block w-full overflow-hidden rounded-[6px] bg-gray-900",
         minHeight
@@ -229,6 +231,10 @@ async function HomeContent({ searchParams }: HomePageProps) {
   const params = await searchParams;
   const activeCategory = params.category || "All";
   const searchQuery = params.q || "";
+
+  if (activeCategory !== "All" && !searchQuery) {
+    permanentRedirect(getCategoryPath(activeCategory));
+  }
 
   const showHomeLayout = activeCategory === "All" && !searchQuery;
 
@@ -585,7 +591,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
                     {heroGrid8.map((item, i) => (
                       <Link
                         key={`hg-${item.id}`}
-                        href={`/articles/${item.slug}`}
+                        href={getArticlePath(item.category, item.slug)}
                         className={cn(
                           "group block",
                           i % 4 !== 3 && "lg:border-r lg:border-dashed lg:border-black/25 lg:pr-3.5",
@@ -675,7 +681,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
                   {topPicks.map((item) => (
                     <Link
                       key={`tp-${item.id}`}
-                      href={`/articles/${item.slug}`}
+                      href={getArticlePath(item.category, item.slug)}
                       className="group block"
                     >
                       <div className="relative aspect-[16/9] overflow-hidden rounded-[6px] border-2 border-[#e5c17b] bg-[#f1f5f9]">
@@ -751,7 +757,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
                 <div className="lg:col-span-9">
                   <div className="mb-4 flex items-center gap-3">
                     <Link
-                      href="/?category=Markets"
+                      href={getCategoryPath("Markets")}
                       className="inline-flex shrink-0 items-center gap-1.5 text-[#171725] transition hover:text-[#be1f24]"
                     >
                       <h2 className="font-serif italic text-[30px] font-bold leading-none">
@@ -787,7 +793,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
                       {marketsRow4.map((item) => (
                         <Link
                           key={`m4-${item.id}`}
-                          href={`/articles/${item.slug}`}
+                          href={getArticlePath(item.category, item.slug)}
                           className="group block"
                         >
                           <div className="aspect-[16/9] overflow-hidden rounded-[4px] bg-[#f1f5f9]">
@@ -851,7 +857,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
             <section className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
               <div className="mb-4 flex items-center gap-3">
                 <Link
-                  href="/?category=Economy"
+                  href={getCategoryPath("Economy")}
                   className="inline-flex shrink-0 items-center gap-1.5 text-[#171725] transition hover:text-[#be1f24]"
                 >
                   <h2 className="font-serif italic text-[30px] font-bold leading-none">
@@ -973,7 +979,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
             <section className="mx-auto max-w-[1440px] border-t border-black/15 px-4 py-8 sm:px-6 lg:px-8">
               <div className="mb-4 flex items-center gap-3">
                 <Link
-                  href="/?category=Stocks"
+                  href={getCategoryPath("Stocks")}
                   className="inline-flex shrink-0 items-center gap-1.5 text-[#171725] transition hover:text-[#be1f24]"
                 >
                   <h2 className="font-serif italic text-[30px] font-bold leading-none">
@@ -1007,7 +1013,7 @@ async function HomeContent({ searchParams }: HomePageProps) {
                   {stocksRow5.map((item) => (
                     <Link
                       key={`s5-${item.id}`}
-                      href={`/articles/${item.slug}`}
+                      href={getArticlePath(item.category, item.slug)}
                       className="group block"
                     >
                       <div className="aspect-[16/9] overflow-hidden rounded-[4px] bg-[#f1f5f9]">

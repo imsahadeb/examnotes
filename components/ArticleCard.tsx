@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Eye } from "lucide-react";
+import { getArticlePath } from "@/lib/routes";
 import type { Article } from "@/lib/types";
 import { formatRelativeTime, optimizeImageUrl } from "@/lib/utils";
 
@@ -37,7 +38,7 @@ export function ArticleCard({
   if (variant === "editorialRow") {
     return (
       <Link
-        href={`/articles/${article.slug}`}
+        href={getArticlePath(article.category, article.slug)}
         className="group flex items-start justify-between gap-3.5 border-b border-gray-200 py-4 first:pt-2 last:border-b-0"
       >
         <div className="min-w-0 flex-1">
@@ -67,7 +68,7 @@ export function ArticleCard({
   if (variant === "featureOverlay") {
     return (
       <Link
-        href={`/articles/${article.slug}`}
+        href={getArticlePath(article.category, article.slug)}
         className="group relative flex min-h-[340px] w-full flex-col justify-end overflow-hidden border border-gray-200 bg-[#b91c1c] sm:min-h-[400px]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -99,7 +100,7 @@ export function ArticleCard({
   // News5 5-column HOT NOW horizontal strip card
   if (variant === "hotCard") {
     return (
-      <Link href={`/articles/${article.slug}`} className="group block">
+      <Link href={getArticlePath(article.category, article.slug)} className="group block">
         <div className="overflow-hidden border border-gray-200 bg-[#f1f5f9]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -126,7 +127,7 @@ export function ArticleCard({
   if (variant === "compact") {
     return (
       <Link
-        href={`/articles/${article.slug}`}
+        href={getArticlePath(article.category, article.slug)}
         className="group flex items-start justify-between gap-3 border-b border-gray-200 py-3 last:border-b-0"
       >
         <div className="min-w-0 flex-1">
@@ -157,7 +158,7 @@ export function ArticleCard({
 
   return (
     <Link
-      href={`/articles/${article.slug}`}
+      href={getArticlePath(article.category, article.slug)}
       className="group flex flex-col bg-white"
     >
       <div className="overflow-hidden border border-gray-200 bg-[#f1f5f9]">

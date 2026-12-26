@@ -4,13 +4,13 @@
 
 ## Core Sections
 - [Latest News](https://sharemarkets.live/): Breaking share market news, top picks, and daily briefings.
-- [Markets](https://sharemarkets.live/?category=Markets): Broad equity and index market coverage.
-- [Stocks](https://sharemarkets.live/?category=Stocks): Individual stock news, earnings, corporate actions, and movers.
-- [Economy](https://sharemarkets.live/?category=Economy): India and global macroeconomic policy, inflation, and central banks.
-- [Commodities](https://sharemarkets.live/?category=Commodities): Gold, silver, crude oil, and base metals.
-- [Currencies](https://sharemarkets.live/?category=Currencies): USD/INR, DXY, EUR/USD, and FX market trends.
-- [Crypto](https://sharemarkets.live/?category=Crypto): Digital asset market coverage.
-- [Analysis](https://sharemarkets.live/?category=Analysis): In-depth explainers and market perspectives.
+- [Markets](https://sharemarkets.live/category/markets): Broad equity and index market coverage.
+- [Stocks](https://sharemarkets.live/category/stocks): Individual stock news, earnings, corporate actions, and movers.
+- [Economy](https://sharemarkets.live/category/economy): India and global macroeconomic policy, inflation, and central banks.
+- [Commodities](https://sharemarkets.live/category/commodities): Gold, silver, crude oil, and base metals.
+- [Currencies](https://sharemarkets.live/category/currencies): USD/INR, DXY, EUR/USD, and FX market trends.
+- [Crypto](https://sharemarkets.live/category/crypto): Digital asset market coverage.
+- [Analysis](https://sharemarkets.live/category/analysis): In-depth explainers and market perspectives.
 
 ## Live Market Data & Charts
 - [Live Markets Hub](https://sharemarkets.live/markets): Interactive charts, NSE gainers/losers, 52-week highs/lows, IPOs, and corporate events.

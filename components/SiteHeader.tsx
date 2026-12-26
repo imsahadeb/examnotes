@@ -3,9 +3,10 @@
 import { Suspense, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { ArrowRight, Loader2, Search, User, X } from "lucide-react";
+import { ArrowRight, Home, Loader2, Search, User, X } from "lucide-react";
 import { HeaderMetaWidget } from "@/components/HeaderMetaWidget";
 import { StockBadge } from "@/components/StockBadge";
+import { categoryToSlug, getArticlePath, getCategoryPath } from "@/lib/routes";
 import { NEWS_CATEGORIES } from "@/lib/types";
 import { cn, formatPrice, optimizeImageUrl } from "@/lib/utils";
 import { BrandLogo } from "./BrandLogo";
@@ -54,56 +55,64 @@ function NavRow({
   pathname: string;
   activeCategory?: string;
 }) {
+  // Derive active category directly from pathname so header highlights instantly
+  // on /category/<slug> AND /article/<slug>/... without waiting on server props
+  const match = pathname.match(/^\/(?:category|article)\/([^/]+)/i);
+  const pathCategorySlug = match ? match[1].toLowerCase() : null;
+  const propCategorySlug = activeCategory ? categoryToSlug(activeCategory) : null;
+  const effectiveCategorySlug = pathCategorySlug ?? propCategorySlug;
+  const isHomeActive =
+    pathname === "/" && (!activeCategory || activeCategory === "All");
+
   return (
-    <div className="no-scrollbar mx-auto flex h-[36px] max-w-[1440px] items-center gap-2.5 overflow-x-auto px-4 text-[11.5px] font-semibold uppercase tracking-[0.02em] text-[#171725] whitespace-nowrap sm:px-6 lg:px-8">
+    <div className="no-scrollbar mx-auto flex h-[38px] max-w-[1440px] items-center gap-3 overflow-x-auto px-4 text-[11.5px] font-semibold uppercase tracking-[0.025em] text-[#171725] whitespace-nowrap sm:px-6 lg:px-8">
+      <Link
+        href="/"
+        aria-label="Home"
+        className={cn(
+          "relative flex h-full shrink-0 items-center transition hover:text-[#be1f24]",
+          isHomeActive ? "text-[#be1f24]" : "text-[#171725]"
+        )}
+      >
+        <Home className="h-3.5 w-3.5" strokeWidth={2.2} />
+      </Link>
       <Link
         href="/"
         className={cn(
-          "shrink-0 transition hover:text-[#be1f24]",
-          pathname === "/" && (!activeCategory || activeCategory === "All")
-            ? "text-[#be1f24]"
-            : "text-[#171725]"
+          "relative flex h-full shrink-0 items-center transition hover:text-[#be1f24]",
+          isHomeActive ? "text-[#be1f24]" : "text-[#171725]"
         )}
       >
-        Latest
+        <span>Latest</span>
+        {isHomeActive && (
+          <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
+        )}
       </Link>
       {NEWS_CATEGORIES.map((cat) => {
-        const isActive = activeCategory?.toLowerCase() === cat.toLowerCase();
+        const catSlug = categoryToSlug(cat);
+        const isActive = effectiveCategorySlug === catSlug;
         return (
-          <span key={cat} className="inline-flex shrink-0 items-center gap-2.5">
+          <span
+            key={cat}
+            className="inline-flex h-full shrink-0 items-center gap-3"
+          >
             <span className="font-normal text-black/20">|</span>
             <Link
-              href={`/?category=${encodeURIComponent(cat)}`}
+              href={getCategoryPath(cat)}
+              aria-current={isActive ? "page" : undefined}
               className={cn(
-                "transition hover:text-[#be1f24]",
+                "relative flex h-full items-center transition hover:text-[#be1f24]",
                 isActive ? "text-[#be1f24]" : "text-[#171725]"
               )}
             >
-              {cat}
+              <span>{cat}</span>
+              {isActive && (
+                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
+              )}
             </Link>
           </span>
         );
       })}
-      <span className="font-normal text-black/20">|</span>
-      <Link
-        href="/markets"
-        className={cn(
-          "shrink-0 transition hover:text-[#be1f24]",
-          pathname.startsWith("/markets") ? "text-[#be1f24]" : "text-[#171725]"
-        )}
-      >
-        Overview
-      </Link>
-      <span className="font-normal text-black/20">|</span>
-      <Link
-        href="/authors"
-        className={cn(
-          "shrink-0 transition hover:text-[#be1f24]",
-          pathname.startsWith("/authors") ? "text-[#be1f24]" : "text-[#171725]"
-        )}
-      >
-        Reporters
-      </Link>
     </div>
   );
 }
@@ -329,7 +338,7 @@ export function SiteHeader({
                     {results.articles.map((art) => (
                       <Link
                         key={art.id}
-                        href={`/articles/${art.slug}`}
+                        href={getArticlePath(art.category, art.slug)}
                         onClick={() => setDropdownOpen(false)}
                         className="flex items-center gap-2.5 rounded-md px-2 py-1.5 transition hover:bg-gray-50"
                       >
