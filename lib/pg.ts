@@ -82,6 +82,23 @@ async function loadInitialSeed(): Promise<DatabaseSchema> {
 async function bootstrapDatabase(): Promise<void> {
   const pool = getPool();
 
+  // Fast path: skip multi-statement DDL & seed loops when DB is already initialized
+  try {
+    const check = await pool.query<{ ready: boolean }>(`
+      SELECT (
+        to_regclass('public.app_settings') IS NOT NULL AND
+        to_regclass('public.admin_security') IS NOT NULL AND
+        to_regclass('public.admin_sessions') IS NOT NULL AND
+        to_regclass('public.authors') IS NOT NULL AND
+        to_regclass('public.site_pages') IS NOT NULL AND
+        EXISTS (SELECT 1 FROM app_settings LIMIT 1)
+      ) AS ready
+    `);
+    if (check.rows[0]?.ready) return;
+  } catch {
+    // Fall through to full idempotent bootstrap
+  }
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS app_settings (
       id TEXT PRIMARY KEY,

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  getAdminAuthStatus,
   isAdminConfigured,
   isRequestSessionValid,
   timingSafeEqualStr,
@@ -59,10 +60,11 @@ export async function checkCronAuth(request: Request): Promise<NextResponse | nu
 }
 
 export async function getEnvCapabilityFlags() {
-  const [dbHealth, secrets, keys] = await Promise.all([
+  const [dbHealth, secrets, keys, adminSecurity] = await Promise.all([
     checkDatabaseHealth(),
     getAllSecretsStatus(),
     listLlmKeysPublic().catch(() => []),
+    getAdminAuthStatus().catch(() => null),
   ]);
 
   const enabledTextKeys = keys.filter(
@@ -97,5 +99,7 @@ export async function getEnvCapabilityFlags() {
     hasSerpApi: secrets.serpapi_api_key.configured,
     hasAdminKey: secrets.admin_api_key.configured,
     hasCronSecret: secrets.cron_secret.configured,
+    adminPasswordConfigured: Boolean(adminSecurity?.configured),
+    adminTotpEnabled: Boolean(adminSecurity?.totpEnabled),
   };
 }

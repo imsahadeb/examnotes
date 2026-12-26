@@ -9,10 +9,13 @@ export const ADMIN_SESSION_COOKIE = "md_admin_session";
 export const ADMIN_PENDING_COOKIE = "md_admin_pending";
 
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24; // 24 hours
+const SESSION_CACHE_TTL_MS = 1000 * 30; // 30s in-memory cache to avoid redundant DB lookups
 const PENDING_TTL_MS = 1000 * 60 * 5; // 5 minutes
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_DURATION_MS = 1000 * 60 * 15; // 15 minutes
 const OWNER_ID = "owner";
+
+const sessionValidityCache = new Map<string, number>();
 
 interface AdminSecurityRow {
   id: string;
@@ -174,20 +177,24 @@ export async function createAdminSession(): Promise<{
     `INSERT INTO admin_sessions (token_hash, expires_at) VALUES ($1, $2)`,
     [tokenHash, expiresAt.toISOString()]
   );
+  sessionValidityCache.set(tokenHash, Date.now());
 
   return { token, maxAgeSeconds: Math.floor(SESSION_TTL_MS / 1000) };
 }
 
 export async function revokeAdminSession(token: string): Promise<void> {
   if (!token) return;
+  const tokenHash = hashSessionToken(token);
+  sessionValidityCache.delete(tokenHash);
   await ensureDatabase();
   const pool = getPool();
   await pool.query(`DELETE FROM admin_sessions WHERE token_hash = $1`, [
-    hashSessionToken(token),
+    tokenHash,
   ]);
 }
 
 export async function revokeAllAdminSessions(): Promise<void> {
+  sessionValidityCache.clear();
   await ensureDatabase();
   const pool = getPool();
   await pool.query(`DELETE FROM admin_sessions`);
@@ -195,13 +202,24 @@ export async function revokeAllAdminSessions(): Promise<void> {
 
 export async function isSessionTokenValid(token: string): Promise<boolean> {
   if (!token || token.length < 20) return false;
+  const tokenHash = hashSessionToken(token);
+  const cachedAt = sessionValidityCache.get(tokenHash);
+  if (cachedAt && Date.now() - cachedAt < SESSION_CACHE_TTL_MS) {
+    return true;
+  }
   await ensureDatabase();
   const pool = getPool();
   const res = await pool.query(
     `SELECT 1 FROM admin_sessions WHERE token_hash = $1 AND expires_at > NOW() LIMIT 1`,
-    [hashSessionToken(token)]
+    [tokenHash]
   );
-  return (res.rowCount ?? 0) > 0;
+  const valid = (res.rowCount ?? 0) > 0;
+  if (valid) {
+    sessionValidityCache.set(tokenHash, Date.now());
+  } else {
+    sessionValidityCache.delete(tokenHash);
+  }
+  return valid;
 }
 
 export async function isRequestSessionValid(request: Request): Promise<boolean> {

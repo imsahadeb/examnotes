@@ -11,18 +11,15 @@ import {
   ChevronDown,
   ChevronRight,
   Clock,
-  Cpu,
   Database,
   ExternalLink,
   FileCheck2,
   FileText,
   Flame,
   Home,
-  Image as ImageIcon,
   Inbox,
   KeyRound,
   LayoutDashboard,
-  LineChart,
   Loader2,
   Lock,
   Menu,
@@ -45,6 +42,8 @@ import {
   AuthorsAdminPanel,
   type AuthorWithCount,
 } from "@/components/AuthorsAdminPanel";
+import { AdminIntegrationsPanel } from "@/components/AdminIntegrationsPanel";
+import { AdminOverviewPanel } from "@/components/AdminOverviewPanel";
 import { AdminSecurityCard } from "@/components/AdminSecurityCard";
 import { ArticleEditorPanel, PageEditorPanel } from "@/components/CmsEditorPanel";
 import { LlmKeysPanel, type LlmSection } from "@/components/LlmKeysPanel";
@@ -88,8 +87,10 @@ type AdminPageView =
   | "sources"
   | "llm"
   | "logs"
+  | "site-config"
   | "settings"
-  | "secrets";
+  | "secrets"
+  | "security";
 
 interface EnvFlags {
   dbConnected: boolean;
@@ -102,8 +103,11 @@ interface EnvFlags {
   hasGemini: boolean;
   hasFal: boolean;
   hasFinnhub: boolean;
+  hasSerpApi: boolean;
   hasAdminKey: boolean;
   hasCronSecret: boolean;
+  adminPasswordConfigured?: boolean;
+  adminTotpEnabled?: boolean;
 }
 
 interface LivePipelineProgress {
@@ -144,71 +148,6 @@ const CARD_CLASS =
 
 const INPUT_CLASS =
   "mt-2 w-full rounded-lg border border-[#d1d5db] bg-white px-3.5 py-2.5 text-[14.5px] text-[#111827] placeholder:text-[#9ca3af] focus:border-[#487fff] focus:outline-none focus:ring-2 focus:ring-[#487fff]/15";
-
-const SECRET_FIELDS: Array<{
-  key: SecretKey;
-  label: string;
-  placeholder: string;
-  help: string;
-  isPassword?: boolean;
-}> = [
-  {
-    key: "finnhub_api_key",
-    label: "Finnhub API Key",
-    placeholder: "Paste Finnhub token...",
-    help: "Used by the Finnhub News API source.",
-    isPassword: true,
-  },
-  {
-    key: "serpapi_api_key",
-    label: "SerpApi Key (Business & Finance Trends)",
-    placeholder: "Paste SerpApi key from serpapi.com/dashboard...",
-    help: "Powers live Business & Finance trending keyword detection (engine=google_trends_trending_now, category_id=3). Optional — falls back to free Google Trends RSS when unset.",
-    isPassword: true,
-  },
-  {
-    key: "unsplash_access_key",
-    label: "Unsplash Access Key (Free HD Stock Photos)",
-    placeholder: "Paste Unsplash Access Key...",
-    help: "Hotlinks unique HD editorial photos with automatic photographer credit & download tracking (50/hr Demo, 1,000/hr Production).",
-    isPassword: true,
-  },
-  {
-    key: "pixabay_api_key",
-    label: "Pixabay API Key (Backup Stock Photos)",
-    placeholder: "Paste Pixabay API key from pixabay.com/api/docs/...",
-    help: "Optional free backup stock photo provider (100 req/min, zero watermarks).",
-    isPassword: true,
-  },
-  {
-    key: "fal_api_key",
-    label: "fal.ai Image Key (Fallback)",
-    placeholder: "key-id:key-secret",
-    help: "Optional single fal.ai key (or add multiple rotatable keys under LLM Rotation).",
-    isPassword: true,
-  },
-  {
-    key: "sec_user_agent",
-    label: "SEC EDGAR User-Agent",
-    placeholder: "MarketDesk/1.0 (editorial@yourdomain.com)",
-    help: "Required by SEC fair-access policy when polling 8-K filings.",
-    isPassword: false,
-  },
-  {
-    key: "cron_secret",
-    label: "Cron Endpoint Secret",
-    placeholder: "Long random secret for /api/cron/run",
-    help: "Protects automated cron requests.",
-    isPassword: true,
-  },
-  {
-    key: "admin_api_key",
-    label: "Admin Panel Access Key",
-    placeholder: "Leave blank to keep open locally",
-    help: "Locks /admin and admin API routes. Changing it updates your session automatically.",
-    isPassword: true,
-  },
-];
 
 const MODE_OPTIONS: Array<{
   value: PublishingMode;
@@ -278,7 +217,6 @@ export function AdminDashboard() {
 
   const [settings, setSettings] = useState<AutomationSettings | null>(null);
   const [secretsStatus, setSecretsStatus] = useState<AppSecretsStatus | null>(null);
-  const [secretInputs, setSecretInputs] = useState<Partial<Record<SecretKey, string>>>({});
   const [savingSecretKey, setSavingSecretKey] = useState<SecretKey | null>(null);
   const [llmKeys, setLlmKeys] = useState<LlmKeyPublic[]>([]);
   const [dbModels, setDbModels] = useState<CustomLlmModel[]>([]);
@@ -296,6 +234,8 @@ export function AdminDashboard() {
   const [editingArticle, setEditingArticle] = useState<Article | null | undefined>(undefined);
   const [editingPage, setEditingPage] = useState<SitePage | null | undefined>(undefined);
   const [rawItems, setRawItems] = useState<RawFeedItem[]>([]);
+  const [rawCount, setRawCount] = useState<number>(0);
+  const [rawLoaded, setRawLoaded] = useState<boolean>(false);
   const [rawFilter, setRawFilter] = useState<
     "all" | "trending" | "unprocessed" | "pending_publish" | "processed"
   >("all");
@@ -350,46 +290,31 @@ export function AdminDashboard() {
     async (keyOverride?: string) => {
       try {
         const headers = authHeaders(keyOverride);
-        const [setRes, artRes, srcRes, logRes, llmRes, rawRes, pageRes, authRes] = await Promise.all([
-          fetch("/api/settings", { headers }),
-          fetch("/api/articles?scope=admin", { headers }),
-          fetch("/api/sources", { headers }),
-          fetch("/api/pipeline/logs", { headers }),
-          fetch("/api/llm-keys", { headers }),
-          fetch("/api/raw-items", { headers }),
-          fetch("/api/pages?scope=admin", { headers }),
-          fetch("/api/authors", { headers }),
-        ]);
+        const res = await fetch("/api/admin/bootstrap", {
+          headers,
+          cache: "no-store",
+        });
 
-        if (setRes.status === 401 || artRes.status === 401) {
+        if (res.status === 401) {
           setAuthNeeded(true);
           setLoading(false);
           return;
         }
         setAuthNeeded(false);
 
-        const [setData, artData, srcData, logData, llmData, rawData, pageData, authData] = await Promise.all([
-          setRes.json(),
-          artRes.json(),
-          srcRes.json(),
-          logRes.json(),
-          llmRes.json(),
-          rawRes.json(),
-          pageRes.json(),
-          authRes.json(),
-        ]);
-        setSettings(setData.settings);
-        setSecretsStatus(setData.secrets ?? null);
-        if (Array.isArray(setData.models)) setDbModels(setData.models);
-        setEnvFlags(setData.env);
-        if (setData.trending !== undefined) setTrendingInfo(setData.trending);
-        setArticles(artData.articles ?? []);
-        setAuthors(authData.authors ?? []);
-        setSitePages(pageData.pages ?? []);
-        setRawItems(rawData.items ?? []);
-        setSources(srcData.sources ?? []);
-        setLogs(logData.logs ?? []);
-        setLlmKeys(llmData.keys ?? []);
+        const data = await res.json();
+        setSettings(data.settings);
+        setSecretsStatus(data.secrets ?? null);
+        if (Array.isArray(data.models)) setDbModels(data.models);
+        setEnvFlags(data.env);
+        if (data.trending !== undefined) setTrendingInfo(data.trending);
+        setArticles(data.articles ?? []);
+        setAuthors(data.authors ?? []);
+        setSitePages(data.pages ?? []);
+        setRawCount(typeof data.rawCount === "number" ? data.rawCount : 0);
+        setSources(data.sources ?? []);
+        setLogs(data.logs ?? []);
+        setLlmKeys(data.llmKeys ?? []);
       } catch (err) {
         showToast(
           "err",
@@ -410,48 +335,33 @@ export function AdminDashboard() {
         const headers: HeadersInit = stored
           ? { "Content-Type": "application/json", "x-admin-key": stored }
           : { "Content-Type": "application/json" };
-        const [setRes, artRes, srcRes, logRes, llmRes, rawRes, pageRes, authRes] = await Promise.all([
-          fetch("/api/settings", { headers }),
-          fetch("/api/articles?scope=admin", { headers }),
-          fetch("/api/sources", { headers }),
-          fetch("/api/pipeline/logs", { headers }),
-          fetch("/api/llm-keys", { headers }),
-          fetch("/api/raw-items", { headers }),
-          fetch("/api/pages?scope=admin", { headers }),
-          fetch("/api/authors", { headers }),
-        ]);
+        const res = await fetch("/api/admin/bootstrap", {
+          headers,
+          cache: "no-store",
+        });
         if (cancelled) return;
 
-        if (setRes.status === 401 || artRes.status === 401) {
+        if (res.status === 401) {
           setAuthNeeded(true);
           setLoading(false);
           return;
         }
         setAuthNeeded(false);
 
-        const [setData, artData, srcData, logData, llmData, rawData, pageData, authData] = await Promise.all([
-          setRes.json(),
-          artRes.json(),
-          srcRes.json(),
-          logRes.json(),
-          llmRes.json(),
-          rawRes.json(),
-          pageRes.json(),
-          authRes.json(),
-        ]);
+        const data = await res.json();
         if (cancelled) return;
-        setSettings(setData.settings);
-        setSecretsStatus(setData.secrets ?? null);
-        if (Array.isArray(setData.models)) setDbModels(setData.models);
-        setEnvFlags(setData.env);
-        if (setData.trending !== undefined) setTrendingInfo(setData.trending);
-        setArticles(artData.articles ?? []);
-        setAuthors(authData.authors ?? []);
-        setSitePages(pageData.pages ?? []);
-        setRawItems(rawData.items ?? []);
-        setSources(srcData.sources ?? []);
-        setLogs(logData.logs ?? []);
-        setLlmKeys(llmData.keys ?? []);
+        setSettings(data.settings);
+        setSecretsStatus(data.secrets ?? null);
+        if (Array.isArray(data.models)) setDbModels(data.models);
+        setEnvFlags(data.env);
+        if (data.trending !== undefined) setTrendingInfo(data.trending);
+        setArticles(data.articles ?? []);
+        setAuthors(data.authors ?? []);
+        setSitePages(data.pages ?? []);
+        setRawCount(typeof data.rawCount === "number" ? data.rawCount : 0);
+        setSources(data.sources ?? []);
+        setLogs(data.logs ?? []);
+        setLlmKeys(data.llmKeys ?? []);
       } catch (err) {
         if (!cancelled) {
           setToast({
@@ -467,6 +377,32 @@ export function AdminDashboard() {
       cancelled = true;
     };
   }, []);
+
+  // Lazy-load fetched RSS raw items only when opening the Fetched Feeds tab
+  useEffect(() => {
+    if (view !== "fetched" || rawLoaded || loading || authNeeded) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/raw-items", {
+          headers: authHeaders(),
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as { items?: RawFeedItem[] };
+        if (!cancelled && Array.isArray(data.items)) {
+          setRawItems(data.items);
+          setRawCount(data.items.length);
+          setRawLoaded(true);
+        }
+      } catch {
+        // Ignore transient fetch error
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [view, rawLoaded, loading, authNeeded, authHeaders]);
 
   // Initial check so refreshing /admin mid-run reconnects to live pipeline progress
   useEffect(() => {
@@ -678,7 +614,6 @@ export function AdminDashboard() {
       if (!res.ok) throw new Error(data.error || "Failed saving secret");
       if (data.secrets) setSecretsStatus(data.secrets);
       if (data.env) setEnvFlags(data.env);
-      setSecretInputs((prev) => ({ ...prev, [key]: "" }));
 
       if (key === "admin_api_key") {
         const nextVal = value?.trim() || "";
@@ -979,12 +914,41 @@ export function AdminDashboard() {
     );
   }
 
+  async function openArticleEditor(art: Article) {
+    if (art.bodyHtml && art.bodyHtml.trim().length > 0) {
+      setEditingArticle(art);
+      return;
+    }
+    try {
+      const res = await fetch(`/api/articles/${encodeURIComponent(art.id)}`, {
+        headers: authHeaders(),
+        cache: "no-store",
+      });
+      if (!res.ok) throw new Error("Failed loading full article");
+      const data = (await res.json()) as { article?: Article };
+      if (data.article) {
+        setEditingArticle(data.article);
+        setArticles((prev) =>
+          prev.map((x) => (x.id === data.article!.id ? data.article! : x))
+        );
+      } else {
+        setEditingArticle(art);
+      }
+    } catch (err) {
+      showToast(
+        "err",
+        err instanceof Error ? err.message : "Could not load full article."
+      );
+      setEditingArticle(art);
+    }
+  }
+
   function handleEditFromRaw(item: RawFeedItem) {
     if (!item.generatedArticleId) return;
     const found = articles.find((a) => a.id === item.generatedArticleId);
     if (found) {
       setView("articles");
-      setEditingArticle(found);
+      void openArticleEditor(found);
     } else {
       showToast("err", "Open Articles tab to edit this item.");
     }
@@ -1146,8 +1110,8 @@ export function AdminDashboard() {
   if (loading || !settings) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#f5f6fa] font-sans text-[15px] font-medium text-[#4b5563]">
-        <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-[#487fff]" />
-        Loading MarketDesk Admin...
+        <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-[#be1f24]" />
+        Loading MarketsDaily Admin...
       </div>
     );
   }
@@ -1158,13 +1122,6 @@ export function AdminDashboard() {
   const rejectedCount = articles.filter((a) => a.status === "rejected").length;
   const pendingCount = draftCount + flaggedCount;
   const enabledSourcesCount = sources.filter((s) => s.enabled).length;
-  const avgOriginality =
-    articles.length > 0
-      ? Math.round(
-          articles.reduce((sum, a) => sum + a.quality.originalityScore, 0) /
-            articles.length
-        )
-      : 0;
 
   const q = searchQuery.trim().toLowerCase();
   const filteredArticles = articles.filter((a) => {
@@ -1264,12 +1221,18 @@ export function AdminDashboard() {
   } else if (view === "logs") {
     pageTitle = "Pipeline Runs";
     breadcrumbTail = "Pipeline Runs";
+  } else if (view === "site-config") {
+    pageTitle = "General & Brand";
+    breadcrumbTail = "Site Config › General & Brand";
   } else if (view === "settings") {
-    pageTitle = "Automation Rules";
-    breadcrumbTail = "Automation Rules";
+    pageTitle = "Publishing & AI Rules";
+    breadcrumbTail = "Site Config › Publishing & AI Rules";
   } else if (view === "secrets") {
-    pageTitle = "API Keys & Secrets";
-    breadcrumbTail = "API Keys & Secrets";
+    pageTitle = "API Keys & Integrations";
+    breadcrumbTail = "Admin Settings › API Keys";
+  } else if (view === "security") {
+    pageTitle = "Security & 2FA";
+    breadcrumbTail = "Admin Settings › Security & 2FA";
   }
 
   const sidebarContent = (isMobile: boolean) => {
@@ -1283,12 +1246,12 @@ export function AdminDashboard() {
             onClick={() => navigateTo("overview")}
             className="flex items-center gap-2.5 overflow-hidden text-left"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#487fff] text-[16px] font-bold text-white">
-              M
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#be1f24] text-[13px] font-black tracking-tight text-white">
+              MD
             </span>
             {!compact && (
-              <span className="truncate text-[20px] font-bold tracking-[-0.02em] text-[#111827]">
-                MarketDesk
+              <span className="truncate text-[19px] font-bold tracking-[-0.02em] text-[#111827]">
+                Markets<span className="text-[#be1f24]">Daily</span>
               </span>
             )}
           </button>
@@ -1436,7 +1399,15 @@ export function AdminDashboard() {
                 active={view === "fetched"}
                 icon={<Inbox className="h-[19px] w-[19px]" />}
                 label="Fetched Feeds"
-                badge={rawUnprocessedCount > 0 ? rawUnprocessedCount : undefined}
+                badge={
+                  rawLoaded
+                    ? rawUnprocessedCount > 0
+                      ? rawUnprocessedCount
+                      : undefined
+                    : rawCount > 0
+                    ? rawCount
+                    : undefined
+                }
                 onClick={() => navigateTo("fetched")}
               />
 
@@ -1541,27 +1512,52 @@ export function AdminDashboard() {
             </div>
           </div>
 
-          {/* System Group */}
+          {/* Site Config Group (Public Website & Editorial) */}
           <div>
             {!compact && (
-              <div className="mb-2 px-3 text-[13px] font-semibold text-[#6b7280]">
-                System
+              <div className="mb-2 px-3 text-[12px] font-semibold uppercase tracking-wider text-[#6b7280]">
+                Site Config
               </div>
             )}
             <div className="space-y-1">
               <SidebarItem
                 compact={compact}
-                active={view === "settings"}
-                icon={<Settings className="h-[19px] w-[19px]" />}
-                label="Automation Rules"
-                onClick={() => navigateTo("settings")}
+                active={view === "site-config"}
+                icon={<Home className="h-[19px] w-[19px]" />}
+                label="General & Brand"
+                onClick={() => navigateTo("site-config")}
               />
               <SidebarItem
                 compact={compact}
+                active={view === "settings"}
+                icon={<Settings className="h-[19px] w-[19px]" />}
+                label="Publishing & AI Rules"
+                onClick={() => navigateTo("settings")}
+              />
+            </div>
+          </div>
+
+          {/* Admin Settings Group (Keys & Owner Security) */}
+          <div>
+            {!compact && (
+              <div className="mb-2 px-3 text-[12px] font-semibold uppercase tracking-wider text-[#6b7280]">
+                Admin Settings
+              </div>
+            )}
+            <div className="space-y-1">
+              <SidebarItem
+                compact={compact}
                 active={view === "secrets"}
-                icon={<Lock className="h-[19px] w-[19px]" />}
-                label="API Keys & Secrets"
+                icon={<KeyRound className="h-[19px] w-[19px]" />}
+                label="API Keys & Integrations"
                 onClick={() => navigateTo("secrets")}
+              />
+              <SidebarItem
+                compact={compact}
+                active={view === "security"}
+                icon={<ShieldCheck className="h-[19px] w-[19px]" />}
+                label="Security & 2FA"
+                onClick={() => navigateTo("security")}
               />
             </div>
           </div>
@@ -1798,248 +1794,44 @@ export function AdminDashboard() {
             </div>
           )}
 
-          {/* ==================== OVERVIEW ==================== */}
+          {/* ==================== OVERVIEW (Zero Config Controls) ==================== */}
           {view === "overview" && (
-            <div className="space-y-6">
-              {/* Clean White KPI Strip */}
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-                <KpiCard
-                  label="Published Live"
-                  value={publishedCount}
-                  hint="Visible to readers"
-                  icon={<FileCheck2 className="h-5 w-5 text-[#16a34a]" />}
-                  iconBg="bg-[#daf3e4]"
-                />
-                <KpiCard
-                  label="Draft Queue"
-                  value={draftCount}
-                  hint="Awaiting review"
-                  icon={<Clock className="h-5 w-5 text-[#487fff]" />}
-                  iconBg="bg-[#e8f0ff]"
-                />
-                <KpiCard
-                  label="Flagged by Gate"
-                  value={flaggedCount}
-                  hint="Needs review"
-                  icon={<AlertTriangle className="h-5 w-5 text-[#d97706]" />}
-                  iconBg="bg-[#fff4d6]"
-                />
-                <KpiCard
-                  label="Active Sources"
-                  value={`${enabledSourcesCount}/${sources.length}`}
-                  hint="RSS, SEC & APIs"
-                  icon={<Rss className="h-5 w-5 text-[#487fff]" />}
-                  iconBg="bg-[#e8f0ff]"
-                />
-                <KpiCard
-                  label="Avg Originality"
-                  value={`${avgOriginality}%`}
-                  hint="5-gram overlap check"
-                  icon={<ShieldCheck className="h-5 w-5 text-[#16a34a]" />}
-                  iconBg="bg-[#daf3e4]"
-                />
-              </div>
-
-              <div className="grid gap-6 xl:grid-cols-2">
-                {/* Publishing Mode Card */}
-                <div className={CARD_CLASS}>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebeef3] px-6 py-4">
-                    <div>
-                      <h2 className="text-[17px] font-semibold text-[#111827]">
-                        Publishing Mode
-                      </h2>
-                      <p className="mt-0.5 text-[14px] text-[#6b7280]">
-                        Choose how automated briefings are released.
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#daf3e4] px-3.5 py-1 text-[12.5px] font-medium text-[#16a34a]">
-                      <ShieldCheck className="h-3.5 w-3.5" />
-                      Saved in DB
-                    </span>
-                  </div>
-                  <div className="p-6 space-y-3">
-                    {MODE_OPTIONS.map((opt) => {
-                      const selected = settings.publishingMode === opt.value;
-                      return (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          onClick={() => handleSaveSettings({ publishingMode: opt.value })}
-                          className={cn(
-                            "flex w-full items-start gap-3.5 rounded-lg border p-4 text-left transition",
-                            selected
-                              ? "border-[#487fff] bg-[#f0f5ff]"
-                              : "border-[#ebeef3] bg-white hover:bg-[#f8faff]"
-                          )}
-                        >
-                          <span
-                            className={cn(
-                              "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2",
-                              selected
-                                ? "border-[#487fff]"
-                                : "border-[#cbd5e1]"
-                            )}
-                          >
-                            {selected && (
-                              <span className="h-2.5 w-2.5 rounded-full bg-[#487fff]" />
-                            )}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="text-[15px] font-semibold text-[#111827]">
-                                {opt.title}
-                              </span>
-                              <span
-                                className={cn(
-                                  "rounded-full px-3 py-0.5 text-[12px] font-medium",
-                                  selected
-                                    ? "bg-[#487fff] text-white"
-                                    : "bg-[#f1f5f9] text-[#4b5563]"
-                                )}
-                              >
-                                {opt.badge}
-                              </span>
-                            </div>
-                            <p className="mt-1 text-[14px] leading-relaxed text-[#4b5563]">
-                              {opt.desc}
-                            </p>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* API Pool & Services Table */}
-                {envFlags && (
-                  <div className={CARD_CLASS}>
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebeef3] px-6 py-4">
-                      <div>
-                        <h2 className="text-[17px] font-semibold text-[#111827]">
-                          Database Key Pool &amp; Services
-                        </h2>
-                        <p className="mt-0.5 text-[14px] text-[#6b7280]">
-                          Live readiness stored in PostgreSQL.
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setLlmSection("pool");
-                          navigateTo("llm");
-                        }}
-                        className="text-[14px] font-medium text-[#487fff] hover:underline"
-                      >
-                        Manage Keys ›
-                      </button>
-                    </div>
-                    <div className="p-6">
-                      <div className="overflow-x-auto rounded-lg border border-[#ebeef3]">
-                        <table className="w-full text-left">
-                          <thead>
-                            <tr className="border-b border-[#ebeef3] bg-[#f5f6fa] text-[14px] font-semibold text-[#111827]">
-                              <th className="px-4 py-3">Service</th>
-                              <th className="px-4 py-3">Detail</th>
-                              <th className="px-4 py-3 text-right">Status</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-[#ebeef3] text-[14.5px]">
-                            <StatusRow
-                              icon={<Cpu className="h-4 w-4 text-[#487fff]" />}
-                              iconBg="bg-[#e8f0ff]"
-                              label="Text LLM Key Pool"
-                              detail={`${envFlags.healthyTextKeyCount}/${envFlags.enabledTextKeyCount} DB keys healthy`}
-                              connected={
-                                envFlags.enabledTextKeyCount > 0 ||
-                                envFlags.hasGemini ||
-                                envFlags.hasOpenAI
-                              }
-                            />
-                            <StatusRow
-                              icon={<ImageIcon className="h-4 w-4 text-[#487fff]" />}
-                              iconBg="bg-[#e8f0ff]"
-                              label="Image Key Pool"
-                              detail={`${envFlags.enabledImageKeyCount} DB keys enabled`}
-                              connected={envFlags.enabledImageKeyCount > 0 || envFlags.hasFal}
-                            />
-                            <StatusRow
-                              icon={<LineChart className="h-4 w-4 text-[#16a34a]" />}
-                              iconBg="bg-[#daf3e4]"
-                              label="Finnhub API"
-                              detail={
-                                secretsStatus?.finnhub_api_key.source === "database"
-                                  ? "Saved in PostgreSQL"
-                                  : "Env / optional"
-                              }
-                              connected={envFlags.hasFinnhub}
-                            />
-                            <StatusRow
-                              icon={<Clock className="h-4 w-4 text-[#d97706]" />}
-                              iconBg="bg-[#fff4d6]"
-                              label="Cron Secret"
-                              detail={
-                                secretsStatus?.cron_secret.source === "database"
-                                  ? "Saved in PostgreSQL"
-                                  : "Env / optional"
-                              }
-                              connected={envFlags.hasCronSecret}
-                            />
-                            <StatusRow
-                              icon={<Lock className="h-4 w-4 text-[#dc2626]" />}
-                              iconBg="bg-[#ffe2e5]"
-                              label="Admin Lock"
-                              detail={
-                                secretsStatus?.admin_api_key.source === "database"
-                                  ? "Saved in PostgreSQL"
-                                  : "Open locally"
-                              }
-                              connected={envFlags.hasAdminKey}
-                            />
-                            <StatusRow
-                              icon={<Database className="h-4 w-4 text-[#16a34a]" />}
-                              iconBg="bg-[#daf3e4]"
-                              label="PostgreSQL"
-                              detail={
-                                envFlags.dbConnected
-                                  ? "Connected & encrypted"
-                                  : envFlags.dbError ?? "Check DATABASE_URL"
-                              }
-                              connected={envFlags.dbConnected}
-                            />
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Latest Run Card */}
-              {logs[0] && (
-                <div className={CARD_CLASS}>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebeef3] px-6 py-4">
-                    <h2 className="text-[17px] font-semibold text-[#111827]">
-                      Most Recent Pipeline Run
-                    </h2>
-                    <button
-                      type="button"
-                      onClick={() => navigateTo("logs")}
-                      className="text-[14px] font-medium text-[#487fff] hover:underline"
-                    >
-                      View More ›
-                    </button>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4 p-6 sm:grid-cols-3 lg:grid-cols-6">
-                    <RunMetric label="Trigger" value={logs[0].trigger.toUpperCase()} />
-                    <RunMetric label="Run Time" value={formatRelativeTime(logs[0].startedAt)} />
-                    <RunMetric label="Fetched" value={logs[0].itemsFetched} />
-                    <RunMetric label="Generated" value={logs[0].articlesGenerated} />
-                    <RunMetric label="Published" value={logs[0].autoPublished} color="text-[#16a34a]" />
-                    <RunMetric label="Flagged" value={logs[0].flagged} color="text-[#d97706]" />
-                  </div>
-                </div>
-              )}
-            </div>
+            <AdminOverviewPanel
+              articles={articles}
+              authorsCount={authors.length}
+              sources={sources}
+              logs={logs}
+              envFlags={envFlags}
+              secretsStatus={secretsStatus}
+              isPipelineActive={isPipelineActive}
+              onRunPipeline={handleRunPipeline}
+              onNavigate={(target, filter) => {
+                if (target === "new-article") {
+                  setEditingArticle(null);
+                  navigateTo("articles");
+                  return;
+                }
+                if (target === "articles") {
+                  if (filter) setArticleFilter(filter);
+                  navigateTo("articles");
+                  return;
+                }
+                if (target === "integrations") {
+                  navigateTo("secrets");
+                  return;
+                }
+                if (target === "automation") {
+                  navigateTo("settings");
+                  return;
+                }
+                if (target === "llm") {
+                  setLlmSection("pool");
+                  navigateTo("llm");
+                  return;
+                }
+                navigateTo(target);
+              }}
+            />
           )}
 
           {/* ==================== LLM KEYS & ROTATION ==================== */}
@@ -2383,7 +2175,7 @@ export function AdminDashboard() {
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => setEditingArticle(art)}
+                                  onClick={() => void openArticleEditor(art)}
                                   title="Edit article"
                                   className="rounded-lg bg-[#f0f5ff] p-1.5 text-[#487fff] hover:bg-[#dbe8ff]"
                                 >
@@ -3135,9 +2927,159 @@ export function AdminDashboard() {
             </div>
           )}
 
-          {/* ==================== AUTOMATION SETTINGS ==================== */}
+          {/* ==================== SITE CONFIG: GENERAL & BRAND ==================== */}
+          {view === "site-config" && (
+            <div className="space-y-6">
+              <div className={CARD_CLASS}>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebeef3] px-6 py-4">
+                  <div>
+                    <h2 className="text-[17px] font-semibold text-[#111827]">
+                      Brand &amp; Public Site Settings
+                    </h2>
+                    <p className="mt-0.5 text-[13.5px] text-[#6b7280]">
+                      Controls your public portal identity, transparency banner, and AdSense placements.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={savingSettings}
+                    onClick={() =>
+                      handleSaveSettings({
+                        siteName: settings.siteName,
+                        adsenseClientId: settings.adsenseClientId,
+                        showAdSlots: settings.showAdSlots,
+                        showAiDisclosure: settings.showAiDisclosure,
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#be1f24] px-4 py-2 text-[13.5px] font-medium text-white hover:bg-[#9f191d] disabled:opacity-60"
+                  >
+                    <Save className="h-4 w-4" />
+                    {savingSettings ? "Saving..." : "Save Site Settings"}
+                  </button>
+                </div>
+                <div className="grid gap-5 p-6 md:grid-cols-2">
+                  <label className="block">
+                    <span className="text-[14px] font-medium text-[#111827]">
+                      Site Name
+                    </span>
+                    <input
+                      type="text"
+                      value={settings.siteName}
+                      onChange={(e) =>
+                        setSettings({ ...settings, siteName: e.target.value })
+                      }
+                      className={INPUT_CLASS}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-[14px] font-medium text-[#111827]">
+                      Google AdSense Client ID
+                    </span>
+                    <input
+                      type="text"
+                      placeholder="ca-pub-XXXXXXXXXXXXXXXX"
+                      value={settings.adsenseClientId}
+                      onChange={(e) =>
+                        setSettings({ ...settings, adsenseClientId: e.target.value })
+                      }
+                      className={INPUT_CLASS}
+                    />
+                  </label>
+                  <div className="space-y-2.5 text-[14px] text-[#374151] md:col-span-2">
+                    <label className="flex cursor-pointer items-center gap-2.5">
+                      <input
+                        type="checkbox"
+                        checked={settings.showAiDisclosure}
+                        onChange={(e) =>
+                          setSettings({ ...settings, showAiDisclosure: e.target.checked })
+                        }
+                        className="h-4 w-4 rounded accent-[#be1f24]"
+                      />
+                      Show transparency disclosure banner on articles
+                    </label>
+                    <label className="flex cursor-pointer items-center gap-2.5">
+                      <input
+                        type="checkbox"
+                        checked={settings.showAdSlots}
+                        onChange={(e) =>
+                          setSettings({ ...settings, showAdSlots: e.target.checked })
+                        }
+                        className="h-4 w-4 rounded accent-[#be1f24]"
+                      />
+                      Display Google AdSense placement slots across public pages
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <MarketPulseSettingsCard
+                settings={settings}
+                onChange={setSettings}
+                onSave={handleSaveSettings}
+                saving={savingSettings}
+                cardClass={CARD_CLASS}
+              />
+            </div>
+          )}
+
+          {/* ==================== SITE CONFIG: PUBLISHING & AI RULES ==================== */}
           {view === "settings" && (
             <div className="space-y-6">
+              {/* Publishing Mode (moved off Dashboard) */}
+              <div className={CARD_CLASS}>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebeef3] px-6 py-4">
+                  <div>
+                    <h2 className="text-[17px] font-semibold text-[#111827]">
+                      Publishing Mode
+                    </h2>
+                    <p className="mt-0.5 text-[13.5px] text-[#6b7280]">
+                      Choose how automated briefings are released to the live site.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#daf3e4] px-3 py-1 text-[12px] font-medium text-[#15803d]">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    Auto-saved in DB
+                  </span>
+                </div>
+                <div className="grid gap-3 p-6 md:grid-cols-3">
+                  {MODE_OPTIONS.map((opt) => {
+                    const selected = settings.publishingMode === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => handleSaveSettings({ publishingMode: opt.value })}
+                        className={cn(
+                          "flex flex-col items-start gap-2 rounded-lg border p-4 text-left transition",
+                          selected
+                            ? "border-[#1e3a8a] bg-[#f0f5ff]"
+                            : "border-[#ebeef3] bg-white hover:bg-[#f8faff]"
+                        )}
+                      >
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <span className="text-[14.5px] font-semibold text-[#111827]">
+                            {opt.title}
+                          </span>
+                          <span
+                            className={cn(
+                              "rounded-full px-2.5 py-0.5 text-[11px] font-medium",
+                              selected
+                                ? "bg-[#1e3a8a] text-white"
+                                : "bg-[#f1f5f9] text-[#4b5563]"
+                            )}
+                          >
+                            {opt.badge}
+                          </span>
+                        </div>
+                        <p className="text-[13px] leading-relaxed text-[#4b5563]">
+                          {opt.desc}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <div className="grid gap-6 xl:grid-cols-2">
                 <div className={CARD_CLASS}>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebeef3] px-6 py-4">
@@ -3463,7 +3405,7 @@ export function AdminDashboard() {
                 <div className={CARD_CLASS}>
                   <div className="border-b border-[#ebeef3] px-6 py-4">
                     <h2 className="text-[17px] font-semibold text-[#111827]">
-                      Originality Gate &amp; Monetization
+                      Originality &amp; Quality Gate
                     </h2>
                   </div>
                   <div className="p-6 space-y-5">
@@ -3575,21 +3517,6 @@ export function AdminDashboard() {
                           <option value="minimal">Minimal Source Names</option>
                         </select>
                       </label>
-
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          AdSense Client ID
-                        </span>
-                        <input
-                          type="text"
-                          placeholder="ca-pub-XXXXXXXXXXXXXXXX"
-                          value={settings.adsenseClientId}
-                          onChange={(e) =>
-                            setSettings({ ...settings, adsenseClientId: e.target.value })
-                          }
-                          className={INPUT_CLASS}
-                        />
-                      </label>
                     </div>
 
                     <div className="space-y-2.5 text-[14px] text-[#374151]">
@@ -3610,41 +3537,10 @@ export function AdminDashboard() {
                         />
                         Require 2+ sources OR 1 primary SEC filing to auto-publish
                       </label>
-                      <label className="flex items-center gap-2.5 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={settings.showAiDisclosure}
-                          onChange={(e) =>
-                            setSettings({ ...settings, showAiDisclosure: e.target.checked })
-                          }
-                          className="h-4 w-4 rounded accent-[#487fff]"
-                        />
-                        Show transparency disclosure banner on briefings
-                      </label>
-                      <label className="flex items-center gap-2.5 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={settings.showAdSlots}
-                          onChange={(e) =>
-                            setSettings({ ...settings, showAdSlots: e.target.checked })
-                          }
-                          className="h-4 w-4 rounded accent-[#487fff]"
-                        />
-                        Preview Google AdSense placement slots across pages
-                      </label>
                     </div>
                   </div>
                 </div>
               </div>
-
-              {/* Market Pulse 3-Slot Editor (NSE | BSE | World) */}
-              <MarketPulseSettingsCard
-                settings={settings}
-                onChange={setSettings}
-                onSave={handleSaveSettings}
-                saving={savingSettings}
-                cardClass={CARD_CLASS}
-              />
 
               <div className={CARD_CLASS}>
                 <div className="border-b border-[#ebeef3] px-6 py-4">
@@ -3778,111 +3674,23 @@ export function AdminDashboard() {
             </div>
           )}
 
-          {/* ==================== API KEYS & SECRETS ==================== */}
+          {/* ==================== ADMIN SETTINGS: API KEYS & INTEGRATIONS ==================== */}
           {view === "secrets" && (
-            <div>
+            <AdminIntegrationsPanel
+              secretsStatus={secretsStatus}
+              savingSecretKey={savingSecretKey}
+              onSaveSecret={handleSaveSecret}
+              onOpenLlmPool={() => {
+                setLlmSection("pool");
+                navigateTo("llm");
+              }}
+            />
+          )}
+
+          {/* ==================== ADMIN SETTINGS: SECURITY & 2FA ==================== */}
+          {view === "security" && (
+            <div className="max-w-4xl space-y-6">
               <AdminSecurityCard onToast={showToast} />
-              <div className={CARD_CLASS}>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebeef3] px-6 py-4">
-                <div>
-                  <h2 className="text-[17px] font-semibold text-[#111827]">
-                    Integration API Keys &amp; Security Secrets
-                  </h2>
-                  <p className="mt-0.5 text-[14px] text-[#6b7280]">
-                    Saved encrypted with AES-256-GCM in PostgreSQL and override{" "}
-                    <span className="font-medium text-[#111827]">.env.local</span>.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLlmSection("pool");
-                    navigateTo("llm");
-                  }}
-                  className="rounded-lg bg-[#e8f0ff] px-4 py-2 text-[14px] font-medium text-[#487fff] hover:bg-[#d9e7ff]"
-                >
-                  Open LLM Rotation Pool ›
-                </button>
-              </div>
-              <div className="p-6">
-                <div className="grid gap-4 md:grid-cols-2">
-                  {SECRET_FIELDS.map((field) => {
-                    const status = secretsStatus?.[field.key];
-                    const inputVal = secretInputs[field.key] ?? "";
-                    const isSaving = savingSecretKey === field.key;
-                    return (
-                      <div
-                        key={field.key}
-                        className="rounded-lg border border-[#ebeef3] bg-[#f8fafc] p-5"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[15px] font-semibold text-[#111827]">
-                            {field.label}
-                          </span>
-                          <span
-                            className={cn(
-                              "rounded-full px-3 py-0.5 text-[12px] font-medium",
-                              status?.source === "database"
-                                ? "bg-[#daf3e4] text-[#16a34a]"
-                                : status?.source === "env"
-                                ? "bg-[#e8f0ff] text-[#487fff]"
-                                : "bg-[#e5e7eb] text-[#4b5563]"
-                            )}
-                          >
-                            {status?.source === "database"
-                              ? "DB Saved"
-                              : status?.source === "env"
-                              ? ".env"
-                              : "Not Set"}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 text-[13.5px] text-[#6b7280]">
-                          {field.help}
-                          {status?.hint ? (
-                            <span className="ml-1 font-medium text-[#111827]">
-                              ({status.hint})
-                            </span>
-                          ) : null}
-                        </p>
-                        <div className="mt-3.5 flex items-center gap-2">
-                          <input
-                            type={field.isPassword ? "password" : "text"}
-                            value={inputVal}
-                            onChange={(e) =>
-                              setSecretInputs((prev) => ({
-                                ...prev,
-                                [field.key]: e.target.value,
-                              }))
-                            }
-                            placeholder={field.placeholder}
-                            autoComplete="off"
-                            className="min-w-0 flex-1 rounded-lg border border-[#d1d5db] bg-white px-3.5 py-2.5 text-[14.5px] text-[#111827] focus:border-[#487fff] focus:outline-none"
-                          />
-                          <button
-                            type="button"
-                            disabled={isSaving || !inputVal.trim()}
-                            onClick={() => handleSaveSecret(field.key, inputVal.trim())}
-                            className="rounded-lg bg-[#487fff] px-4 py-2.5 text-[14px] font-medium text-white hover:bg-[#376ee8] disabled:opacity-50"
-                          >
-                            {isSaving ? "..." : "Save"}
-                          </button>
-                          {status?.source === "database" && (
-                            <button
-                              type="button"
-                              disabled={isSaving}
-                              onClick={() => handleSaveSecret(field.key, null)}
-                              className="rounded-lg bg-[#ffe2e5] px-3.5 py-2.5 text-[14px] font-medium text-[#dc2626] hover:bg-[#ffd0d5] disabled:opacity-50"
-                            >
-                              Clear
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
             </div>
           )}
 
@@ -4155,111 +3963,6 @@ function SidebarItem({
         </>
       )}
     </button>
-  );
-}
-
-function KpiCard({
-  label,
-  value,
-  hint,
-  icon,
-  iconBg,
-}: {
-  label: string;
-  value: string | number;
-  hint: string;
-  icon: React.ReactNode;
-  iconBg: string;
-}) {
-  return (
-    <div className={cn(CARD_CLASS, "p-5")}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="text-[14px] font-medium text-[#6b7280]">{label}</div>
-          <div className="mt-1.5 text-[28px] font-semibold leading-none tracking-[-0.02em] text-[#111827] tabular-nums">
-            {value}
-          </div>
-          <div className="mt-2.5 text-[13px] text-[#6b7280]">{hint}</div>
-        </div>
-        <div
-          className={cn(
-            "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl",
-            iconBg
-          )}
-        >
-          {icon}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function StatusRow({
-  icon,
-  iconBg,
-  label,
-  detail,
-  connected,
-}: {
-  icon: React.ReactNode;
-  iconBg: string;
-  label: string;
-  detail: string;
-  connected: boolean;
-}) {
-  return (
-    <tr className="hover:bg-[#f8faff]">
-      <td className="px-4 py-3.5">
-        <div className="flex items-center gap-3">
-          <span
-            className={cn(
-              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-              iconBg
-            )}
-          >
-            {icon}
-          </span>
-          <span className="font-medium text-[#111827]">{label}</span>
-        </div>
-      </td>
-      <td className="px-4 py-3.5 text-[14px] text-[#4b5563]">{detail}</td>
-      <td className="px-4 py-3.5 text-right">
-        <span
-          className={cn(
-            "inline-flex rounded-full px-3.5 py-1 text-[13px] font-medium",
-            connected
-              ? "bg-[#daf3e4] text-[#16a34a]"
-              : "bg-[#f1f5f9] text-[#4b5563]"
-          )}
-        >
-          {connected ? "Connected" : "Fallback"}
-        </span>
-      </td>
-    </tr>
-  );
-}
-
-function RunMetric({
-  label,
-  value,
-  color,
-}: {
-  label: string;
-  value: string | number;
-  color?: string;
-}) {
-  return (
-    <div className="rounded-lg bg-[#f5f6fa] px-4 py-3.5">
-      <div className="text-[13px] font-medium text-[#6b7280]">{label}</div>
-      <div
-        className={cn(
-          "mt-1 text-[19px] font-semibold tabular-nums text-[#111827]",
-          color
-        )}
-      >
-        {value}
-      </div>
-    </div>
   );
 }
 

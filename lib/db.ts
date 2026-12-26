@@ -205,6 +205,55 @@ const CARD_PROJECTION_SQL = `jsonb_build_object(
   'sources', '[]'::jsonb
 )`;
 
+const ADMIN_CARD_PROJECTION_SQL = `jsonb_build_object(
+  'id', id,
+  'slug', slug,
+  'title', data->>'title',
+  'subtitle', COALESCE(data->>'subtitle', ''),
+  'summary', LEFT(COALESCE(data->>'summary', ''), 200),
+  'category', category,
+  'categories', COALESCE(data->'categories', '[]'::jsonb),
+  'tags', COALESCE(data->'tags', '[]'::jsonb),
+  'tickers', COALESCE(data->'tickers', '[]'::jsonb),
+  'imageUrl', COALESCE(data->>'imageUrl', ''),
+  'imageAlt', COALESCE(data->>'imageAlt', ''),
+  'authorLabel', COALESCE(data->>'authorLabel', 'MarketsDaily Desk'),
+  'authorSlug', data->>'authorSlug',
+  'readTimeMinutes', COALESCE((data->>'readTimeMinutes')::int, 3),
+  'featured', featured,
+  'isTrending', COALESCE((data->>'isTrending')::boolean, false),
+  'status', status,
+  'sentiment', COALESCE(data->>'sentiment', 'neutral'),
+  'quality', COALESCE(data->'quality', '{"originalityScore":100,"qualityScore":100,"maxNgramOverlapPercent":0,"passed":true,"flags":[]}'::jsonb),
+  'bodyHtml', '',
+  'publishedAt', published_at,
+  'createdAt', created_at,
+  'updatedAt', updated_at,
+  'sections', '[]'::jsonb,
+  'keyTakeaways', '[]'::jsonb,
+  'sources', '[]'::jsonb
+)`;
+
+export async function getAdminArticleCards(limit = 500): Promise<Article[]> {
+  const pool = await ensureDatabase();
+  const res = await pool.query<{ card: Article }>(
+    `SELECT ${ADMIN_CARD_PROJECTION_SQL} AS card
+     FROM articles
+     ORDER BY COALESCE(published_at, created_at) DESC, created_at DESC
+     LIMIT $1`,
+    [Math.min(1000, Math.max(1, limit))]
+  );
+  return res.rows.map((r) => r.card);
+}
+
+export async function getRawItemsCount(): Promise<number> {
+  const pool = await ensureDatabase();
+  const res = await pool.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM raw_items`
+  );
+  return res.rows[0]?.n ?? 0;
+}
+
 export async function getPublishedArticleCards(options?: {
   category?: string;
   query?: string;
