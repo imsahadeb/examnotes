@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkAdminAuth } from "@/lib/auth";
+import { getSecret } from "@/lib/llm-store";
 import { ensureDatabase } from "@/lib/pg";
 
 export async function GET(request: Request) {
@@ -58,6 +59,7 @@ export async function GET(request: Request) {
     topSearchesRes,
     devicesRes,
     countriesRes,
+    googleMapsApiKey,
   ] = await Promise.all([
     pool.query<{ total_visits: string; total_pageviews: string }>(
       `SELECT total_visits, total_pageviews FROM site_stats WHERE id = 'global' LIMIT 1`
@@ -81,6 +83,8 @@ export async function GET(request: Request) {
       city: string;
       region: string;
       country: string;
+      latitude: number | null;
+      longitude: number | null;
       device_type: string;
       os: string;
       browser: string;
@@ -99,6 +103,8 @@ export async function GET(request: Request) {
         s.city,
         s.region,
         s.country,
+        s.latitude,
+        s.longitude,
         s.device_type,
         s.os,
         s.browser,
@@ -134,12 +140,12 @@ export async function GET(request: Request) {
     pool.query<{ path: string; views: number; sessions: number }>(`
       SELECT
         path,
-        count(*)::int AS views,
-        count(DISTINCT session_id)::int AS sessions
+        count(DISTINCT session_id)::int AS sessions,
+        count(*)::int AS views
       FROM visitor_events
       WHERE event_type = 'pageview' AND created_at >= NOW() - INTERVAL '7 days'
       GROUP BY path
-      ORDER BY views DESC
+      ORDER BY sessions DESC, views DESC
       LIMIT 10
     `),
     pool.query<{ query: string; count: number }>(`
@@ -166,11 +172,13 @@ export async function GET(request: Request) {
       ORDER BY count DESC
       LIMIT 8
     `),
+    getSecret("google_maps_api_key").catch(() => ""),
   ]);
 
   const s = summaryRes.rows[0];
   return NextResponse.json(
     {
+      googleMapsApiKey: googleMapsApiKey || "",
       kpis: {
         totalVisits: Number(statsRes.rows[0]?.total_visits ?? 0),
         totalPageviews: Number(statsRes.rows[0]?.total_pageviews ?? 0),
@@ -185,6 +193,8 @@ export async function GET(request: Request) {
         city: r.city,
         region: r.region,
         country: r.country,
+        lat: r.latitude !== null && r.latitude !== undefined ? Number(r.latitude) : null,
+        lon: r.longitude !== null && r.longitude !== undefined ? Number(r.longitude) : null,
         deviceType: r.device_type,
         os: r.os,
         browser: r.browser,

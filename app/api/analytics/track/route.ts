@@ -12,6 +12,7 @@ import {
   resolveGeoFromRequest,
 } from "@/lib/analytics";
 import { ensureDatabase } from "@/lib/pg";
+import { extractArticleSlugFromPath } from "@/lib/routes";
 
 const TrackSchema = z.object({
   sessionId: z.string().min(8).max(80),
@@ -76,11 +77,12 @@ export async function POST(request: Request) {
       const geo = await resolveGeoFromRequest(request, ip);
       await pool.query(
         `INSERT INTO visitor_sessions
-           (session_id, masked_ip, ip_hash, city, region, country, device_type, os, browser, referrer, entry_path, last_path, page_count, started_at, last_seen_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$11,1,NOW(),NOW())
+           (session_id, masked_ip, ip_hash, city, region, country, latitude, longitude, device_type, os, browser, referrer, entry_path, last_path, page_count, started_at, last_seen_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$13,1,NOW(),NOW())
          ON CONFLICT (session_id) DO UPDATE SET
            last_path = EXCLUDED.last_path,
-           page_count = visitor_sessions.page_count + 1,
+           latitude = COALESCE(visitor_sessions.latitude, EXCLUDED.latitude),
+           longitude = COALESCE(visitor_sessions.longitude, EXCLUDED.longitude),
            last_seen_at = NOW()`,
         [
           sessionId,
@@ -89,6 +91,8 @@ export async function POST(request: Request) {
           geo.city,
           geo.region,
           geo.country,
+          geo.lat,
+          geo.lon,
           deviceType,
           os,
           browser,
@@ -105,15 +109,42 @@ export async function POST(request: Request) {
            updated_at = NOW()`
       );
     } else {
+      // Unique page per session: log EVERY event below, but only increment page_count / total_pageviews
+      // the FIRST time this session visits this page/article.
+      let isUniquePageview = false;
+      if (type === "pageview") {
+        const articleSlug = extractArticleSlugFromPath(cleanPath);
+        const dupRes = articleSlug
+          ? await pool.query<{ exists: boolean }>(
+              `SELECT TRUE AS exists FROM visitor_events
+               WHERE session_id = $1 AND event_type = 'pageview'
+                 AND (path = $2 OR path = $3 OR path LIKE $4)
+               LIMIT 1`,
+              [
+                sessionId,
+                cleanPath,
+                `/articles/${articleSlug}`,
+                `/article/%/${articleSlug}`,
+              ]
+            )
+          : await pool.query<{ exists: boolean }>(
+              `SELECT TRUE AS exists FROM visitor_events
+               WHERE session_id = $1 AND event_type = 'pageview' AND path = $2
+               LIMIT 1`,
+              [sessionId, cleanPath]
+            );
+        isUniquePageview = (dupRes.rowCount ?? 0) === 0;
+      }
+
       await pool.query(
         `UPDATE visitor_sessions
          SET last_path = $2,
-             page_count = CASE WHEN $3 = 'pageview' THEN page_count + 1 ELSE page_count END,
+             page_count = CASE WHEN $3::boolean THEN page_count + 1 ELSE page_count END,
              last_seen_at = NOW()
          WHERE session_id = $1`,
-        [sessionId, cleanPath, type]
+        [sessionId, cleanPath, isUniquePageview]
       );
-      if (type === "pageview") {
+      if (isUniquePageview) {
         await pool.query(
           `UPDATE site_stats
            SET total_pageviews = total_pageviews + 1, updated_at = NOW()

@@ -98,6 +98,7 @@ const PatchSettingsSchema = z.object({
       unsplash_access_key: z.string().max(300).nullable().optional(),
       pixabay_api_key: z.string().max(300).nullable().optional(),
       fal_api_key: z.string().max(300).nullable().optional(),
+      google_maps_api_key: z.string().max(300).nullable().optional(),
       sec_user_agent: z.string().max(200).nullable().optional(),
       cron_secret: z.string().max(200).nullable().optional(),
       admin_api_key: z.string().max(200).nullable().optional(),

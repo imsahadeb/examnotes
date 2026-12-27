@@ -340,9 +340,14 @@ async function bootstrapDatabase(): Promise<void> {
       entry_path TEXT NOT NULL DEFAULT '/',
       last_path TEXT NOT NULL DEFAULT '/',
       page_count INT NOT NULL DEFAULT 0,
+      latitude DOUBLE PRECISION,
+      longitude DOUBLE PRECISION,
       started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+
+    ALTER TABLE visitor_sessions ADD COLUMN IF NOT EXISTS latitude DOUBLE PRECISION;
+    ALTER TABLE visitor_sessions ADD COLUMN IF NOT EXISTS longitude DOUBLE PRECISION;
 
     CREATE INDEX IF NOT EXISTS idx_visitor_sessions_last_seen
       ON visitor_sessions (last_seen_at DESC);

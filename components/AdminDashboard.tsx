@@ -3,6 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import {
+  SortableTh,
+  compareValues,
+  parseDateMs,
+  toggleSort,
+  type SortState,
+} from "@/components/SortableTh";
 import { getArticlePath } from "@/lib/routes";
 import {
   Activity,
@@ -27,6 +34,7 @@ import {
   Pencil,
   Play,
   Plus,
+  RefreshCw,
   Rss,
   Save,
   Search,
@@ -231,6 +239,20 @@ export function AdminDashboard() {
     fetchedAt: string;
     keywordCount: number;
     topKeywords: string[];
+    keywords?: Array<{
+      query: string;
+      geo: string;
+      source: string;
+      searchVolume?: number | null;
+    }>;
+  } | null>(null);
+  const [refetchingTrends, setRefetchingTrends] = useState(false);
+  const [customKeywordsInput, setCustomKeywordsInput] = useState("");
+  const [refreshingRaw, setRefreshingRaw] = useState(false);
+  const [selectedRunWindow, setSelectedRunWindow] = useState<{
+    label: string;
+    startedAt: string;
+    finishedAt: string;
   } | null>(null);
   const [articles, setArticles] = useState<Article[]>([]);
   const [authors, setAuthors] = useState<AuthorWithCount[]>([]);
@@ -242,8 +264,12 @@ export function AdminDashboard() {
   const [rawLoaded, setRawLoaded] = useState<boolean>(false);
   const [rawSettled, setRawSettled] = useState<boolean>(false);
   const [rawFilter, setRawFilter] = useState<
-    "all" | "trending" | "unprocessed" | "pending_publish" | "processed"
+    "all" | "latest_run" | "trending" | "unprocessed" | "pending_publish" | "processed"
   >("all");
+  const [articleSort, setArticleSort] = useState<SortState | null>(null);
+  const [rawSort, setRawSort] = useState<SortState | null>(null);
+  const [pageSort, setPageSort] = useState<SortState | null>(null);
+  const [sourceSort, setSourceSort] = useState<SortState | null>(null);
   const [generatingRawId, setGeneratingRawId] = useState<string | null>(null);
   const [publishingRawId, setPublishingRawId] = useState<string | null>(null);
   const [selectedRawIds, setSelectedRawIds] = useState<string[]>([]);
@@ -326,6 +352,24 @@ export function AdminDashboard() {
         setSources(data.sources ?? []);
         setLogs(data.logs ?? []);
         setLlmKeys(data.llmKeys ?? []);
+        // Always keep Fetched Feeds fresh after loadAll (e.g. right after a pipeline run finishes)
+        try {
+          const rawRes = await fetch("/api/raw-items", {
+            headers,
+            cache: "no-store",
+          });
+          if (rawRes.ok) {
+            const rawData = (await rawRes.json()) as { items?: RawFeedItem[] };
+            if (Array.isArray(rawData.items)) {
+              setRawItems(rawData.items);
+              setRawCount(rawData.items.length);
+              setRawLoaded(true);
+              setRawSettled(true);
+            }
+          }
+        } catch {
+          // Non-fatal
+        }
       } catch (err) {
         const msg = err instanceof Error ? err.message : "Network error";
         setLoadError(msg);
@@ -377,6 +421,24 @@ export function AdminDashboard() {
         setSources(data.sources ?? []);
         setLogs(data.logs ?? []);
         setLlmKeys(data.llmKeys ?? []);
+        // Always keep Fetched Feeds fresh after loadAll (e.g. right after a pipeline run finishes)
+        try {
+          const rawRes = await fetch("/api/raw-items", {
+            headers,
+            cache: "no-store",
+          });
+          if (rawRes.ok) {
+            const rawData = (await rawRes.json()) as { items?: RawFeedItem[] };
+            if (Array.isArray(rawData.items)) {
+              setRawItems(rawData.items);
+              setRawCount(rawData.items.length);
+              setRawLoaded(true);
+              setRawSettled(true);
+            }
+          }
+        } catch {
+          // Non-fatal
+        }
       } catch (err) {
         if (!cancelled) {
           const msg = err instanceof Error ? err.message : "Network error";
@@ -555,12 +617,93 @@ export function AdminDashboard() {
     }
   }
 
+  async function refreshRawItems() {
+    setRefreshingRaw(true);
+    try {
+      const res = await fetch("/api/raw-items", {
+        headers: authHeaders(),
+        cache: "no-store",
+      });
+      if (!res.ok) return;
+      const data = (await res.json()) as { items?: RawFeedItem[] };
+      if (Array.isArray(data.items)) {
+        setRawItems(data.items);
+        setRawCount(data.items.length);
+        setRawLoaded(true);
+        setRawSettled(true);
+      }
+    } catch {
+      showToast("err", "Could not refresh fetched items.");
+    } finally {
+      setRefreshingRaw(false);
+    }
+  }
+
+  async function handleRefetchTrending() {
+    setRefetchingTrends(true);
+    try {
+      const res = await fetch("/api/admin/trending", {
+        method: "POST",
+        headers: authHeaders(),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error || "Could not refetch keywords");
+      const snap = data.trending;
+      if (snap) {
+        setTrendingInfo({
+          source: snap.source,
+          geo: snap.geo,
+          fetchedAt: snap.fetchedAt,
+          keywordCount: snap.keywords?.length ?? 0,
+          topKeywords: (snap.keywords ?? []).slice(0, 8).map((k: { query: string }) => k.query),
+          keywords: snap.keywords ?? [],
+        });
+        showToast(
+          "ok",
+          `Refetched ${snap.keywords?.length ?? 0} trending keyword(s) from ${
+            snap.source === "serpapi" ? "SerpApi Finance" : "Google Trends RSS"
+          }.`
+        );
+      }
+    } catch (err) {
+      showToast(
+        "err",
+        err instanceof Error ? err.message : "Could not refetch keywords."
+      );
+    } finally {
+      setRefetchingTrends(false);
+    }
+  }
+
+  function openRunInFetched(log?: PipelineRunLog) {
+    const target = log ?? logs[0];
+    if (target) {
+      setSelectedRunWindow({
+        label: formatShortDate(target.startedAt),
+        startedAt: target.startedAt,
+        finishedAt: target.finishedAt || target.startedAt,
+      });
+    }
+    setRawFilter("latest_run");
+    setView("fetched");
+    void refreshRawItems();
+  }
+
   async function handleRunPipeline() {
     setRunningPipeline(true);
     try {
+      const customKeywords = customKeywordsInput
+        .split(",")
+        .map((k) => k.trim())
+        .filter((k) => k.length >= 2)
+        .slice(0, 12);
       const res = await fetch("/api/pipeline/run", {
         method: "POST",
-        headers: authHeaders(),
+        headers: {
+          ...authHeaders(),
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ customKeywords }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Pipeline error");
@@ -1223,10 +1366,31 @@ export function AdminDashboard() {
   ).length;
   const rawProcessedCount = rawItems.filter((i) => i.processed).length;
 
+  const activeRunWindow =
+    selectedRunWindow ??
+    (logs[0]
+      ? {
+          label: formatShortDate(logs[0].startedAt),
+          startedAt: logs[0].startedAt,
+          finishedAt: logs[0].finishedAt || logs[0].startedAt,
+        }
+      : null);
+
+  const isInRunWindow = (item: RawFeedItem) => {
+    if (!activeRunWindow) return false;
+    const t = new Date(item.fetchedAt).getTime();
+    const start = new Date(activeRunWindow.startedAt).getTime() - 15_000;
+    const end = new Date(activeRunWindow.finishedAt).getTime() + 30_000;
+    return Number.isFinite(t) && t >= start && t <= end;
+  };
+  const rawLatestRunCount = rawItems.filter(isInRunWindow).length;
+
   const filteredRawItems = rawItems.filter((item) => {
     const matchStatus =
       rawFilter === "all"
         ? true
+        : rawFilter === "latest_run"
+        ? isInRunWindow(item)
         : rawFilter === "trending"
         ? Boolean(item.isTrending)
         : rawFilter === "unprocessed"
@@ -1241,6 +1405,52 @@ export function AdminDashboard() {
       (item.trendingKeywords ?? []).some((k) => k.toLowerCase().includes(q)) ||
       item.category.toLowerCase().includes(q);
     return matchStatus && matchQuery;
+  });
+
+  const sortedArticles = [...filteredArticles].sort((a, b) => {
+    if (!articleSort) return 0;
+    const { key, dir } = articleSort;
+    if (key === "title") return compareValues(a.title, b.title, dir);
+    if (key === "status") return compareValues(a.status, b.status, dir);
+    if (key === "quality") return compareValues(a.quality?.qualityScore ?? 0, b.quality?.qualityScore ?? 0, dir);
+    if (key === "provider") return compareValues(a.textProviderUsed, b.textProviderUsed, dir);
+    return 0;
+  });
+
+  const sortedRawItems = [...filteredRawItems].sort((a, b) => {
+    if (!rawSort) return 0;
+    const { key, dir } = rawSort;
+    if (key === "title") return compareValues(a.title, b.title, dir);
+    if (key === "source") return compareValues(a.sourceName, b.sourceName, dir);
+    if (key === "published") return compareValues(parseDateMs(a.publishedAt), parseDateMs(b.publishedAt), dir);
+    if (key === "status") {
+      const rank = (x: RawFeedItem) => (x.processed ? 3 : x.generatedArticleId ? 2 : 1);
+      return compareValues(rank(a), rank(b), dir);
+    }
+    if (key === "fetched") return compareValues(parseDateMs(a.fetchedAt), parseDateMs(b.fetchedAt), dir);
+    return 0;
+  });
+
+  const sortedSitePages = [...sitePages].sort((a, b) => {
+    if (!pageSort) return 0;
+    const { key, dir } = pageSort;
+    if (key === "title") return compareValues(a.title, b.title, dir);
+    if (key === "slug") return compareValues(a.slug, b.slug, dir);
+    if (key === "status") return compareValues(a.status, b.status, dir);
+    if (key === "footer") return compareValues(a.showInFooter ? 1 : 0, b.showInFooter ? 1 : 0, dir);
+    if (key === "updated") return compareValues(parseDateMs(a.updatedAt), parseDateMs(b.updatedAt), dir);
+    return 0;
+  });
+
+  const sortedSources = [...filteredSources].sort((a, b) => {
+    if (!sourceSort) return 0;
+    const { key, dir } = sourceSort;
+    if (key === "name") return compareValues(a.name, b.name, dir);
+    if (key === "type") return compareValues(a.type, b.type, dir);
+    if (key === "category") return compareValues(a.defaultCategory, b.defaultCategory, dir);
+    if (key === "ingested") return compareValues(a.articlesIngested, b.articlesIngested, dir);
+    if (key === "lastFetch") return compareValues(parseDateMs(a.lastFetchedAt), parseDateMs(b.lastFetchedAt), dir);
+    return 0;
   });
 
   let pageTitle = "Dashboard";
@@ -2099,15 +2309,15 @@ export function AdminDashboard() {
                               }}
                             />
                           </th>
-                          <th className="px-4 py-3.5">Article</th>
-                          <th className="px-4 py-3.5">Status</th>
-                          <th className="px-4 py-3.5">Quality</th>
-                          <th className="px-4 py-3.5">Provider</th>
+                          <SortableTh label="Article" sortKey="title" sort={articleSort} onSort={(k) => setArticleSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                          <SortableTh label="Status" sortKey="status" sort={articleSort} onSort={(k) => setArticleSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                          <SortableTh label="Quality" sortKey="quality" sort={articleSort} onSort={(k) => setArticleSort((p) => toggleSort(p, k, "desc"))} className="px-4 py-3.5" />
+                          <SortableTh label="Provider" sortKey="provider" sort={articleSort} onSort={(k) => setArticleSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
                           <th className="px-4 py-3.5 text-right">Actions</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ebeef3] text-[14.5px] text-[#4b5563]">
-                        {filteredArticles.map((art, idx) => (
+                        {sortedArticles.map((art, idx) => (
                           <tr
                             key={art.id}
                             className={cn(
@@ -2358,16 +2568,16 @@ export function AdminDashboard() {
                     <table className="w-full text-left">
                       <thead>
                         <tr className="border-b border-[#ebeef3] bg-[#f5f6fa] text-[14px] font-semibold text-[#111827]">
-                          <th className="px-4 py-3.5">Page Title</th>
-                          <th className="px-4 py-3.5">URL</th>
-                          <th className="px-4 py-3.5">Status</th>
-                          <th className="px-4 py-3.5">Footer</th>
-                          <th className="px-4 py-3.5">Updated</th>
+                          <SortableTh label="Page Title" sortKey="title" sort={pageSort} onSort={(k) => setPageSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                          <SortableTh label="URL" sortKey="slug" sort={pageSort} onSort={(k) => setPageSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                          <SortableTh label="Status" sortKey="status" sort={pageSort} onSort={(k) => setPageSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                          <SortableTh label="Footer" sortKey="footer" sort={pageSort} onSort={(k) => setPageSort((p) => toggleSort(p, k, "desc"))} className="px-4 py-3.5" />
+                          <SortableTh label="Updated" sortKey="updated" sort={pageSort} onSort={(k) => setPageSort((p) => toggleSort(p, k, "desc"))} className="px-4 py-3.5" />
                           <th className="px-4 py-3.5 text-right">Actions</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ebeef3] text-[14.5px] text-[#4b5563]">
-                        {sitePages.map((pg, idx) => {
+                        {sortedSitePages.map((pg, idx) => {
                           const liveUrl = getPublicPagePath(pg.slug);
                           return (
                             <tr
@@ -2470,6 +2680,7 @@ export function AdminDashboard() {
                 <div className="flex flex-wrap items-center gap-2">
                   {[
                     { id: "all" as const, label: `All (${rawLoaded ? rawItems.length : rawCount})` },
+                    { id: "latest_run" as const, label: `Latest Run (${rawLatestRunCount})` },
                     { id: "trending" as const, label: `Trending (${rawTrendingCount})` },
                     { id: "unprocessed" as const, label: `Unprocessed (${rawUnprocessedCount})` },
                     {
@@ -2481,12 +2692,17 @@ export function AdminDashboard() {
                     <button
                       key={f.id}
                       type="button"
-                      onClick={() => setRawFilter(f.id)}
+                      onClick={() => {
+                        setRawFilter(f.id);
+                        if (f.id !== "latest_run") setSelectedRunWindow(null);
+                      }}
                       className={cn(
                         "rounded-full px-4 py-1.5 text-[14px] font-medium transition",
                         rawFilter === f.id
                           ? f.id === "trending"
                             ? "bg-[#ea580c] text-white"
+                            : f.id === "latest_run"
+                            ? "bg-[#16a34a] text-white"
                             : "bg-[#487fff] text-white"
                           : "bg-[#f5f6fa] text-[#4b5563] hover:bg-[#ebeef3]"
                       )}
@@ -2494,6 +2710,31 @@ export function AdminDashboard() {
                       {f.label}
                     </button>
                   ))}
+                  {rawFilter === "latest_run" && activeRunWindow && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-3 py-1 text-[12px] font-medium text-[#15803d]">
+                      Run: {activeRunWindow.label}
+                      {selectedRunWindow && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedRunWindow(null)}
+                          className="ml-0.5 text-[#15803d] hover:text-[#111827]"
+                          title="Reset to latest run"
+                        >
+                          ×
+                        </button>
+                      )}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => void refreshRawItems()}
+                    disabled={refreshingRaw}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#d1d5db] bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#374151] transition hover:bg-[#f5f6fa] disabled:opacity-60"
+                    title="Refresh fetched items from database"
+                  >
+                    <RefreshCw className={cn("h-3.5 w-3.5", refreshingRaw && "animate-spin")} />
+                    Refresh
+                  </button>
                 </div>
                 <span className="text-[13px] text-[#6b7280]">
                   {trendingInfo ? (
@@ -2651,15 +2892,33 @@ export function AdminDashboard() {
                               }}
                             />
                           </th>
-                          <th className="px-4 py-3.5">Original Headline</th>
-                          <th className="px-4 py-3.5">Source</th>
-                          <th className="px-4 py-3.5">Status</th>
-                          <th className="px-4 py-3.5">Fetched</th>
+                          <SortableTh label="Original Headline" sortKey="title" sort={rawSort} onSort={(k) => setRawSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                          <th className="px-4 py-3.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => setRawSort((p) => toggleSort(p, "source", "asc"))}
+                                className={cn("inline-flex items-center gap-0.5 hover:text-[#1e3a8a]", rawSort?.key === "source" && "text-[#1e3a8a]")}
+                              >
+                                Source {rawSort?.key === "source" ? (rawSort.dir === "asc" ? "↑" : "↓") : ""}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setRawSort((p) => toggleSort(p, "published", "desc"))}
+                                title="Sort by published time"
+                                className={cn("whitespace-nowrap text-[11px] font-medium text-[#6b7280] hover:text-[#1e3a8a]", rawSort?.key === "published" && "text-[#1e3a8a]")}
+                              >
+                                (Published Time {rawSort?.key === "published" ? (rawSort.dir === "asc" ? "↑" : "↓") : "⇅"})
+                              </button>
+                            </div>
+                          </th>
+                          <SortableTh label="Status" sortKey="status" sort={rawSort} onSort={(k) => setRawSort((p) => toggleSort(p, k, "desc"))} className="px-4 py-3.5" />
+                          <SortableTh label="Fetched" sortKey="fetched" sort={rawSort} onSort={(k) => setRawSort((p) => toggleSort(p, k, "desc"))} className="px-4 py-3.5" />
                           <th className="px-4 py-3.5 text-right">Actions</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ebeef3] text-[14.5px] text-[#4b5563]">
-                        {filteredRawItems.map((item, idx) => {
+                        {sortedRawItems.map((item, idx) => {
                           const isGenerating = generatingRawId === item.id;
                           const isSelected = selectedRawIds.includes(item.id);
                           return (
@@ -2741,6 +3000,20 @@ export function AdminDashboard() {
                                 <div className="mt-0.5 text-[13px] text-[#6b7280]">
                                   {item.category}
                                 </div>
+                                {item.publishedAt && (() => {
+                                  const ageMs = Date.now() - new Date(item.publishedAt).getTime();
+                                  const isUrgent = Number.isFinite(ageMs) && ageMs >= 0 && ageMs < 2 * 3600_000;
+                                  return (
+                                    <div
+                                      className={cn(
+                                        "mt-1 text-[11.5px] font-medium tabular-nums",
+                                        isUrgent ? "text-[#15803d]" : "text-[#6b7280]"
+                                      )}
+                                    >
+                                      {formatShortDate(item.publishedAt)} ({formatRelativeTime(item.publishedAt)})
+                                    </div>
+                                  );
+                                })()}
                               </td>
                               <td className="px-4 py-4">
                                 {item.processed ? (
@@ -2757,7 +3030,10 @@ export function AdminDashboard() {
                                   </span>
                                 )}
                               </td>
-                              <td className="px-4 py-4 text-[13.5px]">
+                              <td
+                                className="whitespace-nowrap px-4 py-4 text-[13.5px] text-[#6b7280]"
+                                title={formatShortDate(item.fetchedAt)}
+                              >
                                 {formatRelativeTime(item.fetchedAt)}
                               </td>
                               <td className="px-4 py-4 text-right">
@@ -2936,16 +3212,16 @@ export function AdminDashboard() {
                     <table className="w-full text-left">
                       <thead>
                         <tr className="border-b border-[#ebeef3] bg-[#f5f6fa] text-[14px] font-semibold text-[#111827]">
-                          <th className="px-4 py-3.5">Source</th>
-                          <th className="px-4 py-3.5">Type</th>
-                          <th className="px-4 py-3.5">Fallback Hint</th>
-                          <th className="px-4 py-3.5 text-right">Ingested</th>
-                          <th className="px-4 py-3.5">Last Fetch</th>
+                          <SortableTh label="Source" sortKey="name" sort={sourceSort} onSort={(k) => setSourceSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                          <SortableTh label="Type" sortKey="type" sort={sourceSort} onSort={(k) => setSourceSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                          <SortableTh label="Fallback Hint" sortKey="category" sort={sourceSort} onSort={(k) => setSourceSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                          <SortableTh label="Ingested" sortKey="ingested" sort={sourceSort} onSort={(k) => setSourceSort((p) => toggleSort(p, k, "desc"))} align="right" className="px-4 py-3.5" />
+                          <SortableTh label="Last Fetch" sortKey="lastFetch" sort={sourceSort} onSort={(k) => setSourceSort((p) => toggleSort(p, k, "desc"))} className="px-4 py-3.5" />
                           <th className="px-4 py-3.5 text-right">Actions</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#ebeef3] text-[14.5px] text-[#4b5563]">
-                        {filteredSources.map((src, idx) => (
+                        {sortedSources.map((src, idx) => (
                           <tr
                             key={src.id}
                             className={cn(
@@ -3924,6 +4200,130 @@ export function AdminDashboard() {
           {/* ==================== PIPELINE RUN LOGS ==================== */}
           {view === "logs" && (
             <div className="space-y-4">
+              {/* Trending Keywords + Manual Refetch + Custom Keyword Injection */}
+              <div className={cn(CARD_CLASS, "p-5")}>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="flex items-center gap-2 text-[15px] font-semibold text-[#111827]">
+                      <Flame className="h-4 w-4 text-[#ea580c]" />
+                      Trending Keywords
+                    </h3>
+                    <p className="mt-0.5 text-[12.5px] text-[#6b7280]">
+                      {trendingInfo ? (
+                        <>
+                          Source:{" "}
+                          <strong className="text-[#374151]">
+                            {trendingInfo.source === "serpapi"
+                              ? "SerpApi Finance"
+                              : "Free Google Trends RSS"}
+                          </strong>{" "}
+                          ({trendingInfo.geo}) · {trendingInfo.keywordCount} keyword(s) · Updated{" "}
+                          {formatRelativeTime(trendingInfo.fetchedAt)}
+                        </>
+                      ) : (
+                        "No cached keywords yet. Click Refetch Keywords to pull live finance trends."
+                      )}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void handleRefetchTrending()}
+                    disabled={refetchingTrends}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#d1d5db] bg-white px-3.5 py-2 text-[13px] font-medium text-[#111827] transition hover:bg-[#f5f6fa] disabled:opacity-60"
+                  >
+                    <RefreshCw
+                      className={cn("h-3.5 w-3.5", refetchingTrends && "animate-spin")}
+                    />
+                    {refetchingTrends ? "Refetching..." : "Refetch Keywords"}
+                  </button>
+                </div>
+
+                {/* Keyword Chips */}
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                  {((trendingInfo?.keywords?.length
+                    ? trendingInfo.keywords.map((k) => k.query)
+                    : trendingInfo?.topKeywords) ?? []
+                  ).length > 0 ? (
+                    (trendingInfo?.keywords?.length
+                      ? trendingInfo.keywords
+                      : (trendingInfo?.topKeywords ?? []).map((q) => ({
+                          query: q,
+                          searchVolume: null,
+                        }))
+                    ).map((kw, i) => (
+                      <button
+                        key={`${kw.query}-${i}`}
+                        type="button"
+                        onClick={() =>
+                          setCustomKeywordsInput((prev) => {
+                            const existing = prev
+                              .split(",")
+                              .map((s) => s.trim())
+                              .filter(Boolean);
+                            if (
+                              existing.some(
+                                (x) => x.toLowerCase() === kw.query.toLowerCase()
+                              )
+                            ) {
+                              return prev;
+                            }
+                            return [...existing, kw.query].join(", ");
+                          })
+                        }
+                        title="Click to add to custom keywords below"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#fed7aa] bg-[#fff7ed] px-3 py-1 text-[12.5px] font-medium text-[#9a3412] transition hover:bg-[#ffedd5]"
+                      >
+                        <span>#{kw.query}</span>
+                        {kw.searchVolume ? (
+                          <span className="font-mono text-[10.5px] text-[#c2410c]">
+                            {kw.searchVolume >= 1000
+                              ? `${Math.round(kw.searchVolume / 1000)}K+`
+                              : kw.searchVolume}
+                          </span>
+                        ) : null}
+                      </button>
+                    ))
+                  ) : (
+                    <span className="text-[13px] text-[#9ca3af]">
+                      No keywords loaded yet.
+                    </span>
+                  )}
+                </div>
+
+                {/* Custom Keyword Injection for Next Run */}
+                <div className="mt-4 flex flex-col gap-2.5 border-t border-[#ebeef3] pt-4 sm:flex-row sm:items-center">
+                  <input
+                    type="text"
+                    value={customKeywordsInput}
+                    onChange={(e) => setCustomKeywordsInput(e.target.value)}
+                    placeholder="Inject custom keywords (comma-separated, e.g. RBI policy, TCS Q3, gold crash)"
+                    className="flex-1 rounded-lg border border-[#d1d5db] bg-[#f8fafc] px-3.5 py-2 text-[13.5px] text-[#111827] placeholder:text-[#9ca3af] focus:border-[#487fff] focus:bg-white focus:outline-none"
+                  />
+                  {customKeywordsInput.trim() && (
+                    <button
+                      type="button"
+                      onClick={() => setCustomKeywordsInput("")}
+                      className="rounded-lg border border-[#e5e7eb] px-3 py-2 text-[12.5px] font-medium text-[#6b7280] hover:bg-[#f5f6fa]"
+                    >
+                      Clear
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => void handleRunPipeline()}
+                    disabled={isPipelineActive}
+                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#487fff] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#3b6ee8] disabled:opacity-60"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    {isPipelineActive
+                      ? "Running..."
+                      : customKeywordsInput.trim()
+                      ? "Run with Keywords"
+                      : "Run Pipeline"}
+                  </button>
+                </div>
+              </div>
+
               {/* Live Pipeline Progress Card */}
               {(isPipelineActive || liveProgress?.phase === "done") && liveProgress && (
                 <div
@@ -3969,6 +4369,15 @@ export function AdminDashboard() {
                         <Clock className="h-4 w-4 text-[#6b7280]" />
                         {liveProgress.elapsedSec}s
                       </span>
+                      {!liveProgress.running && logs[0] && (
+                        <button
+                          type="button"
+                          onClick={() => openRunInFetched(logs[0])}
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#16a34a] px-3 py-1.5 text-[12.5px] font-semibold text-white hover:bg-[#15803d]"
+                        >
+                          View Fetched ({logs[0].newItems}) ›
+                        </button>
+                      )}
                       {liveProgress.running && (
                         <button
                           type="button"
@@ -4111,10 +4520,17 @@ export function AdminDashboard() {
                           {formatShortDate(log.startedAt)}
                         </span>
                       </div>
-                      <div className="flex flex-wrap gap-4 text-[14px] font-medium tabular-nums text-[#4b5563]">
+                      <div className="flex flex-wrap items-center gap-3 text-[14px] font-medium tabular-nums text-[#4b5563]">
                         <span>Src: {log.sourcesChecked}</span>
                         <span>Fetched: {log.itemsFetched}</span>
-                        <span>New: {log.newItems}</span>
+                        <button
+                          type="button"
+                          onClick={() => openRunInFetched(log)}
+                          className="rounded-md bg-[#eff6ff] px-2.5 py-0.5 font-semibold text-[#1d4ed8] transition hover:bg-[#dbeafe]"
+                          title="Open articles fetched in this run"
+                        >
+                          New: {log.newItems} ›
+                        </button>
                         <span>Clusters: {log.clustersCreated}</span>
                         <span className="text-[#16a34a]">Pub: {log.autoPublished}</span>
                         <span className="text-[#d97706]">Flag: {log.flagged}</span>

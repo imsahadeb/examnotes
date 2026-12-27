@@ -56,6 +56,7 @@ export type SecretKey =
   | "unsplash_access_key"
   | "pixabay_api_key"
   | "fal_api_key"
+  | "google_maps_api_key"
   | "sec_user_agent"
   | "cron_secret"
   | "admin_api_key";

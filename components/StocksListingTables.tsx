@@ -3,6 +3,13 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUp, ChevronsRight, TrendingUp } from "lucide-react";
+import {
+  SortableTh,
+  compareValues,
+  parseDateMs,
+  toggleSort,
+  type SortState,
+} from "@/components/SortableTh";
 import type { BseLiveMovers } from "@/lib/market-extras";
 import type {
   NseCorporateActionItem,
@@ -95,6 +102,9 @@ export function StocksListingClient({
   const [leftTab, setLeftTab] = useState<"gainers" | "losers" | "active">("gainers");
   const [rightTab, setRightTab] = useState<"high52" | "low52">("high52");
   const [actionTab, setActionTab] = useState<ActionTabId>("ALL");
+  const [leftSort, setLeftSort] = useState<SortState | null>(null);
+  const [rightSort, setRightSort] = useState<SortState | null>(null);
+  const [actionSort, setActionSort] = useState<SortState | null>(null);
 
   const fallback = useMemo(() => toMoverFallback(quotes), [quotes]);
 
@@ -119,23 +129,47 @@ export function StocksListingClient({
     };
   }, [exchange, nse, bse]);
 
+  const volNum = (raw: string | number | undefined): number | null => {
+    if (raw === undefined || raw === null || raw === "") return null;
+    const cleaned = String(raw).replace(/,/g, "").replace(/\s*l$/i, "").trim();
+    const num = Number(cleaned);
+    return Number.isFinite(num) ? num : null;
+  };
+
   const leftRows = useMemo(() => {
-    if (leftTab === "gainers") {
-      return activeSource.gainers.length > 0
-        ? activeSource.gainers
-        : [...fallback].sort((a, b) => b.changePercent - a.changePercent);
-    }
-    if (leftTab === "losers") {
-      return activeSource.losers.length > 0
-        ? activeSource.losers
-        : [...fallback].sort((a, b) => a.changePercent - b.changePercent);
-    }
-    return activeSource.mostActive.length > 0 ? activeSource.mostActive : fallback;
-  }, [leftTab, activeSource, fallback]);
+    const base =
+      leftTab === "gainers"
+        ? activeSource.gainers.length > 0
+          ? activeSource.gainers
+          : [...fallback].sort((a, b) => b.changePercent - a.changePercent)
+        : leftTab === "losers"
+        ? activeSource.losers.length > 0
+          ? activeSource.losers
+          : [...fallback].sort((a, b) => a.changePercent - b.changePercent)
+        : activeSource.mostActive.length > 0
+        ? activeSource.mostActive
+        : fallback;
+    if (!leftSort) return base;
+    const { key, dir } = leftSort;
+    return [...base].sort((a, b) => {
+      if (key === "name") return compareValues(a.name, b.name, dir);
+      if (key === "price") return compareValues(a.price, b.price, dir);
+      if (key === "volume") return compareValues(volNum(a.volume), volNum(b.volume), dir);
+      return 0;
+    });
+  }, [leftTab, activeSource, fallback, leftSort]);
 
   const rightRows = useMemo(() => {
-    return rightTab === "high52" ? activeSource.high52 : activeSource.low52;
-  }, [rightTab, activeSource]);
+    const base = rightTab === "high52" ? activeSource.high52 : activeSource.low52;
+    if (!rightSort) return base;
+    const { key, dir } = rightSort;
+    return [...base].sort((a, b) => {
+      if (key === "name") return compareValues(a.name, b.name, dir);
+      if (key === "price") return compareValues(a.price, b.price, dir);
+      if (key === "high52") return compareValues(a.high52 ?? null, b.high52 ?? null, dir);
+      return 0;
+    });
+  }, [rightTab, activeSource, rightSort]);
 
   const unifiedActions = useMemo(() => {
     const corp = (nse.corporateActions ?? []).map((c: NseCorporateActionItem) => ({
@@ -159,10 +193,19 @@ export function StocksListingClient({
     }));
   }, [nse.corporateActions, nse.events]);
 
-  const filteredActions = useMemo(
-    () => unifiedActions.filter((row) => matchesAction(row.subject, actionTab)),
-    [unifiedActions, actionTab]
-  );
+  const filteredActions = useMemo(() => {
+    const base = unifiedActions.filter((row) => matchesAction(row.subject, actionTab));
+    if (!actionSort) return base;
+    const { key, dir } = actionSort;
+    return [...base].sort((a, b) => {
+      if (key === "company") return compareValues(a.company, b.company, dir);
+      if (key === "announcementDate") return compareValues(parseDateMs(a.announcementDate), parseDateMs(b.announcementDate), dir);
+      if (key === "exDate") return compareValues(parseDateMs(a.exDate), parseDateMs(b.exDate), dir);
+      if (key === "recordDate") return compareValues(parseDateMs(a.recordDate), parseDateMs(b.recordDate), dir);
+      if (key === "subject") return compareValues(a.subject, b.subject, dir);
+      return 0;
+    });
+  }, [unifiedActions, actionTab, actionSort]);
 
   const leftTitle =
     leftTab === "gainers"
@@ -283,9 +326,9 @@ export function StocksListingClient({
             <table className="w-full table-fixed text-left text-[12.5px]">
               <thead className="sticky top-0 z-10 border-b border-[#e5e7eb] bg-[#f8fafc] text-[11px] font-medium text-[#64748b]">
                 <tr>
-                  <th className="w-[42%] px-3 py-2.5">Company</th>
-                  <th className="w-[36%] px-2.5 py-2.5 text-right">Price &amp; Change (₹)</th>
-                  <th className="w-[22%] px-3 py-2.5 text-right">Volume (Lac)</th>
+                  <SortableTh label="Company" sortKey="name" sort={leftSort} onSort={(k) => setLeftSort((p) => toggleSort(p, k, "asc"))} className="w-[42%] px-3 py-2.5" />
+                  <SortableTh label="Price & Change (₹)" sortKey="price" sort={leftSort} onSort={(k) => setLeftSort((p) => toggleSort(p, k, "desc"))} align="right" className="w-[36%] px-2.5 py-2.5" />
+                  <SortableTh label="Volume (Lac)" sortKey="volume" sort={leftSort} onSort={(k) => setLeftSort((p) => toggleSort(p, k, "desc"))} align="right" className="w-[22%] px-3 py-2.5" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -373,11 +416,9 @@ export function StocksListingClient({
             <table className="w-full table-fixed text-left text-[12.5px]">
               <thead className="sticky top-0 z-10 border-b border-[#e5e7eb] bg-[#f8fafc] text-[11px] font-medium text-[#64748b]">
                 <tr>
-                  <th className="w-[42%] px-3 py-2.5">Company</th>
-                  <th className="w-[36%] px-2.5 py-2.5 text-right">Price &amp; Change (₹)</th>
-                  <th className="w-[22%] px-3 py-2.5 text-right">
-                    {rightTab === "high52" ? "52W High (₹)" : "52W Low (₹)"}
-                  </th>
+                  <SortableTh label="Company" sortKey="name" sort={rightSort} onSort={(k) => setRightSort((p) => toggleSort(p, k, "asc"))} className="w-[42%] px-3 py-2.5" />
+                  <SortableTh label="Price & Change (₹)" sortKey="price" sort={rightSort} onSort={(k) => setRightSort((p) => toggleSort(p, k, "desc"))} align="right" className="w-[36%] px-2.5 py-2.5" />
+                  <SortableTh label={rightTab === "high52" ? "52W High (₹)" : "52W Low (₹)"} sortKey="high52" sort={rightSort} onSort={(k) => setRightSort((p) => toggleSort(p, k, "desc"))} align="right" className="w-[22%] px-3 py-2.5" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -404,8 +445,8 @@ export function StocksListingClient({
                             {row.name}
                           </Link>
                         </td>
-                        <td className="whitespace-nowrap px-2.5 py-2.5 text-right font-mono tabular-nums">
-                          <div className="font-bold text-[#171725]">
+                        <td className="whitespace-nowrap px-2.5 py-2.5 text-right font-sans tabular-nums">
+                          <div className="text-[13px] font-medium text-[#1f2937]">
                             {formatPriceInr(row.price)}
                           </div>
                           <div
@@ -469,11 +510,11 @@ export function StocksListingClient({
           <table className="w-full text-left text-[12.5px]">
             <thead className="sticky top-0 z-10 border-b border-[#e5e7eb] bg-[#f8fafc] text-[11px] font-medium text-[#64748b]">
               <tr>
-                <th className="px-3.5 py-2.5">Company</th>
-                <th className="whitespace-nowrap px-3 py-2.5">Announcement Date</th>
-                <th className="whitespace-nowrap px-3 py-2.5">Ex-Date</th>
-                <th className="whitespace-nowrap px-3 py-2.5">Record Date</th>
-                <th className="px-3.5 py-2.5">Details</th>
+                <SortableTh label="Company" sortKey="company" sort={actionSort} onSort={(k) => setActionSort((p) => toggleSort(p, k, "asc"))} className="px-3.5 py-2.5" />
+                <SortableTh label="Announcement Date" sortKey="announcementDate" sort={actionSort} onSort={(k) => setActionSort((p) => toggleSort(p, k, "desc"))} className="whitespace-nowrap px-3 py-2.5" />
+                <SortableTh label="Ex-Date" sortKey="exDate" sort={actionSort} onSort={(k) => setActionSort((p) => toggleSort(p, k, "desc"))} className="whitespace-nowrap px-3 py-2.5" />
+                <SortableTh label="Record Date" sortKey="recordDate" sort={actionSort} onSort={(k) => setActionSort((p) => toggleSort(p, k, "desc"))} className="whitespace-nowrap px-3 py-2.5" />
+                <SortableTh label="Details" sortKey="subject" sort={actionSort} onSort={(k) => setActionSort((p) => toggleSort(p, k, "asc"))} className="px-3.5 py-2.5" />
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">

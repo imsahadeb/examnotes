@@ -1,6 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import {
+  SortableTh,
+  compareValues,
+  toggleSort,
+  type SortState,
+} from "@/components/SortableTh";
 import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -98,8 +104,21 @@ const BROKERS: BrokerRow[] = [
 
 export function BrokersClient() {
   const [filter, setFilter] = useState<"All" | "Discount" | "Full-Service">("All");
-  const visible =
+  const [brokerSort, setBrokerSort] = useState<SortState | null>(null);
+  const baseVisible =
     filter === "All" ? BROKERS : BROKERS.filter((b) => b.type === filter);
+  const visible = brokerSort
+    ? [...baseVisible].sort((a, b) => {
+        const { key, dir } = brokerSort;
+        if (key === "name") return compareValues(a.name, b.name, dir);
+        if (key === "type") return compareValues(a.type, b.type, dir);
+        if (key === "equityDelivery") return compareValues(a.equityDelivery, b.equityDelivery, dir);
+        if (key === "intraday") return compareValues(a.intraday, b.intraday, dir);
+        if (key === "fno") return compareValues(a.fno, b.fno, dir);
+        if (key === "amc") return compareValues(a.amc, b.amc, dir);
+        return 0;
+      })
+    : baseVisible;
 
   return (
     <div className="space-y-4">
@@ -125,12 +144,12 @@ export function BrokersClient() {
         <table className="w-full text-left text-[13px]">
           <thead className="border-b border-gray-200 bg-[#f1f5f9] text-[11px] font-semibold uppercase tracking-wide text-gray-600">
             <tr>
-              <th className="px-4 py-3">Broker</th>
-              <th className="px-3 py-3">Type</th>
-              <th className="px-3 py-3">Equity Delivery</th>
-              <th className="px-3 py-3">Intraday</th>
-              <th className="px-3 py-3">F&amp;O</th>
-              <th className="px-3 py-3">AMC</th>
+              <SortableTh label="Broker" sortKey="name" sort={brokerSort} onSort={(k) => setBrokerSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3" />
+              <SortableTh label="Type" sortKey="type" sort={brokerSort} onSort={(k) => setBrokerSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-3" />
+              <SortableTh label="Equity Delivery" sortKey="equityDelivery" sort={brokerSort} onSort={(k) => setBrokerSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-3" />
+              <SortableTh label="Intraday" sortKey="intraday" sort={brokerSort} onSort={(k) => setBrokerSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-3" />
+              <SortableTh label="F&O" sortKey="fno" sort={brokerSort} onSort={(k) => setBrokerSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-3" />
+              <SortableTh label="AMC" sortKey="amc" sort={brokerSort} onSort={(k) => setBrokerSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-3" />
               <th className="hidden px-3 py-3 lg:table-cell">Best For</th>
               <th className="px-4 py-3 text-right">Official Site</th>
             </tr>

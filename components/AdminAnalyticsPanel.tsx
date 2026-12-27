@@ -15,9 +15,18 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { LiveVisitorMap } from "@/components/LiveVisitorMap";
+import {
+  SortableTh,
+  compareValues,
+  parseDateMs,
+  toggleSort,
+  type SortState,
+} from "@/components/SortableTh";
 import { cn, formatRelativeTime } from "@/lib/utils";
 
 interface AnalyticsData {
+  googleMapsApiKey?: string;
   kpis: {
     totalVisits: number;
     totalPageviews: number;
@@ -32,6 +41,8 @@ interface AnalyticsData {
     city: string;
     region: string;
     country: string;
+    lat: number | null;
+    lon: number | null;
     deviceType: string;
     os: string;
     browser: string;
@@ -74,6 +85,8 @@ export function AdminAnalyticsPanel({
   authHeaders: () => HeadersInit;
 }) {
   const [scope, setScope] = useState<"live" | "today" | "all">("all");
+  const [activityTab, setActivityTab] = useState<"map" | "activity">("map");
+  const [sessionSort, setSessionSort] = useState<SortState | null>(null);
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [search, setSearch] = useState("");
   const [data, setData] = useState<AnalyticsData | null>(null);
@@ -173,6 +186,20 @@ export function AdminAnalyticsPanel({
     );
   }, [data, search]);
 
+  const sortedSessions = useMemo(() => {
+    if (!sessionSort) return filteredSessions;
+    const { key, dir } = sessionSort;
+    return [...filteredSessions].sort((a, b) => {
+      if (key === "lastSeen") return compareValues(parseDateMs(a.lastSeenAt), parseDateMs(b.lastSeenAt), dir);
+      if (key === "location") return compareValues(`${a.city} ${a.country}`, `${b.city} ${b.country}`, dir);
+      if (key === "device") return compareValues(`${a.deviceType} ${a.os}`, `${b.deviceType} ${b.os}`, dir);
+      if (key === "page") return compareValues(a.lastPath, b.lastPath, dir);
+      if (key === "source") return compareValues(a.lastSearch || a.referrer, b.lastSearch || b.referrer, dir);
+      if (key === "pages") return compareValues(a.pageCount, b.pageCount, dir);
+      return 0;
+    });
+  }, [filteredSessions, sessionSort]);
+
   const maxDaily = useMemo(
     () => Math.max(1, ...(data?.daily ?? []).map((d) => d.visits)),
     [data]
@@ -258,44 +285,101 @@ export function AdminAnalyticsPanel({
         />
       </div>
 
-      {/* Sessions Table */}
+      {/* Unified Tabbed Section: Live Map & Recent Activity */}
       <div className={CARD_CLASS}>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebeef3] px-5 py-3.5">
-          <div className="flex items-center gap-1.5">
-            {(
-              [
-                ["all", "Recent (30d)"],
-                ["today", "Today"],
-                ["live", "Live Now"],
-              ] as const
-            ).map(([id, label]) => (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebeef3] px-5 py-3">
+          {/* Primary Section Tabs */}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex overflow-hidden rounded-lg border border-[#e5e7eb] bg-[#f8fafc] p-0.5 text-[13px] font-semibold">
               <button
-                key={id}
                 type="button"
-                onClick={() => setScope(id)}
+                onClick={() => setActivityTab("map")}
                 className={cn(
-                  "rounded-lg px-3 py-1.5 text-[12.5px] font-medium transition",
-                  scope === id
-                    ? "bg-[#1e3a8a] text-white"
-                    : "text-[#4b5563] hover:bg-[#f1f5f9]"
+                  "inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 transition",
+                  activityTab === "map"
+                    ? "bg-[#1e3a8a] text-white shadow-sm"
+                    : "text-[#4b5563] hover:text-[#111827]"
                 )}
               >
-                {label}
+                <Globe className="h-3.5 w-3.5" />
+                Live Map
               </button>
-            ))}
+              <button
+                type="button"
+                onClick={() => setActivityTab("activity")}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 transition",
+                  activityTab === "activity"
+                    ? "bg-[#1e3a8a] text-white shadow-sm"
+                    : "text-[#4b5563] hover:text-[#111827]"
+                )}
+              >
+                <Activity className="h-3.5 w-3.5" />
+                Recent Activity
+                <span
+                  className={cn(
+                    "ml-0.5 rounded-full px-1.5 py-px text-[11px] font-semibold tabular-nums",
+                    activityTab === "activity"
+                      ? "bg-white/20 text-white"
+                      : "bg-[#e5e7eb] text-[#374151]"
+                  )}
+                >
+                  {filteredSessions.length}
+                </span>
+              </button>
+            </div>
+
+            {/* Shared Time Scope Filters */}
+            <div className="flex items-center gap-1">
+              {(
+                [
+                  ["all", "Recent (30d)"],
+                  ["today", "Today"],
+                  ["live", "Live Now"],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setScope(id)}
+                  className={cn(
+                    "rounded-lg px-2.5 py-1 text-[12px] font-medium transition",
+                    scope === id
+                      ? "bg-[#eff6ff] text-[#1e3a8a] ring-1 ring-[#bfdbfe]"
+                      : "text-[#6b7280] hover:bg-[#f1f5f9] hover:text-[#111827]"
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9ca3af]" />
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Filter city, IP, page, search..."
-              className="w-full rounded-lg border border-[#e5e7eb] bg-[#f8fafc] py-1.5 pl-9 pr-3 text-[13px] focus:border-[#1e3a8a] focus:bg-white focus:outline-none"
-            />
-          </div>
+
+          {activityTab === "activity" && (
+            <div className="relative w-full sm:w-64">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9ca3af]" />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Filter city, IP, page, search..."
+                className="w-full rounded-lg border border-[#e5e7eb] bg-[#f8fafc] py-1.5 pl-9 pr-3 text-[13px] focus:border-[#1e3a8a] focus:bg-white focus:outline-none"
+              />
+            </div>
+          )}
         </div>
 
+        {activityTab === "map" ? (
+          <LiveVisitorMap
+            embedded
+            apiKey={data?.googleMapsApiKey}
+            sessions={data?.sessions ?? []}
+            onSelectSession={(sessionId) => {
+              const found = data?.sessions.find((s) => s.sessionId === sessionId);
+              if (found) void openJourney(found);
+            }}
+          />
+        ) : (
         <div className="overflow-x-auto">
           {loading ? (
             <div className="flex items-center justify-center py-12 text-[13.5px] text-[#6b7280]">
@@ -306,17 +390,17 @@ export function AdminAnalyticsPanel({
             <table className="w-full min-w-[820px] text-left text-[13px]">
               <thead>
                 <tr className="border-b border-[#ebeef3] bg-[#f8fafc] text-[11.5px] font-semibold uppercase tracking-wide text-[#6b7280]">
-                  <th className="px-5 py-2.5">Status / Last Seen</th>
-                  <th className="px-3 py-2.5">Location &amp; IP Address</th>
-                  <th className="px-3 py-2.5">Device</th>
-                  <th className="px-3 py-2.5">Entry → Current Page</th>
-                  <th className="px-3 py-2.5">Search / Source</th>
-                  <th className="px-3 py-2.5 text-center">Pages</th>
+                  <SortableTh label="Status / Last Seen" sortKey="lastSeen" sort={sessionSort} onSort={(k) => setSessionSort((p) => toggleSort(p, k, "desc"))} className="px-5 py-2.5" />
+                  <SortableTh label="Location & IP" sortKey="location" sort={sessionSort} onSort={(k) => setSessionSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-2.5" />
+                  <SortableTh label="Device" sortKey="device" sort={sessionSort} onSort={(k) => setSessionSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-2.5" />
+                  <SortableTh label="Entry → Current" sortKey="page" sort={sessionSort} onSort={(k) => setSessionSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-2.5" />
+                  <SortableTh label="Search / Source" sortKey="source" sort={sessionSort} onSort={(k) => setSessionSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-2.5" />
+                  <SortableTh label="Pages" sortKey="pages" sort={sessionSort} onSort={(k) => setSessionSort((p) => toggleSort(p, k, "desc"))} align="center" className="px-3 py-2.5" />
                   <th className="px-5 py-2.5 text-right">Journey</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#ebeef3]">
-                {filteredSessions.map((s) => (
+                {sortedSessions.map((s) => (
                   <tr key={s.sessionId} className="hover:bg-[#f8fafc]">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-2">
@@ -414,6 +498,7 @@ export function AdminAnalyticsPanel({
             </table>
           )}
         </div>
+        )}
       </div>
 
       {/* Bottom Insights Grid */}
@@ -469,8 +554,14 @@ export function AdminAnalyticsPanel({
                   <span className="truncate font-mono text-[#111827]" title={p.path}>
                     {p.path}
                   </span>
-                  <span className="shrink-0 font-mono font-semibold text-[#1e3a8a]">
-                    {p.views}
+                  <span
+                    className="shrink-0 font-mono text-[12px] font-semibold text-[#1e3a8a]"
+                    title={`${p.sessions} unique session(s) · ${p.views} total logged view(s)`}
+                  >
+                    {p.sessions}
+                    <span className="ml-1 text-[10.5px] font-normal text-[#9ca3af]">
+                      ({p.views})
+                    </span>
                   </span>
                 </div>
               ))

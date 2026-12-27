@@ -4,6 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronsRight } from "lucide-react";
 import { StockBadge } from "@/components/StockBadge";
+import {
+  SortableTh,
+  compareValues,
+  parseDateMs,
+  toggleSort,
+  type SortState,
+} from "@/components/SortableTh";
 import type { NseEventItem, NseLiveSnapshot, NseMoverItem } from "@/lib/nse-live";
 import { symbolToSlug } from "@/lib/tradingview";
 import type { MarketQuote } from "@/lib/types";
@@ -16,15 +23,27 @@ const BSE_INDEX_SYMBOLS = ["SENSEX", "BSEBANKEX", "BSE100", "BSE200", "BSE500", 
 
 export function IndicesOverviewTable({ quotes }: { quotes: MarketQuote[] }) {
   const [ex, setEx] = useState<"NSE" | "BSE">("NSE");
+  const [idxSort, setIdxSort] = useState<SortState | null>(null);
   const syms = ex === "NSE" ? NSE_INDEX_SYMBOLS : BSE_INDEX_SYMBOLS;
   const rows = syms
     .map((s) => quotes.find((q) => q.symbol.toUpperCase() === s))
     .filter((q): q is MarketQuote => Boolean(q));
 
-  const fallback =
+  const baseFallback =
     rows.length > 0
       ? rows
       : quotes.filter((q) => q.assetClass === "Indices").slice(0, 6);
+  const fallback = idxSort
+    ? [...baseFallback].sort((a, b) => {
+        const { key, dir } = idxSort;
+        if (key === "name") return compareValues(a.name, b.name, dir);
+        if (key === "price") return compareValues(a.price, b.price, dir);
+        if (key === "change") return compareValues(a.change, b.change, dir);
+        if (key === "pct") return compareValues(a.changePercent, b.changePercent, dir);
+        if (key === "prev") return compareValues(a.price - a.change, b.price - b.change, dir);
+        return 0;
+      })
+    : baseFallback;
 
   return (
     <section>
@@ -73,11 +92,11 @@ export function IndicesOverviewTable({ quotes }: { quotes: MarketQuote[] }) {
         <table className="w-full text-left text-[13px]">
           <thead className="border-b border-gray-200 bg-[#f8fafc] text-[11.5px] font-medium text-gray-500">
             <tr>
-              <th className="px-4 py-2.5">Index Name</th>
-              <th className="px-3 py-2.5 text-right">Current Value</th>
-              <th className="hidden px-3 py-2.5 text-right sm:table-cell">Change (₹)</th>
-              <th className="px-3 py-2.5 text-right">% Change</th>
-              <th className="hidden px-4 py-2.5 text-right md:table-cell">Prev Close</th>
+              <SortableTh label="Index Name" sortKey="name" sort={idxSort} onSort={(k) => setIdxSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-2.5" />
+              <SortableTh label="Current Value" sortKey="price" sort={idxSort} onSort={(k) => setIdxSort((p) => toggleSort(p, k, "desc"))} align="right" className="px-3 py-2.5" />
+              <SortableTh label="Change (₹)" sortKey="change" sort={idxSort} onSort={(k) => setIdxSort((p) => toggleSort(p, k, "desc"))} align="right" className="hidden px-3 py-2.5 sm:table-cell" />
+              <SortableTh label="% Change" sortKey="pct" sort={idxSort} onSort={(k) => setIdxSort((p) => toggleSort(p, k, "desc"))} align="right" className="px-3 py-2.5" />
+              <SortableTh label="Prev Close" sortKey="prev" sort={idxSort} onSort={(k) => setIdxSort((p) => toggleSort(p, k, "desc"))} align="right" className="hidden px-4 py-2.5 md:table-cell" />
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -311,12 +330,23 @@ const ACTION_TABS = [
 
 export function CorporateActionsTable({ events }: { events: NseEventItem[] }) {
   const [tab, setTab] = useState<(typeof ACTION_TABS)[number]>("All");
-  const filtered =
+  const [evSort, setEvSort] = useState<SortState | null>(null);
+  const baseFiltered =
     tab === "All"
       ? events
       : events.filter((e) =>
           `${e.purpose} ${e.description}`.toLowerCase().includes(tab.toLowerCase())
         );
+  const filtered = evSort
+    ? [...baseFiltered].sort((a, b) => {
+        const { key, dir } = evSort;
+        if (key === "company") return compareValues(a.company, b.company, dir);
+        if (key === "date") return compareValues(parseDateMs(a.date), parseDateMs(b.date), dir);
+        if (key === "purpose") return compareValues(a.purpose, b.purpose, dir);
+        if (key === "description") return compareValues(a.description, b.description, dir);
+        return 0;
+      })
+    : baseFiltered;
 
   return (
     <section className="rounded-[6px] border border-gray-200 bg-white p-4">
@@ -357,10 +387,10 @@ export function CorporateActionsTable({ events }: { events: NseEventItem[] }) {
           <table className="w-full text-left text-[13px]">
             <thead className="border-b border-gray-200 bg-[#f8fafc] text-[11px] font-semibold uppercase tracking-wide text-gray-500">
               <tr>
-                <th className="px-3 py-2">Company</th>
-                <th className="px-3 py-2">Date</th>
-                <th className="px-3 py-2">Action Type</th>
-                <th className="hidden px-3 py-2 md:table-cell">Details</th>
+                <SortableTh label="Company" sortKey="company" sort={evSort} onSort={(k) => setEvSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-2" />
+                <SortableTh label="Date" sortKey="date" sort={evSort} onSort={(k) => setEvSort((p) => toggleSort(p, k, "desc"))} className="px-3 py-2" />
+                <SortableTh label="Action Type" sortKey="purpose" sort={evSort} onSort={(k) => setEvSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-2" />
+                <SortableTh label="Details" sortKey="description" sort={evSort} onSort={(k) => setEvSort((p) => toggleSort(p, k, "asc"))} className="hidden px-3 py-2 md:table-cell" />
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">

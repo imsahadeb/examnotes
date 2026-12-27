@@ -93,16 +93,43 @@ export function cleanReferrer(raw: string): string {
   }
 }
 
-const geoCache = new Map<string, { city: string; region: string; country: string; at: number }>();
+const geoCache = new Map<
+  string,
+  {
+    city: string;
+    region: string;
+    country: string;
+    lat: number | null;
+    lon: number | null;
+    at: number;
+  }
+>();
+
+function parseCoord(val: unknown): number | null {
+  if (typeof val === "number" && Number.isFinite(val)) return val;
+  if (typeof val === "string" && val.trim() !== "") {
+    const n = Number(val);
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
+}
 
 export async function resolveGeoFromRequest(
   request: Request,
   ip: string
-): Promise<{ city: string; region: string; country: string }> {
+): Promise<{
+  city: string;
+  region: string;
+  country: string;
+  lat: number | null;
+  lon: number | null;
+}> {
   // 1. Free zero-latency Vercel geolocation headers
   const vCountry = request.headers.get("x-vercel-ip-country")?.trim() || "";
   const vRegion = request.headers.get("x-vercel-ip-country-region")?.trim() || "";
   const vCityRaw = request.headers.get("x-vercel-ip-city")?.trim() || "";
+  const vLat = parseCoord(request.headers.get("x-vercel-ip-latitude"));
+  const vLon = parseCoord(request.headers.get("x-vercel-ip-longitude"));
   if (vCountry || vCityRaw) {
     let vCity = vCityRaw;
     try {
@@ -114,6 +141,8 @@ export async function resolveGeoFromRequest(
       city: vCity || "",
       region: vRegion || "",
       country: vCountry || "",
+      lat: vLat,
+      lon: vLon,
     };
   }
 
@@ -121,7 +150,13 @@ export async function resolveGeoFromRequest(
   const key = ip && ip !== "::1" && ip !== "127.0.0.1" ? ip : "local";
   const cached = geoCache.get(key);
   if (cached && Date.now() - cached.at < 1000 * 60 * 60) {
-    return { city: cached.city, region: cached.region, country: cached.country };
+    return {
+      city: cached.city,
+      region: cached.region,
+      country: cached.country,
+      lat: cached.lat,
+      lon: cached.lon,
+    };
   }
 
   try {
@@ -137,12 +172,16 @@ export async function resolveGeoFromRequest(
         region?: string;
         country?: string;
         country_code?: string;
+        latitude?: number;
+        longitude?: number;
       };
       if (json.success !== false) {
         const result = {
           city: (json.city || "").slice(0, 80),
           region: (json.region || "").slice(0, 80),
           country: (json.country_code || json.country || "").slice(0, 40),
+          lat: parseCoord(json.latitude),
+          lon: parseCoord(json.longitude),
         };
         geoCache.set(key, { ...result, at: Date.now() });
         return result;
@@ -152,7 +191,7 @@ export async function resolveGeoFromRequest(
     // Non-fatal — keep empty geo
   }
 
-  return { city: "", region: "", country: "" };
+  return { city: "", region: "", country: "", lat: null, lon: null };
 }
 
 let cachedSummary: {

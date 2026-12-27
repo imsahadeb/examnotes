@@ -15,7 +15,7 @@ import {
 import type { AppSecretsStatus, SecretKey } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-type SecretGroup = "all" | "news" | "media" | "security";
+type SecretGroup = "all" | "news" | "media" | "maps" | "security";
 
 export interface SecretFieldMeta {
   key: SecretKey;
@@ -76,6 +76,14 @@ export const INTEGRATION_SECRET_FIELDS: SecretFieldMeta[] = [
     isPassword: true,
   },
   {
+    key: "google_maps_api_key",
+    label: "Google Maps API Key",
+    group: "maps",
+    placeholder: "AIzaSy...",
+    help: "Powers the interactive Live Visitor Map in Analytics. Restrict by HTTP referrer to investingradar.in/* and localhost:3000/* in Google Cloud Console.",
+    isPassword: true,
+  },
+  {
     key: "cron_secret",
     label: "Cron Endpoint Secret",
     group: "security",
@@ -97,12 +105,14 @@ const GROUP_LABELS: Record<SecretGroup, string> = {
   all: "All Integrations",
   news: "News & Trends",
   media: "Stock Photos & Media",
+  maps: "Maps & Analytics",
   security: "Core Security",
 };
 
 const GROUP_BADGE_MAP: Record<Exclude<SecretGroup, "all">, string> = {
   news: "News & Trends",
   media: "Media",
+  maps: "Maps",
   security: "Security",
 };
 

@@ -3,6 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ExternalLink, Loader2, Pencil, Plus, Save, Trash2, X } from "lucide-react";
+import {
+  SortableTh,
+  compareValues,
+  toggleSort,
+  type SortState,
+} from "@/components/SortableTh";
 import type { AuthorProfile, NewsCategory } from "@/lib/types";
 import { NEWS_CATEGORIES } from "@/lib/types";
 import { cn, slugify } from "@/lib/utils";
@@ -43,6 +49,7 @@ export function AuthorsAdminPanel({
   const [editing, setEditing] = useState<AuthorWithCount | null | undefined>(
     undefined
   ); // undefined = hidden, null = create new, object = edit
+  const [authorSort, setAuthorSort] = useState<SortState | null>(null);
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
   const [slugEdited, setSlugEdited] = useState(false);
@@ -400,15 +407,23 @@ export function AuthorsAdminPanel({
               <table className="w-full text-left">
                 <thead>
                   <tr className="border-b border-[#ebeef3] bg-[#f5f6fa] text-[14px] font-semibold text-[#111827]">
-                    <th className="px-4 py-3.5">Reporter</th>
-                    <th className="px-4 py-3.5">Location</th>
-                    <th className="px-4 py-3.5">Beats</th>
-                    <th className="px-4 py-3.5 text-right">Published</th>
+                    <SortableTh label="Reporter" sortKey="name" sort={authorSort} onSort={(k) => setAuthorSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                    <SortableTh label="Location" sortKey="location" sort={authorSort} onSort={(k) => setAuthorSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                    <SortableTh label="Beats" sortKey="beats" sort={authorSort} onSort={(k) => setAuthorSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                    <SortableTh label="Published" sortKey="count" sort={authorSort} onSort={(k) => setAuthorSort((p) => toggleSort(p, k, "desc"))} align="right" className="px-4 py-3.5" />
                     <th className="px-4 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#ebeef3] text-[14px] text-[#4b5563]">
-                  {authors.map((a, idx) => (
+                  {[...authors].sort((a, b) => {
+                    if (!authorSort) return 0;
+                    const { key, dir } = authorSort;
+                    if (key === "name") return compareValues(a.name, b.name, dir);
+                    if (key === "location") return compareValues(a.location, b.location, dir);
+                    if (key === "beats") return compareValues((a.categories ?? []).join(", "), (b.categories ?? []).join(", "), dir);
+                    if (key === "count") return compareValues(a.articleCount ?? 0, b.articleCount ?? 0, dir);
+                    return 0;
+                  }).map((a, idx) => (
                     <tr
                       key={a.slug}
                       className={cn(

@@ -114,6 +114,7 @@ export async function GET(request: Request) {
               fetchedAt: trending.fetchedAt,
               keywordCount: trending.keywords.length,
               topKeywords: trending.keywords.slice(0, 8).map((k) => k.query),
+              keywords: trending.keywords,
             }
           : null,
       },

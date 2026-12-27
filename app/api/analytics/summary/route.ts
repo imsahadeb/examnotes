@@ -42,7 +42,7 @@ export async function GET(request: Request) {
       const [pvRes, rnRes] = articleSlug
         ? await Promise.all([
             pool.query<{ n: number }>(
-              `SELECT count(*)::int AS n
+              `SELECT count(DISTINCT session_id)::int AS n
                FROM visitor_events
                WHERE event_type = 'pageview'
                  AND (path = $1 OR path = $2 OR path LIKE $3)`,
@@ -58,7 +58,7 @@ export async function GET(request: Request) {
           ])
         : await Promise.all([
             pool.query<{ n: number }>(
-              `SELECT count(*)::int AS n
+              `SELECT count(DISTINCT session_id)::int AS n
                FROM visitor_events
                WHERE event_type = 'pageview' AND path = $1`,
               [cleanPath]

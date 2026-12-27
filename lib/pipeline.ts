@@ -151,11 +151,16 @@ export function isPipelineRunning(): boolean {
 }
 
 export function runAutomationPipeline(
-  trigger: "manual" | "cron" = "manual"
+  trigger: "manual" | "cron" = "manual",
+  options?: { customKeywords?: string[] }
 ): Promise<PipelineRunLog> {
   if (activeRunPromise) {
     return activeRunPromise;
   }
+  const customKeywords = (options?.customKeywords ?? [])
+    .map((k) => k.trim())
+    .filter((k) => k.length >= 2)
+    .slice(0, 12);
   cancelRequested = false;
   const startedAt = new Date().toISOString();
   liveProgress = {
@@ -183,7 +188,7 @@ export function runAutomationPipeline(
     currentArticleTitle: null,
     events: [{ at: startedAt, level: "info", text: `Pipeline started (${trigger}).` }],
   };
-  activeRunPromise = executePipeline(trigger).finally(() => {
+  activeRunPromise = executePipeline(trigger, customKeywords).finally(() => {
     const endElapsed = liveProgress.startedAt
       ? Math.max(
           0,
@@ -205,7 +210,10 @@ export function runAutomationPipeline(
   return activeRunPromise;
 }
 
-async function executePipeline(trigger: "manual" | "cron"): Promise<PipelineRunLog> {
+async function executePipeline(
+  trigger: "manual" | "cron",
+  customKeywords: string[] = []
+): Promise<PipelineRunLog> {
   const startedAt = new Date().toISOString();
   const errors: string[] = [];
   const notes: string[] = [];
@@ -318,10 +326,40 @@ async function executePipeline(trigger: "manual" | "cron"): Promise<PipelineRunL
   liveProgress.clustersCreated = clustersCreated;
 
   // Step 3b: Fetch live Business & Finance trending keywords (SerpApi cached / free RSS fallback)
-  const trendingSnapshot = await fetchTrendingSnapshot({
+  let trendingSnapshot = await fetchTrendingSnapshot({
     geo: settings.trendingGeo ?? "IN",
     cacheHours: settings.trendingCacheHours ?? 5,
   }).catch(() => null);
+
+  // Inject admin-supplied custom keywords for this run (prioritizes matching stories!)
+  if (customKeywords.length > 0) {
+    const manualEntries = customKeywords.map((query) => ({
+      query,
+      geo: settings.trendingGeo ?? "IN",
+      source: "serpapi" as const,
+      searchVolume: null,
+    }));
+    if (trendingSnapshot) {
+      trendingSnapshot = {
+        ...trendingSnapshot,
+        keywords: [...manualEntries, ...trendingSnapshot.keywords],
+      };
+    } else {
+      trendingSnapshot = {
+        source: "rss_fallback",
+        geo: settings.trendingGeo ?? "IN",
+        fetchedAt: new Date().toISOString(),
+        fromCache: false,
+        keywords: manualEntries,
+        headlineTokens: [],
+      };
+    }
+    pushProgressEvent(
+      "info",
+      `Injected ${customKeywords.length} custom keyword(s): ${customKeywords.join(", ")}`
+    );
+    notes.push(`Custom keywords injected: ${customKeywords.join(", ")}.`);
+  }
 
   if (trendingSnapshot) {
     const srcName =

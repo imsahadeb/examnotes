@@ -1,7 +1,14 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
+import {
+  SortableTh,
+  compareValues,
+  parseDateMs,
+  toggleSort,
+  type SortState,
+} from "@/components/SortableTh";
 import { getArticlePath } from "@/lib/routes";
 import {
   AlertTriangle,
@@ -158,15 +165,24 @@ export function AdminOverviewPanel({
     }));
   }, [articles, publishedCount]);
 
-  const recentArticles = useMemo(
-    () =>
-      [...articles]
-        .sort((a, b) =>
-          (b.publishedAt ?? b.createdAt).localeCompare(a.publishedAt ?? a.createdAt)
-        )
-        .slice(0, 6),
-    [articles]
-  );
+  const [recentSort, setRecentSort] = useState<SortState | null>(null);
+
+  const recentArticles = useMemo(() => {
+    const base = [...articles]
+      .sort((a, b) =>
+        (b.publishedAt ?? b.createdAt).localeCompare(a.publishedAt ?? a.createdAt)
+      )
+      .slice(0, 6);
+    if (!recentSort) return base;
+    const { key, dir } = recentSort;
+    return base.sort((a, b) => {
+      if (key === "title") return compareValues(a.title, b.title, dir);
+      if (key === "category") return compareValues(a.category, b.category, dir);
+      if (key === "status") return compareValues(a.status, b.status, dir);
+      if (key === "updated") return compareValues(parseDateMs(a.publishedAt ?? a.createdAt), parseDateMs(b.publishedAt ?? b.createdAt), dir);
+      return 0;
+    });
+  }, [articles, recentSort]);
 
   const catColors = [
     "bg-[#be1f24]",
@@ -394,10 +410,10 @@ export function AdminOverviewPanel({
             <table className="w-full min-w-[520px] text-left">
               <thead>
                 <tr className="border-b border-[#ebeef3] bg-[#f8fafc] text-[12px] font-semibold uppercase tracking-wide text-[#6b7280]">
-                  <th className="px-6 py-2.5">Title</th>
-                  <th className="px-3 py-2.5">Category</th>
-                  <th className="px-3 py-2.5">Status</th>
-                  <th className="px-6 py-2.5 text-right">Updated</th>
+                  <SortableTh label="Title" sortKey="title" sort={recentSort} onSort={(k) => setRecentSort((p) => toggleSort(p, k, "asc"))} className="px-6 py-2.5" />
+                  <SortableTh label="Category" sortKey="category" sort={recentSort} onSort={(k) => setRecentSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-2.5" />
+                  <SortableTh label="Status" sortKey="status" sort={recentSort} onSort={(k) => setRecentSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-2.5" />
+                  <SortableTh label="Updated" sortKey="updated" sort={recentSort} onSort={(k) => setRecentSort((p) => toggleSort(p, k, "desc"))} align="right" className="px-6 py-2.5" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#ebeef3] text-[13.5px]">

@@ -29,6 +29,13 @@ import type {
   LlmProvider,
   LlmRotationStrategy,
 } from "@/lib/types";
+import {
+  SortableTh,
+  compareValues,
+  parseDateMs,
+  toggleSort,
+  type SortState,
+} from "@/components/SortableTh";
 import { cn, formatRelativeTime } from "@/lib/utils";
 
 export type LlmSection = "pool" | "add" | "policy";
@@ -169,8 +176,9 @@ export function LlmKeysPanel({
   const healthyCount = keys.filter((k) => k.enabled && !k.isCoolingDown).length;
   const coolingCount = keys.filter((k) => k.enabled && k.isCoolingDown).length;
 
+  const [keySort, setKeySort] = useState<SortState | null>(null);
   const q = searchQuery.trim().toLowerCase();
-  const filteredKeys = q
+  const baseFilteredKeys = q
     ? keys.filter(
         (k) =>
           k.label.toLowerCase().includes(q) ||
@@ -179,6 +187,20 @@ export function LlmKeysPanel({
           k.capability.toLowerCase().includes(q)
       )
     : keys;
+  const filteredKeys = keySort
+    ? [...baseFilteredKeys].sort((a, b) => {
+        const { key, dir } = keySort;
+        if (key === "label") return compareValues(a.label, b.label, dir);
+        if (key === "capability") return compareValues(a.capability, b.capability, dir);
+        if (key === "status") {
+          const rank = (x: typeof a) => (!x.enabled ? 0 : x.isCoolingDown ? 1 : 2);
+          return compareValues(rank(a), rank(b), dir);
+        }
+        if (key === "usage") return compareValues(a.requestCount, b.requestCount, dir);
+        if (key === "lastUsed") return compareValues(parseDateMs(a.lastUsedAt), parseDateMs(b.lastUsedAt), dir);
+        return 0;
+      })
+    : baseFilteredKeys;
 
   function resetForm(nextProvider: LlmProvider = "gemini") {
     const p = LLM_PROVIDER_PRESETS[nextProvider];
@@ -1283,11 +1305,11 @@ export function LlmKeysPanel({
               <table className="w-full text-left">
                 <thead>
                   <tr className="border-b border-[#ebeef3] bg-[#f5f6fa] text-[14px] font-semibold text-[#111827]">
-                    <th className="px-4 py-3.5">Key &amp; Model</th>
-                    <th className="px-4 py-3.5">Capability</th>
-                    <th className="px-4 py-3.5">Status</th>
-                    <th className="px-4 py-3.5">Usage Balance</th>
-                    <th className="px-4 py-3.5">Last Used</th>
+                    <SortableTh label="Key & Model" sortKey="label" sort={keySort} onSort={(k) => setKeySort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                    <SortableTh label="Capability" sortKey="capability" sort={keySort} onSort={(k) => setKeySort((p) => toggleSort(p, k, "asc"))} className="px-4 py-3.5" />
+                    <SortableTh label="Status" sortKey="status" sort={keySort} onSort={(k) => setKeySort((p) => toggleSort(p, k, "desc"))} className="px-4 py-3.5" />
+                    <SortableTh label="Usage Balance" sortKey="usage" sort={keySort} onSort={(k) => setKeySort((p) => toggleSort(p, k, "desc"))} className="px-4 py-3.5" />
+                    <SortableTh label="Last Used" sortKey="lastUsed" sort={keySort} onSort={(k) => setKeySort((p) => toggleSort(p, k, "desc"))} className="px-4 py-3.5" />
                     <th className="px-4 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>

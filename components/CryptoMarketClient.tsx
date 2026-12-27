@@ -2,6 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import {
+  SortableTh,
+  compareValues,
+  toggleSort,
+  type SortState,
+} from "@/components/SortableTh";
 import type { CryptoCoinRow } from "@/lib/market-extras";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +27,7 @@ function formatCoinPrice(val: number): string {
 export function CryptoMarketClient({ coins }: { coins: CryptoCoinRow[] }) {
   const [tab, setTab] = useState<"gainers" | "losers">("gainers");
   const [search, setSearch] = useState("");
+  const [coinSort, setCoinSort] = useState<SortState | null>(null);
 
   const topMovers = useMemo(() => {
     const copy = [...coins];
@@ -32,11 +39,25 @@ export function CryptoMarketClient({ coins }: { coins: CryptoCoinRow[] }) {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return coins;
-    return coins.filter(
-      (c) => c.name.toLowerCase().includes(q) || c.symbol.toLowerCase().includes(q)
-    );
-  }, [coins, search]);
+    const base = !q
+      ? coins
+      : coins.filter(
+          (c) => c.name.toLowerCase().includes(q) || c.symbol.toLowerCase().includes(q)
+        );
+    if (!coinSort) return base;
+    const { key, dir } = coinSort;
+    return [...base].sort((a, b) => {
+      if (key === "rank") return compareValues(a.rank, b.rank, dir);
+      if (key === "name") return compareValues(a.name, b.name, dir);
+      if (key === "price") return compareValues(a.price, b.price, dir);
+      if (key === "change1h") return compareValues(a.change1h, b.change1h, dir);
+      if (key === "change24h") return compareValues(a.change24h, b.change24h, dir);
+      if (key === "change7d") return compareValues(a.change7d, b.change7d, dir);
+      if (key === "marketCap") return compareValues(a.marketCap, b.marketCap, dir);
+      if (key === "volume24h") return compareValues(a.volume24h, b.volume24h, dir);
+      return 0;
+    });
+  }, [coins, search, coinSort]);
 
   return (
     <div className="space-y-8">
@@ -161,14 +182,14 @@ export function CryptoMarketClient({ coins }: { coins: CryptoCoinRow[] }) {
           <table className="w-full text-left text-[13px]">
             <thead className="border-b border-[#e5e7eb] bg-[#f8fafc] text-[11.5px] font-medium text-[#64748b]">
               <tr>
-                <th className="px-4 py-2.5">#</th>
-                <th className="px-3 py-2.5">Name</th>
-                <th className="px-3 py-2.5 text-right">Price</th>
-                <th className="hidden px-3 py-2.5 text-right sm:table-cell">1H %</th>
-                <th className="px-3 py-2.5 text-right">24H %</th>
-                <th className="hidden px-3 py-2.5 text-right md:table-cell">7D %</th>
-                <th className="hidden px-3 py-2.5 text-right lg:table-cell">Market Cap</th>
-                <th className="hidden px-4 py-2.5 text-right lg:table-cell">24H Volume</th>
+                <SortableTh label="#" sortKey="rank" sort={coinSort} onSort={(k) => setCoinSort((p) => toggleSort(p, k, "asc"))} className="px-4 py-2.5" />
+                <SortableTh label="Name" sortKey="name" sort={coinSort} onSort={(k) => setCoinSort((p) => toggleSort(p, k, "asc"))} className="px-3 py-2.5" />
+                <SortableTh label="Price" sortKey="price" sort={coinSort} onSort={(k) => setCoinSort((p) => toggleSort(p, k, "desc"))} align="right" className="px-3 py-2.5" />
+                <SortableTh label="1H %" sortKey="change1h" sort={coinSort} onSort={(k) => setCoinSort((p) => toggleSort(p, k, "desc"))} align="right" className="hidden px-3 py-2.5 sm:table-cell" />
+                <SortableTh label="24H %" sortKey="change24h" sort={coinSort} onSort={(k) => setCoinSort((p) => toggleSort(p, k, "desc"))} align="right" className="px-3 py-2.5" />
+                <SortableTh label="7D %" sortKey="change7d" sort={coinSort} onSort={(k) => setCoinSort((p) => toggleSort(p, k, "desc"))} align="right" className="hidden px-3 py-2.5 md:table-cell" />
+                <SortableTh label="Market Cap" sortKey="marketCap" sort={coinSort} onSort={(k) => setCoinSort((p) => toggleSort(p, k, "desc"))} align="right" className="hidden px-3 py-2.5 lg:table-cell" />
+                <SortableTh label="24H Volume" sortKey="volume24h" sort={coinSort} onSort={(k) => setCoinSort((p) => toggleSort(p, k, "desc"))} align="right" className="hidden px-4 py-2.5 lg:table-cell" />
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">

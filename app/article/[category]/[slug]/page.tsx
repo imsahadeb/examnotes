@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, ExternalLink, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { ArticleCard } from "@/components/ArticleCard";
 import { AdSlot } from "@/components/AdSlot";
 import {
@@ -319,10 +319,6 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
   const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}${canonicalPath}`;
 
-  const citationUrls = (article.sources ?? [])
-    .map((s) => sanitizeUrl(s.url))
-    .filter((u): u is string => Boolean(u));
-
   const aboutEntities = Array.from(
     new Set(article.tickers.map((t) => t.toUpperCase().trim()).filter(Boolean))
   ).map((ticker) => ({
@@ -346,9 +342,6 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
     articleSection: primaryCategory,
     keywords: article.tags.join(", "),
     ...(aboutEntities.length > 0 ? { about: aboutEntities } : {}),
-    ...(citationUrls.length > 0
-      ? { citation: citationUrls, isBasedOn: citationUrls }
-      : {}),
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", "article > p"],
@@ -589,75 +582,6 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
             </p>
           </div>
         )}
-
-        {/* Sources & References */}
-        {settings.attributionDisplay === "full" &&
-          article.sources.length > 0 && (
-            <div
-              id="article-sources"
-              className="mt-8 scroll-mt-24 border-t-2 border-gray-200 pt-5"
-            >
-              <h2 className="text-[12px] font-bold uppercase tracking-wider text-gray-700">
-                Article Sources
-              </h2>
-              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[13.5px] text-gray-600">
-                {article.sources.map((src, idx) => (
-                  <li key={idx}>
-                    <span className="font-semibold text-gray-800">
-                      {src.name}.
-                    </span>{" "}
-                    <a
-                      href={sanitizeUrl(src.url)}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      className="inline-flex items-center gap-1 font-medium text-[#1e3a8a] hover:text-[#b91c1c] hover:underline"
-                    >
-                      &ldquo;{src.title}&rdquo;
-                      <ExternalLink className="h-3 w-3 shrink-0" />
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-
-        {settings.attributionDisplay === "minimal" &&
-          article.sources.length > 0 && (
-            <p
-              id="article-sources"
-              className="mt-8 border-t border-gray-200 pt-4 text-[12px] text-gray-500"
-            >
-              Sources:{" "}
-              {Array.from(new Set(article.sources.map((s) => s.name))).join(
-                ", "
-              )}
-              .
-            </p>
-          )}
-
-        {settings.attributionDisplay === "inline" &&
-          article.sources.length > 0 && (
-            <p
-              id="article-sources"
-              className="mt-8 border-t border-gray-200 pt-4 text-[12.5px] text-gray-500"
-            >
-              References:{" "}
-              {article.sources.map((s, idx) => (
-                <span key={idx}>
-                  {idx > 0 && ", "}
-                  <a
-                    href={sanitizeUrl(s.url)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    className="font-medium text-[#1e3a8a] underline hover:text-[#b91c1c]"
-                  >
-                    {s.name}
-                  </a>
-                </span>
-              ))}
-              .
-            </p>
-          )}
 
         {/* Bottom Extra Categories + Topics + Share Bar */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-gray-200 py-4">

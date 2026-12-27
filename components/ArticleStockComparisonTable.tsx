@@ -1,14 +1,10 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { StockBadge } from "@/components/StockBadge";
+import { ArticleStockComparisonTableClient } from "@/components/ArticleStockComparisonTableClient";
 import {
   fetchIndianStocksBatch,
   resolveIndianCompanyCandidates,
   type ResearchedStockRow,
 } from "@/lib/market-research";
-import { symbolToSlug } from "@/lib/tradingview";
 import type { Article } from "@/lib/types";
-import { cn } from "@/lib/utils";
 
 const COMPARISON_KEYWORD_RE =
   /\b(dividend|yield|picks|compare|comparison|vs\.?|versus|stocks? to watch|stocks? to track|stocks? in focus|rankings?|top \d+|best \d+|\d+\s+stocks|multibagger|results|q[1-4]\s+fy\d{2})\b/i;
@@ -97,12 +93,6 @@ function isIndianMarketOpen(): boolean {
   return mins >= 9 * 60 + 15 && mins <= 15 * 60 + 30;
 }
 
-function fmtCrore(val: number | null): string {
-  if (val === null || !Number.isFinite(val)) return "—";
-  if (val >= 100000) return `₹${(val / 100000).toFixed(2)}L Cr`;
-  return `₹${Math.round(val).toLocaleString("en-IN")} Cr`;
-}
-
 export async function ArticleStockComparisonTable({
   article,
 }: {
@@ -189,197 +179,17 @@ export async function ArticleStockComparisonTable({
     : `Stock Comparison Snapshot (${rows.length} Stocks)`;
 
   return (
-    <section className="my-7 overflow-hidden rounded-[6px] border border-[#e5e7eb] bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5e7eb] bg-[#f8fafc] px-4 py-3">
-        <div>
-          <h2 className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#b91c1c]">
-            {tableHeading}
-          </h2>
-          <p className="mt-0.5 text-[11.5px] text-gray-500">
-            {marketOpen ? "Live" : "Latest close"} NSE/BSE market data for the stocks covered in this article. Click any stock for full fundamentals.
-          </p>
-        </div>
-        <span
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide",
-            marketOpen
-              ? "border-emerald-200 bg-emerald-50 text-[#047857]"
-              : "border-gray-200 bg-gray-100 text-gray-600"
-          )}
-        >
-          <span
-            className={cn(
-              "h-1.5 w-1.5 rounded-full",
-              marketOpen ? "animate-pulse bg-[#047857]" : "bg-gray-400"
-            )}
-          />
-          {marketOpen ? "LIVE" : "CLOSED"}
-        </span>
-      </div>
-
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
-          <thead className="border-b border-[#e5e7eb] bg-[#f8fafc] text-[#64748b]">
-            <tr>
-              <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em]">
-                Stock
-              </th>
-              {showPrice && (
-                <th className="px-3 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em]">
-                  Price (₹)
-                </th>
-              )}
-              {showPerf1Y && (
-                <th className="px-3 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em]">
-                  1Y %
-                </th>
-              )}
-              {showMcap && (
-                <th className="px-3 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em]">
-                  Mkt Cap
-                </th>
-              )}
-              {showPe && (
-                <th className="px-3 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em]">
-                  P/E
-                </th>
-              )}
-              {showDivYield && (
-                <th className="px-3 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em]">
-                  Div Yield
-                </th>
-              )}
-              {showRoe && (
-                <th className="px-3 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em]">
-                  ROE
-                </th>
-              )}
-              {show52w && (
-                <th className="px-4 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em]">
-                  52W Low / High
-                </th>
-              )}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#f1f5f9]">
-            {rows.map((r, idx) => {
-              const pos = (r.changePct ?? 0) >= 0;
-              const yPos = (r.perf1Y ?? 0) >= 0;
-              return (
-                <tr
-                  key={`${r.exchange}:${r.symbol}`}
-                  className={cn(
-                    "transition hover:bg-[#fef2f2]/45",
-                    idx % 2 === 1 ? "bg-[#f8fafc]" : "bg-white"
-                  )}
-                >
-                  <td className="px-4 py-3">
-                    <Link
-                      href={`/markets/${encodeURIComponent(symbolToSlug(r.symbol))}`}
-                      className="group flex items-center gap-2.5"
-                    >
-                      <StockBadge symbol={r.symbol} size="sm" />
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 font-semibold text-gray-900 transition group-hover:text-[#b91c1c]">
-                          <span className="truncate">{r.symbol}</span>
-                          {r.exchange === "BSE" && (
-                            <span className="rounded bg-gray-100 px-1 py-px text-[9px] font-bold text-gray-500">
-                              BSE
-                            </span>
-                          )}
-                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition group-hover:opacity-100" />
-                        </div>
-                        <div className="max-w-[180px] truncate text-[11px] text-gray-500">
-                          {r.name}
-                        </div>
-                      </div>
-                    </Link>
-                  </td>
-                  {showPrice && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans tabular-nums">
-                      <div className="font-medium text-[#1f2937]">
-                        {r.price !== null
-                          ? `₹${r.price.toLocaleString("en-IN", {
-                              minimumFractionDigits: 2,
-                              maximumFractionDigits: 2,
-                            })}`
-                          : "—"}
-                      </div>
-                      {r.changePct !== null && (
-                        <div
-                          className={cn(
-                            "text-[11px] font-semibold",
-                            pos ? "text-[#047857]" : "text-[#b91c1c]"
-                          )}
-                        >
-                          {pos ? "▲" : "▼"} {Math.abs(r.changePct).toFixed(2)}%
-                        </div>
-                      )}
-                    </td>
-                  )}
-                  {showPerf1Y && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans tabular-nums">
-                      {r.perf1Y !== null ? (
-                        <span
-                          className={cn(
-                            "font-semibold",
-                            yPos ? "text-[#047857]" : "text-[#b91c1c]"
-                          )}
-                        >
-                          {yPos ? "+" : ""}
-                          {r.perf1Y.toFixed(1)}%
-                        </span>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                  )}
-                  {showMcap && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans font-normal tabular-nums text-[#334155]">
-                      {fmtCrore(r.marketCapCr)}
-                    </td>
-                  )}
-                  {showPe && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans font-normal tabular-nums text-[#334155]">
-                      {r.peRatio !== null ? r.peRatio.toFixed(1) : "—"}
-                    </td>
-                  )}
-                  {showDivYield && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans tabular-nums">
-                      {r.dividendYield !== null && r.dividendYield > 0 ? (
-                        <span
-                          className={cn(
-                            "rounded-[3px] px-1.5 py-0.5 font-semibold",
-                            r.dividendYield >= 3
-                              ? "bg-emerald-50 text-[#047857]"
-                              : "bg-gray-100 text-gray-800"
-                          )}
-                        >
-                          {r.dividendYield.toFixed(2)}%
-                        </span>
-                      ) : (
-                        <span className="text-gray-400">—</span>
-                      )}
-                    </td>
-                  )}
-                  {showRoe && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans font-normal tabular-nums text-[#334155]">
-                      {r.roe !== null ? `${r.roe.toFixed(1)}%` : "—"}
-                    </td>
-                  )}
-                  {show52w && (
-                    <td className="whitespace-nowrap px-4 py-3 text-right font-sans text-[12px] font-normal tabular-nums text-[#475569]">
-                      {r.low52 !== null && r.high52 !== null
-                        ? `₹${Math.round(r.low52).toLocaleString("en-IN")} – ₹${Math.round(r.high52).toLocaleString("en-IN")}`
-                        : "—"}
-                    </td>
-                  )}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <ArticleStockComparisonTableClient
+      rows={rows}
+      tableHeading={tableHeading}
+      marketOpen={marketOpen}
+      showPrice={showPrice}
+      showPerf1Y={showPerf1Y}
+      showMcap={showMcap}
+      showPe={showPe}
+      showDivYield={showDivYield}
+      showRoe={showRoe}
+      show52w={show52w}
+    />
   );
 }
