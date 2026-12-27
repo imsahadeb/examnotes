@@ -951,21 +951,33 @@ export async function getRawItems(options?: {
   counts: { all: number; unprocessed: number; pendingPublish: number; processed: number };
 }> {
   const pool = await ensureDatabase();
-  const res = await pool.query<{ data: RawFeedItem }>(
-    `SELECT data FROM raw_items ORDER BY fetched_at DESC LIMIT 500`
-  );
-  // Also cross-reference existing articles by source URL so older rows reflect reality
-  const artRes = await pool.query<{ data: Article }>(
-    `SELECT data FROM articles`
-  );
-  const articleByUrl = new Map<string, Article>();
-  const articleById = new Map<string, Article>();
-  for (const r of artRes.rows) {
-    const a = r.data;
-    articleById.set(a.id, a);
+  // Run both queries in parallel and project only link metadata from articles (skip full HTML bodies)
+  const [res, artRes] = await Promise.all([
+    pool.query<{ data: RawFeedItem }>(
+      `SELECT data FROM raw_items ORDER BY fetched_at DESC LIMIT 500`
+    ),
+    pool.query<{
+      id: string;
+      slug: string;
+      status: Article["status"];
+      sources: Array<{ url?: string }> | null;
+    }>(
+      `SELECT id, slug, status, COALESCE(data->'sources', '[]'::jsonb) AS sources FROM articles`
+    ),
+  ]);
+  type LinkedArticleRef = {
+    id: string;
+    slug: string;
+    status: Article["status"];
+  };
+  const articleByUrl = new Map<string, LinkedArticleRef>();
+  const articleById = new Map<string, LinkedArticleRef>();
+  for (const a of artRes.rows) {
+    const ref: LinkedArticleRef = { id: a.id, slug: a.slug, status: a.status };
+    articleById.set(a.id, ref);
     for (const s of a.sources ?? []) {
-      if (s.url && !articleByUrl.has(s.url)) {
-        articleByUrl.set(s.url, a);
+      if (s?.url && !articleByUrl.has(s.url)) {
+        articleByUrl.set(s.url, ref);
       }
     }
   }

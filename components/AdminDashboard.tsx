@@ -240,6 +240,7 @@ export function AdminDashboard() {
   const [rawItems, setRawItems] = useState<RawFeedItem[]>([]);
   const [rawCount, setRawCount] = useState<number>(0);
   const [rawLoaded, setRawLoaded] = useState<boolean>(false);
+  const [rawSettled, setRawSettled] = useState<boolean>(false);
   const [rawFilter, setRawFilter] = useState<
     "all" | "trending" | "unprocessed" | "pending_publish" | "processed"
   >("all");
@@ -394,9 +395,10 @@ export function AdminDashboard() {
     };
   }, []);
 
-  // Lazy-load fetched RSS raw items only when opening the Fetched Feeds tab
+  // Prefetch fetched RSS raw items in background right after admin bootstrap finishes
+  // so opening Fetched Feeds is instant (and show a spinner if opened before prefetch completes).
   useEffect(() => {
-    if (view !== "fetched" || rawLoaded || loading || authNeeded) return;
+    if (rawLoaded || loading || authNeeded) return;
     let cancelled = false;
     (async () => {
       try {
@@ -413,12 +415,14 @@ export function AdminDashboard() {
         }
       } catch {
         // Ignore transient fetch error
+      } finally {
+        if (!cancelled) setRawSettled(true);
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [view, rawLoaded, loading, authNeeded, authHeaders]);
+  }, [rawLoaded, loading, authNeeded, authHeaders]);
 
   // Initial check so refreshing /admin mid-run reconnects to live pipeline progress
   useEffect(() => {
@@ -2452,7 +2456,7 @@ export function AdminDashboard() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebeef3] px-6 py-4">
                 <div className="flex flex-wrap items-center gap-2">
                   {[
-                    { id: "all" as const, label: `All (${rawItems.length})` },
+                    { id: "all" as const, label: `All (${rawLoaded ? rawItems.length : rawCount})` },
                     { id: "trending" as const, label: `Trending (${rawTrendingCount})` },
                     { id: "unprocessed" as const, label: `Unprocessed (${rawUnprocessedCount})` },
                     {
@@ -2598,7 +2602,12 @@ export function AdminDashboard() {
                   </div>
                 )}
 
-                {filteredRawItems.length === 0 ? (
+                {!rawLoaded && !rawSettled ? (
+                  <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-[#ebeef3] py-16 text-[14px] text-[#6b7280]">
+                    <span className="h-6 w-6 animate-spin rounded-full border-2 border-[#d1d5db] border-t-[#487fff]" />
+                    <span>Loading fetched articles…</span>
+                  </div>
+                ) : filteredRawItems.length === 0 ? (
                   <div className="rounded-lg border border-dashed border-[#d1d5db] py-14 text-center text-[15px] text-[#6b7280]">
                     No fetched feed items in this view. Click <strong>Run Pipeline</strong> to fetch headlines.
                   </div>
