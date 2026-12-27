@@ -46,20 +46,12 @@ export const metadata: Metadata = {
       "Track live Indian & global stock markets, Nifty 50, Sensex, mutual funds, IPOs, and personal finance news with clear, data-backed analysis.",
     images: [
       {
-        url: "/og-image.png",
-        secureUrl: `${siteUrl}/og-image.png`,
+        url: "/og-share.jpg",
+        secureUrl: `${siteUrl}/og-share.jpg`,
         width: 1200,
         height: 630,
         alt: "InvestingRadar — Investing, Stock Market & Personal Finance",
-        type: "image/png",
-      },
-      {
-        url: "/og-square.png",
-        secureUrl: `${siteUrl}/og-square.png`,
-        width: 600,
-        height: 600,
-        alt: "InvestingRadar",
-        type: "image/png",
+        type: "image/jpeg",
       },
     ],
   },
@@ -68,7 +60,7 @@ export const metadata: Metadata = {
     title: "InvestingRadar — Investing, Stock Market & Personal Finance",
     description:
       "Track live Indian & global stock markets, Nifty 50, Sensex, mutual funds, IPOs, and personal finance news with clear, data-backed analysis.",
-    images: ["/og-image.png"],
+    images: ["/og-share.jpg"],
   },
   robots: {
     index: true,
