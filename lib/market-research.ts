@@ -580,6 +580,7 @@ function formatPromptTable(rows: ResearchedStockRow[], label: string): string {
     `INSTRUCTIONS FOR USING THIS VERIFIED LIVE DATA:`,
     `- Put ALL ${rows.length} verified Symbol values above into "tickers" and set "showStockTable": true.`,
     `- Include a dedicated crisp section ("heading": "<Company Name> (<SYMBOL>)") for EACH featured stock covering its live CMP, 1D/1Y move, P/E, Market Cap, Dividend Yield/ROE, and what makes it worth watching or cautious on.`,
+    `- Inside paragraphs, use the **company's full/clean name** (e.g. "Infosys", "Amara Raja Energy & Mobility", "Expleo Solutions"), NOT repeated bare ticker codes like "INFY", "ARE&M", or "EXPLEOSOL". Put the ticker in brackets at most once on first introduction.`,
     `- Only attribute "Source" stocks to the news report; for "Screener" stocks, naturally note they are additional top matching NSE/BSE peers from live market data.`,
     `- NEVER invent numbers marked "N/A".`
   );

@@ -1076,6 +1076,90 @@ export async function setRawItemsProcessed(
   return res.rowCount ?? 0;
 }
 
+export async function findExistingArticleForRawItem(params: {
+  generatedArticleId?: string | null;
+  url?: string;
+}): Promise<{
+  id: string;
+  slug: string;
+  featured: boolean;
+  createdAt: string;
+  publishedAt: string | null;
+  status: Article["status"];
+} | null> {
+  const pool = await ensureDatabase();
+  if (params.generatedArticleId) {
+    const byId = await pool.query<{
+      id: string;
+      slug: string;
+      featured: boolean;
+      created_at: Date | string;
+      published_at: Date | string | null;
+      status: Article["status"];
+    }>(
+      `SELECT id, slug, featured, created_at, published_at, status FROM articles WHERE id = $1 LIMIT 1`,
+      [params.generatedArticleId]
+    );
+    const row = byId.rows[0];
+    if (row) {
+      return {
+        id: row.id,
+        slug: row.slug,
+        featured: Boolean(row.featured),
+        createdAt:
+          row.created_at instanceof Date
+            ? row.created_at.toISOString()
+            : String(row.created_at),
+        publishedAt: row.published_at
+          ? row.published_at instanceof Date
+            ? row.published_at.toISOString()
+            : String(row.published_at)
+          : null,
+        status: row.status,
+      };
+    }
+  }
+  if (params.url) {
+    const byUrl = await pool.query<{
+      id: string;
+      slug: string;
+      featured: boolean;
+      created_at: Date | string;
+      published_at: Date | string | null;
+      status: Article["status"];
+    }>(
+      `SELECT id, slug, featured, created_at, published_at, status
+       FROM articles
+       WHERE EXISTS (
+         SELECT 1 FROM jsonb_array_elements(COALESCE(data->'sources', '[]'::jsonb)) AS s
+         WHERE s->>'url' = $1
+       )
+       ORDER BY updated_at DESC
+       LIMIT 1`,
+      [params.url]
+    );
+    const row = byUrl.rows[0];
+    if (row) {
+      return {
+        id: row.id,
+        slug: row.slug,
+        featured: Boolean(row.featured),
+        createdAt:
+          row.created_at instanceof Date
+            ? row.created_at.toISOString()
+            : String(row.created_at),
+        publishedAt: row.published_at
+          ? row.published_at instanceof Date
+            ? row.published_at.toISOString()
+            : String(row.published_at)
+          : null,
+        status: row.status,
+      };
+    }
+  }
+  return null;
+}
+
 export async function saveSingleGeneratedArticle(params: {
   article: Article;
   rawItem: RawFeedItem;
@@ -1094,7 +1178,14 @@ export async function saveSingleGeneratedArticle(params: {
     await client.query(
       `INSERT INTO articles (id, slug, status, category, featured, published_at, created_at, updated_at, data)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb)
-       ON CONFLICT (id) DO NOTHING`,
+       ON CONFLICT (id) DO UPDATE SET
+         slug = EXCLUDED.slug,
+         status = EXCLUDED.status,
+         category = EXCLUDED.category,
+         featured = EXCLUDED.featured,
+         published_at = EXCLUDED.published_at,
+         updated_at = EXCLUDED.updated_at,
+         data = EXCLUDED.data`,
       [
         params.article.id,
         params.article.slug,
@@ -1114,6 +1205,7 @@ export async function saveSingleGeneratedArticle(params: {
       [updatedRaw.id, JSON.stringify(updatedRaw), updatedRaw.fetchedAt]
     );
     await client.query("COMMIT");
+    invalidateArticlesCache();
     return updatedRaw;
   } catch (err) {
     await client.query("ROLLBACK");

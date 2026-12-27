@@ -16,6 +16,7 @@ import { ArticleViewCounter } from "@/components/ArticleViewCounter";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { RichArticleBody, RichInlineText } from "@/components/RichArticleBody";
 import { ArticleStockComparisonTable } from "@/components/ArticleStockComparisonTable";
+import { fetchIndianStocksBatch } from "@/lib/market-research";
 import { findAuthorInList, pickAuthorFromList } from "@/lib/authors";
 import {
   getCachedArticleBySlug,
@@ -298,6 +299,23 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
     ? injectHeadingAnchors(sanitizeRichHtml(article.bodyHtml))
     : null;
 
+  const inlineStockMap = await fetchIndianStocksBatch(
+    article.tickers.slice(0, 10),
+    true
+  ).catch(() => new Map());
+  const inlineQuotes: ArticleTickerQuote[] = Array.from(
+    inlineStockMap.values()
+  )
+    .filter((r) => r.price !== null && r.changePct !== null)
+    .map((r) => ({
+      symbol: r.symbol,
+      slug: symbolToSlug(r.symbol),
+      name: r.name,
+      price: r.price as number,
+      changePercent: r.changePct as number,
+      assetClass: "equity_in",
+    }));
+
   const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}${canonicalPath}`;
 
@@ -547,7 +565,7 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
               sections={article.sections}
               sources={article.sources}
               relatedArticles={[]}
-              quotes={[]}
+              quotes={inlineQuotes}
               articleTickers={stripSymbols}
             />
           )}

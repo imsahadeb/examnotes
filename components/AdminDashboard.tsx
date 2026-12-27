@@ -698,16 +698,23 @@ export function AdminDashboard() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Generation failed");
       if (data.article) {
-        setArticles((prev) => [data.article, ...prev]);
+        const nextArt = data.article as Article;
+        setArticles((prev) => {
+          const exists = prev.some((a) => a.id === nextArt.id);
+          return exists
+            ? prev.map((a) => (a.id === nextArt.id ? nextArt : a))
+            : [nextArt, ...prev];
+        });
       }
       if (data.rawItem) {
         setRawItems((prev) =>
           prev.map((r) => (r.id === item.id ? data.rawItem : r))
         );
       }
+      const wasReplace = Boolean(item.generatedArticleId);
       showToast(
         "ok",
-        `Generated "${data.article.title}" (${data.article.status}). ${
+        `${wasReplace ? "Replaced" : "Generated"} "${data.article.title}" (${data.article.status}). ${
           data.article.status === "published"
             ? "Marked processed."
             : "Will mark processed once published."
@@ -767,7 +774,13 @@ export function AdminDashboard() {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Failed");
         if (data.article) {
-          setArticles((prev) => [data.article, ...prev]);
+          const nextArt = data.article as Article;
+          setArticles((prev) => {
+            const exists = prev.some((a) => a.id === nextArt.id);
+            return exists
+              ? prev.map((a) => (a.id === nextArt.id ? nextArt : a))
+              : [nextArt, ...prev];
+          });
         }
         if (data.rawItem) {
           setRawItems((prev) =>

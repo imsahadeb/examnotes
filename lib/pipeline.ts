@@ -3,6 +3,7 @@ import { pickAuthorFromList } from "./authors";
 import { resolveArticleCategories } from "./categorize";
 import {
   cleanupExpiredStorage,
+  findExistingArticleForRawItem,
   getAuthors,
   getPipelineSnapshot,
   getRawItemById,
@@ -861,8 +862,15 @@ export async function generateArticleFromRawItem(rawItemId: string): Promise<{
     settings
   );
 
+  const existingArticle = await findExistingArticleForRawItem({
+    generatedArticleId: rawItem.generatedArticleId,
+    url: rawItem.url,
+  });
+
   const slugBase = slugify(briefing.title) || createId("brief");
-  const slug = `${slugBase.slice(0, 62).replace(/-+$/g, "")}-${Date.now().toString(36).slice(-4)}`;
+  const slug =
+    existingArticle?.slug ||
+    `${slugBase.slice(0, 62).replace(/-+$/g, "")}-${Date.now().toString(36).slice(-4)}`;
 
   const sourcesRefs = [
     {
@@ -932,7 +940,7 @@ export async function generateArticleFromRawItem(rawItemId: string): Promise<{
 
   const nowIso = new Date().toISOString();
   const article: Article = {
-    id: createId("art"),
+    id: existingArticle?.id || createId("art"),
     slug,
     title: briefing.title,
     subtitle: briefing.subtitle,
@@ -957,7 +965,7 @@ export async function generateArticleFromRawItem(rawItemId: string): Promise<{
     sources: sourcesRefs,
     quality,
     status,
-    featured: false,
+    featured: existingArticle?.featured ?? false,
     readTimeMinutes: estimateReadTime(fullText),
     sentiment: briefing.sentiment,
     articleFormat: briefing.articleFormat,
@@ -971,9 +979,12 @@ export async function generateArticleFromRawItem(rawItemId: string): Promise<{
     authorAvatarColor: author.avatarColor,
     seoTitle: briefing.seoTitle,
     seoDescription: briefing.seoDescription,
-    createdAt: nowIso,
+    createdAt: existingArticle?.createdAt ?? nowIso,
     updatedAt: nowIso,
-    publishedAt: status === "published" ? nowIso : null,
+    publishedAt:
+      status === "published"
+        ? existingArticle?.publishedAt ?? nowIso
+        : null,
     rawItemIds: [rawItem.id],
     isTrending: enrichedRawItem.isTrending,
     trendingScore: enrichedRawItem.trendingScore,

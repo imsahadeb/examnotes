@@ -62,6 +62,7 @@ ENGAGING FORMAT, ACCURACY & COMPARISON TABLES:
   - Include at least 1 pull-quote callout (> short sharp analytical insight) where it adds punch.
   - **When VERIFIED LIVE NSE/BSE MARKET DATA is included in Source facts above (or articleFormat is "stock_comparison" / "listicle"):**
     - Put ALL verified Symbol values (up to 10) into "tickers" and set "showStockTable": true.
+    - **COMPANY NAME STYLE (IMPORTANT):** In body sentences, ALWAYS refer to stocks by their clean **full or short company name** (e.g. "Infosys", "Tata Consultancy Services", "Amara Raja Energy & Mobility", "Expleo Solutions"), putting the ticker code in brackets **ONLY ONCE on first mention** (e.g. "Infosys (INFY)"). NEVER repeat bare uppercase ticker codes like "INFY", "ARE&M", or "EXPLEOSOL" throughout prose.
     - Write a brief intro section setting up the theme, then create **one dedicated crisp section per featured stock** (e.g. "Coal India (COALINDIA)", "REC Limited (RECLTD)", "RailTel (RAILTEL)") citing its **verified live CMP, 1D/1Y %, P/E, Market Cap, and Dividend Yield/ROE** plus concise context & risk — up to 12 sections total!
     - For stocks tagged "Screener" in the live data table, introduce them naturally as top matching NSE/BSE peers from live market data (do NOT falsely claim another publisher listed them).
   - For **earnings / quarterly results** or side-by-side numeric comparisons **where exact verified numbers exist**, include a clean Markdown table (| Metric | Value | Change |) inside a section body. NEVER invent missing numbers or fake yields.

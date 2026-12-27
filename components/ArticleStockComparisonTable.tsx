@@ -80,6 +80,23 @@ function shouldEvaluateComparison(
   return COMPARISON_KEYWORD_RE.test(text);
 }
 
+function isIndianMarketOpen(): boolean {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date());
+  const weekday = parts.find((p) => p.type === "weekday")?.value ?? "";
+  if (weekday === "Sat" || weekday === "Sun") return false;
+  const hour = Number(parts.find((p) => p.type === "hour")?.value ?? "0");
+  const minute = Number(parts.find((p) => p.type === "minute")?.value ?? "0");
+  const mins = hour * 60 + minute;
+  // Regular NSE/BSE equity session: Mon–Fri, 09:15–15:30 IST
+  return mins >= 9 * 60 + 15 && mins <= 15 * 60 + 30;
+}
+
 function fmtCrore(val: number | null): string {
   if (val === null || !Number.isFinite(val)) return "—";
   if (val >= 100000) return `₹${(val / 100000).toFixed(2)}L Cr`;
@@ -162,8 +179,9 @@ export async function ArticleStockComparisonTable({
   const showRoe = isRoeTopic && rows.some((r) => r.roe !== null);
   const show52w = rows.some((r) => r.high52 !== null && r.low52 !== null);
 
+  const marketOpen = isIndianMarketOpen();
   const tableHeading = isDividendTopic
-    ? `Live Stock & Dividend Yield Comparison (${rows.length} Stocks)`
+    ? `Stock & Dividend Yield Comparison (${rows.length} Stocks)`
     : isLowPeTopic
     ? `Valuation & P/E Comparison (${rows.length} Stocks)`
     : isRoeTopic
@@ -178,12 +196,24 @@ export async function ArticleStockComparisonTable({
             {tableHeading}
           </h2>
           <p className="mt-0.5 text-[11.5px] text-gray-500">
-            Live NSE/BSE market data for the stocks covered in this article. Click any stock for full fundamentals.
+            {marketOpen ? "Live" : "Latest close"} NSE/BSE market data for the stocks covered in this article. Click any stock for full fundamentals.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-[3px] border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-[#047857]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" />
-          NSE / BSE Live
+        <span
+          className={cn(
+            "inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide",
+            marketOpen
+              ? "border-emerald-200 bg-emerald-50 text-[#047857]"
+              : "border-gray-200 bg-gray-100 text-gray-600"
+          )}
+        >
+          <span
+            className={cn(
+              "h-1.5 w-1.5 rounded-full",
+              marketOpen ? "animate-pulse bg-[#047857]" : "bg-gray-400"
+            )}
+          />
+          {marketOpen ? "LIVE" : "CLOSED"}
         </span>
       </div>
 

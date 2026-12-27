@@ -93,17 +93,58 @@ function renderInlineTickerBadge(
     quoteMap.get(symbol.toUpperCase().replace(/\//g, "-"));
   if (!q) return null;
   const pos = q.changePercent >= 0;
+  const isInr =
+    q.assetClass === "equity_in" ||
+    q.assetClass === "stock" ||
+    q.assetClass === "index_in";
+  const priceLabel =
+    q.price > 0
+      ? isInr
+        ? `₹${q.price.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}`
+        : q.price.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })
+      : "";
   return (
     <span
       className={cn(
-        "ml-1 inline-flex items-center rounded-[2px] px-1 py-px font-mono text-[10.5px] font-semibold tabular-nums leading-tight align-baseline",
-        pos ? "bg-emerald-50 text-[#047857]" : "bg-red-50 text-[#b91c1c]"
+        "ml-1.5 inline-flex items-center gap-1 rounded-[3px] border px-1.5 py-px font-mono text-[10.5px] font-semibold tabular-nums leading-tight align-baseline no-underline",
+        pos
+          ? "border-emerald-200 bg-emerald-50 text-[#047857]"
+          : "border-red-200 bg-red-50 text-[#b91c1c]"
       )}
     >
-      {pos ? "+" : ""}
-      {q.changePercent.toFixed(2)}%
+      {priceLabel && <span className="text-[#171725]">{priceLabel}</span>}
+      <span>
+        {pos ? "▲" : "▼"}
+        {Math.abs(q.changePercent).toFixed(2)}%
+      </span>
     </span>
   );
+}
+
+function getBoldMetricClass(raw: string): string {
+  const s = raw.trim();
+  if (/^[-−]\s*\d[\d,]*(?:\.\d+)?%$/.test(s)) {
+    return "rounded-[3px] bg-red-50 px-1 py-px font-mono text-[0.94em] font-semibold tabular-nums text-[#b91c1c]";
+  }
+  if (/^\+\s*\d[\d,]*(?:\.\d+)?%$/.test(s)) {
+    return "rounded-[3px] bg-emerald-50 px-1 py-px font-mono text-[0.94em] font-semibold tabular-nums text-[#047857]";
+  }
+  if (/^\d[\d,]*(?:\.\d+)?%$/.test(s)) {
+    return "font-mono text-[0.94em] font-semibold tabular-nums text-[#047857]";
+  }
+  if (/^(?:₹|\$|€|£|Rs\.?\s*)\s*[\d,]+(?:\.\d+)?(?:\s*(?:L|Lakh|Cr|Crore|B|Bn|M|Mn|T))?(?:\s*Cr)?$/i.test(s)) {
+    return "font-mono text-[0.94em] font-semibold tabular-nums text-[#1e3a8a]";
+  }
+  if (/^[\d,]+(?:\.\d+)?x?$/i.test(s)) {
+    return "font-mono text-[0.94em] font-semibold tabular-nums text-[#171725]";
+  }
+  return "font-semibold text-gray-900";
 }
 
 function autoLinkPlainText(
@@ -113,11 +154,24 @@ function autoLinkPlainText(
   articleTickers: string[],
   keyPrefix: string
 ): React.ReactNode[] {
+  const dynamicCompanyRules: EntityRule[] = [];
+  for (const q of quoteMap.values()) {
+    if (q.name && q.name.length >= 4 && q.name.toUpperCase() !== q.symbol.toUpperCase()) {
+      dynamicCompanyRules.push({ pattern: q.name, symbol: q.symbol });
+      const shortName = q.name
+        .replace(/\s+(Limited|Ltd\.?|Corporation|Corp\.?|India|Industries|Enterprises|Holdings|Inc\.?|PLC)$/i, "")
+        .trim();
+      if (shortName.length >= 4 && shortName !== q.name) {
+        dynamicCompanyRules.push({ pattern: shortName, symbol: q.symbol });
+      }
+    }
+  }
   const extraRules: EntityRule[] = articleTickers
     .filter((t) => t.length >= 2 && t.length <= 12)
     .map((t) => ({ pattern: t, symbol: t }));
 
-  const rules = [...ENTITY_RULES, ...extraRules];
+  // Prefer full/short company names first so pills attach to readable names rather than bare codes
+  const rules = [...dynamicCompanyRules, ...ENTITY_RULES, ...extraRules];
   const segments: Array<{ text: string; symbol?: string }> = [{ text }];
 
   for (const rule of rules) {
@@ -229,7 +283,7 @@ function renderRichText(
       nodes.push(
         <strong
           key={`${keyPrefix}_b_${match.index}`}
-          className="font-semibold text-gray-900"
+          className={getBoldMetricClass(match[3])}
         >
           {autoLinkPlainText(
             match[3],
