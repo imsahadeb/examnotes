@@ -219,7 +219,7 @@ export async function ArticleStockComparisonTable({
 
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
-          <thead className="bg-[#171725] text-white">
+          <thead className="border-b border-[#e5e7eb] bg-[#f8fafc] text-[#64748b]">
             <tr>
               <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em]">
                 Stock
@@ -296,8 +296,8 @@ export async function ArticleStockComparisonTable({
                     </Link>
                   </td>
                   {showPrice && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono tabular-nums">
-                      <div className="font-semibold text-gray-900">
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans tabular-nums">
+                      <div className="font-medium text-[#1f2937]">
                         {r.price !== null
                           ? `₹${r.price.toLocaleString("en-IN", {
                               minimumFractionDigits: 2,
@@ -318,7 +318,7 @@ export async function ArticleStockComparisonTable({
                     </td>
                   )}
                   {showPerf1Y && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono tabular-nums">
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans tabular-nums">
                       {r.perf1Y !== null ? (
                         <span
                           className={cn(
@@ -335,17 +335,17 @@ export async function ArticleStockComparisonTable({
                     </td>
                   )}
                   {showMcap && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono tabular-nums text-gray-700">
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans font-normal tabular-nums text-[#334155]">
                       {fmtCrore(r.marketCapCr)}
                     </td>
                   )}
                   {showPe && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono tabular-nums text-gray-700">
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans font-normal tabular-nums text-[#334155]">
                       {r.peRatio !== null ? r.peRatio.toFixed(1) : "—"}
                     </td>
                   )}
                   {showDivYield && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono tabular-nums">
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans tabular-nums">
                       {r.dividendYield !== null && r.dividendYield > 0 ? (
                         <span
                           className={cn(
@@ -363,12 +363,12 @@ export async function ArticleStockComparisonTable({
                     </td>
                   )}
                   {showRoe && (
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono tabular-nums text-gray-700">
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-sans font-normal tabular-nums text-[#334155]">
                       {r.roe !== null ? `${r.roe.toFixed(1)}%` : "—"}
                     </td>
                   )}
                   {show52w && (
-                    <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-[12px] tabular-nums text-gray-600">
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-sans text-[12px] font-normal tabular-nums text-[#475569]">
                       {r.low52 !== null && r.high52 !== null
                         ? `₹${Math.round(r.low52).toLocaleString("en-IN")} – ₹${Math.round(r.high52).toLocaleString("en-IN")}`
                         : "—"}

@@ -92,7 +92,7 @@ export function CryptoMarketClient({ coins }: { coins: CryptoCoinRow[] }) {
                   const pos = coin.change24h >= 0;
                   return (
                     <tr key={coin.id} className="hover:bg-[#f8fafc]">
-                      <td className="px-4 py-3 font-mono text-gray-500">{idx + 1}</td>
+                      <td className="px-4 py-3 font-sans font-normal tabular-nums text-[#64748b]">{idx + 1}</td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-2.5">
                           {coin.image && (
@@ -110,19 +110,19 @@ export function CryptoMarketClient({ coins }: { coins: CryptoCoinRow[] }) {
                           </span>
                         </div>
                       </td>
-                      <td className="px-3 py-3 text-right font-mono font-semibold tabular-nums">
+                      <td className="px-3 py-3 text-right font-sans font-medium tabular-nums text-[#1f2937]">
                         {formatCoinPrice(coin.price)}
                       </td>
                       <td
                         className={cn(
-                          "px-3 py-3 text-right font-mono font-semibold tabular-nums",
+                          "px-3 py-3 text-right font-sans font-semibold tabular-nums",
                           pos ? "text-[#047857]" : "text-[#be1f24]"
                         )}
                       >
                         {pos ? "+" : ""}
                         {coin.change24h.toFixed(2)}%
                       </td>
-                      <td className="hidden px-4 py-3 text-right font-mono tabular-nums text-gray-600 sm:table-cell">
+                      <td className="hidden px-4 py-3 text-right font-sans font-normal tabular-nums text-[#475569] sm:table-cell">
                         {formatCompactUsd(coin.volume24h)}
                       </td>
                     </tr>
@@ -159,7 +159,7 @@ export function CryptoMarketClient({ coins }: { coins: CryptoCoinRow[] }) {
 
         <div className="overflow-x-auto rounded-[6px] border border-gray-200 bg-white">
           <table className="w-full text-left text-[13px]">
-            <thead className="border-b border-gray-200 bg-[#f8fafc] text-[11.5px] font-semibold text-gray-600">
+            <thead className="border-b border-[#e5e7eb] bg-[#f8fafc] text-[11.5px] font-medium text-[#64748b]">
               <tr>
                 <th className="px-4 py-2.5">#</th>
                 <th className="px-3 py-2.5">Name</th>
@@ -174,7 +174,7 @@ export function CryptoMarketClient({ coins }: { coins: CryptoCoinRow[] }) {
             <tbody className="divide-y divide-gray-100">
               {filtered.map((coin) => (
                 <tr key={coin.id} className="hover:bg-[#f8fafc]">
-                  <td className="px-4 py-3 font-mono text-gray-500">{coin.rank}</td>
+                  <td className="px-4 py-3 font-sans font-normal tabular-nums text-[#64748b]">{coin.rank}</td>
                   <td className="px-3 py-3">
                     <div className="flex items-center gap-2.5">
                       {coin.image && (
@@ -192,12 +192,12 @@ export function CryptoMarketClient({ coins }: { coins: CryptoCoinRow[] }) {
                       </span>
                     </div>
                   </td>
-                  <td className="px-3 py-3 text-right font-mono font-semibold tabular-nums">
+                  <td className="px-3 py-3 text-right font-sans font-medium tabular-nums text-[#1f2937]">
                     {formatCoinPrice(coin.price)}
                   </td>
                   <td
                     className={cn(
-                      "hidden px-3 py-3 text-right font-mono font-semibold tabular-nums sm:table-cell",
+                      "hidden px-3 py-3 text-right font-sans font-semibold tabular-nums sm:table-cell",
                       coin.change1h >= 0 ? "text-[#047857]" : "text-[#be1f24]"
                     )}
                   >
@@ -206,7 +206,7 @@ export function CryptoMarketClient({ coins }: { coins: CryptoCoinRow[] }) {
                   </td>
                   <td
                     className={cn(
-                      "px-3 py-3 text-right font-mono font-semibold tabular-nums",
+                      "px-3 py-3 text-right font-sans font-semibold tabular-nums",
                       coin.change24h >= 0 ? "text-[#047857]" : "text-[#be1f24]"
                     )}
                   >
@@ -215,17 +215,17 @@ export function CryptoMarketClient({ coins }: { coins: CryptoCoinRow[] }) {
                   </td>
                   <td
                     className={cn(
-                      "hidden px-3 py-3 text-right font-mono font-semibold tabular-nums md:table-cell",
+                      "hidden px-3 py-3 text-right font-sans font-semibold tabular-nums md:table-cell",
                       coin.change7d >= 0 ? "text-[#047857]" : "text-[#be1f24]"
                     )}
                   >
                     {coin.change7d >= 0 ? "+" : ""}
                     {coin.change7d.toFixed(2)}%
                   </td>
-                  <td className="hidden px-3 py-3 text-right font-mono tabular-nums text-gray-700 lg:table-cell">
+                  <td className="hidden px-3 py-3 text-right font-sans font-normal tabular-nums text-[#334155] lg:table-cell">
                     {formatCompactUsd(coin.marketCap)}
                   </td>
-                  <td className="hidden px-4 py-3 text-right font-mono tabular-nums text-gray-500 lg:table-cell">
+                  <td className="hidden px-4 py-3 text-right font-sans font-normal tabular-nums text-[#475569] lg:table-cell">
                     {formatCompactUsd(coin.volume24h)}
                   </td>
                 </tr>

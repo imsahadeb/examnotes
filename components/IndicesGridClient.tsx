@@ -118,7 +118,7 @@ export function IndicesGridClient({ quotes }: { quotes: MarketQuote[] }) {
                     </h3>
                     <div className="mt-0.5 text-[11.5px] text-gray-500">
                       Prev Close:{" "}
-                      <span className="font-mono font-medium tabular-nums">
+                      <span className="font-sans font-normal tabular-nums text-[#475569]">
                         {prevClose.toLocaleString("en-IN", {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
@@ -126,10 +126,10 @@ export function IndicesGridClient({ quotes }: { quotes: MarketQuote[] }) {
                       </span>
                     </div>
                   </div>
-                  <div className="shrink-0 text-right font-mono tabular-nums">
+                  <div className="shrink-0 text-right font-sans tabular-nums">
                     <div className="text-[11px] font-medium text-gray-400">
                       LTP:{" "}
-                      <span className="text-[15px] font-bold text-[#171725]">
+                      <span className="text-[15px] font-medium text-[#1f2937]">
                         {q.price.toLocaleString("en-IN", {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,

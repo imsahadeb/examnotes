@@ -94,12 +94,12 @@ export function IndicesOverviewTable({ quotes }: { quotes: MarketQuote[] }) {
                       {q.name}
                     </Link>
                   </td>
-                  <td className="px-3 py-3 text-right font-mono font-semibold tabular-nums text-[#171725]">
+                  <td className="px-3 py-3 text-right font-sans font-medium tabular-nums text-[#1f2937]">
                     {q.price.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </td>
                   <td
                     className={cn(
-                      "hidden px-3 py-3 text-right font-mono font-semibold tabular-nums sm:table-cell",
+                      "hidden px-3 py-3 text-right font-sans font-semibold tabular-nums sm:table-cell",
                       pos ? "text-[#047857]" : "text-[#be1f24]"
                     )}
                   >
@@ -107,14 +107,14 @@ export function IndicesOverviewTable({ quotes }: { quotes: MarketQuote[] }) {
                   </td>
                   <td
                     className={cn(
-                      "px-3 py-3 text-right font-mono font-semibold tabular-nums",
+                      "px-3 py-3 text-right font-sans font-semibold tabular-nums",
                       pos ? "text-[#047857]" : "text-[#be1f24]"
                     )}
                   >
                     {pos ? "+" : ""}
                     {q.changePercent.toFixed(2)}%
                   </td>
-                  <td className="hidden px-4 py-3 text-right font-mono tabular-nums text-gray-500 md:table-cell">
+                  <td className="hidden px-4 py-3 text-right font-sans font-normal tabular-nums text-[#475569] md:table-cell">
                     {prevClose.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </td>
                 </tr>
@@ -159,8 +159,8 @@ function MoverMiniList({
                 {item.name}
               </span>
             </div>
-            <div className="shrink-0 text-right font-mono tabular-nums">
-              <div className="text-[12.5px] font-bold text-[#171725]">
+            <div className="shrink-0 text-right font-sans tabular-nums">
+              <div className="text-[12.5px] font-medium text-[#1f2937]">
                 {formatPrice(item.price, "Stocks", "INR")}
               </div>
               <div
@@ -374,7 +374,7 @@ export function CorporateActionsTable({ events }: { events: NseEventItem[] }) {
                       {ev.company}
                     </Link>
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[12px] text-gray-600">
+                  <td className="whitespace-nowrap px-3 py-2.5 font-sans text-[12px] font-normal tabular-nums text-[#475569]">
                     {ev.date || "TBA"}
                   </td>
                   <td className="px-3 py-2.5 text-[12px] font-semibold text-[#1e3a8a]">

@@ -37,12 +37,12 @@ export function ForexConverterClient({
               step="any"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="h-10 w-full rounded-[5px] border border-gray-300 px-3 font-mono text-[14px] focus:border-[#be1f24] focus:outline-none"
+              className="h-10 w-full rounded-[5px] border border-gray-300 px-3 font-sans text-[14px] tabular-nums text-[#1f2937] focus:border-[#be1f24] focus:outline-none"
             />
             <select
               value={from}
               onChange={(e) => setFrom(e.target.value)}
-              className="h-10 rounded-[5px] border border-gray-300 bg-[#f8fafc] px-2.5 font-mono text-[13px] font-bold"
+              className="h-10 rounded-[5px] border border-gray-300 bg-[#f8fafc] px-2.5 font-sans text-[13px] font-medium text-[#1f2937]"
             >
               {CURRENCIES.map((c) => (
                 <option key={c} value={c}>
@@ -70,7 +70,7 @@ export function ForexConverterClient({
             Converted To
           </label>
           <div className="flex gap-2">
-            <div className="flex h-10 w-full items-center rounded-[5px] border border-gray-200 bg-[#f8fafc] px-3 font-mono text-[15px] font-bold text-[#171725] tabular-nums">
+            <div className="flex h-10 w-full items-center rounded-[5px] border border-gray-200 bg-[#f8fafc] px-3 font-sans text-[15px] font-semibold text-[#1f2937] tabular-nums">
               {converted.toLocaleString("en-IN", {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 4,
@@ -79,7 +79,7 @@ export function ForexConverterClient({
             <select
               value={to}
               onChange={(e) => setTo(e.target.value)}
-              className="h-10 rounded-[5px] border border-gray-300 bg-[#f8fafc] px-2.5 font-mono text-[13px] font-bold"
+              className="h-10 rounded-[5px] border border-gray-300 bg-[#f8fafc] px-2.5 font-sans text-[13px] font-medium text-[#1f2937]"
             >
               {CURRENCIES.map((c) => (
                 <option key={c} value={c}>
@@ -92,7 +92,7 @@ export function ForexConverterClient({
       </div>
       <p className="mt-3 text-[11.5px] text-gray-400">
         Reference rate: 1 {from} ={" "}
-        <span className="font-mono font-semibold text-gray-600">
+        <span className="font-sans font-medium tabular-nums text-[#475569]">
           {((fromInr || 1) / (toInr || 1)).toFixed(4)} {to}
         </span>{" "}
         (Frankfurter ECB feed)

@@ -193,7 +193,7 @@ export function StocksListingClient({
     <div className="space-y-8">
       {/* Title Row + BSE/NSE Switch matching ET Now */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-serif text-[32px] font-bold leading-none tracking-tight text-[#171725] sm:text-[36px]">
+        <h1 className="font-serif text-[32px] font-semibold leading-none tracking-tight text-[#1f2937] sm:text-[36px]">
           Stocks <span className="italic font-normal">Listing</span>
         </h1>
         <div className="inline-flex overflow-hidden rounded-[4px] border border-gray-300 text-[11px] font-bold">
@@ -281,7 +281,7 @@ export function StocksListingClient({
 
           <div className="thin-scrollbar mt-2 h-[320px] overflow-auto rounded-[4px] border border-gray-200 bg-white">
             <table className="w-full table-fixed text-left text-[12.5px]">
-              <thead className="sticky top-0 z-10 border-b border-gray-200 bg-[#f1f5f9] text-[11px] font-semibold text-gray-600">
+              <thead className="sticky top-0 z-10 border-b border-[#e5e7eb] bg-[#f8fafc] text-[11px] font-medium text-[#64748b]">
                 <tr>
                   <th className="w-[42%] px-3 py-2.5">Company</th>
                   <th className="w-[36%] px-2.5 py-2.5 text-right">Price &amp; Change (₹)</th>
@@ -296,7 +296,7 @@ export function StocksListingClient({
                       key={`${exchange}-${leftTab}-${row.symbol}-${idx}`}
                       className="odd:bg-white even:bg-[#f8fafc] hover:bg-[#eef2f6]/80"
                     >
-                      <td className="truncate px-3 py-2.5 font-semibold text-[#171725]">
+                      <td className="truncate px-3 py-2.5 font-medium text-[#1f2937]">
                         <Link
                           href={`/markets/${symbolToSlug(row.symbol)}`}
                           className="hover:text-[#be1f24] hover:underline"
@@ -305,8 +305,8 @@ export function StocksListingClient({
                           {row.name}
                         </Link>
                       </td>
-                      <td className="whitespace-nowrap px-2.5 py-2.5 text-right font-mono tabular-nums">
-                        <div className="font-bold text-[#171725]">
+                      <td className="whitespace-nowrap px-2.5 py-2.5 text-right font-sans tabular-nums">
+                        <div className="text-[13px] font-medium text-[#1f2937]">
                           {formatPriceInr(row.price)}
                         </div>
                         <div
@@ -320,7 +320,7 @@ export function StocksListingClient({
                           {row.changePercent.toFixed(2)}%)
                         </div>
                       </td>
-                      <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono font-medium tabular-nums text-gray-700">
+                      <td className="whitespace-nowrap px-3 py-2.5 text-right font-sans text-[12.5px] font-normal tabular-nums text-[#334155]">
                         {formatVolumeLac(row.volume)}
                       </td>
                     </tr>
@@ -371,7 +371,7 @@ export function StocksListingClient({
 
           <div className="thin-scrollbar mt-2 h-[320px] overflow-auto rounded-[4px] border border-gray-200 bg-white">
             <table className="w-full table-fixed text-left text-[12.5px]">
-              <thead className="sticky top-0 z-10 border-b border-gray-200 bg-[#f1f5f9] text-[11px] font-semibold text-gray-600">
+              <thead className="sticky top-0 z-10 border-b border-[#e5e7eb] bg-[#f8fafc] text-[11px] font-medium text-[#64748b]">
                 <tr>
                   <th className="w-[42%] px-3 py-2.5">Company</th>
                   <th className="w-[36%] px-2.5 py-2.5 text-right">Price &amp; Change (₹)</th>
@@ -395,7 +395,7 @@ export function StocksListingClient({
                         key={`${exchange}-${rightTab}-${row.symbol}-${idx}`}
                         className="odd:bg-white even:bg-[#f8fafc] hover:bg-[#eef2f6]/80"
                       >
-                        <td className="truncate px-3 py-2.5 font-semibold text-[#171725]">
+                        <td className="truncate px-3 py-2.5 font-medium text-[#1f2937]">
                           <Link
                             href={`/markets/${symbolToSlug(row.symbol)}`}
                             className="hover:text-[#be1f24] hover:underline"
@@ -419,7 +419,7 @@ export function StocksListingClient({
                             {row.changePercent.toFixed(2)}%)
                           </div>
                         </td>
-                        <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono font-medium tabular-nums text-gray-700">
+                        <td className="whitespace-nowrap px-3 py-2.5 text-right font-sans text-[12.5px] font-normal tabular-nums text-[#334155]">
                           {row.high52 !== undefined ? formatPriceInr(row.high52) : "—"}
                         </td>
                       </tr>
@@ -467,7 +467,7 @@ export function StocksListingClient({
 
         <div className="thin-scrollbar mt-2 max-h-[340px] overflow-auto rounded-[4px] border border-gray-200 bg-white">
           <table className="w-full text-left text-[12.5px]">
-            <thead className="sticky top-0 z-10 border-b border-gray-200 bg-[#f1f5f9] text-[11px] font-semibold text-gray-600">
+            <thead className="sticky top-0 z-10 border-b border-[#e5e7eb] bg-[#f8fafc] text-[11px] font-medium text-[#64748b]">
               <tr>
                 <th className="px-3.5 py-2.5">Company</th>
                 <th className="whitespace-nowrap px-3 py-2.5">Announcement Date</th>
@@ -489,7 +489,7 @@ export function StocksListingClient({
                     key={`${ev.symbol}-${ev.exDate}-${idx}`}
                     className="odd:bg-white even:bg-[#f8fafc] hover:bg-[#eef2f6]/80"
                   >
-                    <td className="px-3.5 py-2.5 font-semibold text-[#171725]">
+                    <td className="px-3.5 py-2.5 font-medium text-[#1f2937]">
                       <Link
                         href={`/markets/${symbolToSlug(ev.symbol)}`}
                         className="hover:text-[#be1f24] hover:underline"
@@ -497,13 +497,13 @@ export function StocksListingClient({
                         {ev.company}
                       </Link>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[12px] text-gray-600">
+                    <td className="whitespace-nowrap px-3 py-2.5 font-sans text-[12px] font-normal tabular-nums text-[#475569]">
                       {ev.announcementDate}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[12px] text-gray-600">
+                    <td className="whitespace-nowrap px-3 py-2.5 font-sans text-[12px] font-normal tabular-nums text-[#475569]">
                       {ev.exDate}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[12px] text-gray-600">
+                    <td className="whitespace-nowrap px-3 py-2.5 font-sans text-[12px] font-normal tabular-nums text-[#475569]">
                       {ev.recordDate}
                     </td>
                     <td className="px-3.5 py-2.5 text-[12px] text-gray-700">
