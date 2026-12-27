@@ -1,36 +1,41 @@
-# ShareMarkets
+# InvestingRadar
 
-> ShareMarkets (https://sharemarkets.live) is an independent financial news and market data publication covering Indian share markets (NSE/BSE), Nifty 50, Sensex, equities, IPOs, commodities, currencies, crypto, and macroeconomics. Content is for informational purposes only and is not personalized investment advice.
+> InvestingRadar (https://investingradar.in) is an independent financial news and market data publication covering Indian share markets (NSE/BSE), Nifty 50, Sensex, equities, mutual funds, IPOs, personal finance, commodities, currencies, crypto, and macroeconomics. Content is for informational purposes only and is not personalized investment advice.
 
 ## Core Sections
-- [Latest News](https://sharemarkets.live/): Breaking share market news, top picks, and daily briefings.
-- [Markets](https://sharemarkets.live/category/markets): Broad equity and index market coverage.
-- [Stocks](https://sharemarkets.live/category/stocks): Individual stock news, earnings, corporate actions, and movers.
-- [Economy](https://sharemarkets.live/category/economy): India and global macroeconomic policy, inflation, and central banks.
-- [Commodities](https://sharemarkets.live/category/commodities): Gold, silver, crude oil, and base metals.
-- [Currencies](https://sharemarkets.live/category/currencies): USD/INR, DXY, EUR/USD, and FX market trends.
-- [Crypto](https://sharemarkets.live/category/crypto): Digital asset market coverage.
-- [Analysis](https://sharemarkets.live/category/analysis): In-depth explainers and market perspectives.
-- [Mutual Funds](https://sharemarkets.live/mutual-funds): Live AMFI NAV search, Direct Growth schemes, and SIP calculator.
-- [Personal Finance](https://sharemarkets.live/personal-finance): EMI calculator, gold/FX benchmarks, and everyday money guides.
-- [Stock Brokers](https://sharemarkets.live/brokers): Comparison of leading SEBI-registered Indian discount and full-service brokers.
+- [Latest News](https://investingradar.in/): Breaking share market news, top picks, and daily briefings.
+- [Markets](https://investingradar.in/category/markets): Broad equity and index market coverage.
+- [Stocks](https://investingradar.in/category/stocks): Individual stock news, earnings, corporate actions, and movers.
+- [Economy](https://investingradar.in/category/economy): India and global macroeconomic policy, inflation, and central banks.
+- [Commodities](https://investingradar.in/category/commodities): Gold, silver, crude oil, and base metals.
+- [Currencies](https://investingradar.in/category/currencies): USD/INR, DXY, EUR/USD, and FX market trends.
+- [Crypto](https://investingradar.in/category/crypto): Digital asset market coverage.
+- [Analysis](https://investingradar.in/category/analysis): In-depth explainers and market perspectives.
+- [Mutual Funds](https://investingradar.in/mutual-funds): Live AMFI NAV search, Direct Growth schemes, quantitative ratios, peer analysis, and SIP calculator.
+- [Personal Finance](https://investingradar.in/personal-finance): EMI calculator, gold/FX benchmarks, and everyday money guides.
+- [Stock Brokers](https://investingradar.in/brokers): Comparison of leading SEBI-registered Indian discount and full-service brokers.
 
 ## Live Market Data & Charts
-- [Live Markets Hub](https://sharemarkets.live/markets): Interactive charts, NSE gainers/losers, 52-week highs/lows, IPOs, and corporate events.
-- [Nifty 50](https://sharemarkets.live/markets/NIFTY)
-- [Sensex](https://sharemarkets.live/markets/SENSEX)
-- [Nifty Bank](https://sharemarkets.live/markets/BANKNIFTY)
-- [S&P 500](https://sharemarkets.live/markets/SPX)
-- [Gold (XAU/USD)](https://sharemarkets.live/markets/XAU-USD)
-- [Bitcoin (BTC)](https://sharemarkets.live/markets/BTC)
+- [Live Markets Hub](https://investingradar.in/markets): Interactive charts, NSE/BSE gainers & losers, 52-week highs/lows, IPOs, and corporate events.
+- [Stocks](https://investingradar.in/markets/stocks)
+- [Indices](https://investingradar.in/markets/indices)
+- [Crypto](https://investingradar.in/markets/crypto)
+- [Forex](https://investingradar.in/markets/forex)
+- [IPO Watch](https://investingradar.in/markets/ipo)
+- [Nifty 50](https://investingradar.in/markets/NIFTY)
+- [Sensex](https://investingradar.in/markets/SENSEX)
+- [Nifty Bank](https://investingradar.in/markets/BANKNIFTY)
+- [S&P 500](https://investingradar.in/markets/SPX)
+- [Gold (XAU/USD)](https://investingradar.in/markets/XAU-USD)
+- [Bitcoin (BTC)](https://investingradar.in/markets/BTC)
 
 ## Editorial Standards & Trust
-- [Reporters & Authors](https://sharemarkets.live/authors): Newsroom author profiles and beat coverage.
-- [Editorial Policy](https://sharemarkets.live/editorial-policy): Sourcing, verification, and editorial guidelines.
-- [About ShareMarkets](https://sharemarkets.live/about)
-- [Disclaimer](https://sharemarkets.live/disclaimer)
-- [Contact](https://sharemarkets.live/contact)
+- [Reporters & Authors](https://investingradar.in/authors): Newsroom author profiles and beat coverage.
+- [Editorial Policy](https://investingradar.in/editorial-policy): Sourcing, verification, and editorial guidelines.
+- [About InvestingRadar](https://investingradar.in/about)
+- [Disclaimer](https://investingradar.in/disclaimer)
+- [Contact](https://investingradar.in/contact)
 
 ## Sitemaps
-- [XML Sitemap](https://sharemarkets.live/sitemap.xml)
-- [Google News Sitemap](https://sharemarkets.live/news-sitemap.xml)
+- [XML Sitemap](https://investingradar.in/sitemap.xml)
+- [Google News Sitemap](https://investingradar.in/news-sitemap.xml)

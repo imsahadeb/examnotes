@@ -1156,7 +1156,7 @@ export function AdminDashboard() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#f5f6fa] font-sans text-[15px] font-medium text-[#4b5563]">
         <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-[#be1f24]" />
-        Loading ShareMarkets Admin...
+        Loading InvestingRadar Admin...
       </div>
     );
   }
@@ -1296,14 +1296,14 @@ export function AdminDashboard() {
           >
             {compact ? (
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#be1f24] text-[13px] font-black tracking-tight text-white">
-                SM
+                IR
               </span>
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src="/logo-sharemarkets.svg"
-                alt="ShareMarkets"
-                width={376}
+                src="/logo-investingradar.svg"
+                alt="InvestingRadar"
+                width={408}
                 height={64}
                 decoding="async"
                 className="h-[26px] w-auto select-none"

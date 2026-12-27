@@ -170,7 +170,7 @@ export function AdminLoginClient() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-[#f8fafc] px-4 py-10 font-sans text-[#171725]">
       <div className="mb-6">
-        <BrandLogo siteName="ShareMarkets" size="md" />
+        <BrandLogo siteName="InvestingRadar" size="md" />
       </div>
 
       <div className="w-full max-w-md rounded-lg border border-gray-200 bg-white p-7 shadow-sm">

@@ -346,9 +346,9 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/logo-sharemarkets.png`,
-        width: 1058,
-        height: 180,
+        url: `${siteUrl}/logo-investingradar.png`,
+        width: 1224,
+        height: 192,
       },
     },
     mainEntityOfPage: canonicalUrl,

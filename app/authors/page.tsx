@@ -8,9 +8,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { getAuthors, getPublishedArticles, getSettings } from "@/lib/db";
 
 export const metadata: Metadata = {
-  title: "Editorial Team & Reporters | MarketDesk",
+  title: "Editorial Team & Reporters | InvestingRadar",
   description:
-    "Meet the MarketDesk journalists, economists, and market analysts covering Indian and global finance.",
+    "Meet the InvestingRadar journalists, economists, and market analysts covering Indian and global finance.",
 };
 
 async function AuthorsDirectoryInner() {

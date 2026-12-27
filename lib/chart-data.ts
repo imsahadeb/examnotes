@@ -397,7 +397,7 @@ export async function getChartPayload(
         inst.yahooSymbol
       )}?interval=${resolvedInterval}&range=${yRange}`;
       const res = await fetch(url, {
-        headers: { "User-Agent": "Mozilla/5.0 (compatible; MarketDesk/1.0)" },
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; InvestingRadar/1.0)" },
         signal: AbortSignal.timeout(6000),
         cache: "no-store",
       });

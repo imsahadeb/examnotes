@@ -338,7 +338,7 @@ export function MarketLiveWorkspace({
       lastPriceRef.current = data.quote.price;
       if (pushUrl && typeof window !== "undefined") {
         window.history.replaceState(null, "", `/markets/${data.instrument.slug}`);
-        document.title = `${data.instrument.name} (${data.instrument.symbol}) Live Price & Chart | MarketDesk`;
+        document.title = `${data.instrument.name} (${data.instrument.symbol}) Live Price & Chart | InvestingRadar`;
       }
     } finally {
       setLoadingData(false);

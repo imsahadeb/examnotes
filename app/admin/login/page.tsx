@@ -6,7 +6,7 @@ import { AdminLoginClient } from "@/components/AdminLoginClient";
 import { isServerSessionValid } from "@/lib/admin-auth";
 
 export const metadata: Metadata = {
-  title: "Admin Sign In — ShareMarkets",
+  title: "Admin Sign In — InvestingRadar",
   robots: { index: false, follow: false },
 };
 

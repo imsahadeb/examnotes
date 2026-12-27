@@ -313,7 +313,7 @@ async function AuthorProfileInner({ params, searchParams }: AuthorPageProps) {
                 Editorial Standards
               </h3>
               <p className="mt-2 text-[13px] leading-relaxed text-gray-600">
-                Every MarketDesk dispatch is verified against official filings, central bank releases, and trusted public market feeds.
+                Every InvestingRadar dispatch is verified against official filings, central bank releases, and trusted public market feeds.
               </p>
               <Link
                 href="/editorial-policy"

@@ -333,7 +333,7 @@ export function RichArticleBody({
             {idx === 0 && inlineRelated.length > 0 && (
               <aside className="border-y border-gray-200 bg-[#f8fafc] px-5 py-4">
                 <div className="text-[11px] font-bold uppercase tracking-[0.07em] text-[#b91c1c]">
-                  Read Also on ShareMarkets
+                  Read Also on InvestingRadar
                 </div>
                 <ul className="mt-2.5 space-y-2">
                   {inlineRelated.map((rel) => (

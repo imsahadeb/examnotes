@@ -515,7 +515,7 @@ export async function startTotpSetup(currentPassword: string): Promise<
 
   const secret = generateSecret();
   const otpauthUri = generateURI({
-    issuer: "ShareMarkets Admin",
+    issuer: "InvestingRadar Admin",
     label: "owner",
     secret,
   });

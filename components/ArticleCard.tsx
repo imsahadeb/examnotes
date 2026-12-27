@@ -32,7 +32,7 @@ export function ArticleCard({
   const categoryLabel = Array.from(
     new Set([article.category, ...(article.categories ?? [])])
   ).join(" · ");
-  const authorName = article.authorLabel?.trim() || "MarketDesk Desk";
+  const authorName = article.authorLabel?.trim() || "InvestingRadar Desk";
 
   // News5 signature: serif headline left + crisp square thumbnail right
   if (variant === "editorialRow") {

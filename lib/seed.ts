@@ -44,7 +44,7 @@ RECOMMENDED 5–6 SECTION STORY ARC (adapt every angle & heading uniquely to thi
 
 INLINE LINKING, TICKERS & CATEGORIES:
 1. Include **2–3 natural external links** using ONLY the exact URLs listed under "Source facts" above (e.g., [NDTV Profit](https://...) or [RBI Press Releases](https://...)). NEVER invent external URLs.
-2. Include **3–4 natural internal MarketDesk links** using relative paths: /markets/TICKER (e.g. [Nifty 50](/markets/NIFTY), [Sensex](/markets/SENSEX), [Reliance](/markets/RELIANCE), [S&P 500](/markets/SPX), [Gold](/markets/XAU-USD), [Crude Oil](/markets/WTI), [Bitcoin](/markets/BTC)) or /?category={{encodedCategory}}.
+2. Include **3–4 natural internal InvestingRadar links** using relative paths: /markets/TICKER (e.g. [Nifty 50](/markets/NIFTY), [Sensex](/markets/SENSEX), [Reliance](/markets/RELIANCE), [S&P 500](/markets/SPX), [Gold](/markets/XAU-USD), [Crude Oil](/markets/WTI), [Bitcoin](/markets/BTC)) or /?category={{encodedCategory}}.
 3. Populate "tickers" accurately with up to 5 real public ticker symbols directly relevant to the story (do NOT blindly stuff SPX/NIFTY/SENSEX unless relevant).
 4. Classify "categories" based STRICTLY on the article content (NOT the source feed name). Choose 1 to 3 relevant categories from ONLY: ["Markets", "Stocks", "Commodities", "Currencies", "Crypto", "Economy", "Analysis"]. Put the best primary category first.
 5. Provide **4 to 5 crisp, fact-backed Key Points** summarizing the core takeaways (1 clear sentence each).
@@ -72,7 +72,7 @@ Return ONLY valid JSON with these exact keys:
   "tickers": ["RELEVANT_TICKER_1", "RELEVANT_TICKER_2"],
   "sentiment": "bullish" | "bearish" | "neutral",
   "imagePrompt": "Realistic daylight editorial photograph describing the physical subject of the story, ZERO text, ZERO letters, ZERO words, ZERO documents with writing, ZERO logos, ZERO watermarks",
-  "seoTitle": "Title | MarketDesk",
+  "seoTitle": "Title | InvestingRadar",
   "seoDescription": "135-155 character meta description"
 }`;
 
@@ -121,7 +121,7 @@ export const DEFAULT_MARKET_PULSE_GROUPS = {
 };
 
 export const DEFAULT_SETTINGS: AutomationSettings = {
-  siteName: "ShareMarkets",
+  siteName: "InvestingRadar",
   siteTagline: "Live Share Market News, NSE/BSE & Analysis",
   publishingMode: "auto_publish_gated",
   maxArticlesPerRun: 4,
@@ -491,8 +491,8 @@ export const SEED_ARTICLES: Article[] = [
     featured: true,
     readTimeMinutes: 3,
     sentiment: "neutral",
-    authorLabel: "MarketDesk Editorial Desk",
-    seoTitle: "Treasury Yields & Equities Briefing: Rate Path Outlook | MarketDesk",
+    authorLabel: "InvestingRadar Editorial Desk",
+    seoTitle: "Treasury Yields & Equities Briefing: Rate Path Outlook | InvestingRadar",
     seoDescription:
       "An original multi-source briefing on Treasury yield stability, equity breadth, and upcoming inflation catalysts driving global markets.",
     createdAt: hoursAgo(2),
@@ -567,8 +567,8 @@ export const SEED_ARTICLES: Article[] = [
     featured: false,
     readTimeMinutes: 3,
     sentiment: "bullish",
-    authorLabel: "MarketDesk Editorial Desk",
-    seoTitle: "Semiconductor Capex & Margin Trends Briefing | MarketDesk",
+    authorLabel: "InvestingRadar Editorial Desk",
+    seoTitle: "Semiconductor Capex & Margin Trends Briefing | InvestingRadar",
     seoDescription:
       "Original equities briefing covering semiconductor capital expenditures, gross margins, and cloud infrastructure demand from public filings.",
     createdAt: hoursAgo(4),
@@ -639,8 +639,8 @@ export const SEED_ARTICLES: Article[] = [
     featured: false,
     readTimeMinutes: 2,
     sentiment: "neutral",
-    authorLabel: "MarketDesk Editorial Desk",
-    seoTitle: "Gold vs. Crude Oil Divergence: Commodity Briefing | MarketDesk",
+    authorLabel: "InvestingRadar Editorial Desk",
+    seoTitle: "Gold vs. Crude Oil Divergence: Commodity Briefing | InvestingRadar",
     seoDescription:
       "Analysis of central bank bullion accumulation, crude inventory balances, and macro inflation implications.",
     createdAt: hoursAgo(6),
@@ -711,8 +711,8 @@ export const SEED_ARTICLES: Article[] = [
     featured: false,
     readTimeMinutes: 2,
     sentiment: "bullish",
-    authorLabel: "MarketDesk Editorial Desk",
-    seoTitle: "Digital Asset Liquidity & ETF Flows Briefing | MarketDesk",
+    authorLabel: "InvestingRadar Editorial Desk",
+    seoTitle: "Digital Asset Liquidity & ETF Flows Briefing | InvestingRadar",
     seoDescription:
       "Objective briefing on Bitcoin, Ethereum, macro liquidity correlations, and institutional crypto fund flows.",
     createdAt: hoursAgo(9),
@@ -783,8 +783,8 @@ export const SEED_ARTICLES: Article[] = [
     featured: false,
     readTimeMinutes: 2,
     sentiment: "neutral",
-    authorLabel: "MarketDesk Editorial Desk",
-    seoTitle: "G10 Currency Briefing: Yield Differentials & FX Outlook | MarketDesk",
+    authorLabel: "InvestingRadar Editorial Desk",
+    seoTitle: "G10 Currency Briefing: Yield Differentials & FX Outlook | InvestingRadar",
     seoDescription:
       "How G10 central bank divergence and two-year bond spreads are shaping EUR/USD, USD/JPY, and global portfolio hedging.",
     createdAt: hoursAgo(12),
@@ -848,8 +848,8 @@ export const SEED_ARTICLES: Article[] = [
     featured: false,
     readTimeMinutes: 3,
     sentiment: "bullish",
-    authorLabel: "MarketDesk Research Desk",
-    seoTitle: "How to Read Earnings Guidance Revisions | MarketDesk Analysis",
+    authorLabel: "InvestingRadar Research Desk",
+    seoTitle: "How to Read Earnings Guidance Revisions | InvestingRadar Analysis",
     seoDescription:
       "Educational framework for analyzing corporate earnings guidance, margin bridges, and free cash flow conversion.",
     createdAt: hoursAgo(18),

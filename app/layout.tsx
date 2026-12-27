@@ -32,33 +32,33 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "ShareMarkets — Live Share Market News, NSE/BSE & Analysis",
-    template: "%s | ShareMarkets",
+    default: "InvestingRadar — Live Share Market News, NSE/BSE & Analysis",
+    template: "%s | InvestingRadar",
   },
   description:
-    "ShareMarkets (sharemarkets.live) delivers live share market news, NSE/BSE quotes, Nifty 50 & Sensex updates, IPOs, and financial analysis.",
+    "InvestingRadar (investingradar.in) delivers live share market news, NSE/BSE quotes, Nifty 50 & Sensex updates, mutual funds, IPOs, and financial analysis.",
   openGraph: {
     type: "website",
-    siteName: "ShareMarkets",
+    siteName: "InvestingRadar",
     url: siteUrl,
-    title: "ShareMarkets — Live Share Market News, NSE/BSE & Analysis",
+    title: "InvestingRadar — Live Share Market News, NSE/BSE & Analysis",
     description:
-      "Live share market news, NSE/BSE quotes, Nifty 50 & Sensex updates, IPO watch, and market analysis.",
+      "Live share market news, NSE/BSE quotes, Nifty 50 & Sensex updates, mutual funds, IPO watch, and market analysis.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "ShareMarkets — Live Share Market News, NSE/BSE & Analysis",
+        alt: "InvestingRadar — Live Share Market News, NSE/BSE & Analysis",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ShareMarkets — Live Share Market News, NSE/BSE & Analysis",
+    title: "InvestingRadar — Live Share Market News, NSE/BSE & Analysis",
     description:
-      "Live share market news, NSE/BSE quotes, Nifty 50 & Sensex updates, IPO watch, and market analysis.",
+      "Live share market news, NSE/BSE quotes, Nifty 50 & Sensex updates, mutual funds, IPO watch, and market analysis.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -92,20 +92,20 @@ export default function RootLayout({
               {
                 "@context": "https://schema.org",
                 "@type": "NewsMediaOrganization",
-                name: "ShareMarkets",
+                name: "InvestingRadar",
                 url: siteUrl,
                 logo: {
                   "@type": "ImageObject",
-                  url: `${siteUrl}/logo-sharemarkets.png`,
-                  width: 1058,
-                  height: 180,
+                  url: `${siteUrl}/logo-investingradar.png`,
+                  width: 1224,
+                  height: 192,
                 },
               },
               {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
-                name: "ShareMarkets",
-                alternateName: "sharemarkets.live",
+                name: "InvestingRadar",
+                alternateName: "investingradar.in",
                 url: siteUrl,
                 potentialAction: {
                   "@type": "SearchAction",

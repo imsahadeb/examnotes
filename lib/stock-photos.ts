@@ -15,7 +15,7 @@ export interface StockPhotoResult {
   altText?: string;
 }
 
-const UTM_PARAMS = "utm_source=marketdesk&utm_medium=referral";
+const UTM_PARAMS = "utm_source=investingradar&utm_medium=referral";
 
 const QUERY_STOPWORDS = new Set([
   "the", "and", "for", "that", "this", "with", "from", "into", "over", "after",

@@ -108,7 +108,7 @@ async function fetchGoogleTrendsRss(geo: "IN" | "US"): Promise<TrendingKeywordEn
   const res = await fetch(url, {
     signal: AbortSignal.timeout(10_000),
     cache: "no-store",
-    headers: { "User-Agent": "MarketDesk/1.0" },
+    headers: { "User-Agent": "InvestingRadar/1.0" },
   });
   if (!res.ok) throw new Error(`Google Trends RSS HTTP ${res.status}`);
   const xml = await res.text();
@@ -149,7 +149,7 @@ async function fetchGoogleNewsBusinessHeadlines(geo: "IN" | "US"): Promise<strin
     const res = await fetch(url, {
       signal: AbortSignal.timeout(10_000),
       cache: "no-store",
-      headers: { "User-Agent": "MarketDesk/1.0" },
+      headers: { "User-Agent": "InvestingRadar/1.0" },
     });
     if (!res.ok) return [];
     const xml = await res.text();

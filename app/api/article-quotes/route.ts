@@ -67,7 +67,7 @@ async function fetchSingleYahooQuote(symbol: string): Promise<LiveTickerQuote | 
         yahooSymbol
       )}?interval=1d&range=2d`,
       {
-        headers: { "User-Agent": "Mozilla/5.0 (compatible; MarketDesk/1.0)" },
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; InvestingRadar/1.0)" },
         signal: AbortSignal.timeout(4000),
         cache: "no-store",
       }

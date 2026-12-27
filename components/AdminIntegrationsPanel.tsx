@@ -47,7 +47,7 @@ export const INTEGRATION_SECRET_FIELDS: SecretFieldMeta[] = [
     key: "sec_user_agent",
     label: "SEC EDGAR User-Agent",
     group: "news",
-    placeholder: "ShareMarkets/1.0 (editorial@sharemarkets.live)",
+    placeholder: "InvestingRadar/1.0 (editorial@investingradar.in)",
     help: "Required by SEC fair-access policy when polling 8-K filings.",
     isPassword: false,
   },

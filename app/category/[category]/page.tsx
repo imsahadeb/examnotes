@@ -96,7 +96,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url: canonicalUrl,
-      title: `${category} News & Analysis | ShareMarkets`,
+      title: `${category} News & Analysis | InvestingRadar`,
       description,
     },
   };

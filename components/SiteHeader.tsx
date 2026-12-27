@@ -323,7 +323,7 @@ function NavRow({
 }
 
 export function SiteHeader({
-  siteName = "ShareMarkets",
+  siteName = "InvestingRadar",
   activeCategory,
   hideNavRow = false,
 }: SiteHeaderProps) {
@@ -681,7 +681,7 @@ export function SiteHeader({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Sign in to ShareMarkets"
+          aria-label="Sign in to InvestingRadar"
           onClick={() => setSignInOpen(false)}
         >
           <div

@@ -80,6 +80,7 @@ export function cleanReferrer(raw: string): string {
     if (
       !host ||
       host === "localhost" ||
+      host.endsWith("investingradar.in") ||
       host.endsWith("sharemarkets.live") ||
       host.endsWith("marketsdaily.live") ||
       host.endsWith("vercel.app")

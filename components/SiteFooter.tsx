@@ -53,7 +53,7 @@ async function DynamicCompanyLinks() {
   );
 }
 
-export function SiteFooter({ siteName = "ShareMarkets" }: { siteName?: string }) {
+export function SiteFooter({ siteName = "InvestingRadar" }: { siteName?: string }) {
   return (
     <footer className="mt-auto bg-[#171725] text-white/80">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-10">

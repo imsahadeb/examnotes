@@ -147,7 +147,7 @@ async function callOpenAiCompatible(params: {
   if (params.provider === "openrouter") {
     headers["HTTP-Referer"] =
       process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
-    headers["X-Title"] = "MarketDesk";
+    headers["X-Title"] = "InvestingRadar";
   }
 
   const doFetch = async (withJsonFormat: boolean) => {
@@ -343,7 +343,7 @@ function generateDemoSynthesis(
   const sections: ArticleSection[] = [
     {
       heading: "Session Overview & Verified Signal",
-      body: `This briefing synthesizes ${sourcesPhrase} tracked by the MarketDesk automated desk in the ${category.toLowerCase()} segment. Recent updates center on developments involving ${
+      body: `This briefing synthesizes ${sourcesPhrase} tracked by the InvestingRadar automated desk in the ${category.toLowerCase()} segment. Recent updates center on developments involving ${
         tickers.length > 0 ? tickers.join(", ") : topicWords || "broad benchmark positioning"
       }, highlighting shifting expectations around pricing, demand trends, and macro sensitivity.\n\nBecause headline volatility frequently creates noise, our editorial workflow separates underlying disclosures and market fundamentals from short-term commentary before publishing a briefing.`,
     },
@@ -360,7 +360,7 @@ function generateDemoSynthesis(
   return {
     title: title.slice(0, 100),
     subtitle: `Automated multi-source ${category.toLowerCase()} summary compiled from verified public feeds (${dateLabel}).`,
-    summary: `MarketDesk tracked ${items.length} related update${
+    summary: `InvestingRadar tracked ${items.length} related update${
       items.length > 1 ? "s" : ""
     } in ${category} focusing on ${
       tickers.length > 0 ? tickers.join(", ") : topicWords || "current market themes"
@@ -380,7 +380,7 @@ function generateDemoSynthesis(
     tickers,
     sentiment,
     imagePrompt: `Minimalist clean editorial financial market chart visual for ${category}, white slate navy red palette, zero text or logos`,
-    seoTitle: `${title.slice(0, 62)} | MarketDesk`,
+    seoTitle: `${title.slice(0, 62)} | InvestingRadar`,
     seoDescription: `Original ${category.toLowerCase()} briefing summarizing verified public developments, sentiment tone, and key risk factors to watch.`,
     providerUsed: "demo-synthesis (add active LLM keys in /admin)",
     attempts,
