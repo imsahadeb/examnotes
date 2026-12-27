@@ -1754,3 +1754,118 @@ NEVER fabricate live stock prices or dividend yields — only use verified figur
   }
   throw new Error(`Article generation failed: ${lastError}`);
 }
+
+// =========================================================================
+// Fast Batch Translation for Non-English Indian Trending Keywords
+// =========================================================================
+
+export async function translateTrendingQueriesToEnglish(
+  queries: string[]
+): Promise<Array<string | null>> {
+  const unique = Array.from(new Set(queries.map((q) => q.trim()).filter(Boolean)));
+  if (unique.length === 0) return queries.map(() => null);
+
+  let candidates = await getOrderedLlmCandidates({
+    capability: "text",
+    strategy: "balanced_round_robin",
+    allowCrossProviderFallback: true,
+  }).catch(() => []);
+  if (candidates.length === 0) {
+    // Minimal env fallback if DB pool is empty
+    const gemKey = process.env.GEMINI_API_KEY?.trim();
+    const oaiKey = process.env.OPENAI_API_KEY?.trim();
+    if (gemKey) {
+      candidates = [
+        {
+          id: "__env_gemini_tr",
+          label: "env-gemini",
+          provider: "gemini",
+          apiKey: gemKey,
+          apiKeyHint: "env",
+          model: "gemini-2.5-flash-lite",
+          baseUrl: null,
+          customPrompt: null,
+          capability: "text",
+          enabled: true,
+          priority: 1,
+          weight: 1,
+          requestCount: 0,
+          successCount: 0,
+          failureCount: 0,
+          consecutiveFailures: 0,
+          lastUsedAt: null,
+          lastSuccessAt: null,
+          lastError: null,
+          lastErrorAt: null,
+          cooldownUntil: null,
+          isCoolingDown: false,
+          cooldownRemainingSec: 0,
+          createdAt: "",
+          updatedAt: "",
+        },
+      ];
+    } else if (oaiKey) {
+      candidates = [
+        {
+          id: "__env_openai_tr",
+          label: "env-openai",
+          provider: "openai",
+          apiKey: oaiKey,
+          apiKeyHint: "env",
+          model: "gpt-4o-mini",
+          baseUrl: null,
+          customPrompt: null,
+          capability: "text",
+          enabled: true,
+          priority: 1,
+          weight: 1,
+          requestCount: 0,
+          successCount: 0,
+          failureCount: 0,
+          consecutiveFailures: 0,
+          lastUsedAt: null,
+          lastSuccessAt: null,
+          lastError: null,
+          lastErrorAt: null,
+          cooldownUntil: null,
+          isCoolingDown: false,
+          cooldownRemainingSec: 0,
+          createdAt: "",
+          updatedAt: "",
+        },
+      ];
+    }
+  }
+  if (candidates.length === 0) return queries.map(() => null);
+
+  const systemPrompt = `You translate regional Indian language Google Trends search queries into concise English (2-4 words).
+If a query is genuinely about business, finance, stocks, banking, gold/silver, loans, taxes, real estate, economy, or investing, translate it concisely into lowercase English (e.g. "బంగారం తాకట్టు" -> "gold loan", "चांदी" -> "silver price", "ഓഹരി" -> "share market").
+If it is unrelated to finance/markets/economy (e.g. vegetables, movies, cricket, celebrities, weather), return null for that item.
+Return ONLY valid JSON: { "translations": ["english or null", ...] } with EXACTLY the same length and order as input.`;
+
+  const userPrompt = JSON.stringify({ queries: unique });
+
+  for (const key of candidates.slice(0, 2)) {
+    const isDbKey = !key.id.startsWith("__env_");
+    try {
+      const raw = await callTextKey(key, systemPrompt, userPrompt, {
+        jsonMode: true,
+        maxTokens: 600,
+        timeoutMs: 12_000,
+      });
+      const parsed = z
+        .object({ translations: z.array(z.string().nullable()) })
+        .parse(parseJsonResponse(raw));
+      if (isDbKey) await recordLlmSuccess(key.id).catch(() => {});
+      const map = new Map<string, string | null>();
+      unique.forEach((orig, idx) => {
+        const val = parsed.translations[idx]?.trim() || "";
+        map.set(orig, val.length >= 2 ? val : null);
+      });
+      return queries.map((q) => map.get(q.trim()) ?? null);
+    } catch {
+      // Try next key quietly
+    }
+  }
+  return queries.map(() => null);
+}

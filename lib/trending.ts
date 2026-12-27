@@ -1,4 +1,5 @@
 import { XMLParser } from "fast-xml-parser";
+import { translateTrendingQueriesToEnglish } from "./ai";
 import type { TopicCluster } from "./ingestion";
 import { getSecret } from "./llm-store";
 import { ensureDatabase } from "./pg";
@@ -69,10 +70,10 @@ async function fetchSerpApiBusinessTrends(
   apiKey: string,
   geo: "IN" | "US"
 ): Promise<TrendingKeywordEntry[]> {
-  // category_id=3 => Business and Finance ONLY (English)
+  // category_id=3 => Business and Finance over past 24 hours
   const url = `https://serpapi.com/search.json?engine=google_trends_trending_now&geo=${encodeURIComponent(
     geo
-  )}&hl=en&category_id=3&only_active=true&api_key=${encodeURIComponent(apiKey)}`;
+  )}&hl=en&category_id=3&hours=24&api_key=${encodeURIComponent(apiKey)}`;
 
   const res = await fetch(url, {
     signal: AbortSignal.timeout(12_000),
@@ -94,8 +95,8 @@ async function fetchSerpApiBusinessTrends(
     throw new Error(`SerpApi: ${data.error}`);
   }
   const list = data.trending_searches ?? [];
-  return list
-    .filter((item) => item?.query && isEnglishQuery(item.query))
+  const rawEntries: TrendingKeywordEntry[] = list
+    .filter((item) => item?.query && item.query.trim().length > 1)
     .slice(0, 40)
     .map((item) => ({
       query: item.query!.trim(),
@@ -106,6 +107,39 @@ async function fetchSerpApiBusinessTrends(
         ? item.trend_breakdown.slice(0, 5)
         : [],
     }));
+
+  // Translate non-English regional Indian finance trends (Telugu/Hindi/Malayalam/etc.) into English
+  const nonEnglishIndices: number[] = [];
+  const nonEnglishTexts: string[] = [];
+  rawEntries.forEach((entry, idx) => {
+    if (!isEnglishQuery(entry.query)) {
+      nonEnglishIndices.push(idx);
+      nonEnglishTexts.push(entry.query);
+    }
+  });
+
+  if (nonEnglishTexts.length > 0) {
+    const translated = await translateTrendingQueriesToEnglish(nonEnglishTexts).catch(
+      () => nonEnglishTexts.map(() => null)
+    );
+    nonEnglishIndices.forEach((entryIdx, i) => {
+      const en = translated[i];
+      if (en && isEnglishQuery(en)) {
+        rawEntries[entryIdx] = { ...rawEntries[entryIdx], query: en };
+      } else {
+        rawEntries[entryIdx] = { ...rawEntries[entryIdx], query: "" };
+      }
+    });
+  }
+
+  // Dedupe case-insensitively (e.g. if both Hindi & English resolved to "silver price")
+  const seen = new Set<string>();
+  return rawEntries.filter((entry) => {
+    const key = entry.query.trim().toLowerCase();
+    if (!key || !isEnglishQuery(entry.query) || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 async function fetchGoogleTrendsRss(geo: "IN" | "US"): Promise<TrendingKeywordEntry[]> {
