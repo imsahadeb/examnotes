@@ -60,14 +60,19 @@ function significantWordSet(text: string): Set<string> {
   );
 }
 
+function isEnglishQuery(text: string): boolean {
+  const s = text.trim();
+  return s.length > 1 && /[a-zA-Z]/.test(s) && !/[^\u0000-\u007F\u2013-\u2019]/.test(s);
+}
+
 async function fetchSerpApiBusinessTrends(
   apiKey: string,
   geo: "IN" | "US"
 ): Promise<TrendingKeywordEntry[]> {
-  // category_id=3 => Business and Finance ONLY
+  // category_id=3 => Business and Finance ONLY (English)
   const url = `https://serpapi.com/search.json?engine=google_trends_trending_now&geo=${encodeURIComponent(
     geo
-  )}&category_id=3&only_active=true&api_key=${encodeURIComponent(apiKey)}`;
+  )}&hl=en&category_id=3&only_active=true&api_key=${encodeURIComponent(apiKey)}`;
 
   const res = await fetch(url, {
     signal: AbortSignal.timeout(12_000),
@@ -90,7 +95,7 @@ async function fetchSerpApiBusinessTrends(
   }
   const list = data.trending_searches ?? [];
   return list
-    .filter((item) => item?.query && item.query.trim().length > 1)
+    .filter((item) => item?.query && isEnglishQuery(item.query))
     .slice(0, 40)
     .map((item) => ({
       query: item.query!.trim(),
@@ -136,7 +141,7 @@ async function fetchGoogleTrendsRss(geo: "IN" | "US"): Promise<TrendingKeywordEn
         source: "google_trends_rss" as const,
       };
     })
-    .filter((i) => i.query.length > 1)
+    .filter((i) => isEnglishQuery(i.query))
     .slice(0, 30);
 }
 
