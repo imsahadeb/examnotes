@@ -47,9 +47,18 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-image.png",
+        secureUrl: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
         alt: "InvestingRadar — Investing, Stock Market & Personal Finance",
+        type: "image/png",
+      },
+      {
+        url: "/og-square.png",
+        secureUrl: `${siteUrl}/og-square.png`,
+        width: 600,
+        height: 600,
+        alt: "InvestingRadar",
         type: "image/png",
       },
     ],
