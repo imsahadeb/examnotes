@@ -1,6 +1,6 @@
 # InvestingRadar
 
-> InvestingRadar (https://investingradar.in) is an independent financial news and market data publication covering Indian share markets (NSE/BSE), Nifty 50, Sensex, equities, mutual funds, IPOs, personal finance, commodities, currencies, crypto, and macroeconomics. Content is for informational purposes only and is not personalized investment advice.
+> InvestingRadar (https://investingradar.in) delivers investing, stock market, mutual fund, IPO, and personal finance news with live Indian and global market data and clear, data-backed analysis. Content is for informational purposes only and is not personalized investment advice.
 
 ## Core Sections
 - [Latest News](https://investingradar.in/): Breaking share market news, top picks, and daily briefings.

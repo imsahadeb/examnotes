@@ -32,33 +32,33 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "InvestingRadar — Live Share Market News, NSE/BSE & Analysis",
+    default: "InvestingRadar — Investing, Stock Market & Personal Finance",
     template: "%s | InvestingRadar",
   },
   description:
-    "InvestingRadar (investingradar.in) delivers live share market news, NSE/BSE quotes, Nifty 50 & Sensex updates, mutual funds, IPOs, and financial analysis.",
+    "Track live Indian & global stock markets, Nifty 50, Sensex, mutual funds, IPOs, and personal finance news with clear, data-backed analysis.",
   openGraph: {
     type: "website",
     siteName: "InvestingRadar",
     url: siteUrl,
-    title: "InvestingRadar — Live Share Market News, NSE/BSE & Analysis",
+    title: "InvestingRadar — Investing, Stock Market & Personal Finance",
     description:
-      "Live share market news, NSE/BSE quotes, Nifty 50 & Sensex updates, mutual funds, IPO watch, and market analysis.",
+      "Track live Indian & global stock markets, Nifty 50, Sensex, mutual funds, IPOs, and personal finance news with clear, data-backed analysis.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "InvestingRadar — Live Share Market News, NSE/BSE & Analysis",
+        alt: "InvestingRadar — Investing, Stock Market & Personal Finance",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "InvestingRadar — Live Share Market News, NSE/BSE & Analysis",
+    title: "InvestingRadar — Investing, Stock Market & Personal Finance",
     description:
-      "Live share market news, NSE/BSE quotes, Nifty 50 & Sensex updates, mutual funds, IPO watch, and market analysis.",
+      "Track live Indian & global stock markets, Nifty 50, Sensex, mutual funds, IPOs, and personal finance news with clear, data-backed analysis.",
     images: ["/og-image.png"],
   },
   robots: {
