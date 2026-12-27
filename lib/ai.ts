@@ -1523,3 +1523,234 @@ ${params.message.trim()}`;
   }
   throw new Error(`Chat update failed: ${lastError}`);
 }
+
+// =========================================================================
+// LLM Standalone Article Generator (for Floating AI Studio Button)
+// =========================================================================
+
+const PromptArticleSchema = z.object({
+  title: z.string().min(8).max(160),
+  subtitle: z.string().min(10).max(260),
+  slug: z.string().min(2).max(110),
+  category: z
+    .enum([
+      "Markets",
+      "Stocks",
+      "Commodities",
+      "Currencies",
+      "Crypto",
+      "Economy",
+      "Analysis",
+    ])
+    .default("Markets"),
+  summary: z.string().min(30).max(900),
+  keyTakeaways: z.array(z.string().min(8)).min(2).max(6).default([]),
+  whatToWatch: z.string().max(700).optional().default(""),
+  tags: z.array(z.string().min(2)).min(2).max(8).default(["Markets"]),
+  tickers: z.array(z.string()).max(10).default([]),
+  sentiment: z.enum(["bullish", "bearish", "neutral"]).default("neutral"),
+  seoTitle: z.string().min(5).max(160),
+  seoDescription: z.string().min(20).max(300),
+  imageQuery: z.string().min(2).max(80).optional().default("indian stock market"),
+  bodyHtml: z.string().min(120),
+});
+
+export interface PromptGeneratedArticleResult {
+  title: string;
+  subtitle: string;
+  slug: string;
+  category: NewsCategory;
+  summary: string;
+  keyTakeaways: string[];
+  whatToWatch: string;
+  tags: string[];
+  tickers: string[];
+  sentiment: "bullish" | "bearish" | "neutral";
+  seoTitle: string;
+  seoDescription: string;
+  bodyHtml: string;
+  imageUrl?: string;
+  imageAlt: string;
+  providerUsed: string;
+}
+
+export async function generateArticleFromPromptWithLlm(params: {
+  prompt: string;
+  includeImages?: boolean;
+  includeLiveStocks?: boolean;
+  settings: AutomationSettings;
+}): Promise<PromptGeneratedArticleResult> {
+  const todayLabel = new Intl.DateTimeFormat("en-IN", {
+    month: "long",
+    year: "numeric",
+  }).format(new Date());
+  const currentYear = new Date().getFullYear();
+
+  const research = params.includeLiveStocks
+    ? await gatherMarketResearch(
+        [
+          {
+            id: "ai-art-prompt",
+            sourceId: "ai-art-prompt",
+            sourceName: "Admin AI Prompt",
+            sourceType: "rss",
+            category: "Markets",
+            title: params.prompt,
+            snippet: params.prompt,
+            url: "https://investingradar.in",
+            publishedAt: new Date().toISOString(),
+            fetchedAt: new Date().toISOString(),
+            isPrimarySource: false,
+            processed: false,
+          },
+        ],
+        "Markets"
+      ).catch(() => null)
+    : null;
+
+  const systemPrompt = `You are a veteran financial journalist at InvestingRadar (investingradar.in), modeled after Investopedia, Moneycontrol, and The Economic Times.
+Today's date is ${todayLabel} (year ${currentYear}). NEVER write outdated years like 2023 or 2024 for current topics.
+Write an original, crisp, data-backed financial article based on the editor's prompt. Avoid AI clichés and pastel card clutter.
+
+Return ONLY valid JSON:
+{
+  "title": "Sharp editorial headline (6-14 words)",
+  "subtitle": "Clear 1-sentence deck line",
+  "slug": "lowercase-hyphenated-slug",
+  "category": "One of: Markets, Stocks, Commodities, Currencies, Crypto, Economy, Analysis",
+  "summary": "Concise 2-3 sentence executive summary",
+  "keyTakeaways": ["3-5 crisp bullet takeaways"],
+  "whatToWatch": "1-2 sentences on upcoming catalysts or levels to monitor",
+  "tags": ["3-6 relevant topic tags"],
+  "tickers": ["Up to 10 verified NSE symbols ONLY if mentioned, else []"],
+  "sentiment": "bullish | bearish | neutral",
+  "seoTitle": "SEO title under 65 chars (include ${currentYear} if relevant)",
+  "seoDescription": "Meta description 130-155 chars",
+  "imageQuery": "2-4 word editorial photo search query",
+  "bodyHtml": "Clean semantic HTML body ONLY (no <h1>, <script>, or <style>). Use h2, h3, p, ul, ol, li, strong, em, blockquote, table, thead, tbody, tr, th, td, div, span, a. Include a crisp HTML comparison table if comparing multiple stocks/brokers/funds."
+}
+
+NEVER fabricate live stock prices or dividend yields — only use verified figures from Live Market Research below if provided.`;
+
+  const userPrompt = `Editor prompt:\n${params.prompt.trim()}${
+    research?.promptBlock ? `\n\n${research.promptBlock}` : ""
+  }`;
+
+  let candidates = await getOrderedLlmCandidates({
+    capability: "text",
+    strategy: params.settings.llmRotationStrategy ?? "balanced_round_robin",
+    preferredProvider: params.settings.textProvider,
+    preferredModel: params.settings.defaultTextModel,
+    allowCrossProviderFallback: params.settings.llmAllowCrossProviderFallback ?? true,
+  });
+  if (candidates.length === 0) {
+    candidates = buildEnvFallbackTextCandidates(params.settings);
+  }
+  if (candidates.length === 0) {
+    throw new Error("No LLM text API key configured.");
+  }
+
+  let lastError = "All LLM keys failed";
+  for (const key of candidates) {
+    const tag = `${key.provider}:${key.model} [${key.label}]`;
+    const isDbKey = !key.id.startsWith("__env_");
+    try {
+      const raw = await callTextKey(key, systemPrompt, userPrompt, {
+        jsonMode: true,
+        maxTokens: 6000,
+        timeoutMs: 85_000,
+      });
+      const parsed = PromptArticleSchema.parse(parseJsonResponse(raw));
+      if (isDbKey) await recordLlmSuccess(key.id).catch(() => {});
+
+      const verifiedTickers = await normalizeArticleTickers(
+        Array.from(
+          new Set([...(research?.stocks.map((s) => s.symbol) ?? []), ...parsed.tickers])
+        )
+      ).catch(() => parsed.tickers.slice(0, 10));
+
+      let bodyHtml = parsed.bodyHtml.trim();
+      let imageUrl: string | undefined;
+      if (params.includeImages !== false) {
+        const excludeKeys: string[] = [];
+        const hero = await fetchUniqueStockCover({
+          slug: `ai-art-${parsed.slug}-${Date.now()}`,
+          title: parsed.title,
+          category: parsed.category,
+          customQuery: parsed.imageQuery,
+          extraExcludeKeys: excludeKeys,
+        }).catch(() => null);
+        if (hero?.url) {
+          imageUrl = hero.url;
+          if (hero.stockPhotoId) excludeKeys.push(hero.stockPhotoId);
+        }
+
+        // Add up to 2 unique inline editorial photos between major <h2> sections
+        const h2Matches = [...bodyHtml.matchAll(/<h2[^>]*>([^<]{3,80})<\/h2>/gi)];
+        const targets: RegExpMatchArray[] = [];
+        if (h2Matches.length >= 2) targets.push(h2Matches[1]);
+        if (h2Matches.length >= 4) targets.push(h2Matches[3]);
+        for (let i = targets.length - 1; i >= 0; i--) {
+          const m = targets[i];
+          const headingText = m[1].trim();
+          const inlinePhoto = await fetchUniqueStockCover({
+            slug: `ai-art-${parsed.slug}-sec-${i}-${Date.now()}`,
+            title: headingText,
+            category: parsed.category,
+            customQuery: headingText
+              .replace(/[^a-zA-Z0-9\s]/g, " ")
+              .trim()
+              .split(/\s+/)
+              .slice(0, 3)
+              .join(" "),
+            extraExcludeKeys: excludeKeys,
+          }).catch(() => null);
+          if (inlinePhoto?.url && typeof m.index === "number") {
+            if (inlinePhoto.stockPhotoId) excludeKeys.push(inlinePhoto.stockPhotoId);
+            const cap = inlinePhoto.imageCreditName
+              ? `<div class="ir-photo-caption">${headingText.replace(/</g, "&lt;")} · Photo: ${inlinePhoto.imageCreditName.replace(/</g, "&lt;")}</div>`
+              : "";
+            const block = `<div class="ir-page-hero"><img src="${inlinePhoto.url.replace(
+              /"/g,
+              "&quot;"
+            )}" alt="${headingText.replace(/"/g, "&quot;")}" />${cap}</div>\n`;
+            bodyHtml = bodyHtml.slice(0, m.index) + block + bodyHtml.slice(m.index);
+          }
+        }
+      }
+
+      return {
+        title: parsed.title.trim(),
+        subtitle: parsed.subtitle.trim(),
+        slug: parsed.slug
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, "-")
+          .replace(/^-+|-+$/g, ""),
+        category: parsed.category,
+        summary: parsed.summary.trim(),
+        keyTakeaways: parsed.keyTakeaways,
+        whatToWatch: parsed.whatToWatch.trim(),
+        tags: parsed.tags,
+        tickers: verifiedTickers,
+        sentiment: parsed.sentiment,
+        seoTitle: parsed.seoTitle.trim(),
+        seoDescription: parsed.seoDescription.trim(),
+        bodyHtml,
+        imageUrl,
+        imageAlt: parsed.title.trim(),
+        providerUsed: tag,
+      };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      lastError = msg;
+      const statusCode = err instanceof LlmRequestError ? err.statusCode : undefined;
+      if (isDbKey) {
+        await recordLlmFailure(key.id, msg, {
+          statusCode,
+          baseCooldownMinutes: params.settings.llmCooldownMinutes ?? 5,
+        }).catch(() => {});
+      }
+    }
+  }
+  throw new Error(`Article generation failed: ${lastError}`);
+}

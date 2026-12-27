@@ -51,6 +51,7 @@ import {
   AuthorsAdminPanel,
   type AuthorWithCount,
 } from "@/components/AuthorsAdminPanel";
+import { AdminAiFab } from "@/components/AdminAiFab";
 import { AdminAnalyticsPanel } from "@/components/AdminAnalyticsPanel";
 import { AdminIntegrationsPanel } from "@/components/AdminIntegrationsPanel";
 import { AdminMenusPanel } from "@/components/AdminMenusPanel";
@@ -578,6 +579,38 @@ export function AdminDashboard() {
         "err",
         err instanceof Error ? err.message : "Could not update page."
       );
+    }
+  }
+
+  async function handleConvertContent(
+    direction: "article_to_page" | "page_to_article",
+    id: string
+  ) {
+    try {
+      const res = await fetch("/api/admin/convert", {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ direction, id }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Conversion failed");
+      if (direction === "article_to_page" && data.page) {
+        const created = data.page as SitePage;
+        setSitePages((prev) => [created, ...prev]);
+        setView("pages");
+        setEditingArticle(undefined);
+        setEditingPage(created);
+        showToast("ok", `Converted to draft page "${created.title}".`);
+      } else if (direction === "page_to_article" && data.article) {
+        const created = data.article as Article;
+        setArticles((prev) => [created, ...prev]);
+        setView("articles");
+        setEditingPage(undefined);
+        setEditingArticle(created);
+        showToast("ok", `Converted to draft article "${created.title}".`);
+      }
+    } catch (err) {
+      showToast("err", err instanceof Error ? err.message : "Could not convert item.");
     }
   }
 
@@ -2194,6 +2227,7 @@ export function AdminDashboard() {
               authors={authors}
               authHeaders={authHeaders}
               onCancel={() => setEditingArticle(undefined)}
+              onConvertToPage={(a) => void handleConvertContent("article_to_page", a.id)}
               onError={(msg) => showToast("err", msg)}
               onSaved={(saved, isNew) => {
                 setArticles((prev) => {
@@ -2488,6 +2522,16 @@ export function AdminDashboard() {
                                 </button>
                                 <button
                                   type="button"
+                                  onClick={() =>
+                                    void handleConvertContent("article_to_page", art.id)
+                                  }
+                                  title="Convert article to CMS page"
+                                  className="rounded-lg border border-[#dbeafe] bg-[#eff6ff] px-2.5 py-1.5 text-[12px] font-medium text-[#1e3a8a] hover:bg-[#dbeafe]"
+                                >
+                                  To Page
+                                </button>
+                                <button
+                                  type="button"
                                   onClick={() => void openArticleEditor(art)}
                                   title="Edit article"
                                   className="rounded-lg bg-[#f0f5ff] p-1.5 text-[#487fff] hover:bg-[#dbe8ff]"
@@ -2538,6 +2582,7 @@ export function AdminDashboard() {
               navItems={navItems}
               authHeaders={authHeaders}
               onCancel={() => setEditingPage(undefined)}
+              onConvertToArticle={(p) => void handleConvertContent("page_to_article", p.id)}
               onError={(msg) => showToast("err", msg)}
               onNavUpdated={(nextNav) => setNavItems(nextNav)}
               onSaved={(saved, isNew) => {
@@ -2681,6 +2726,18 @@ export function AdminDashboard() {
                                   >
                                     <ExternalLink className="h-4 w-4" />
                                   </Link>
+                                  {!pg.isSystem && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        void handleConvertContent("page_to_article", pg.id)
+                                      }
+                                      title="Convert page to article draft"
+                                      className="rounded-lg border border-[#dbeafe] bg-[#eff6ff] px-2.5 py-1.5 text-[12px] font-medium text-[#1e3a8a] hover:bg-[#dbeafe]"
+                                    >
+                                      To Article
+                                    </button>
+                                  )}
                                   {!pg.isSystem && (
                                     <button
                                       type="button"
@@ -4588,6 +4645,32 @@ export function AdminDashboard() {
           )}
         </main>
       </div>
+
+      {/* Floating AI Studio (auto-detects Article vs Page intent) */}
+      <AdminAiFab
+        authHeaders={authHeaders}
+        onError={(msg) => showToast("err", msg)}
+        onCreatedArticle={(created, providerUsed) => {
+          setArticles((prev) => [created, ...prev]);
+          setEditingPage(undefined);
+          setView("articles");
+          setEditingArticle(created);
+          showToast(
+            "ok",
+            `AI created draft article "${created.title}" (${providerUsed}).`
+          );
+        }}
+        onCreatedPage={(created, providerUsed) => {
+          setSitePages((prev) => [created, ...prev]);
+          setEditingArticle(undefined);
+          setView("pages");
+          setEditingPage(created);
+          showToast(
+            "ok",
+            `AI created draft page "${created.title}" (${providerUsed}).`
+          );
+        }}
+      />
     </div>
   );
 }

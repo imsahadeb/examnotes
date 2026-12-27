@@ -37,6 +37,7 @@ interface ArticleEditorPanelProps {
   authHeaders: () => HeadersInit;
   onCancel: () => void;
   onSaved: (article: Article, isNew: boolean) => void;
+  onConvertToPage?: (article: Article) => void;
   onError: (msg: string) => void;
 }
 
@@ -46,6 +47,7 @@ export function ArticleEditorPanel({
   authHeaders,
   onCancel,
   onSaved,
+  onConvertToPage,
   onError,
 }: ArticleEditorPanelProps) {
   const isNew = !article;
@@ -219,6 +221,17 @@ export function ArticleEditorPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {!isNew && onConvertToPage && (
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => onConvertToPage(article)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#dbeafe] bg-[#eff6ff] px-3 py-2 text-[13px] font-medium text-[#1e3a8a] hover:bg-[#dbeafe]"
+              title="Create a CMS Page copy of this article"
+            >
+              Convert to Page
+            </button>
+          )}
           <button
             type="button"
             disabled={saving}
@@ -590,6 +603,7 @@ interface PageEditorPanelProps {
   onCancel: () => void;
   onSaved: (page: SitePage, isNew: boolean) => void;
   onNavUpdated?: (nextNav: NavItem[]) => void;
+  onConvertToArticle?: (page: SitePage) => void;
   onError: (msg: string) => void;
 }
 
@@ -606,6 +620,7 @@ export function PageEditorPanel({
   onCancel,
   onSaved,
   onNavUpdated,
+  onConvertToArticle,
   onError,
 }: PageEditorPanelProps) {
   const isNew = !page;
@@ -897,6 +912,17 @@ export function PageEditorPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {!isNew && !page.isSystem && onConvertToArticle && (
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => onConvertToArticle(page)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#dbeafe] bg-[#eff6ff] px-3 py-2 text-[13px] font-medium text-[#1e3a8a] hover:bg-[#dbeafe]"
+              title="Create a Draft Article copy of this page"
+            >
+              Convert to Article
+            </button>
+          )}
           <button
             type="button"
             disabled={saving}
