@@ -60,7 +60,11 @@ ENGAGING FORMAT, ACCURACY & COMPARISON TABLES:
   - Use **bold** sparingly for key figures, percentages, and stock names so readers can scan rapidly.
   - Include at least 1 crisp bulleted list (- item) for drivers, risks, or investor takeaways, and optionally 1 numbered list (1. step) for action points or explainer steps.
   - Include at least 1 pull-quote callout (> short sharp analytical insight) where it adds punch.
-  - For **earnings / quarterly results** or side-by-side numeric comparisons **where exact verified numbers exist in Source facts**, include a clean Markdown table (| Metric | Value | Change |) inside a section body. NEVER invent missing numbers or fake yields.
+  - **When VERIFIED LIVE NSE/BSE MARKET DATA is included in Source facts above (or articleFormat is "stock_comparison" / "listicle"):**
+    - Put ALL verified Symbol values (up to 10) into "tickers" and set "showStockTable": true.
+    - Write a brief intro section setting up the theme, then create **one dedicated crisp section per featured stock** (e.g. "Coal India (COALINDIA)", "REC Limited (RECLTD)", "RailTel (RAILTEL)") citing its **verified live CMP, 1D/1Y %, P/E, Market Cap, and Dividend Yield/ROE** plus concise context & risk — up to 12 sections total!
+    - For stocks tagged "Screener" in the live data table, introduce them naturally as top matching NSE/BSE peers from live market data (do NOT falsely claim another publisher listed them).
+  - For **earnings / quarterly results** or side-by-side numeric comparisons **where exact verified numbers exist**, include a clean Markdown table (| Metric | Value | Change |) inside a section body. NEVER invent missing numbers or fake yields.
 
 Source facts:
 {{sourceFacts}}
@@ -72,11 +76,9 @@ Return ONLY valid JSON with these exact keys:
   "summary": "2-3 short lead sentences setting up the story hook and why it matters now",
   "keyTakeaways": ["Fact-backed takeaway 1", "Fact-backed takeaway 2", "Fact-backed takeaway 3", "Fact-backed takeaway 4"],
   "sections": [
-    { "heading": "<Crisp sentence-case subheading 1>", "body": "2-3 short paragraphs with **bold** key figures (~180-220 words)" },
-    { "heading": "<Crisp sentence-case subheading 2>", "body": "Lead paragraph + bulleted breakdown (- **Point:** detail) or verified Markdown table (~180-220 words)" },
-    { "heading": "<Crisp sentence-case subheading 3>", "body": "Short paragraphs + optional > callout insight (~170-210 words)" },
-    { "heading": "<Crisp sentence-case subheading 4>", "body": "Short paragraphs + macro/global context (~170-210 words)" },
-    { "heading": "<Crisp sentence-case subheading 5>", "body": "Risks & checklist using short paragraphs or numbered list (~160-200 words)" }
+    { "heading": "<Crisp sentence-case intro heading>", "body": "2-3 short paragraphs with **bold** key figures (~120-160 words)" },
+    { "heading": "<For multi-stock lists: Company Name (SYMBOL) — OR normal subheading>", "body": "Short crisp analysis citing verified CMP, 1D/1Y %, P/E, Market Cap, Div Yield/ROE (~80-130 words each)" },
+    { "heading": "<Additional dedicated stock or analytical subheading>", "body": "Repeat up to 12 sections total so EVERY featured stock gets its own clear section." }
   ],
   "whatToWatch": "2-3 concise sentences listing upcoming catalysts, policy dates, earnings, or price levels to track",
   "categories": ["PrimaryCategory", "OptionalSecondCategory"],

@@ -15,6 +15,10 @@ import {
   DEFAULT_ARTICLE_USER_PROMPT_TEMPLATE,
   DEFAULT_IMAGE_STYLE_PROMPT,
 } from "./seed";
+import {
+  gatherMarketResearch,
+  normalizeArticleTickers,
+} from "./market-research";
 import { fetchUniqueStockCover } from "./stock-photos";
 import type {
   ArticleSection,
@@ -34,11 +38,11 @@ const GeneratedBriefingSchema = z.object({
     .array(
       z.object({
         heading: z.string().min(4).max(100),
-        body: z.string().min(80),
+        body: z.string().min(60),
       })
     )
     .min(3)
-    .max(7),
+    .max(12),
   whatToWatch: z.string().min(20).max(600),
   categories: z.array(z.string()).max(4).optional(),
   tags: z.array(z.string()).min(2).max(6),
@@ -78,7 +82,8 @@ class LlmRequestError extends Error {
 function buildUserPrompt(
   items: RawFeedItem[],
   category: NewsCategory,
-  settings: AutomationSettings
+  settings: AutomationSettings,
+  researchBlock?: string | null
 ): string {
   const facts = items
     .map(
@@ -95,6 +100,8 @@ function buildUserPrompt(
       ? `\n\nMatched live trending keywords (use naturally in headline/summary/tags if relevant): ${matchedTrending.join(", ")}`
       : "";
 
+  const marketResearchSection = researchBlock ? `\n\n${researchBlock}` : "";
+
   const template =
     settings.articleUserPromptTemplate?.trim() ||
     DEFAULT_ARTICLE_USER_PROMPT_TEMPLATE;
@@ -102,7 +109,7 @@ function buildUserPrompt(
   return template
     .replaceAll("{{category}}", category)
     .replaceAll("{{encodedCategory}}", encodeURIComponent(category))
-    .replaceAll("{{sourceFacts}}", `${facts}${trendingNote}`);
+    .replaceAll("{{sourceFacts}}", `${facts}${trendingNote}${marketResearchSection}`);
 }
 
 function parseJsonResponse(raw: string): unknown {
@@ -456,7 +463,14 @@ export async function synthesizeBriefing(
   settings: AutomationSettings
 ): Promise<GeneratedBriefing> {
   const attempts: string[] = [];
-  const userPrompt = buildUserPrompt(items, category, settings);
+  // Autonomous live NSE/BSE screener & symbol resolution (skips automatically on macro/crypto/FX)
+  const research = await gatherMarketResearch(items, category).catch(() => null);
+  const userPrompt = buildUserPrompt(
+    items,
+    category,
+    settings,
+    research?.promptBlock ?? null
+  );
 
   // 1. Load DB-managed keys ordered for balanced auto-rotation & failover
   let candidates = await getOrderedLlmCandidates({
@@ -480,16 +494,29 @@ export async function synthesizeBriefing(
     try {
       const raw = await callTextKey(key, effectiveSystemPrompt, userPrompt, {
         jsonMode: true,
-        maxTokens: 4096,
-        timeoutMs: 80_000,
+        maxTokens: 6000,
+        timeoutMs: 85_000,
       });
       const validated = GeneratedBriefingSchema.parse(parseJsonResponse(raw));
       if (isDbKey) {
         await recordLlmSuccess(key.id).catch(() => {});
       }
+      // Verify & normalize tickers against live NSE/BSE data (fixes typos like DATAPAT -> DATAPATTNS)
+      const researchSymbols = research?.stocks.map((s) => s.symbol) ?? [];
+      const mergedTickers = Array.from(
+        new Set([...researchSymbols, ...validated.tickers])
+      );
+      const verifiedTickers = await normalizeArticleTickers(mergedTickers).catch(
+        () => mergedTickers.slice(0, 10)
+      );
       attempts.push(`OK ${tag}`);
       return {
         ...validated,
+        tickers: verifiedTickers,
+        showStockTable:
+          research && research.stocks.length >= 2
+            ? true
+            : validated.showStockTable,
         providerUsed: tag,
         attempts,
       };

@@ -295,7 +295,7 @@ export async function getStockFundamentals(
     "debt_to_equity_fq",
     "return_on_equity_fq",
     "earnings_per_share_diluted_ttm",
-    "dividend_yield_recent",
+    "dividends_yield_current",
     "book_value_per_share_fq",
     "price_52_week_high",
     "price_52_week_low",
