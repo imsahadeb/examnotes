@@ -10,6 +10,7 @@ import {
   toggleSort,
   type SortState,
 } from "@/components/SortableTh";
+import { StockBadge } from "@/components/StockBadge";
 import type { BseLiveMovers } from "@/lib/market-extras";
 import type {
   NseCorporateActionItem,
@@ -339,13 +340,14 @@ export function StocksListingClient({
                       key={`${exchange}-${leftTab}-${row.symbol}-${idx}`}
                       className="odd:bg-white even:bg-[#f8fafc] hover:bg-[#eef2f6]/80"
                     >
-                      <td className="truncate px-3 py-2.5 font-medium text-[#1f2937]">
+                      <td className="px-3 py-2.5 font-medium text-[#1f2937]">
                         <Link
                           href={`/markets/${symbolToSlug(row.symbol)}`}
-                          className="hover:text-[#be1f24] hover:underline"
+                          className="flex min-w-0 items-center gap-2 hover:text-[#be1f24] hover:underline"
                           title={row.name}
                         >
-                          {row.name}
+                          <StockBadge symbol={row.symbol} size="sm" className="h-5 w-5 text-[8px]" />
+                          <span className="truncate">{row.name}</span>
                         </Link>
                       </td>
                       <td className="whitespace-nowrap px-2.5 py-2.5 text-right font-sans tabular-nums">
@@ -436,13 +438,14 @@ export function StocksListingClient({
                         key={`${exchange}-${rightTab}-${row.symbol}-${idx}`}
                         className="odd:bg-white even:bg-[#f8fafc] hover:bg-[#eef2f6]/80"
                       >
-                        <td className="truncate px-3 py-2.5 font-medium text-[#1f2937]">
+                        <td className="px-3 py-2.5 font-medium text-[#1f2937]">
                           <Link
                             href={`/markets/${symbolToSlug(row.symbol)}`}
-                            className="hover:text-[#be1f24] hover:underline"
+                            className="flex min-w-0 items-center gap-2 hover:text-[#be1f24] hover:underline"
                             title={row.name}
                           >
-                            {row.name}
+                            <StockBadge symbol={row.symbol} size="sm" className="h-5 w-5 text-[8px]" />
+                            <span className="truncate">{row.name}</span>
                           </Link>
                         </td>
                         <td className="whitespace-nowrap px-2.5 py-2.5 text-right font-sans tabular-nums">
@@ -533,9 +536,11 @@ export function StocksListingClient({
                     <td className="px-3.5 py-2.5 font-medium text-[#1f2937]">
                       <Link
                         href={`/markets/${symbolToSlug(ev.symbol)}`}
-                        className="hover:text-[#be1f24] hover:underline"
+                        className="flex min-w-0 items-center gap-2 hover:text-[#be1f24] hover:underline"
+                        title={ev.company}
                       >
-                        {ev.company}
+                        <StockBadge symbol={ev.symbol} size="sm" className="h-5 w-5 text-[8px]" />
+                        <span className="truncate">{ev.company}</span>
                       </Link>
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 font-sans text-[12px] font-normal tabular-nums text-[#475569]">

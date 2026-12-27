@@ -2370,7 +2370,7 @@ export function AdminDashboard() {
                                       ).join(", ")}
                                     </span>
                                     <span>·</span>
-                                    <span>{art.sources.length} source(s)</span>
+                                    <span>{art.sources.length || art.quality?.sourceCount || 0} source(s)</span>
                                     <span>·</span>
                                     <span>{formatRelativeTime(art.createdAt)}</span>
                                   </div>

@@ -249,7 +249,7 @@ const ADMIN_CARD_PROJECTION_SQL = `jsonb_build_object(
   'isTrending', COALESCE((data->>'isTrending')::boolean, false),
   'status', status,
   'sentiment', COALESCE(data->>'sentiment', 'neutral'),
-  'quality', COALESCE(data->'quality', '{"originalityScore":100,"qualityScore":100,"maxNgramOverlapPercent":0,"passed":true,"flags":[]}'::jsonb),
+  'quality', COALESCE(data->'quality', jsonb_build_object('originalityScore', 100, 'qualityScore', 100, 'maxNgramOverlapPercent', 0, 'passed', true, 'flags', '[]'::jsonb)) || jsonb_build_object('sourceCount', COALESCE((data->'quality'->>'sourceCount')::int, jsonb_array_length(COALESCE(data->'sources', '[]'::jsonb)))),
   'bodyHtml', '',
   'publishedAt', published_at,
   'createdAt', created_at,

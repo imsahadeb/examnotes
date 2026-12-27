@@ -60,19 +60,21 @@ const NSE_HEADERS = {
 };
 
 const CACHE_TTL_MS = 120_000;
+const ANN_CACHE_TTL_MS = 6 * 3600_000;
 let cachedSnapshot: { data: NseLiveSnapshot; fetchedAt: number } | null = null;
 let nseRefreshInFlight: Promise<void> | null = null;
+const annDateCache = new Map<string, { date: string | null; fetchedAt: number }>();
 
 function toNum(v: unknown, fallback = 0): number {
   const n = typeof v === "number" ? v : Number(String(v ?? "").replace(/,/g, ""));
   return Number.isFinite(n) ? n : fallback;
 }
 
-async function fetchNseJson<T>(url: string): Promise<T | null> {
+async function fetchNseJson<T>(url: string, timeoutMs = 2500): Promise<T | null> {
   try {
     const res = await fetch(url, {
       headers: NSE_HEADERS,
-      signal: AbortSignal.timeout(2500),
+      signal: AbortSignal.timeout(timeoutMs),
       cache: "no-store",
     });
     if (!res.ok) return null;
@@ -202,9 +204,9 @@ function formatNseDate(d: Date): string {
 async function refreshNseSnapshot(): Promise<NseLiveSnapshot> {
   const fromDate = formatNseDate(new Date(Date.now() - 30 * 86_400_000));
   const toDate = formatNseDate(new Date(Date.now() + 30 * 86_400_000));
-  const annFromDate = formatNseDate(new Date(Date.now() - 90 * 86_400_000));
+  const annFromDate = formatNseDate(new Date(Date.now() - 60 * 86_400_000));
   const annToDate = formatNseDate(new Date());
-  const [gainersRaw, losersRaw, activeRaw, high52Raw, low52Raw, ipoRaw, eventsRaw, corpActionsRaw, announcementsRaw] =
+  const [gainersRaw, losersRaw, activeRaw, high52Raw, low52Raw, ipoRaw, eventsRaw, corpActionsRaw] =
     await Promise.all([
       fetchNseJson<{ NIFTY?: { data?: VariationRow[] }; allSec?: { data?: VariationRow[] } }>(
         "https://www.nseindia.com/api/live-analysis-variations?index=gainers"
@@ -229,9 +231,6 @@ async function refreshNseSnapshot(): Promise<NseLiveSnapshot> {
       ),
       fetchNseJson<RawCorpActionRow[]>(
         `https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=${fromDate}&to_date=${toDate}`
-      ),
-      fetchNseJson<RawAnnouncementRow[]>(
-        `https://www.nseindia.com/api/corporate-announcements?index=equities&from_date=${annFromDate}&to_date=${annToDate}`
       ),
     ]);
 
@@ -303,24 +302,7 @@ async function refreshNseSnapshot(): Promise<NseLiveSnapshot> {
       date: String(r.date || ""),
     }));
 
-  // Build announcement-date lookup map from NSE corporate announcements
-  const annDateBySymbol = new Map<string, string>();
-  if (Array.isArray(announcementsRaw)) {
-    for (const a of announcementsRaw) {
-      const sym = String(a.symbol || "").trim().toUpperCase();
-      if (!sym) continue;
-      const text = `${a.desc || ""} ${a.attchmntText || ""}`.toLowerCase();
-      if (!/split|bonus|dividend|right|buy ?back|record date|sub-division|demerger|merger/.test(text)) {
-        continue;
-      }
-      const dt = formatAnnDate(a.an_dt);
-      if (dt && !annDateBySymbol.has(sym)) {
-        annDateBySymbol.set(sym, dt);
-      }
-    }
-  }
-
-  const corporateActions: NseCorporateActionItem[] = (
+  const filteredCorpRaw = (
     Array.isArray(corpActionsRaw) ? corpActionsRaw : []
   )
     .filter((r) => {
@@ -331,27 +313,68 @@ async function refreshNseSnapshot(): Promise<NseLiveSnapshot> {
       if (/^\d+GS\d+$/i.test(sym) || /^interest payment$/i.test(subj)) return false;
       return true;
     })
-    .map((r) => {
-      const sym = String(r.symbol || "").trim().toUpperCase();
-      const annDate =
-        formatAnnDate(r.caBroadcastDate) ?? annDateBySymbol.get(sym) ?? "—";
-      return {
-        symbol: sym,
-        company: String(r.comp || sym),
-        subject: String(r.subject || "Corporate Action"),
-        announcementDate: annDate,
-        exDate: String(r.exDate || "—"),
-        recordDate: String(r.recDate && r.recDate !== "-" ? r.recDate : "—"),
-        bcStartDate: String(r.bcStartDate && r.bcStartDate !== "-" ? r.bcStartDate : "—"),
-        faceVal: r.faceVal ? String(r.faceVal) : undefined,
-      };
-    })
     .sort((a, b) => {
-      const ta = Date.parse(a.exDate) || 0;
-      const tb = Date.parse(b.exDate) || 0;
+      const ta = Date.parse(String(a.exDate || "")) || 0;
+      const tb = Date.parse(String(b.exDate || "")) || 0;
       return tb - ta;
     })
     .slice(0, 150);
+
+  // Per-symbol NSE announcement lookup (cached 6h) for rows where caBroadcastDate is null
+  const now = Date.now();
+  const missingSymbols = Array.from(
+    new Set(
+      filteredCorpRaw
+        .filter((r) => !formatAnnDate(r.caBroadcastDate))
+        .map((r) => String(r.symbol || "").trim().toUpperCase())
+        .filter((sym) => {
+          if (!sym) return false;
+          const cached = annDateCache.get(sym);
+          return !cached || now - cached.fetchedAt > ANN_CACHE_TTL_MS;
+        })
+    )
+  ).slice(0, 25);
+
+  const BATCH_SIZE = 6;
+  for (let i = 0; i < missingSymbols.length; i += BATCH_SIZE) {
+    const batch = missingSymbols.slice(i, i + BATCH_SIZE);
+    await Promise.all(
+      batch.map(async (sym) => {
+        const rows = await fetchNseJson<RawAnnouncementRow[]>(
+          `https://www.nseindia.com/api/corporate-announcements?index=equities&symbol=${encodeURIComponent(
+            sym
+          )}&from_date=${annFromDate}&to_date=${annToDate}`,
+          4000
+        );
+        let found: string | null = null;
+        if (Array.isArray(rows)) {
+          const match = rows.find((a) =>
+            /split|bonus|dividend|right|buy ?back|record date|sub-division|demerger|merger/i.test(
+              `${a.desc || ""} ${a.attchmntText || ""}`
+            )
+          );
+          if (match) found = formatAnnDate(match.an_dt);
+        }
+        annDateCache.set(sym, { date: found, fetchedAt: now });
+      })
+    );
+  }
+
+  const corporateActions: NseCorporateActionItem[] = filteredCorpRaw.map((r) => {
+    const sym = String(r.symbol || "").trim().toUpperCase();
+    const annDate =
+      formatAnnDate(r.caBroadcastDate) ?? annDateCache.get(sym)?.date ?? "—";
+    return {
+      symbol: sym,
+      company: String(r.comp || sym),
+      subject: String(r.subject || "Corporate Action"),
+      announcementDate: annDate,
+      exDate: String(r.exDate || "—"),
+      recordDate: String(r.recDate && r.recDate !== "-" ? r.recDate : "—"),
+      bcStartDate: String(r.bcStartDate && r.bcStartDate !== "-" ? r.bcStartDate : "—"),
+      faceVal: r.faceVal ? String(r.faceVal) : undefined,
+    };
+  });
 
   const hasAny =
     gainers.length > 0 ||
