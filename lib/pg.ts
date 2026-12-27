@@ -280,6 +280,22 @@ async function bootstrapDatabase(): Promise<void> {
     CREATE INDEX IF NOT EXISTS idx_site_pages_status_order
       ON site_pages (status, sort_order ASC, created_at ASC);
 
+    CREATE TABLE IF NOT EXISTS nav_items (
+      id TEXT PRIMARY KEY,
+      label TEXT NOT NULL,
+      href TEXT NOT NULL,
+      location TEXT NOT NULL DEFAULT 'main',
+      parent_id TEXT,
+      sort_order INT NOT NULL DEFAULT 100,
+      enabled BOOLEAN NOT NULL DEFAULT TRUE,
+      open_in_new_tab BOOLEAN NOT NULL DEFAULT FALSE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_nav_items_location_order
+      ON nav_items (location, sort_order ASC, created_at ASC);
+
     CREATE TABLE IF NOT EXISTS stock_fundamentals (
       symbol TEXT PRIMARY KEY,
       data JSONB NOT NULL,

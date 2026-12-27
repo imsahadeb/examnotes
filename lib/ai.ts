@@ -1122,3 +1122,404 @@ export async function fetchProviderModels(params: {
     .filter(Boolean);
   return Array.from(new Set(ids)).sort();
 }
+
+// =========================================================================
+// LLM CMS Page Generator (for /admin -> Pages -> Generate with AI Prompt)
+// =========================================================================
+
+const GeneratedCmsPageSchema = z.object({
+  title: z.string().min(3).max(150),
+  subtitle: z.string().min(10).max(300),
+  slug: z.string().min(2).max(100),
+  seoTitle: z.string().min(5).max(160),
+  seoDescription: z.string().min(20).max(300),
+  imageQuery: z.string().min(2).max(80).optional().default("indian stock market finance"),
+  contentHtml: z.string().min(120),
+});
+
+export interface GeneratedCmsPageResult {
+  title: string;
+  subtitle: string;
+  slug: string;
+  seoTitle: string;
+  seoDescription: string;
+  contentHtml: string;
+  imageUrl?: string;
+  providerUsed: string;
+}
+
+export async function generateCmsPageWithLlm(params: {
+  prompt: string;
+  titleHint?: string;
+  includeCoverImage?: boolean;
+  includeLiveStocks?: boolean;
+  settings: AutomationSettings;
+}): Promise<GeneratedCmsPageResult> {
+  const researchBlock = params.includeLiveStocks
+    ? await gatherMarketResearch(
+        [
+          {
+            id: "page-prompt",
+            sourceId: "page-prompt",
+            sourceName: "Admin Prompt",
+            sourceType: "rss",
+            category: "Markets",
+            title: `${params.titleHint ?? ""} ${params.prompt}`.trim(),
+            snippet: params.prompt,
+            url: "https://investingradar.in",
+            publishedAt: new Date().toISOString(),
+            fetchedAt: new Date().toISOString(),
+            isPrimarySource: false,
+            processed: false,
+          },
+        ],
+        "Markets"
+      )
+        .then((r) => r?.promptBlock ?? null)
+        .catch(() => null)
+    : null;
+
+  const todayLabel = new Intl.DateTimeFormat("en-IN", {
+    month: "long",
+    year: "numeric",
+  }).format(new Date());
+  const currentYear = new Date().getFullYear();
+
+  const systemPrompt = `You are a veteran financial editor at InvestingRadar (investingradar.in), an Indian stock market & personal finance publication modeled after Investopedia, Moneycontrol, and The Economic Times.
+Today's date is ${todayLabel}. Always use ${currentYear} for current titles, comparisons, and SEO metadata — NEVER write outdated years like 2023 or 2024.
+Write an authoritative, original, human-sounding editorial page that reads like real financial journalism — NOT a generic AI template or "vibe-coded" SaaS landing page.
+
+Return ONLY valid JSON with these exact keys:
+{
+  "title": "Crisp editorial title (4-10 words)",
+  "subtitle": "Clear 1-sentence subtitle explaining what the reader gets",
+  "slug": "lowercase-hyphenated-url-slug",
+  "seoTitle": "SEO title under 65 chars (include ${currentYear} if relevant)",
+  "seoDescription": "Compelling meta description (130-155 chars)",
+  "imageQuery": "2-4 word editorial photography search query (e.g. mumbai financial district skyline)",
+  "contentHtml": "Clean semantic HTML body ONLY (no <html>, <body>, <style>, <script>, or <h1>)."
+}
+
+Editorial design & formatting rules for contentHtml (ONLY use allowed tags: h2, h3, h4, p, ul, ol, li, strong, em, blockquote, hr, table, thead, tbody, tr, th, td, div, span, a):
+- Start with a sharp 2-3 sentence editorial lead paragraph (no H1 since the page header renders H1).
+- Use understated, classic broadsheet structure — avoid excessive card walls or emojis:
+  - A clean summary strip (max 1 per page): <div class="ir-kpi-grid"><div class="ir-kpi-card"><span class="ir-kpi-label">Label</span><span class="ir-kpi-value">Value</span><span class="ir-kpi-note">Short note</span></div></div>
+  - Clean editorial comparison tables (<table><thead><tr><th>...</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table>) whenever comparing options, fees, features, or stocks.
+  - Understated editorial notes (use sparingly): <div class="ir-callout"><strong>Editorial Note:</strong> ...</div> or <div class="ir-callout ir-callout-red"><strong>Risk Disclosure:</strong> ...</div>
+  - Clean two-column typographic Pros & Cons: <div class="ir-pros-cons"><div class="ir-card ir-card-pro"><h4>Strengths</h4><ul><li>...</li></ul></div><div class="ir-card ir-card-con"><h4>Limitations</h4><ul><li>...</li></ul></div></div>
+- Follow the user's requested section order exactly.
+- Write crisp, substantive prose — avoid fluff ("In today's fast-paced world", "revolutionized dramatically", "delve into").
+- NEVER fabricate live stock prices or unverified exact figures — only use verified numbers from the Live Market Research block if present; label educational examples clearly.
+- Aim for ~900-1400 well-edited words.`;
+
+  const userPrompt = `User request / prompt:
+${params.prompt.trim()}
+${params.titleHint?.trim() ? `\nPreferred Title: ${params.titleHint.trim()}` : ""}
+${researchBlock ? `\n\n${researchBlock}` : ""}`;
+
+  let candidates = await getOrderedLlmCandidates({
+    capability: "text",
+    strategy: params.settings.llmRotationStrategy ?? "balanced_round_robin",
+    preferredProvider: params.settings.textProvider,
+    preferredModel: params.settings.defaultTextModel,
+    allowCrossProviderFallback: params.settings.llmAllowCrossProviderFallback ?? true,
+  });
+  if (candidates.length === 0) {
+    candidates = buildEnvFallbackTextCandidates(params.settings);
+  }
+  if (candidates.length === 0) {
+    throw new Error("No LLM text API key configured. Add one under LLM Rotation.");
+  }
+
+  let lastError = "All LLM keys failed";
+  for (const key of candidates) {
+    const tag = `${key.provider}:${key.model} [${key.label}]`;
+    const isDbKey = !key.id.startsWith("__env_");
+    try {
+      const raw = await callTextKey(key, systemPrompt, userPrompt, {
+        jsonMode: true,
+        maxTokens: 6000,
+        timeoutMs: 85_000,
+      });
+      const parsed = GeneratedCmsPageSchema.parse(parseJsonResponse(raw));
+      if (isDbKey) await recordLlmSuccess(key.id).catch(() => {});
+
+      let bodyHtml = parsed.contentHtml.trim();
+      let imageUrl: string | undefined;
+      if (params.includeCoverImage) {
+        const excludeKeys: string[] = [];
+        const heroPhoto = await fetchUniqueStockCover({
+          slug: `page-${parsed.slug}-${Date.now()}`,
+          title: parsed.title,
+          category: "Markets",
+          customQuery: parsed.imageQuery,
+          extraExcludeKeys: excludeKeys,
+        }).catch(() => null);
+        if (heroPhoto?.url) {
+          imageUrl = heroPhoto.url;
+          if (heroPhoto.stockPhotoId) excludeKeys.push(heroPhoto.stockPhotoId);
+          const caption = heroPhoto.imageCreditName
+            ? `<div class="ir-photo-caption">${parsed.title.replace(/</g, "&lt;")} · Photo: ${heroPhoto.imageCreditName.replace(/</g, "&lt;")}</div>`
+            : "";
+          bodyHtml = `<div class="ir-page-hero"><img src="${heroPhoto.url.replace(
+            /"/g,
+            "&quot;"
+          )}" alt="${parsed.title.replace(/"/g, "&quot;")}" />${caption}</div>\n${bodyHtml}`;
+        }
+
+        // Always fetch up to 2 additional unique editorial photos for major <h2> sections
+        const h2Matches = [...bodyHtml.matchAll(/<h2[^>]*>([^<]{3,80})<\/h2>/gi)];
+        const targets: RegExpMatchArray[] = [];
+        if (h2Matches.length >= 2) targets.push(h2Matches[1]);
+        if (h2Matches.length >= 4) targets.push(h2Matches[3]);
+        else if (h2Matches.length === 3) targets.push(h2Matches[2]);
+
+        const fallbackQueries = [
+          "stock trading mobile app desk",
+          "financial planning office meeting",
+        ];
+
+        for (let i = targets.length - 1; i >= 0; i--) {
+          const m = targets[i];
+          const headingText = m[1].trim();
+          const topicWords = headingText
+            .replace(/[^a-zA-Z0-9\s]/g, " ")
+            .trim()
+            .split(/\s+/)
+            .slice(0, 3)
+            .join(" ");
+          const inlinePhoto = await fetchUniqueStockCover({
+            slug: `page-${parsed.slug}-sec-${i}-${Date.now()}`,
+            title: headingText,
+            category: "Markets",
+            customQuery: topicWords || fallbackQueries[i % fallbackQueries.length],
+            extraExcludeKeys: excludeKeys,
+          }).catch(() => null);
+          if (inlinePhoto?.url && typeof m.index === "number") {
+            if (inlinePhoto.stockPhotoId) excludeKeys.push(inlinePhoto.stockPhotoId);
+            const cap = inlinePhoto.imageCreditName
+              ? `<div class="ir-photo-caption">${headingText.replace(/</g, "&lt;")} · Photo: ${inlinePhoto.imageCreditName.replace(/</g, "&lt;")}</div>`
+              : "";
+            const imgBlock = `<div class="ir-page-hero"><img src="${inlinePhoto.url.replace(
+              /"/g,
+              "&quot;"
+            )}" alt="${headingText.replace(/"/g, "&quot;")}" />${cap}</div>\n`;
+            bodyHtml =
+              bodyHtml.slice(0, m.index) + imgBlock + bodyHtml.slice(m.index);
+          }
+        }
+      }
+
+      return {
+        title: parsed.title.trim(),
+        subtitle: parsed.subtitle.trim(),
+        slug: parsed.slug
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, "-")
+          .replace(/^-+|-+$/g, ""),
+        seoTitle: parsed.seoTitle.trim(),
+        seoDescription: parsed.seoDescription.trim(),
+        contentHtml: bodyHtml,
+        imageUrl,
+        providerUsed: tag,
+      };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      lastError = msg;
+      const statusCode = err instanceof LlmRequestError ? err.statusCode : undefined;
+      if (isDbKey) {
+        await recordLlmFailure(key.id, msg, {
+          statusCode,
+          baseCooldownMinutes: params.settings.llmCooldownMinutes ?? 5,
+        }).catch(() => {});
+      }
+    }
+  }
+  throw new Error(`Page generation failed: ${lastError}`);
+}
+
+// =========================================================================
+// Contextual AI Chat Refiner (for /admin -> Pages -> Refine with AI Chat)
+// =========================================================================
+
+const RefinedCmsPageSchema = z.object({
+  reply: z.string().min(4).max(600),
+  title: z.string().min(3).max(150),
+  subtitle: z.string().max(300),
+  slug: z.string().min(2).max(100),
+  seoTitle: z.string().max(160),
+  seoDescription: z.string().max(300),
+  contentHtml: z.string().min(40),
+  extraImageQuery: z.string().max(80).optional(),
+});
+
+export interface PageChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface RefinedCmsPageResult {
+  reply: string;
+  page: {
+    title: string;
+    subtitle: string;
+    slug: string;
+    seoTitle: string;
+    seoDescription: string;
+    contentHtml: string;
+  };
+  providerUsed: string;
+}
+
+export async function refineCmsPageWithChat(params: {
+  message: string;
+  currentPage: {
+    title: string;
+    subtitle: string;
+    slug: string;
+    seoTitle: string;
+    seoDescription: string;
+    contentHtml: string;
+  };
+  history: PageChatMessage[];
+  settings: AutomationSettings;
+}): Promise<RefinedCmsPageResult> {
+  const todayLabel = new Intl.DateTimeFormat("en-IN", {
+    month: "long",
+    year: "numeric",
+  }).format(new Date());
+  const currentYear = new Date().getFullYear();
+
+  const systemPrompt = `You are a collaborative senior editor agent at InvestingRadar (investingradar.in).
+Today's date is ${todayLabel} (year ${currentYear}).
+The user is iteratively editing an existing CMS web page through chat.
+Apply ONLY what the user requested while preserving everything else (existing images, tables, sections, links) unless asked to change or remove them.
+Maintain understated broadsheet editorial style (Investopedia / Financial Times): clean white background, crisp hairline tables, neutral #f8fafc callouts, NO emojis or pastel card soup.
+Allowed HTML tags ONLY: h2, h3, h4, p, ul, ol, li, strong, em, blockquote, hr, table, thead, tbody, tr, th, td, div, span, a, img.
+Preserve existing .ir-page-hero, .ir-photo-caption, .ir-kpi-grid, .ir-kpi-card, .ir-callout, .ir-pros-cons, .ir-card classes.
+
+If the user explicitly asks to add another image/photo, set "extraImageQuery" to a short 2-4 word search query (e.g. "indian stock broker app") and the server will fetch and insert a unique verified photo. Do NOT invent fake image URLs.
+
+Return ONLY valid JSON:
+{
+  "reply": "Short 1-2 sentence confirmation of what you changed",
+  "title": "Updated or unchanged title",
+  "subtitle": "Updated or unchanged subtitle",
+  "slug": "lowercase-hyphenated-slug",
+  "seoTitle": "Updated or unchanged SEO title",
+  "seoDescription": "Updated or unchanged meta description",
+  "contentHtml": "Full updated HTML body",
+  "extraImageQuery": "optional search query ONLY if user asked to add a photo"
+}`;
+
+  const historyBlock = params.history
+    .slice(-8)
+    .map((m) => `${m.role === "user" ? "Editor" : "Agent"}: ${m.content}`)
+    .join("\n");
+
+  const userPrompt = `CURRENT PAGE STATE:
+Title: ${params.currentPage.title}
+Subtitle: ${params.currentPage.subtitle}
+Slug: ${params.currentPage.slug}
+SEO Title: ${params.currentPage.seoTitle}
+SEO Description: ${params.currentPage.seoDescription}
+HTML:
+${params.currentPage.contentHtml}
+${historyBlock ? `\nRECENT CHAT:\n${historyBlock}` : ""}
+
+NEW EDITOR INSTRUCTION:
+${params.message.trim()}`;
+
+  let candidates = await getOrderedLlmCandidates({
+    capability: "text",
+    strategy: params.settings.llmRotationStrategy ?? "balanced_round_robin",
+    preferredProvider: params.settings.textProvider,
+    preferredModel: params.settings.defaultTextModel,
+    allowCrossProviderFallback: params.settings.llmAllowCrossProviderFallback ?? true,
+  });
+  if (candidates.length === 0) {
+    candidates = buildEnvFallbackTextCandidates(params.settings);
+  }
+  if (candidates.length === 0) {
+    throw new Error("No LLM text API key configured.");
+  }
+
+  let lastError = "All LLM keys failed";
+  for (const key of candidates) {
+    const tag = `${key.provider}:${key.model} [${key.label}]`;
+    const isDbKey = !key.id.startsWith("__env_");
+    try {
+      const raw = await callTextKey(key, systemPrompt, userPrompt, {
+        jsonMode: true,
+        maxTokens: 6000,
+        timeoutMs: 85_000,
+      });
+      const parsed = RefinedCmsPageSchema.parse(parseJsonResponse(raw));
+      if (isDbKey) await recordLlmSuccess(key.id).catch(() => {});
+
+      let updatedHtml = parsed.contentHtml.trim();
+      const wantsImage =
+        Boolean(parsed.extraImageQuery?.trim()) ||
+        /\b(add|insert|include|fetch|more|another|extra)\b.*\b(img|image|photo|picture|visual)/i.test(
+          params.message
+        );
+
+      if (wantsImage) {
+        const query =
+          parsed.extraImageQuery?.trim() ||
+          `${parsed.title.replace(/[^a-zA-Z0-9\s]/g, " ").trim().split(/\s+/).slice(0, 3).join(" ")} finance`;
+        const photo = await fetchUniqueStockCover({
+          slug: `page-chat-${parsed.slug}-${Date.now()}`,
+          title: parsed.title,
+          category: "Markets",
+          customQuery: query,
+        }).catch(() => null);
+        if (photo?.url) {
+          const cap = photo.imageCreditName
+            ? `<div class="ir-photo-caption">${parsed.title.replace(/</g, "&lt;")} · Photo: ${photo.imageCreditName.replace(/</g, "&lt;")}</div>`
+            : "";
+          const block = `<div class="ir-page-hero"><img src="${photo.url.replace(
+            /"/g,
+            "&quot;"
+          )}" alt="${parsed.title.replace(/"/g, "&quot;")}" />${cap}</div>\n`;
+          const h2Match = updatedHtml.match(/<h2[^>]*>/i);
+          if (h2Match && typeof h2Match.index === "number") {
+            updatedHtml =
+              updatedHtml.slice(0, h2Match.index) +
+              block +
+              updatedHtml.slice(h2Match.index);
+          } else {
+            updatedHtml = `${block}${updatedHtml}`;
+          }
+        }
+      }
+
+      return {
+        reply: parsed.reply.trim(),
+        page: {
+          title: parsed.title.trim(),
+          subtitle: parsed.subtitle.trim(),
+          slug: parsed.slug
+            .toLowerCase()
+            .replace(/[^a-z0-9-]+/g, "-")
+            .replace(/^-+|-+$/g, ""),
+          seoTitle: parsed.seoTitle.trim(),
+          seoDescription: parsed.seoDescription.trim(),
+          contentHtml: updatedHtml,
+        },
+        providerUsed: tag,
+      };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      lastError = msg;
+      const statusCode = err instanceof LlmRequestError ? err.statusCode : undefined;
+      if (isDbKey) {
+        await recordLlmFailure(key.id, msg, {
+          statusCode,
+          baseCooldownMinutes: params.settings.llmCooldownMinutes ?? 5,
+        }).catch(() => {});
+      }
+    }
+  }
+  throw new Error(`Chat update failed: ${lastError}`);
+}

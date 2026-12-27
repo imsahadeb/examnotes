@@ -5,6 +5,7 @@ import {
   getAdminArticleCards,
   getAuthors,
   getLogs,
+  getNavItems,
   getRawItemsCount,
   getSettings,
   getSitePages,
@@ -41,10 +42,11 @@ export async function GET(request: Request) {
       getSources(),
     ]);
 
-    const [logs, authors, pages] = await Promise.all([
+    const [logs, authors, pages, navItems] = await Promise.all([
       getLogs().catch(() => []),
       getAuthors().catch(() => []),
       getSitePages({ includeDrafts: true }).catch(() => []),
+      getNavItems({ includeDisabled: true }).catch(() => []),
     ]);
 
     const [rawCount, trending] = await Promise.all([
@@ -106,6 +108,7 @@ export async function GET(request: Request) {
           articleCount: authorCounts[author.slug] ?? 0,
         })),
         pages,
+        navItems,
         rawCount,
         trending: trending
           ? {

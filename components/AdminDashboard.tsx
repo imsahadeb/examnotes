@@ -53,6 +53,7 @@ import {
 } from "@/components/AuthorsAdminPanel";
 import { AdminAnalyticsPanel } from "@/components/AdminAnalyticsPanel";
 import { AdminIntegrationsPanel } from "@/components/AdminIntegrationsPanel";
+import { AdminMenusPanel } from "@/components/AdminMenusPanel";
 import { AdminOverviewPanel } from "@/components/AdminOverviewPanel";
 import { AdminSecurityCard } from "@/components/AdminSecurityCard";
 import { ArticleEditorPanel, PageEditorPanel } from "@/components/CmsEditorPanel";
@@ -70,6 +71,7 @@ import type {
   AutomationSettings,
   CustomLlmModel,
   LlmKeyPublic,
+  NavItem,
   NewsCategory,
   NewsSource,
   PipelineRunLog,
@@ -94,6 +96,7 @@ type AdminPageView =
   | "articles"
   | "authors"
   | "pages"
+  | "menus"
   | "fetched"
   | "sources"
   | "llm"
@@ -257,6 +260,7 @@ export function AdminDashboard() {
   const [articles, setArticles] = useState<Article[]>([]);
   const [authors, setAuthors] = useState<AuthorWithCount[]>([]);
   const [sitePages, setSitePages] = useState<SitePage[]>([]);
+  const [navItems, setNavItems] = useState<NavItem[]>([]);
   const [editingArticle, setEditingArticle] = useState<Article | null | undefined>(undefined);
   const [editingPage, setEditingPage] = useState<SitePage | null | undefined>(undefined);
   const [rawItems, setRawItems] = useState<RawFeedItem[]>([]);
@@ -348,6 +352,7 @@ export function AdminDashboard() {
         setArticles(data.articles ?? []);
         setAuthors(data.authors ?? []);
         setSitePages(data.pages ?? []);
+        if (Array.isArray(data.navItems)) setNavItems(data.navItems);
         setRawCount(typeof data.rawCount === "number" ? data.rawCount : 0);
         setSources(data.sources ?? []);
         setLogs(data.logs ?? []);
@@ -417,6 +422,7 @@ export function AdminDashboard() {
         setArticles(data.articles ?? []);
         setAuthors(data.authors ?? []);
         setSitePages(data.pages ?? []);
+        if (Array.isArray(data.navItems)) setNavItems(data.navItems);
         setRawCount(typeof data.rawCount === "number" ? data.rawCount : 0);
         setSources(data.sources ?? []);
         setLogs(data.logs ?? []);
@@ -1476,6 +1482,9 @@ export function AdminDashboard() {
         ? "Edit Page"
         : "Pages";
     breadcrumbTail = pageTitle;
+  } else if (view === "menus") {
+    pageTitle = "Menus & Navigation";
+    breadcrumbTail = "Menus";
   } else if (view === "fetched") {
     pageTitle = "Fetched Articles";
     breadcrumbTail = "Fetched Articles";
@@ -1681,6 +1690,15 @@ export function AdminDashboard() {
                 label="Pages"
                 badge={sitePages.length > 0 ? sitePages.length : undefined}
                 onClick={() => navigateTo("pages")}
+              />
+
+              <SidebarItem
+                compact={compact}
+                active={view === "menus"}
+                icon={<Menu className="h-[19px] w-[19px]" />}
+                label="Menus"
+                badge={navItems.length > 0 ? navItems.length : undefined}
+                onClick={() => navigateTo("menus")}
               />
 
               <SidebarItem
@@ -2517,9 +2535,11 @@ export function AdminDashboard() {
           {view === "pages" && editingPage !== undefined && (
             <PageEditorPanel
               page={editingPage}
+              navItems={navItems}
               authHeaders={authHeaders}
               onCancel={() => setEditingPage(undefined)}
               onError={(msg) => showToast("err", msg)}
+              onNavUpdated={(nextNav) => setNavItems(nextNav)}
               onSaved={(saved, isNew) => {
                 setSitePages((prev) =>
                   isNew
@@ -2534,6 +2554,17 @@ export function AdminDashboard() {
                     : `Saved page "${saved.title}".`
                 );
               }}
+            />
+          )}
+
+          {/* ==================== NAVIGATION MENUS ==================== */}
+          {view === "menus" && (
+            <AdminMenusPanel
+              items={navItems}
+              pages={sitePages}
+              authHeaders={authHeaders}
+              onChange={(next) => setNavItems(next)}
+              onToast={showToast}
             />
           )}
 

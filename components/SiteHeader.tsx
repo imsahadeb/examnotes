@@ -6,7 +6,9 @@ import { useRouter, usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Home, Loader2, Search, User, X } from "lucide-react";
 import { HeaderMetaWidget } from "@/components/HeaderMetaWidget";
 import { StockBadge } from "@/components/StockBadge";
-import { categoryToSlug, getArticlePath, getCategoryPath } from "@/lib/routes";
+import { useNavItems } from "@/components/useNavItems";
+import { categoryToSlug, getArticlePath } from "@/lib/routes";
+import type { NavItem } from "@/lib/types";
 import { cn, formatPrice, optimizeImageUrl } from "@/lib/utils";
 import { BrandLogo } from "./BrandLogo";
 
@@ -48,67 +50,40 @@ function HeaderNavItems({ activeCategory }: { activeCategory?: string }) {
   return <NavRow pathname={pathname} activeCategory={activeCategory} />;
 }
 
-const MARKETS_DROPDOWN_ITEMS = [
-  { label: "Market Overview", href: "/markets", match: (p: string) => p === "/markets" },
-  {
-    label: "Market News",
-    href: getCategoryPath("Markets"),
-    match: (p: string) =>
-      p.startsWith("/category/markets") || p.startsWith("/article/markets"),
-  },
-  {
-    label: "Stocks",
-    href: "/markets/stocks",
-    match: (p: string) =>
-      p.startsWith("/markets/stocks") ||
-      p.startsWith("/category/stocks") ||
-      p.startsWith("/article/stocks") ||
-      (p.startsWith("/markets/") &&
+function navHrefMatches(
+  href: string,
+  pathname: string,
+  effectiveCategorySlug: string | null,
+  isHomeActive: boolean
+): boolean {
+  if (!href) return false;
+  if (href === "/") return isHomeActive;
+  if (/^https?:\/\//i.test(href)) return false;
+  if (href === "/markets") {
+    return pathname === "/markets";
+  }
+  if (href === "/markets/stocks") {
+    return (
+      pathname.startsWith("/markets/stocks") ||
+      pathname.startsWith("/category/stocks") ||
+      pathname.startsWith("/article/stocks") ||
+      (pathname.startsWith("/markets/") &&
         !["/markets/indices", "/markets/crypto", "/markets/forex", "/markets/ipo"].some(
-          (x) => p.startsWith(x)
-        )),
-  },
-  {
-    label: "Indices",
-    href: "/markets/indices",
-    match: (p: string) => p.startsWith("/markets/indices"),
-  },
-  {
-    label: "Commodities",
-    href: getCategoryPath("Commodities"),
-    match: (p: string) =>
-      p.startsWith("/category/commodities") || p.startsWith("/article/commodities"),
-  },
-  {
-    label: "Forex",
-    href: "/markets/forex",
-    match: (p: string) =>
-      p.startsWith("/markets/forex") ||
-      p.startsWith("/category/currencies") ||
-      p.startsWith("/article/currencies"),
-  },
-  {
-    label: "Crypto",
-    href: "/markets/crypto",
-    match: (p: string) =>
-      p.startsWith("/markets/crypto") ||
-      p.startsWith("/category/crypto") ||
-      p.startsWith("/article/crypto"),
-  },
-  {
-    label: "IPO",
-    href: "/markets/ipo",
-    match: (p: string) => p.startsWith("/markets/ipo"),
-  },
-];
-
-const PRIMARY_EXTRA_LINKS = [
-  { label: "Mutual Funds", href: "/mutual-funds", matchPrefix: "/mutual-funds" },
-  { label: "Personal Finance", href: "/personal-finance", matchPrefix: "/personal-finance" },
-  { label: "Brokers", href: "/brokers", matchPrefix: "/brokers" },
-  { label: "Economy", href: getCategoryPath("Economy"), matchPrefix: "/category/economy", altPrefix: "/article/economy" },
-  { label: "Analysis", href: getCategoryPath("Analysis"), matchPrefix: "/category/analysis", altPrefix: "/article/analysis" },
-];
+          (x) => pathname.startsWith(x)
+        ))
+    );
+  }
+  if (href.startsWith("/category/")) {
+    const slug = href.replace("/category/", "").split("/")[0].toLowerCase();
+    return (
+      pathname === href ||
+      pathname.startsWith(`${href}/`) ||
+      pathname.startsWith(`/article/${slug}/`) ||
+      effectiveCategorySlug === slug
+    );
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 function NavRow({
   pathname,
@@ -117,15 +92,31 @@ function NavRow({
   pathname: string;
   activeCategory?: string;
 }) {
-  const [marketsOpen, setMarketsOpen] = useState(false);
+  const navItems = useNavItems();
+  const [openParentId, setOpenParentId] = useState<string | null>(null);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(null);
-  const triggerRef = useRef<HTMLDivElement>(null);
+  const triggerRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const menuRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const openMenu = () => {
+  const mainItems = navItems.filter((n) => n.location === "main" && n.enabled);
+  const topLevel = mainItems
+    .filter((n) => !n.parentId)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const childrenByParent = new Map<string, NavItem[]>();
+  for (const item of mainItems) {
+    if (!item.parentId) continue;
+    const arr = childrenByParent.get(item.parentId) ?? [];
+    arr.push(item);
+    childrenByParent.set(item.parentId, arr);
+  }
+  for (const [, list] of childrenByParent) {
+    list.sort((a, b) => a.sortOrder - b.sortOrder);
+  }
+
+  const openMenu = (parentId: string) => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    const rect = triggerRef.current?.getBoundingClientRect();
+    const rect = triggerRefs.current[parentId]?.getBoundingClientRect();
     if (rect) {
       const clampedLeft = Math.min(
         Math.max(8, rect.left),
@@ -133,29 +124,27 @@ function NavRow({
       );
       setMenuPos({ top: rect.bottom, left: clampedLeft });
     }
-    setMarketsOpen(true);
+    setOpenParentId(parentId);
   };
 
   const scheduleClose = () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    closeTimerRef.current = setTimeout(() => setMarketsOpen(false), 120);
+    closeTimerRef.current = setTimeout(() => setOpenParentId(null), 120);
   };
 
   useEffect(() => {
-    if (!marketsOpen) return;
+    if (!openParentId) return;
     const onDocClick = (e: MouseEvent) => {
       const target = e.target as Node;
-      if (
-        !triggerRef.current?.contains(target) &&
-        !menuRef.current?.contains(target)
-      ) {
-        setMarketsOpen(false);
+      const triggerEl = triggerRefs.current[openParentId];
+      if (!triggerEl?.contains(target) && !menuRef.current?.contains(target)) {
+        setOpenParentId(null);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMarketsOpen(false);
+      if (e.key === "Escape") setOpenParentId(null);
     };
-    const onScroll = () => setMarketsOpen(false);
+    const onScroll = () => setOpenParentId(null);
     document.addEventListener("mousedown", onDocClick);
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -164,7 +153,7 @@ function NavRow({
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [marketsOpen]);
+  }, [openParentId]);
 
   useEffect(() => {
     return () => {
@@ -172,21 +161,15 @@ function NavRow({
     };
   }, []);
 
-  // Derive active category directly from pathname so header highlights instantly
-  // on /category/<slug>, /article/<slug>/..., AND /markets/*
   const match = pathname.match(/^\/(?:category|article)\/([^/]+)/i);
   const pathCategorySlug = match ? match[1].toLowerCase() : null;
   const propCategorySlug = activeCategory ? categoryToSlug(activeCategory) : null;
   const effectiveCategorySlug = pathCategorySlug ?? propCategorySlug;
-  const isMarketsSection =
-    pathname === "/markets" ||
-    pathname.startsWith("/markets/") ||
-    MARKETS_DROPDOWN_ITEMS.some((item) => item.match(pathname)) ||
-    ["markets", "stocks", "commodities", "currencies", "crypto"].includes(
-      effectiveCategorySlug || ""
-    );
   const isHomeActive =
     pathname === "/" && (!activeCategory || activeCategory === "All");
+
+  const activeChildren = openParentId ? childrenByParent.get(openParentId) ?? [] : [];
+  const activeParent = openParentId ? topLevel.find((t) => t.id === openParentId) : null;
 
   return (
     <div className="no-scrollbar mx-auto flex h-[38px] max-w-[1440px] items-center gap-3 overflow-x-auto px-4 text-[11.5px] font-semibold uppercase tracking-[0.025em] text-[#171725] whitespace-nowrap sm:px-6 lg:px-8">
@@ -200,111 +183,132 @@ function NavRow({
       >
         <Home className="h-3.5 w-3.5" strokeWidth={2.2} />
       </Link>
-      <Link
-        href="/"
-        className={cn(
-          "relative flex h-full shrink-0 items-center transition hover:text-[#be1f24]",
-          isHomeActive ? "text-[#be1f24]" : "text-[#171725]"
-        )}
-      >
-        <span>Latest</span>
-        {isHomeActive && (
-          <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
-        )}
-      </Link>
 
-      {/* Markets Dropdown (Market Overview, Market News, Stocks, Indices, Commodities, Forex, Crypto, IPO) */}
-      <span className="inline-flex h-full shrink-0 items-center gap-3">
-        <span className="font-normal text-black/20">|</span>
-        <div
-          ref={triggerRef}
-          className="relative flex h-full items-center"
-          onMouseEnter={openMenu}
-          onMouseLeave={scheduleClose}
-        >
-          <button
-            type="button"
-            aria-haspopup="menu"
-            aria-expanded={marketsOpen}
-            onClick={() => {
-              if (marketsOpen) setMarketsOpen(false);
-              else openMenu();
-            }}
-            className={cn(
-              "relative flex h-full items-center gap-1 uppercase transition hover:text-[#be1f24]",
-              isMarketsSection || marketsOpen ? "text-[#be1f24]" : "text-[#171725]"
-            )}
-          >
-            <span>Markets</span>
-            <ChevronDown
-              className={cn(
-                "h-3.5 w-3.5 transition-transform duration-150",
-                marketsOpen && "rotate-180"
-              )}
-              strokeWidth={2.3}
-            />
-            {isMarketsSection && (
-              <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
-            )}
-          </button>
-        </div>
-      </span>
-
-      {/* Zero-duplicate primary sections */}
-      {PRIMARY_EXTRA_LINKS.map((link) => {
-        const linkCatSlug = link.matchPrefix.startsWith("/category/")
-          ? link.matchPrefix.replace("/category/", "")
-          : null;
-        const isActive =
-          pathname === link.matchPrefix ||
-          pathname.startsWith(`${link.matchPrefix}/`) ||
-          (link.altPrefix ? pathname.startsWith(link.altPrefix) : false) ||
-          (linkCatSlug !== null && effectiveCategorySlug === linkCatSlug);
+      {topLevel.map((item, idx) => {
+        const children = childrenByParent.get(item.id) ?? [];
+        const hasChildren = children.length > 0;
+        const isItemActive =
+          navHrefMatches(item.href, pathname, effectiveCategorySlug, isHomeActive) ||
+          children.some((c) =>
+            navHrefMatches(c.href, pathname, effectiveCategorySlug, isHomeActive)
+          ) ||
+          (item.href === "/markets" &&
+            (pathname.startsWith("/markets/") ||
+              ["markets", "stocks", "commodities", "currencies", "crypto"].includes(
+                effectiveCategorySlug || ""
+              )));
+        const isExternal = /^https?:\/\//i.test(item.href) || item.openInNewTab;
 
         return (
           <span
-            key={link.href}
+            key={item.id}
             className="inline-flex h-full shrink-0 items-center gap-3"
           >
-            <span className="font-normal text-black/20">|</span>
-            <Link
-              href={link.href}
-              aria-current={isActive ? "page" : undefined}
-              className={cn(
-                "relative flex h-full items-center transition hover:text-[#be1f24]",
-                isActive ? "text-[#be1f24]" : "text-[#171725]"
-              )}
-            >
-              <span>{link.label}</span>
-              {isActive && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
-              )}
-            </Link>
+            {idx > 0 && <span className="font-normal text-black/20">|</span>}
+            {hasChildren ? (
+              <div
+                ref={(el) => {
+                  triggerRefs.current[item.id] = el;
+                }}
+                className="relative flex h-full items-center"
+                onMouseEnter={() => openMenu(item.id)}
+                onMouseLeave={scheduleClose}
+              >
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={openParentId === item.id}
+                  onClick={() => {
+                    if (openParentId === item.id) setOpenParentId(null);
+                    else openMenu(item.id);
+                  }}
+                  className={cn(
+                    "relative flex h-full items-center gap-1 uppercase transition hover:text-[#be1f24]",
+                    isItemActive || openParentId === item.id
+                      ? "text-[#be1f24]"
+                      : "text-[#171725]"
+                  )}
+                >
+                  <span>{item.label}</span>
+                  <ChevronDown
+                    className={cn(
+                      "h-3.5 w-3.5 transition-transform duration-150",
+                      openParentId === item.id && "rotate-180"
+                    )}
+                    strokeWidth={2.3}
+                  />
+                  {isItemActive && (
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
+                  )}
+                </button>
+              </div>
+            ) : isExternal ? (
+              <a
+                href={item.href}
+                target={item.openInNewTab ? "_blank" : undefined}
+                rel={item.openInNewTab ? "noopener noreferrer" : undefined}
+                className="relative flex h-full items-center text-[#171725] transition hover:text-[#be1f24]"
+              >
+                <span>{item.label}</span>
+              </a>
+            ) : (
+              <Link
+                href={item.href}
+                aria-current={isItemActive ? "page" : undefined}
+                className={cn(
+                  "relative flex h-full items-center transition hover:text-[#be1f24]",
+                  isItemActive ? "text-[#be1f24]" : "text-[#171725]"
+                )}
+              >
+                <span>{item.label}</span>
+                {isItemActive && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
+                )}
+              </Link>
+            )}
           </span>
         );
       })}
 
       {/* Fixed dropdown avoids overflow-x clipping on mobile & desktop */}
-      {marketsOpen && menuPos && (
+      {openParentId && activeChildren.length > 0 && menuPos && (
         <div
           ref={menuRef}
           role="menu"
-          aria-label="Markets menu"
+          aria-label={`${activeParent?.label ?? "Sub"} menu`}
           onMouseEnter={() => {
             if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
           }}
           onMouseLeave={scheduleClose}
           style={{ top: menuPos.top, left: menuPos.left }}
-          className="fixed z-50 w-[208px] overflow-hidden rounded-b-[6px] border border-gray-200 border-t-2 border-t-[#be1f24] bg-white py-1 shadow-xl"
+          className="fixed z-50 w-[212px] overflow-hidden rounded-b-[6px] border border-gray-200 border-t-2 border-t-[#be1f24] bg-white py-1 shadow-xl"
         >
-          {MARKETS_DROPDOWN_ITEMS.map((item) => {
-            const active = item.match(pathname);
-            return (
-              <Link
-                key={item.href}
+          {activeChildren.map((child) => {
+            const active = navHrefMatches(
+              child.href,
+              pathname,
+              effectiveCategorySlug,
+              isHomeActive
+            );
+            const isExt = /^https?:\/\//i.test(child.href) || child.openInNewTab;
+            return isExt ? (
+              <a
+                key={child.id}
                 role="menuitem"
-                href={item.href}
-                onClick={() => setMarketsOpen(false)}
+                href={child.href}
+                target={child.openInNewTab ? "_blank" : undefined}
+                rel={child.openInNewTab ? "noopener noreferrer" : undefined}
+                onClick={() => setOpenParentId(null)}
+                className="block px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.025em] text-[#171725] transition hover:bg-[#be1f24] hover:text-white"
+              >
+                {child.label}
+              </a>
+            ) : (
+              <Link
+                key={child.id}
+                role="menuitem"
+                href={child.href}
+                onClick={() => setOpenParentId(null)}
                 className={cn(
                   "block px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.025em] transition",
                   active
@@ -312,7 +316,7 @@ function NavRow({
                     : "text-[#171725] hover:bg-[#be1f24] hover:text-white"
                 )}
               >
-                {item.label}
+                {child.label}
               </Link>
             );
           })}

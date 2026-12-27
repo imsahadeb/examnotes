@@ -354,6 +354,21 @@ export interface DatabaseSchema {
 
 export type PageStatus = "published" | "draft";
 
+export type NavLocation = "main" | "sub_markets";
+
+export interface NavItem {
+  id: string;
+  label: string;
+  href: string;
+  location: NavLocation;
+  parentId: string | null;
+  sortOrder: number;
+  enabled: boolean;
+  openInNewTab: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface SitePage {
   id: string;
   slug: string;

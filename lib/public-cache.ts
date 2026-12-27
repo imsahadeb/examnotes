@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import {
   getArticleBySlug,
   getAuthors,
+  getNavItems,
   getPublishedArticleCards,
   getPublishedArticleNeighbors,
   getPublishedCategoryCounts,
@@ -24,7 +25,7 @@ import {
 } from "./mutual-fund-analytics";
 import { getNseLiveSnapshot, type NseLiveSnapshot } from "./nse-live";
 import { withDbRetry } from "./pg";
-import type { Article, AuthorProfile, AutomationSettings } from "./types";
+import type { Article, AuthorProfile, AutomationSettings, NavItem } from "./types";
 
 const EMPTY_NSE_FALLBACK: NseLiveSnapshot = {
   gainers: [],
@@ -65,6 +66,13 @@ export async function getCachedAuthors(): Promise<AuthorProfile[]> {
   cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
   cacheTag("authors");
   return withDbRetry(() => getAuthors()).catch(() => []);
+}
+
+export async function getCachedNavItems(): Promise<NavItem[]> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
+  cacheTag("nav");
+  return withDbRetry(() => getNavItems({ includeDisabled: false })).catch(() => []);
 }
 
 export async function getCachedPublishedArticleCards(

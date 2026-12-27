@@ -4,24 +4,23 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Home } from "lucide-react";
-import { getCategoryPath } from "@/lib/routes";
+import { useNavItems } from "@/components/useNavItems";
 import { cn } from "@/lib/utils";
 
-const MARKET_LINKS = [
-  { label: "Market News", href: getCategoryPath("Markets"), match: "/category/markets" },
-  { label: "Stocks", href: "/markets/stocks", match: "/markets/stocks" },
-  { label: "Indices", href: "/markets/indices", match: "/markets/indices" },
-  { label: "Commodities", href: getCategoryPath("Commodities"), match: "/category/commodities" },
-  { label: "Forex", href: "/markets/forex", match: "/markets/forex" },
-  { label: "Crypto", href: "/markets/crypto", match: "/markets/crypto" },
-  { label: "IPO", href: "/markets/ipo", match: "/markets/ipo" },
-];
-
 function MarketSubNavRow({ pathname }: { pathname: string }) {
-  const isOverview = pathname === "/markets";
+  const navItems = useNavItems();
+  const subLinks = navItems
+    .filter((n) => n.location === "sub_markets" && n.enabled && !n.parentId)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+
   const isStockDetail =
     pathname.startsWith("/markets/") &&
-    !MARKET_LINKS.some((l) => l.match.startsWith("/markets/") && pathname.startsWith(l.match));
+    !subLinks.some(
+      (l) =>
+        l.href !== "/markets" &&
+        l.href.startsWith("/markets/") &&
+        pathname.startsWith(l.href)
+    );
 
   return (
     <nav
@@ -35,45 +34,46 @@ function MarketSubNavRow({ pathname }: { pathname: string }) {
       >
         <Home className="h-3.5 w-3.5" strokeWidth={2.2} />
       </Link>
-      <span className="font-normal text-black/20">|</span>
-      <Link
-        href="/markets"
-        aria-current={isOverview ? "page" : undefined}
-        className={cn(
-          "relative flex h-full shrink-0 items-center gap-1 transition hover:text-[#be1f24]",
-          isOverview ? "text-[#be1f24]" : "text-[#171725]"
-        )}
-      >
-        <span>Market Overview</span>
-        <ChevronRight className="h-3.5 w-3.5" />
-        {isOverview && (
-          <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
-        )}
-      </Link>
-      {MARKET_LINKS.map((item) => {
-        const isActive =
-          pathname === item.match ||
-          pathname.startsWith(`${item.match}/`) ||
-          (item.match === "/markets/stocks" && isStockDetail);
+      {subLinks.map((item) => {
+        const isOverview = item.href === "/markets";
+        const isActive = isOverview
+          ? pathname === "/markets"
+          : pathname === item.href ||
+            pathname.startsWith(`${item.href}/`) ||
+            (item.href === "/markets/stocks" && isStockDetail);
+        const isExt = /^https?:\/\//i.test(item.href) || item.openInNewTab;
+
         return (
           <span
-            key={item.href}
+            key={item.id}
             className="inline-flex h-full shrink-0 items-center gap-3"
           >
             <span className="font-normal text-black/20">|</span>
-            <Link
-              href={item.href}
-              aria-current={isActive ? "page" : undefined}
-              className={cn(
-                "relative flex h-full items-center transition hover:text-[#be1f24]",
-                isActive ? "text-[#be1f24]" : "text-[#171725]"
-              )}
-            >
-              <span>{item.label}</span>
-              {isActive && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
-              )}
-            </Link>
+            {isExt ? (
+              <a
+                href={item.href}
+                target={item.openInNewTab ? "_blank" : undefined}
+                rel={item.openInNewTab ? "noopener noreferrer" : undefined}
+                className="relative flex h-full items-center text-[#171725] transition hover:text-[#be1f24]"
+              >
+                <span>{item.label}</span>
+              </a>
+            ) : (
+              <Link
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={cn(
+                  "relative flex h-full items-center gap-1 transition hover:text-[#be1f24]",
+                  isActive ? "text-[#be1f24]" : "text-[#171725]"
+                )}
+              >
+                <span>{item.label}</span>
+                {isOverview && <ChevronRight className="h-3.5 w-3.5" />}
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#be1f24]" />
+                )}
+              </Link>
+            )}
           </span>
         );
       })}

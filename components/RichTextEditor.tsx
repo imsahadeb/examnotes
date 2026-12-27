@@ -5,6 +5,7 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import LinkExtension from "@tiptap/extension-link";
 import ImageExtension from "@tiptap/extension-image";
+import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table";
 import Underline from "@tiptap/extension-underline";
 import {
   Bold,
@@ -22,6 +23,7 @@ import {
   Redo2,
   RemoveFormatting,
   Strikethrough,
+  Table as TableIcon,
   Underline as UnderlineIcon,
   Undo2,
   Unlink,
@@ -100,6 +102,12 @@ export function RichTextEditor({
           class: "rounded border border-gray-200 my-4 max-w-full h-auto",
         },
       }),
+      Table.configure({
+        resizable: false,
+      }),
+      TableRow,
+      TableHeader,
+      TableCell,
     ],
     content: value || "",
     editorProps: {
@@ -272,6 +280,20 @@ export function RichTextEditor({
           onClick={() => editor?.chain().focus().setHorizontalRule().run()}
         >
           <Minus className="h-4 w-4" />
+        </ToolbarBtn>
+        <ToolbarBtn
+          title="Insert 3×3 Table"
+          disabled={sourceMode || !editor}
+          active={!sourceMode && editor?.isActive("table")}
+          onClick={() =>
+            editor
+              ?.chain()
+              .focus()
+              .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
+              .run()
+          }
+        >
+          <TableIcon className="h-4 w-4" />
         </ToolbarBtn>
 
         <span className="mx-1 h-5 w-px bg-[#e5e7eb]" />

@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { saveEditorialSvgCover } from "./cover";
+import { DEFAULT_NAV_ITEMS } from "./default-nav";
 import { ensureDatabase } from "./pg";
 import { extractArticleSlugFromPath } from "./routes";
 import { DEFAULT_SETTINGS } from "./seed";
@@ -9,6 +10,8 @@ import type {
   AuthorProfile,
   AutomationSettings,
   DatabaseSchema,
+  NavItem,
+  NavLocation,
   NewsCategory,
   NewsSource,
   PipelineRunLog,
@@ -1836,5 +1839,158 @@ export async function deleteAuthorBySlug(slug: string): Promise<boolean> {
   const pool = await ensureDatabase();
   const res = await pool.query(`DELETE FROM authors WHERE slug = $1`, [slug]);
   invalidateAuthorsCache();
+  return (res.rowCount ?? 0) > 0;
+}
+
+// =========================================================================
+// Dynamic Navigation Menus (Main Header, Dropdowns & Markets Sub-Header)
+// =========================================================================
+
+function mapNavItemRow(row: Record<string, unknown>): NavItem {
+  return {
+    id: String(row.id),
+    label: String(row.label),
+    href: String(row.href),
+    location: row.location === "sub_markets" ? "sub_markets" : "main",
+    parentId: row.parent_id ? String(row.parent_id) : null,
+    sortOrder: Number(row.sort_order ?? 100),
+    enabled: Boolean(row.enabled),
+    openInNewTab: Boolean(row.open_in_new_tab),
+    createdAt: row.created_at ? new Date(String(row.created_at)).toISOString() : undefined,
+    updatedAt: row.updated_at ? new Date(String(row.updated_at)).toISOString() : undefined,
+  };
+}
+
+let navSeededInProcess = false;
+
+export async function ensureNavItemsSeeded(): Promise<void> {
+  if (navSeededInProcess) return;
+  const pool = await ensureDatabase();
+  const countRes = await pool.query<{ cnt: number }>(
+    `SELECT count(*)::int AS cnt FROM nav_items`
+  );
+  if ((countRes.rows[0]?.cnt ?? 0) > 0) {
+    navSeededInProcess = true;
+    return;
+  }
+  for (const item of DEFAULT_NAV_ITEMS) {
+    await pool.query(
+      `INSERT INTO nav_items
+         (id, label, href, location, parent_id, sort_order, enabled, open_in_new_tab)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+       ON CONFLICT (id) DO NOTHING`,
+      [
+        item.id,
+        item.label,
+        item.href,
+        item.location,
+        item.parentId,
+        item.sortOrder,
+        item.enabled,
+        item.openInNewTab,
+      ]
+    );
+  }
+  navSeededInProcess = true;
+}
+
+export function invalidateNavCache(): void {
+  safeRevalidateTag("nav");
+}
+
+export async function getNavItems(options?: {
+  includeDisabled?: boolean;
+  location?: NavLocation;
+}): Promise<NavItem[]> {
+  await ensureNavItemsSeeded();
+  const pool = await ensureDatabase();
+  const conds: string[] = [];
+  const params: unknown[] = [];
+  if (!options?.includeDisabled) conds.push(`enabled = TRUE`);
+  if (options?.location) {
+    params.push(options.location);
+    conds.push(`location = $${params.length}`);
+  }
+  const where = conds.length > 0 ? `WHERE ${conds.join(" AND ")}` : "";
+  const res = await pool.query(
+    `SELECT id, label, href, location, parent_id, sort_order, enabled, open_in_new_tab, created_at, updated_at
+     FROM nav_items
+     ${where}
+     ORDER BY sort_order ASC, created_at ASC`,
+    params
+  );
+  return res.rows.map(mapNavItemRow);
+}
+
+export async function createNavItem(
+  item: Omit<NavItem, "createdAt" | "updatedAt">
+): Promise<NavItem> {
+  await ensureNavItemsSeeded();
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `INSERT INTO nav_items
+       (id, label, href, location, parent_id, sort_order, enabled, open_in_new_tab)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+     RETURNING id, label, href, location, parent_id, sort_order, enabled, open_in_new_tab, created_at, updated_at`,
+    [
+      item.id,
+      item.label,
+      item.href,
+      item.location,
+      item.parentId ?? null,
+      item.sortOrder,
+      item.enabled,
+      item.openInNewTab,
+    ]
+  );
+  invalidateNavCache();
+  return mapNavItemRow(res.rows[0]);
+}
+
+export async function patchNavItem(
+  id: string,
+  patch: Partial<
+    Pick<
+      NavItem,
+      "label" | "href" | "location" | "parentId" | "sortOrder" | "enabled" | "openInNewTab"
+    >
+  >
+): Promise<NavItem | null> {
+  const pool = await ensureDatabase();
+  const hasParentId = "parentId" in patch;
+  const res = await pool.query(
+    `UPDATE nav_items
+     SET
+       label = COALESCE($2, label),
+       href = COALESCE($3, href),
+       location = COALESCE($4, location),
+       parent_id = CASE WHEN $5::boolean THEN $6 ELSE parent_id END,
+       sort_order = COALESCE($7, sort_order),
+       enabled = COALESCE($8, enabled),
+       open_in_new_tab = COALESCE($9, open_in_new_tab),
+       updated_at = NOW()
+     WHERE id = $1
+     RETURNING id, label, href, location, parent_id, sort_order, enabled, open_in_new_tab, created_at, updated_at`,
+    [
+      id,
+      patch.label ?? null,
+      patch.href ?? null,
+      patch.location ?? null,
+      hasParentId,
+      patch.parentId ?? null,
+      patch.sortOrder ?? null,
+      patch.enabled ?? null,
+      patch.openInNewTab ?? null,
+    ]
+  );
+  invalidateNavCache();
+  return res.rows[0] ? mapNavItemRow(res.rows[0]) : null;
+}
+
+export async function deleteNavItem(id: string): Promise<boolean> {
+  const pool = await ensureDatabase();
+  await pool.query(`DELETE FROM nav_items WHERE parent_id = $1`, [id]);
+  const res = await pool.query(`DELETE FROM nav_items WHERE id = $1`, [id]);
+  invalidateNavCache();
   return (res.rowCount ?? 0) > 0;
 }
