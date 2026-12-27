@@ -15,6 +15,7 @@ import { ArticleReaderShell } from "@/components/ArticleReaderShell";
 import { ArticleViewCounter } from "@/components/ArticleViewCounter";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { RichArticleBody, RichInlineText } from "@/components/RichArticleBody";
+import { ArticleStockComparisonTable } from "@/components/ArticleStockComparisonTable";
 import { findAuthorInList, pickAuthorFromList } from "@/lib/authors";
 import {
   getCachedArticleBySlug,
@@ -530,6 +531,10 @@ async function ArticleDetailContent({ params }: ArticlePageProps) {
               process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID
             }
           />
+
+          <Suspense fallback={null}>
+            <ArticleStockComparisonTable article={article} />
+          </Suspense>
 
           {customBody ? (
             <div

@@ -130,6 +130,14 @@ export interface QualityReport {
   flags: string[];
 }
 
+export type ArticleFormat =
+  | "news"
+  | "stock_comparison"
+  | "earnings"
+  | "explainer"
+  | "listicle"
+  | "macro";
+
 export interface Article {
   id: string;
   slug: string;
@@ -176,6 +184,8 @@ export interface Article {
   rawItemIds?: string[];
   isTrending?: boolean;
   trendingScore?: number;
+  articleFormat?: ArticleFormat;
+  showStockTable?: boolean;
   trendingKeywords?: string[];
   trendingReasons?: string[];
 }

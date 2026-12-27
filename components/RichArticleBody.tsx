@@ -28,6 +28,10 @@ const ENTITY_RULES: EntityRule[] = [
   { pattern: "HDFC Bank", symbol: "HDFCBANK" },
   { pattern: "ICICI Bank", symbol: "ICICIBANK" },
   { pattern: "State Bank of India", symbol: "SBIN" },
+  { pattern: "Coal India", symbol: "COALINDIA" },
+  { pattern: "Indian Oil", symbol: "IOC" },
+  { pattern: "REC Ltd", symbol: "RECLTD" },
+  { pattern: "REC", symbol: "RECLTD" },
   { pattern: "Infosys", symbol: "INFY" },
   { pattern: "TCS", symbol: "TCS" },
   { pattern: "Wipro", symbol: "WIPRO" },
@@ -69,7 +73,8 @@ const ENTITY_RULES: EntityRule[] = [
   { pattern: "dollar index", symbol: "DXY" },
 ];
 
-const MD_LINK_RE = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+const INLINE_TOKEN_RE =
+  /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g;
 
 function escapeRegex(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -92,9 +97,7 @@ function renderInlineTickerBadge(
     <span
       className={cn(
         "ml-1 inline-flex items-center rounded-[2px] px-1 py-px font-mono text-[10.5px] font-semibold tabular-nums leading-tight align-baseline",
-        pos
-          ? "bg-emerald-50 text-[#047857]"
-          : "bg-red-50 text-[#b91c1c]"
+        pos ? "bg-emerald-50 text-[#047857]" : "bg-red-50 text-[#b91c1c]"
       )}
     >
       {pos ? "+" : ""}
@@ -111,7 +114,7 @@ function autoLinkPlainText(
   keyPrefix: string
 ): React.ReactNode[] {
   const extraRules: EntityRule[] = articleTickers
-    .filter((t) => t.length >= 2 && t.length <= 6)
+    .filter((t) => t.length >= 2 && t.length <= 12)
     .map((t) => ({ pattern: t, symbol: t }));
 
   const rules = [...ENTITY_RULES, ...extraRules];
@@ -119,8 +122,9 @@ function autoLinkPlainText(
 
   for (const rule of rules) {
     if (usedSymbols.has(rule.symbol)) continue;
-    const regex = new RegExp(`(^|[^A-Za-z0-9/])(${escapeRegex(rule.pattern)})(?=$|[^A-Za-z0-9/])`);
-    let matched = false;
+    const regex = new RegExp(
+      `(^|[^A-Za-z0-9/])(${escapeRegex(rule.pattern)})(?=$|[^A-Za-z0-9/])`
+    );
     for (let i = 0; i < segments.length; i++) {
       const seg = segments[i];
       if (seg.symbol) continue;
@@ -139,15 +143,15 @@ function autoLinkPlainText(
         ...(after ? [{ text: after }] : [])
       );
       usedSymbols.add(rule.symbol);
-      matched = true;
       break;
     }
-    if (matched) continue;
   }
 
   return segments.map((seg, idx) => {
     if (!seg.symbol) {
-      return <React.Fragment key={`${keyPrefix}_${idx}`}>{seg.text}</React.Fragment>;
+      return (
+        <React.Fragment key={`${keyPrefix}_${idx}`}>{seg.text}</React.Fragment>
+      );
     }
     const slug = symbolToSlug(seg.symbol);
     return (
@@ -173,9 +177,9 @@ function renderRichText(
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
-  MD_LINK_RE.lastIndex = 0;
+  INLINE_TOKEN_RE.lastIndex = 0;
 
-  while ((match = MD_LINK_RE.exec(text)) !== null) {
+  while ((match = INLINE_TOKEN_RE.exec(text)) !== null) {
     if (match.index > lastIndex) {
       const plainChunk = text.slice(lastIndex, match.index);
       nodes.push(
@@ -189,39 +193,62 @@ function renderRichText(
       );
     }
 
-    const label = match[1];
-    const rawHref = match[2];
-    if (isSafeInternalHref(rawHref)) {
-      nodes.push(
-        <Link
-          key={`${keyPrefix}_in_${match.index}`}
-          href={rawHref}
-          className="font-medium text-[#1e3a8a] underline decoration-[#1e3a8a]/35 underline-offset-2 transition hover:text-[#b91c1c] hover:decoration-[#b91c1c]"
-        >
-          {label}
-        </Link>
-      );
-    } else {
-      const safeHref = sanitizeUrl(rawHref);
-      if (safeHref === "#") {
-        nodes.push(label);
-      } else {
+    if (match[1] !== undefined && match[2] !== undefined) {
+      const label = match[1];
+      const rawHref = match[2];
+      if (isSafeInternalHref(rawHref)) {
         nodes.push(
-          <a
-            key={`${keyPrefix}_ext_${match.index}`}
-            href={safeHref}
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            className="inline-flex items-baseline gap-0.5 font-medium text-[#1e3a8a] underline decoration-[#1e3a8a]/35 underline-offset-2 transition hover:text-[#b91c1c] hover:decoration-[#b91c1c]"
+          <Link
+            key={`${keyPrefix}_in_${match.index}`}
+            href={rawHref}
+            className="font-medium text-[#1e3a8a] underline decoration-[#1e3a8a]/35 underline-offset-2 transition hover:text-[#b91c1c] hover:decoration-[#b91c1c]"
           >
             {label}
-            <ExternalLink className="inline h-3 w-3 shrink-0 translate-y-[1px] opacity-70" />
-          </a>
+          </Link>
         );
+      } else {
+        const safeHref = sanitizeUrl(rawHref);
+        if (safeHref === "#") {
+          nodes.push(label);
+        } else {
+          nodes.push(
+            <a
+              key={`${keyPrefix}_ext_${match.index}`}
+              href={safeHref}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex items-baseline gap-0.5 font-medium text-[#1e3a8a] underline decoration-[#1e3a8a]/35 underline-offset-2 transition hover:text-[#b91c1c] hover:decoration-[#b91c1c]"
+            >
+              {label}
+              <ExternalLink className="inline h-3 w-3 shrink-0 translate-y-[1px] opacity-70" />
+            </a>
+          );
+        }
       }
+    } else if (match[3] !== undefined) {
+      nodes.push(
+        <strong
+          key={`${keyPrefix}_b_${match.index}`}
+          className="font-semibold text-gray-900"
+        >
+          {autoLinkPlainText(
+            match[3],
+            usedSymbols,
+            quoteMap,
+            articleTickers,
+            `${keyPrefix}_bi${match.index}`
+          )}
+        </strong>
+      );
+    } else if (match[4] !== undefined) {
+      nodes.push(
+        <em key={`${keyPrefix}_i_${match.index}`} className="italic">
+          {match[4]}
+        </em>
+      );
     }
 
-    lastIndex = MD_LINK_RE.lastIndex;
+    lastIndex = INLINE_TOKEN_RE.lastIndex;
   }
 
   if (lastIndex < text.length) {
@@ -237,6 +264,131 @@ function renderRichText(
   }
 
   return nodes;
+}
+
+type SectionBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "ul"; items: string[] }
+  | { type: "ol"; items: string[] }
+  | { type: "blockquote"; text: string }
+  | { type: "table"; headers: string[]; rows: string[][] };
+
+function splitTableRow(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((c) => c.trim());
+}
+
+function isTableSeparatorLine(line: string): boolean {
+  const cells = splitTableRow(line);
+  return cells.length >= 2 && cells.every((c) => /^:?-{2,}:?$/.test(c));
+}
+
+function isNumericCell(val: string): boolean {
+  const stripped = val.replace(/\*\*/g, "").trim();
+  return /^[+-]?[₹$€£]?[\d,]+(?:\.\d+)?%?(?:\s*(?:Cr|Lakh|B|M|x))?$/i.test(
+    stripped
+  );
+}
+
+function parseSectionBlocks(body: string): SectionBlock[] {
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  const blocks: SectionBlock[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const rawLine = lines[i];
+    const line = rawLine.trim();
+
+    if (!line) {
+      i++;
+      continue;
+    }
+
+    // Markdown table: header row + separator row (| --- | --- |)
+    if (
+      line.includes("|") &&
+      i + 1 < lines.length &&
+      lines[i + 1].trim().includes("|") &&
+      isTableSeparatorLine(lines[i + 1])
+    ) {
+      const headers = splitTableRow(line);
+      const rows: string[][] = [];
+      i += 2;
+      while (i < lines.length) {
+        const rowLine = lines[i].trim();
+        if (!rowLine || !rowLine.includes("|")) break;
+        const cells = splitTableRow(rowLine);
+        if (cells.length >= 2) {
+          rows.push(cells.slice(0, headers.length));
+        }
+        i++;
+      }
+      if (headers.length >= 2 && rows.length > 0) {
+        blocks.push({ type: "table", headers, rows });
+        continue;
+      }
+    }
+
+    // Blockquote / pull-quote callout (> ...)
+    if (line.startsWith(">")) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) {
+        quoteLines.push(lines[i].trim().replace(/^>\s?/, ""));
+        i++;
+      }
+      blocks.push({ type: "blockquote", text: quoteLines.join(" ") });
+      continue;
+    }
+
+    // Unordered list (- ... or * ... or • ...)
+    if (/^[-*•]\s+/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^[-*•]\s+/, ""));
+        i++;
+      }
+      blocks.push({ type: "ul", items });
+      continue;
+    }
+
+    // Ordered list (1. ... / 2. ...)
+    if (/^\d+[.)]\s+/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+[.)]\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^\d+[.)]\s+/, ""));
+        i++;
+      }
+      blocks.push({ type: "ol", items });
+      continue;
+    }
+
+    // Paragraph (gather contiguous non-special lines)
+    const paraLines: string[] = [line];
+    i++;
+    while (i < lines.length) {
+      const next = lines[i].trim();
+      if (
+        !next ||
+        next.startsWith(">") ||
+        /^[-*•]\s+/.test(next) ||
+        /^\d+[.)]\s+/.test(next) ||
+        (next.includes("|") &&
+          i + 1 < lines.length &&
+          isTableSeparatorLine(lines[i + 1]))
+      ) {
+        break;
+      }
+      paraLines.push(next);
+      i++;
+    }
+    blocks.push({ type: "paragraph", text: paraLines.join(" ") });
+  }
+
+  return blocks;
 }
 
 export function RichInlineText({
@@ -272,15 +424,14 @@ export function RichArticleBody({
   const inlineRelated = relatedArticles.slice(0, 2);
 
   // Check if any section already contains a Markdown external link
-  const hasAnyInlineLink = sections.some((s) => /\[[^\]]+\]\([^)]+\)/.test(s.body));
+  const hasAnyInlineLink = sections.some((s) =>
+    /\[[^\]]+\]\([^)]+\)/.test(s.body)
+  );
 
   return (
     <div className="mt-8 space-y-8">
       {sections.map((section, idx) => {
-        const paragraphs = section.body
-          .split(/\n{2,}/)
-          .map((p) => p.trim())
-          .filter(Boolean);
+        const blocks = parseSectionBlocks(section.body);
 
         return (
           <React.Fragment key={idx}>
@@ -292,40 +443,180 @@ export function RichArticleBody({
                 className="mt-3 space-y-4 leading-[1.82] text-[#1f2937]"
                 style={{ fontSize: "var(--article-font-size, 16.5px)" }}
               >
-                {paragraphs.map((para, pIdx) => (
-                  <p key={pIdx}>
-                    {renderRichText(
-                      para,
-                      usedSymbols,
-                      quoteMap,
-                      articleTickers,
-                      `s${idx}_p${pIdx}`
-                    )}
-                    {/* Add contextual outbound reference link on first section if article lacks inline links */}
-                    {idx === 0 &&
-                      pIdx === 0 &&
-                      !hasAnyInlineLink &&
-                      primarySource &&
-                      sanitizeUrl(primarySource.url) !== "#" && (
-                        <>
-                          {" "}
-                          <span className="text-gray-600">
-                            (Background reported by{" "}
-                            <a
-                              href={sanitizeUrl(primarySource.url)}
-                              target="_blank"
-                              rel="noopener noreferrer nofollow"
-                              className="inline-flex items-baseline gap-0.5 font-medium text-[#1e3a8a] underline decoration-[#1e3a8a]/35 underline-offset-2 hover:text-[#b91c1c]"
-                            >
-                              {primarySource.name}
-                              <ExternalLink className="inline h-3 w-3 shrink-0 translate-y-[1px] opacity-70" />
-                            </a>
-                            .)
-                          </span>
-                        </>
+                {blocks.map((block, bIdx) => {
+                  if (block.type === "table") {
+                    const numericCols = block.headers.map((_, colIdx) => {
+                      const vals = block.rows
+                        .map((r) => r[colIdx] ?? "")
+                        .filter(Boolean);
+                      return (
+                        vals.length > 0 &&
+                        vals.filter(isNumericCell).length >=
+                          Math.ceil(vals.length * 0.6)
+                      );
+                    });
+
+                    return (
+                      <div
+                        key={bIdx}
+                        className="my-5 overflow-x-auto rounded-[6px] border border-[#e5e7eb] bg-white"
+                      >
+                        <table className="w-full min-w-[460px] border-collapse text-left text-[13.5px]">
+                          <thead className="bg-[#171725] text-white">
+                            <tr>
+                              {block.headers.map((h, hIdx) => (
+                                <th
+                                  key={hIdx}
+                                  className={cn(
+                                    "whitespace-nowrap px-3.5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.04em]",
+                                    numericCols[hIdx] && "text-right"
+                                  )}
+                                >
+                                  {h.replace(/\*\*/g, "")}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#f1f5f9]">
+                            {block.rows.map((row, rIdx) => (
+                              <tr
+                                key={rIdx}
+                                className={cn(
+                                  "transition hover:bg-[#fef2f2]/45",
+                                  rIdx % 2 === 1 ? "bg-[#f8fafc]" : "bg-white"
+                                )}
+                              >
+                                {block.headers.map((_, cIdx) => {
+                                  const cell = row[cIdx] ?? "—";
+                                  return (
+                                    <td
+                                      key={cIdx}
+                                      className={cn(
+                                        "px-3.5 py-2.5 align-middle text-[#1f2937]",
+                                        cIdx === 0 && "font-medium text-gray-900",
+                                        numericCols[cIdx] &&
+                                          "whitespace-nowrap text-right font-mono text-[13px] tabular-nums"
+                                      )}
+                                    >
+                                      {renderRichText(
+                                        cell,
+                                        usedSymbols,
+                                        quoteMap,
+                                        articleTickers,
+                                        `s${idx}_t${bIdx}_r${rIdx}_c${cIdx}`
+                                      )}
+                                    </td>
+                                  );
+                                })}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
+                  }
+
+                  if (block.type === "ul") {
+                    return (
+                      <ul
+                        key={bIdx}
+                        className="my-4 space-y-2 rounded-[4px] border border-[#f1f5f9] bg-[#f8fafc] px-5 py-4 text-[15.5px] leading-[1.65]"
+                      >
+                        {block.items.map((item, liIdx) => (
+                          <li key={liIdx} className="flex items-start gap-2.5">
+                            <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#b91c1c]" />
+                            <span className="min-w-0 flex-1">
+                              {renderRichText(
+                                item,
+                                usedSymbols,
+                                quoteMap,
+                                articleTickers,
+                                `s${idx}_ul${bIdx}_${liIdx}`
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    );
+                  }
+
+                  if (block.type === "ol") {
+                    return (
+                      <ol
+                        key={bIdx}
+                        className="my-4 space-y-2.5 text-[15.5px] leading-[1.68]"
+                      >
+                        {block.items.map((item, liIdx) => (
+                          <li key={liIdx} className="flex items-start gap-3">
+                            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] bg-[#1e3a8a] font-mono text-[12px] font-bold text-white">
+                              {liIdx + 1}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              {renderRichText(
+                                item,
+                                usedSymbols,
+                                quoteMap,
+                                articleTickers,
+                                `s${idx}_ol${bIdx}_${liIdx}`
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ol>
+                    );
+                  }
+
+                  if (block.type === "blockquote") {
+                    return (
+                      <blockquote
+                        key={bIdx}
+                        className="my-5 border-l-4 border-[#b91c1c] bg-[#fef2f2]/55 px-5 py-3.5 font-serif text-[17px] italic leading-[1.6] text-[#171725]"
+                      >
+                        {renderRichText(
+                          block.text,
+                          usedSymbols,
+                          quoteMap,
+                          articleTickers,
+                          `s${idx}_bq${bIdx}`
+                        )}
+                      </blockquote>
+                    );
+                  }
+
+                  return (
+                    <p key={bIdx}>
+                      {renderRichText(
+                        block.text,
+                        usedSymbols,
+                        quoteMap,
+                        articleTickers,
+                        `s${idx}_p${bIdx}`
                       )}
-                  </p>
-                ))}
+                      {idx === 0 &&
+                        bIdx === 0 &&
+                        !hasAnyInlineLink &&
+                        primarySource &&
+                        sanitizeUrl(primarySource.url) !== "#" && (
+                          <>
+                            {" "}
+                            <span className="text-gray-600">
+                              (Background reported by{" "}
+                              <a
+                                href={sanitizeUrl(primarySource.url)}
+                                target="_blank"
+                                rel="noopener noreferrer nofollow"
+                                className="inline-flex items-baseline gap-0.5 font-medium text-[#1e3a8a] underline decoration-[#1e3a8a]/35 underline-offset-2 hover:text-[#b91c1c]"
+                              >
+                                {primarySource.name}
+                                <ExternalLink className="inline h-3 w-3 shrink-0 translate-y-[1px] opacity-70" />
+                              </a>
+                              .)
+                            </span>
+                          </>
+                        )}
+                    </p>
+                  );
+                })}
               </div>
             </section>
 

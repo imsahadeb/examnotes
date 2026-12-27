@@ -583,7 +583,7 @@ async function executePipeline(trigger: "manual" | "cron"): Promise<PipelineRunL
 
       let slug = slugify(briefing.title) || createId("brief");
       if (existingSlugs.has(slug)) {
-        slug = `${slug.slice(0, 62)}-${Date.now().toString(36).slice(-4)}`;
+        slug = `${slug.slice(0, 62).replace(/-+$/g, "")}-${Date.now().toString(36).slice(-4)}`;
       }
       existingSlugs.add(slug);
 
@@ -673,6 +673,8 @@ async function executePipeline(trigger: "manual" | "cron"): Promise<PipelineRunL
         featured: false,
         readTimeMinutes: estimateReadTime(fullText),
         sentiment: briefing.sentiment,
+        articleFormat: briefing.articleFormat,
+        showStockTable: briefing.showStockTable,
         authorLabel: author.name,
         authorSlug: author.slug,
         authorRole: author.role,
@@ -860,7 +862,7 @@ export async function generateArticleFromRawItem(rawItemId: string): Promise<{
   );
 
   const slugBase = slugify(briefing.title) || createId("brief");
-  const slug = `${slugBase.slice(0, 62)}-${Date.now().toString(36).slice(-4)}`;
+  const slug = `${slugBase.slice(0, 62).replace(/-+$/g, "")}-${Date.now().toString(36).slice(-4)}`;
 
   const sourcesRefs = [
     {
@@ -958,6 +960,8 @@ export async function generateArticleFromRawItem(rawItemId: string): Promise<{
     featured: false,
     readTimeMinutes: estimateReadTime(fullText),
     sentiment: briefing.sentiment,
+    articleFormat: briefing.articleFormat,
+    showStockTable: briefing.showStockTable,
     authorLabel: author.name,
     authorSlug: author.slug,
     authorRole: author.role,

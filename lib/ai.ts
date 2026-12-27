@@ -42,7 +42,19 @@ const GeneratedBriefingSchema = z.object({
   whatToWatch: z.string().min(20).max(600),
   categories: z.array(z.string()).max(4).optional(),
   tags: z.array(z.string()).min(2).max(6),
-  tickers: z.array(z.string()).max(6).default([]),
+  tickers: z.array(z.string()).max(10).default([]),
+  articleFormat: z
+    .enum([
+      "news",
+      "stock_comparison",
+      "earnings",
+      "explainer",
+      "listicle",
+      "macro",
+    ])
+    .optional()
+    .default("news"),
+  showStockTable: z.boolean().optional().default(false),
   sentiment: z.enum(["bullish", "bearish", "neutral"]).default("neutral"),
   imagePrompt: z.string().min(15).max(300),
   seoTitle: z.string().min(15).max(120),
@@ -378,6 +390,8 @@ function generateDemoSynthesis(
     }, and scheduled economic releases for confirmation of whether this trend persists.`,
     tags: [category, "Market Briefing", ...(tickers.slice(0, 2))],
     tickers,
+    articleFormat: "news",
+    showStockTable: false,
     sentiment,
     imagePrompt: `Minimalist clean editorial financial market chart visual for ${category}, white slate navy red palette, zero text or logos`,
     seoTitle: `${title.slice(0, 62)} | InvestingRadar`,

@@ -45,31 +45,45 @@ RECOMMENDED 5–6 SECTION STORY ARC (adapt every angle & heading uniquely to thi
 INLINE LINKING, TICKERS & CATEGORIES:
 1. Include **2–3 natural external links** using ONLY the exact URLs listed under "Source facts" above (e.g., [NDTV Profit](https://...) or [RBI Press Releases](https://...)). NEVER invent external URLs.
 2. Include **3–4 natural internal InvestingRadar links** using relative paths: /markets/TICKER (e.g. [Nifty 50](/markets/NIFTY), [Sensex](/markets/SENSEX), [Reliance](/markets/RELIANCE), [S&P 500](/markets/SPX), [Gold](/markets/XAU-USD), [Crude Oil](/markets/WTI), [Bitcoin](/markets/BTC)) or /?category={{encodedCategory}}.
-3. Populate "tickers" accurately with up to 5 real public ticker symbols directly relevant to the story (do NOT blindly stuff SPX/NIFTY/SENSEX unless relevant).
+3. Populate "tickers" accurately with up to 10 real public ticker symbols directly relevant to the story using exact NSE symbols for Indian stocks (e.g. RECLTD instead of REC, SBIN instead of SBI, COALINDIA, IOC, TCS, INFY, HDFCBANK). Do NOT blindly stuff SPX/NIFTY/SENSEX unless relevant.
 4. Classify "categories" based STRICTLY on the article content (NOT the source feed name). Choose 1 to 3 relevant categories from ONLY: ["Markets", "Stocks", "Commodities", "Currencies", "Crypto", "Economy", "Analysis"]. Put the best primary category first.
 5. Provide **4 to 5 crisp, fact-backed Key Points** summarizing the core takeaways (1 clear sentence each).
+
+ENGAGING FORMAT, ACCURACY & COMPARISON TABLES:
+- **HEADLINE HONESTY (CRITICAL):** NEVER promise "10 stocks", "7 picks", or any specific count in the title unless ALL of those exact stock names appear in the Source facts above. If a source only names 4 stocks and says "and others", focus the headline accurately on the named stocks (e.g. "Coal India, REC, Indian Oil & PTL Enterprises: what drives PSU dividend plays in 2027").
+- **Pick "articleFormat":** choose one of "news" | "stock_comparison" | "earnings" | "explainer" | "listicle" | "macro".
+- **Pick "showStockTable":**
+  - Set **true** ONLY when the article directly compares or lists **2+ specific stocks** (e.g. dividend picks, brokerage picks, peer comparison, top movers, Q3 results across companies).
+  - Set **false** for single-event news, macro/RBI/Fed policy, geopolitics, commodities, FX, crypto, or general commentary.
+- **Make EVERY article scannable & engaging (NO walls of plain text):**
+  - Use short 2–3 sentence paragraphs separated by \\n\\n.
+  - Use **bold** sparingly for key figures, percentages, and stock names so readers can scan rapidly.
+  - Include at least 1 crisp bulleted list (- item) for drivers, risks, or investor takeaways, and optionally 1 numbered list (1. step) for action points or explainer steps.
+  - Include at least 1 pull-quote callout (> short sharp analytical insight) where it adds punch.
+  - For **earnings / quarterly results** or side-by-side numeric comparisons **where exact verified numbers exist in Source facts**, include a clean Markdown table (| Metric | Value | Change |) inside a section body. NEVER invent missing numbers or fake yields.
 
 Source facts:
 {{sourceFacts}}
 
 Return ONLY valid JSON with these exact keys:
 {
-  "title": "Punchy ET Now-style headline with concrete number and reader hook (55-105 chars)",
+  "title": "Punchy ET Now-style headline with concrete verified fact/number and reader hook (55-105 chars)",
   "subtitle": "Crisp 1-2 sentence deck highlighting the key takeaway",
   "summary": "2-3 short lead sentences setting up the story hook and why it matters now",
   "keyTakeaways": ["Fact-backed takeaway 1", "Fact-backed takeaway 2", "Fact-backed takeaway 3", "Fact-backed takeaway 4"],
   "sections": [
-    { "heading": "<Crisp sentence-case subheading 1>", "body": "3-4 short paragraphs (2-3 sentences each) separated by \\n\\n (~190-230 words)" },
-    { "heading": "<Crisp sentence-case subheading 2>", "body": "3-4 short paragraphs separated by \\n\\n (~190-230 words)" },
-    { "heading": "<Crisp sentence-case subheading 3>", "body": "3-4 short paragraphs separated by \\n\\n (~190-230 words)" },
-    { "heading": "<Crisp sentence-case subheading 4>", "body": "3-4 short paragraphs separated by \\n\\n (~180-220 words)" },
-    { "heading": "<Crisp sentence-case subheading 5>", "body": "3-4 short paragraphs separated by \\n\\n (~180-220 words)" },
-    { "heading": "<Optional crisp sentence-case subheading 6>", "body": "3 short paragraphs separated by \\n\\n (~160-200 words)" }
+    { "heading": "<Crisp sentence-case subheading 1>", "body": "2-3 short paragraphs with **bold** key figures (~180-220 words)" },
+    { "heading": "<Crisp sentence-case subheading 2>", "body": "Lead paragraph + bulleted breakdown (- **Point:** detail) or verified Markdown table (~180-220 words)" },
+    { "heading": "<Crisp sentence-case subheading 3>", "body": "Short paragraphs + optional > callout insight (~170-210 words)" },
+    { "heading": "<Crisp sentence-case subheading 4>", "body": "Short paragraphs + macro/global context (~170-210 words)" },
+    { "heading": "<Crisp sentence-case subheading 5>", "body": "Risks & checklist using short paragraphs or numbered list (~160-200 words)" }
   ],
   "whatToWatch": "2-3 concise sentences listing upcoming catalysts, policy dates, earnings, or price levels to track",
   "categories": ["PrimaryCategory", "OptionalSecondCategory"],
   "tags": ["Tag1", "Tag2", "Tag3", "Tag4"],
   "tickers": ["RELEVANT_TICKER_1", "RELEVANT_TICKER_2"],
+  "articleFormat": "news" | "stock_comparison" | "earnings" | "explainer" | "listicle" | "macro",
+  "showStockTable": false,
   "sentiment": "bullish" | "bearish" | "neutral",
   "imagePrompt": "Realistic daylight editorial photograph describing the physical subject of the story, ZERO text, ZERO letters, ZERO words, ZERO documents with writing, ZERO logos, ZERO watermarks",
   "seoTitle": "Title | InvestingRadar",
