@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Antonio, Geist_Mono, Inter, Source_Serif_4 } from "next/font/google";
 import { VisitorTracker } from "@/components/VisitorTracker";
 import { getSiteUrl } from "@/lib/site-url";
@@ -121,6 +123,8 @@ export default function RootLayout({
           }}
         />
         <VisitorTracker />
+        <Analytics />
+        <SpeedInsights />
         {children}
       </body>
     </html>
