@@ -782,9 +782,9 @@ export function LearnChapterCoverGraphic({
   chapterSlug: string;
   title: string;
 }) {
-  const src = `/api/learn/og?module=${encodeURIComponent(moduleSlug)}&chapter=${encodeURIComponent(chapterSlug)}`;
+  const src = `/api/learn/og?v=2&module=${encodeURIComponent(moduleSlug)}&chapter=${encodeURIComponent(chapterSlug)}`;
   return (
-    <figure className="mt-6 overflow-hidden rounded-[3px] border border-[#fecaca] bg-[#fef2f2]">
+    <figure className="mt-6 overflow-hidden rounded-[3px] border border-[#d6c8be] bg-[#fffefb] shadow-sm">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}

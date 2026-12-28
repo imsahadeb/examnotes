@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/learn/${mod.slug}`;
   const fullTitle = `Module ${mod.moduleNumber}: ${mod.title} — Learn`;
-  const ogImg = `${siteUrl}/api/learn/og?module=${encodeURIComponent(mod.slug)}`;
+  const ogImg = `${siteUrl}/api/learn/og?v=2&module=${encodeURIComponent(mod.slug)}`;
 
   return {
     title: fullTitle,

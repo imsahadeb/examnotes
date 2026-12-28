@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const customImg = CHAPTER_OG_IMAGES[ch.slug];
   const imgUrl = customImg
     ? `${siteUrl}${customImg.path}`
-    : `${siteUrl}/api/learn/og?module=${encodeURIComponent(mod.slug)}&chapter=${encodeURIComponent(ch.slug)}`;
+    : `${siteUrl}/api/learn/og?v=2&module=${encodeURIComponent(mod.slug)}&chapter=${encodeURIComponent(ch.slug)}`;
   const imgWidth = customImg?.width ?? 1200;
   const imgHeight = customImg?.height ?? 630;
   const imgType = customImg ? "image/jpeg" : "image/png";
