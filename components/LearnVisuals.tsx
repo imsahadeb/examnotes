@@ -768,6 +768,36 @@ function EditorialIllustration({
   );
 }
 
+/**
+ * Clean light-red editorial cover graphic shown at the top of chapters that do
+ * not yet have a dedicated raster photo inside public/learn/. Matches the
+ * dynamic 1200×630 LinkedIn / WhatsApp OG card palette.
+ */
+export function LearnChapterCoverGraphic({
+  moduleSlug,
+  chapterSlug,
+  title,
+}: {
+  moduleSlug: string;
+  chapterSlug: string;
+  title: string;
+}) {
+  const src = `/api/learn/og?module=${encodeURIComponent(moduleSlug)}&chapter=${encodeURIComponent(chapterSlug)}`;
+  return (
+    <figure className="mt-6 overflow-hidden rounded-[3px] border border-[#fecaca] bg-[#fef2f2]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={title}
+        width={1200}
+        height={630}
+        className="block h-auto w-full"
+        loading="eager"
+      />
+    </figure>
+  );
+}
+
 function AllocationByAgeDiagram() {
   const bands = [
     { age: "Age 25 (Early Career)", equity: 75, debt: 15, gold: 10 },

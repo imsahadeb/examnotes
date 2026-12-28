@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/learn/${mod.slug}`;
   const fullTitle = `Module ${mod.moduleNumber}: ${mod.title} — Learn`;
-  const ogImg = `${siteUrl}/og-share.jpg`;
+  const ogImg = `${siteUrl}/api/learn/og?module=${encodeURIComponent(mod.slug)}`;
 
   return {
     title: fullTitle,
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           width: 1200,
           height: 630,
           alt: fullTitle,
-          type: "image/jpeg",
+          type: "image/png",
         },
       ],
     },

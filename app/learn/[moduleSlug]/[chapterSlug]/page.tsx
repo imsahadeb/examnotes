@@ -11,6 +11,7 @@ import { LearnCompleteButton } from "@/components/LearnCompleteButton";
 import { LearnQuiz } from "@/components/LearnQuiz";
 import { LearnShareButtons } from "@/components/LearnShareButtons";
 import { LearnTocNav, type LearnTocItem } from "@/components/LearnTocNav";
+import { LearnChapterCoverGraphic } from "@/components/LearnVisuals";
 import { sanitizeRichHtml } from "@/lib/html-sanitize";
 import {
   getCachedLearningChapters,
@@ -52,12 +53,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pageUrl = `${siteUrl}/learn/${mod.slug}/${ch.slug}`;
   const pageTitle = `${ch.title} — Module ${mod.moduleNumber} | Learn`;
   const ogTitle = `${ch.title} — Module ${mod.moduleNumber} | InvestingRadar`;
-  const imgSpec = CHAPTER_OG_IMAGES[ch.slug] ?? {
-    path: "/og-share.jpg",
-    width: 1200,
-    height: 630,
-  };
-  const imgUrl = `${siteUrl}${imgSpec.path}`;
+  const customImg = CHAPTER_OG_IMAGES[ch.slug];
+  const imgUrl = customImg
+    ? `${siteUrl}${customImg.path}`
+    : `${siteUrl}/api/learn/og?module=${encodeURIComponent(mod.slug)}&chapter=${encodeURIComponent(ch.slug)}`;
+  const imgWidth = customImg?.width ?? 1200;
+  const imgHeight = customImg?.height ?? 630;
+  const imgType = customImg ? "image/jpeg" : "image/png";
 
   return {
     title: pageTitle,
@@ -74,10 +76,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         {
           url: imgUrl,
           secureUrl: imgUrl,
-          width: imgSpec.width,
-          height: imgSpec.height,
+          width: imgWidth,
+          height: imgHeight,
           alt: ch.title,
-          type: "image/jpeg",
+          type: imgType,
         },
       ],
     },
@@ -191,6 +193,15 @@ async function ChapterContent({
           </div>
           <LearnCompleteButton chapterId={chapter.id} />
         </div>
+
+        {/* Ensure every chapter has a cohesive visual graphic (unless custom ink art exists) */}
+        {!CHAPTER_OG_IMAGES[chapter.slug] && (
+          <LearnChapterCoverGraphic
+            moduleSlug={mod.slug}
+            chapterSlug={chapter.slug}
+            title={chapter.title}
+          />
+        )}
 
         {/* Graphical HTML + Embedded SVG Diagrams & Interactive Calculator */}
         <div className="mt-6">
