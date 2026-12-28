@@ -224,6 +224,7 @@ export function AdminDashboard() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [articlesOpen, setArticlesOpen] = useState(true);
   const [llmOpen, setLlmOpen] = useState(true);
+  const [showAdvancedRules, setShowAdvancedRules] = useState(false);
   const [showAddSource, setShowAddSource] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -3618,197 +3619,292 @@ export function AdminDashboard() {
           )}
 
           {/* ==================== SITE CONFIG: PUBLISHING & AI RULES ==================== */}
-          {view === "settings" && (
-            <div className="space-y-6">
-              {/* Publishing Mode (moved off Dashboard) */}
-              <div className={CARD_CLASS}>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebeef3] px-6 py-4">
-                  <div>
-                    <h2 className="text-[17px] font-semibold text-[#111827]">
-                      Publishing Mode
-                    </h2>
-                    <p className="mt-0.5 text-[13.5px] text-[#6b7280]">
-                      Choose how automated briefings are released to the live site.
-                    </p>
-                  </div>
+          {view === "settings" && (() => {
+            const genMode = settings.pipelineGenerationMode ?? "trending_only";
+            const pubMode = settings.publishingMode;
+            const isFetchOnly = genMode === "fetch_only";
+            const bypassTrending = Boolean(settings.autoPublishTrendingAlways);
+            const showBypass = !isFetchOnly && pubMode !== "auto_publish";
+            const allBypassed =
+              isFetchOnly ||
+              pubMode === "auto_publish" ||
+              (genMode === "trending_only" && bypassTrending);
+            const partialBypassed =
+              !allBypassed && bypassTrending && genMode === "all";
+
+            const GEN_OPTIONS: Array<{
+              value: "trending_only" | "all" | "fetch_only";
+              title: string;
+              badge: string;
+              desc: string;
+            }> = [
+              {
+                value: "trending_only",
+                title: "Trending Only",
+                badge: "Saves AI",
+                desc: "Only writes articles matching live SerpApi / Google Trends finance keywords.",
+              },
+              {
+                value: "all",
+                title: "All Stories",
+                badge: "High Volume",
+                desc: "Writes both trending and regular feed stories (trending prioritized first).",
+              },
+              {
+                value: "fetch_only",
+                title: "Fetch Only",
+                badge: "0 AI Tokens",
+                desc: "Collects RSS headlines into Fetched Feeds only. You generate manually.",
+              },
+            ];
+
+            return (
+              <div className="space-y-5">
+                {/* Quick Save Strip */}
+                <div className="flex flex-wrap items-center justify-end gap-2.5">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#daf3e4] px-3 py-1 text-[12px] font-medium text-[#15803d]">
                     <ShieldCheck className="h-3.5 w-3.5" />
-                    Auto-saved in DB
+                    Steps 1 &amp; 2 auto-save
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSaveSettings()}
+                    disabled={savingSettings}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#1e3a8a] px-4 py-2 text-[13.5px] font-medium text-white hover:bg-[#162d6b] disabled:opacity-60"
+                  >
+                    {savingSettings ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Save className="h-4 w-4" />
+                    )}
+                    Save Limits &amp; Prompts
+                  </button>
                 </div>
-                <div className="grid gap-3 p-6 md:grid-cols-3">
-                  {MODE_OPTIONS.map((opt) => {
-                    const selected = settings.publishingMode === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => handleSaveSettings({ publishingMode: opt.value })}
-                        className={cn(
-                          "flex flex-col items-start gap-2 rounded-lg border p-4 text-left transition",
-                          selected
-                            ? "border-[#1e3a8a] bg-[#f0f5ff]"
-                            : "border-[#ebeef3] bg-white hover:bg-[#f8faff]"
-                        )}
-                      >
-                        <div className="flex w-full items-center justify-between gap-2">
-                          <span className="text-[14.5px] font-semibold text-[#111827]">
-                            {opt.title}
-                          </span>
-                          <span
+
+                {/* UNIFIED CARD: Step 1 -> Step 2 -> Live Active Rule Summary */}
+                <div className={cn(CARD_CLASS, "overflow-hidden")}>
+                  {/* Step 1: What to Generate */}
+                  <div className="border-b border-[#ebeef3] p-6">
+                    <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#be1f24]">
+                          Step 1
+                        </div>
+                        <h2 className="text-[16px] font-semibold text-[#111827]">
+                          Which fetched stories should AI generate?
+                        </h2>
+                      </div>
+                      <span className="text-[12px] text-[#6b7280]">
+                        Auto-saves on click
+                      </span>
+                    </div>
+                    <div className="grid gap-3 md:grid-cols-3">
+                      {GEN_OPTIONS.map((opt) => {
+                        const selected = genMode === opt.value;
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            onClick={() =>
+                              handleSaveSettings({ pipelineGenerationMode: opt.value })
+                            }
                             className={cn(
-                              "rounded-full px-2.5 py-0.5 text-[11px] font-medium",
+                              "flex flex-col items-start gap-1.5 rounded-lg border p-4 text-left transition",
                               selected
-                                ? "bg-[#1e3a8a] text-white"
-                                : "bg-[#f1f5f9] text-[#4b5563]"
+                                ? "border-[#be1f24] bg-[#fef2f2]"
+                                : "border-[#ebeef3] bg-white hover:bg-[#f8fafc]"
                             )}
                           >
-                            {opt.badge}
-                          </span>
-                        </div>
-                        <p className="text-[13px] leading-relaxed text-[#4b5563]">
-                          {opt.desc}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="border-t border-[#ebeef3] px-6 py-4">
-                  <label className="flex cursor-pointer items-start gap-3">
-                    <input
-                      type="checkbox"
-                      checked={Boolean(settings.autoPublishTrendingAlways)}
-                      onChange={(e) =>
-                        handleSaveSettings({
-                          autoPublishTrendingAlways: e.target.checked,
-                        })
-                      }
-                      className="mt-0.5 h-4 w-4 rounded accent-[#be1f24]"
-                    />
-                    <span>
-                      <span className="block text-[13.5px] font-semibold text-[#111827]">
-                        Always auto-publish trending topics (bypass quality gate)
-                      </span>
-                      <span className="block text-[12.5px] text-[#6b7280]">
-                        When enabled, any story flagged as Trending publishes straight to live even if the quality score is below threshold — never stuck in Draft or Flagged.
-                      </span>
-                    </span>
-                  </label>
-                </div>
-              </div>
-
-              <div className="grid gap-6 xl:grid-cols-2">
-                <div className={CARD_CLASS}>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebeef3] px-6 py-4">
-                    <h2 className="text-[17px] font-semibold text-[#111827]">
-                      AI Provider Defaults &amp; Run Limits
-                    </h2>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setLlmSection("add");
-                        navigateTo("llm");
-                      }}
-                      className="text-[13.5px] font-medium text-[#487fff] hover:underline"
-                    >
-                      Manage Saved Models ›
-                    </button>
+                            <div className="flex w-full items-center justify-between gap-2">
+                              <span className="text-[14px] font-semibold text-[#111827]">
+                                {opt.title}
+                              </span>
+                              <span
+                                className={cn(
+                                  "rounded-full px-2 py-0.5 text-[10.5px] font-semibold",
+                                  selected
+                                    ? "bg-[#be1f24] text-white"
+                                    : "bg-[#f1f5f9] text-[#4b5563]"
+                                )}
+                              >
+                                {opt.badge}
+                              </span>
+                            </div>
+                            <p className="text-[12.5px] leading-relaxed text-[#4b5563]">
+                              {opt.desc}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                  <div className="p-6 space-y-5">
-                    <div className="grid gap-4 sm:grid-cols-2">
+
+                  {/* Step 2: What Happens After Generating */}
+                  <div
+                    className={cn(
+                      "border-b border-[#ebeef3] p-6 transition",
+                      isFetchOnly && "pointer-events-none opacity-45"
+                    )}
+                  >
+                    <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a]">
+                          Step 2
+                        </div>
+                        <h2 className="text-[16px] font-semibold text-[#111827]">
+                          What happens after an article is generated?
+                        </h2>
+                      </div>
+                      <span className="text-[12px] text-[#6b7280]">
+                        {isFetchOnly
+                          ? "Not used in Fetch Only mode"
+                          : "Auto-saves on click"}
+                      </span>
+                    </div>
+                    <div className="grid gap-3 md:grid-cols-3">
+                      {MODE_OPTIONS.map((opt) => {
+                        const selected = pubMode === opt.value;
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            onClick={() =>
+                              handleSaveSettings({ publishingMode: opt.value })
+                            }
+                            className={cn(
+                              "flex flex-col items-start gap-1.5 rounded-lg border p-4 text-left transition",
+                              selected
+                                ? "border-[#1e3a8a] bg-[#eff6ff]"
+                                : "border-[#ebeef3] bg-white hover:bg-[#f8faff]"
+                            )}
+                          >
+                            <div className="flex w-full items-center justify-between gap-2">
+                              <span className="text-[14px] font-semibold text-[#111827]">
+                                {opt.title}
+                              </span>
+                              <span
+                                className={cn(
+                                  "rounded-full px-2 py-0.5 text-[10.5px] font-semibold",
+                                  selected
+                                    ? "bg-[#1e3a8a] text-white"
+                                    : "bg-[#f1f5f9] text-[#4b5563]"
+                                )}
+                              >
+                                {opt.badge}
+                              </span>
+                            </div>
+                            <p className="text-[12.5px] leading-relaxed text-[#4b5563]">
+                              {opt.desc}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Smart bypass toggle — shown ONLY when it actually changes behavior */}
+                    {showBypass && (
+                      <div className="mt-4 rounded-lg border border-[#fde68a] bg-[#fffbeb] px-4 py-3">
+                        <label className="flex cursor-pointer items-start gap-2.5">
+                          <input
+                            type="checkbox"
+                            checked={bypassTrending}
+                            onChange={(e) =>
+                              handleSaveSettings({
+                                autoPublishTrendingAlways: e.target.checked,
+                              })
+                            }
+                            className="mt-0.5 h-4 w-4 rounded accent-[#be1f24]"
+                          />
+                          <span className="text-[12.5px] leading-relaxed text-[#78350f]">
+                            <strong className="block text-[13.5px] text-[#111827]">
+                              Always auto-publish trending topics (bypass quality gate)
+                            </strong>
+                            {genMode === "trending_only"
+                              ? "With Trending Only selected, every generated story goes straight to live — never stuck in Draft or Flagged."
+                              : "Regular non-trending stories still follow your rule above, while Trending stories go live immediately."}
+                          </span>
+                        </label>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Live Plain-English Summary Strip */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 bg-[#f8fafc] px-6 py-3.5 text-[13px] text-[#1f2937]">
+                    <div>
+                      <span className="mr-2 rounded bg-[#111827] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-white">
+                        Active Rule
+                      </span>
+                      {isFetchOnly ? (
+                        <>
+                          Every <strong>{settings.pollingIntervalMinutes} min</strong>, fetch RSS feeds into{" "}
+                          <strong>Fetched Feeds</strong> (0 AI articles generated).
+                        </>
+                      ) : (
+                        <>
+                          Every <strong>{settings.pollingIntervalMinutes} min</strong>, generate{" "}
+                          <strong>
+                            {genMode === "trending_only"
+                              ? `Trending Only (score ≥ ${settings.minTrendingScoreForAuto ?? 40})`
+                              : "All Stories (trending first)"}
+                          </strong>{" "}
+                          (max <strong>{settings.maxArticlesPerRun}</strong>/run,{" "}
+                          <strong>{settings.maxArticlesPerDay ?? 15}</strong>/day) →{" "}
+                          <strong>
+                            {pubMode === "auto_publish"
+                              ? "publish live immediately"
+                              : genMode === "trending_only" && bypassTrending
+                              ? "publish live immediately (bypassing Quality Gate)"
+                              : pubMode === "auto_publish_gated"
+                              ? bypassTrending
+                                ? "publish Trending immediately; Quality Gate non-trending"
+                                : "Quality Gate all stories (risky → Flagged)"
+                              : bypassTrending
+                              ? "publish Trending immediately; hold non-trending in Draft"
+                              : "hold all stories in Draft Queue"}
+                          </strong>
+                          .
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* DAILY 2-COLUMN GRID: Schedule/Limits + Smart Quality Gate */}
+                <div className="grid gap-5 xl:grid-cols-2">
+                  <div className={CARD_CLASS}>
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebeef3] px-6 py-4">
+                      <h2 className="text-[16px] font-semibold text-[#111827]">
+                        Schedule, Limits &amp; Trends
+                      </h2>
+                      <span className="text-[12px] text-[#6b7280]">
+                        Click Save above
+                      </span>
+                    </div>
+                    <div className="grid gap-4 p-6 sm:grid-cols-2">
                       <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Text Provider Preference
+                        <span className="text-[13.5px] font-medium text-[#111827]">
+                          Pipeline Interval (min)
                         </span>
-                        <select
-                          value={settings.textProvider}
+                        <input
+                          type="number"
+                          min={5}
+                          max={1440}
+                          value={settings.pollingIntervalMinutes}
                           onChange={(e) =>
                             setSettings({
                               ...settings,
-                              textProvider: e.target.value as AutomationSettings["textProvider"],
+                              pollingIntervalMinutes: Number(e.target.value) || 30,
                             })
                           }
-                          className={INPUT_CLASS}
-                        >
-                          <option value="auto">Auto-Rotate All Enabled Keys</option>
-                          <option value="gemini">Prefer Google Gemini</option>
-                          <option value="groq">Prefer Groq</option>
-                          <option value="openrouter">Prefer OpenRouter</option>
-                          <option value="mistral">Prefer Mistral AI</option>
-                          <option value="deepseek">Prefer DeepSeek</option>
-                          <option value="openai">Prefer OpenAI</option>
-                          <option value="openai_compatible">Prefer Custom Compatible</option>
-                        </select>
-                      </label>
-
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Image Provider
-                        </span>
-                        <select
-                          value={settings.imageProvider}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              imageProvider: e.target.value as AutomationSettings["imageProvider"],
-                            })
-                          }
-                          className={INPUT_CLASS}
-                        >
-                          <option value="auto">Auto (Unsplash/Pixabay → Paid Keys → Free AI → SVG)</option>
-                          <option value="stock_photos">Stock Photos (Unsplash / Pixabay — Free HD)</option>
-                          <option value="pollinations">Pollinations AI (Free Unique Photos)</option>
-                          <option value="fal">fal.ai FLUX.1 [schnell]</option>
-                          <option value="gemini">Google Gemini Imagen</option>
-                          <option value="openai">OpenAI gpt-image-1</option>
-                          <option value="svg_editorial">Topic-Aware Editorial SVGs (Free)</option>
-                        </select>
-                      </label>
-
-                      <label className="block sm:col-span-2">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Default / Preferred Model (Active Keys Only)
-                        </span>
-                        <select
-                          value={settings.defaultTextModel || "auto"}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              defaultTextModel: e.target.value,
-                            })
-                          }
-                          className={INPUT_CLASS}
-                        >
-                          <option value="auto">
-                            Auto — Rotate All Active Keys Evenly
-                          </option>
-                          {Array.from(
-                            new Map(
-                              llmKeys
-                                .filter(
-                                  (k) =>
-                                    k.enabled &&
-                                    (k.capability === "text" ||
-                                      k.capability === "both")
-                                )
-                                .map((k) => [
-                                  `${k.provider}::${k.model}`,
-                                  k,
-                                ])
-                            ).entries()
-                          ).map(([value, k]) => (
-                            <option key={value} value={value}>
-                              {k.model} ({k.provider} · {k.label} · Priority {k.priority})
-                            </option>
-                          ))}
-                        </select>
-                        <span className="mt-1.5 block text-[12.5px] text-[#6b7280]">
-                          Only models with an enabled saved API key appear here. Default Model chooses the starting model; per-key <strong>Priority</strong> controls fallback order.
+                          className={cn(INPUT_CLASS, "tabular-nums")}
+                        />
+                        <span className="mt-1 block text-[11.5px] text-[#6b7280]">
+                          Matches cron-job.org (e.g. 15 / 30 / 60).
                         </span>
                       </label>
 
                       <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
+                        <span className="text-[13.5px] font-medium text-[#111827]">
                           Max Briefings / Run
                         </span>
                         <input
@@ -3824,11 +3920,14 @@ export function AdminDashboard() {
                           }
                           className={cn(INPUT_CLASS, "tabular-nums")}
                         />
+                        <span className="mt-1 block text-[11.5px] text-[#047857]">
+                          Keep 1–2 for safe 60s Vercel cron runs.
+                        </span>
                       </label>
 
                       <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Max Articles / Day (SEO Cap)
+                        <span className="text-[13.5px] font-medium text-[#111827]">
+                          Max Articles / Day
                         </span>
                         <input
                           type="number"
@@ -3846,94 +3945,7 @@ export function AdminDashboard() {
                       </label>
 
                       <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Polling Interval (min)
-                        </span>
-                        <input
-                          type="number"
-                          min={5}
-                          max={1440}
-                          value={settings.pollingIntervalMinutes}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              pollingIntervalMinutes: Number(e.target.value) || 30,
-                            })
-                          }
-                          className={cn(INPUT_CLASS, "tabular-nums")}
-                        />
-                      </label>
-
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Trending Region (SerpApi / RSS)
-                        </span>
-                        <select
-                          value={settings.trendingGeo ?? "IN"}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              trendingGeo: e.target.value as "IN" | "IN_US" | "US",
-                            })
-                          }
-                          className={INPUT_CLASS}
-                        >
-                          <option value="IN">India Only (IN) — ~120/mo</option>
-                          <option value="IN_US">India + US — cached</option>
-                          <option value="US">US Only (US) — ~120/mo</option>
-                        </select>
-                      </label>
-
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Trends Cache (hours)
-                        </span>
-                        <input
-                          type="number"
-                          min={1}
-                          max={24}
-                          value={settings.trendingCacheHours ?? 5}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              trendingCacheHours: Number(e.target.value) || 5,
-                            })
-                          }
-                          className={cn(INPUT_CLASS, "tabular-nums")}
-                        />
-                      </label>
-
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Pipeline Generation Filter
-                        </span>
-                        <select
-                          value={settings.pipelineGenerationMode ?? "trending_only"}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              pipelineGenerationMode: e.target.value as
-                                | "trending_only"
-                                | "fetch_only"
-                                | "all",
-                            })
-                          }
-                          className={INPUT_CLASS}
-                        >
-                          <option value="trending_only">
-                            Trending Only (Save AI Tokens)
-                          </option>
-                          <option value="fetch_only">
-                            Fetch &amp; Tag Trending Only (0 Tokens)
-                          </option>
-                          <option value="all">
-                            All Topics (Trending First)
-                          </option>
-                        </select>
-                      </label>
-
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
+                        <span className="text-[13.5px] font-medium text-[#111827]">
                           Min Trending Score (0–100)
                         </span>
                         <input
@@ -3955,208 +3967,208 @@ export function AdminDashboard() {
                       </label>
 
                       <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Fetched Items Expiry (days)
-                        </span>
-                        <input
-                          type="number"
-                          min={0}
-                          max={365}
-                          value={settings.rawItemRetentionDays ?? 7}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              rawItemRetentionDays: Math.max(
-                                0,
-                                Number(e.target.value) || 0
-                              ),
-                            })
-                          }
-                          className={cn(INPUT_CLASS, "tabular-nums")}
-                        />
-                        <span className="mt-1 block text-[11.5px] text-[#6b7280]">
-                          0 = never delete unprocessed feeds.
-                        </span>
-                      </label>
-
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Draft / Flagged Expiry (days)
-                        </span>
-                        <input
-                          type="number"
-                          min={0}
-                          max={365}
-                          value={settings.draftArticleRetentionDays ?? 14}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              draftArticleRetentionDays: Math.max(
-                                0,
-                                Number(e.target.value) || 0
-                              ),
-                            })
-                          }
-                          className={cn(INPUT_CLASS, "tabular-nums")}
-                        />
-                        <span className="mt-1 block text-[11.5px] text-[#6b7280]">
-                          Published articles are never deleted.
-                        </span>
-                      </label>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#ebeef3] bg-[#f8fafc] px-4 py-3">
-                      <span className="text-[13px] text-[#4b5563]">
-                        Expired unpublished drafts &amp; unprocessed items auto-clean after every pipeline run.
-                      </span>
-                      <button
-                        type="button"
-                        disabled={cleaningStorage}
-                        onClick={() => void handleManualCleanup()}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#d1d5db] bg-white px-3 py-1.5 text-[13px] font-medium text-[#374151] hover:bg-[#f3f4f6] disabled:opacity-60"
-                      >
-                        {cleaningStorage ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        ) : (
-                          <Trash2 className="h-3.5 w-3.5 text-[#dc2626]" />
-                        )}
-                        {cleaningStorage ? "Cleaning..." : "Clean Up Now"}
-                      </button>
-                    </div>
-
-                    <label className="flex items-center gap-2.5 text-[14.5px] text-[#374151] cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={settings.enableAiImages}
-                        onChange={(e) =>
-                          setSettings({ ...settings, enableAiImages: e.target.checked })
-                        }
-                        className="h-4 w-4 rounded accent-[#487fff]"
-                      />
-                      Enable AI Cover Image Generation (falls back to editorial SVG)
-                    </label>
-                  </div>
-                </div>
-
-                <div className={CARD_CLASS}>
-                  <div className="border-b border-[#ebeef3] px-6 py-4">
-                    <h2 className="text-[17px] font-semibold text-[#111827]">
-                      Originality &amp; Quality Gate
-                    </h2>
-                  </div>
-                  <div className="p-6 space-y-5">
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Min Word Count
-                        </span>
-                        <input
-                          type="number"
-                          min={100}
-                          max={1200}
-                          value={settings.qualityGate.minWordCount}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              qualityGate: {
-                                ...settings.qualityGate,
-                                minWordCount: Number(e.target.value) || 300,
-                              },
-                            })
-                          }
-                          className={cn(INPUT_CLASS, "tabular-nums")}
-                        />
-                      </label>
-
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Min Quality Score
-                        </span>
-                        <input
-                          type="number"
-                          min={30}
-                          max={100}
-                          value={settings.qualityGate.minQualityScore}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              qualityGate: {
-                                ...settings.qualityGate,
-                                minQualityScore: Number(e.target.value) || 70,
-                              },
-                            })
-                          }
-                          className={cn(INPUT_CLASS, "tabular-nums")}
-                        />
-                      </label>
-
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Min Originality (%)
-                        </span>
-                        <input
-                          type="number"
-                          min={40}
-                          max={100}
-                          value={settings.qualityGate.minOriginalityScore}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              qualityGate: {
-                                ...settings.qualityGate,
-                                minOriginalityScore: Number(e.target.value) || 78,
-                              },
-                            })
-                          }
-                          className={cn(INPUT_CLASS, "tabular-nums")}
-                        />
-                      </label>
-
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Max 5-Gram Overlap (%)
-                        </span>
-                        <input
-                          type="number"
-                          min={2}
-                          max={50}
-                          value={settings.qualityGate.maxNgramOverlapPercent}
-                          onChange={(e) =>
-                            setSettings({
-                              ...settings,
-                              qualityGate: {
-                                ...settings.qualityGate,
-                                maxNgramOverlapPercent: Number(e.target.value) || 18,
-                              },
-                            })
-                          }
-                          className={cn(INPUT_CLASS, "tabular-nums")}
-                        />
-                      </label>
-
-                      <label className="block">
-                        <span className="text-[14px] font-medium text-[#111827]">
-                          Attribution Style
+                        <span className="text-[13.5px] font-medium text-[#111827]">
+                          Trending Region (SerpApi / RSS)
                         </span>
                         <select
-                          value={settings.attributionDisplay}
+                          value={settings.trendingGeo ?? "IN"}
                           onChange={(e) =>
                             setSettings({
                               ...settings,
-                              attributionDisplay: e.target.value as AutomationSettings["attributionDisplay"],
+                              trendingGeo: e.target.value as "IN" | "IN_US" | "US",
                             })
                           }
                           className={INPUT_CLASS}
                         >
-                          <option value="full">Full Reference Box</option>
-                          <option value="inline">Compact Inline Links</option>
-                          <option value="minimal">Minimal Source Names</option>
+                          <option value="IN">India Only (IN) — ~144/mo</option>
+                          <option value="IN_US">India + US — cached</option>
+                          <option value="US">US Only (US) — ~144/mo</option>
                         </select>
                       </label>
+
+                      <label className="block">
+                        <span className="text-[13.5px] font-medium text-[#111827]">
+                          Trends Cache (hours)
+                        </span>
+                        <input
+                          type="number"
+                          min={1}
+                          max={24}
+                          value={settings.trendingCacheHours ?? 5}
+                          onChange={(e) =>
+                            setSettings({
+                              ...settings,
+                              trendingCacheHours: Number(e.target.value) || 5,
+                            })
+                          }
+                          className={cn(INPUT_CLASS, "tabular-nums")}
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  {/* Smart Originality & Quality Gate Card */}
+                  <div
+                    className={cn(
+                      CARD_CLASS,
+                      "overflow-hidden transition",
+                      (isFetchOnly || allBypassed) && "opacity-60"
+                    )}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebeef3] px-6 py-4">
+                      <h2 className="text-[16px] font-semibold text-[#111827]">
+                        Originality &amp; Quality Gate
+                      </h2>
+                      <span
+                        className={cn(
+                          "rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
+                          isFetchOnly
+                            ? "bg-[#f1f5f9] text-[#64748b]"
+                            : allBypassed
+                            ? "bg-[#fef3c7] text-[#92400e]"
+                            : partialBypassed
+                            ? "bg-[#dbeafe] text-[#1e3a8a]"
+                            : "bg-[#dcfce7] text-[#15803d]"
+                        )}
+                      >
+                        {isFetchOnly
+                          ? "Inactive"
+                          : allBypassed
+                          ? "Bypassed"
+                          : partialBypassed
+                          ? "Non-Trending Only"
+                          : "Active"}
+                      </span>
                     </div>
 
-                    <div className="space-y-2.5 text-[14px] text-[#374151]">
-                      <label className="flex items-center gap-2.5 cursor-pointer">
+                    {isFetchOnly ? (
+                      <div className="border-b border-[#e5e7eb] bg-[#f8fafc] px-6 py-2.5 text-[12.5px] text-[#4b5563]">
+                        Inactive — Fetch Only does not generate articles.
+                      </div>
+                    ) : allBypassed ? (
+                      <div className="border-b border-[#fde68a] bg-[#fffbeb] px-6 py-2.5 text-[12.5px] text-[#92400e]">
+                        {pubMode === "auto_publish"
+                          ? "Bypassed — Auto-Publish (Direct) publishes every generated story immediately."
+                          : "Bypassed — Trending Only + Always Auto-Publish Trending sends all generated stories straight to live."}
+                      </div>
+                    ) : partialBypassed ? (
+                      <div className="border-b border-[#dbeafe] bg-[#eff6ff] px-6 py-2.5 text-[12.5px] text-[#1e3a8a]">
+                        Applies to regular (non-trending) stories only. Trending stories always bypass and go live.
+                      </div>
+                    ) : null}
+
+                    <div className="space-y-4 p-6">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <label className="block">
+                          <span className="text-[13.5px] font-medium text-[#111827]">
+                            Min Word Count
+                          </span>
+                          <input
+                            type="number"
+                            min={100}
+                            max={1200}
+                            value={settings.qualityGate.minWordCount}
+                            onChange={(e) =>
+                              setSettings({
+                                ...settings,
+                                qualityGate: {
+                                  ...settings.qualityGate,
+                                  minWordCount: Number(e.target.value) || 300,
+                                },
+                              })
+                            }
+                            className={cn(INPUT_CLASS, "tabular-nums")}
+                          />
+                        </label>
+
+                        <label className="block">
+                          <span className="text-[13.5px] font-medium text-[#111827]">
+                            Min Quality Score
+                          </span>
+                          <input
+                            type="number"
+                            min={30}
+                            max={100}
+                            value={settings.qualityGate.minQualityScore}
+                            onChange={(e) =>
+                              setSettings({
+                                ...settings,
+                                qualityGate: {
+                                  ...settings.qualityGate,
+                                  minQualityScore: Number(e.target.value) || 70,
+                                },
+                              })
+                            }
+                            className={cn(INPUT_CLASS, "tabular-nums")}
+                          />
+                        </label>
+
+                        <label className="block">
+                          <span className="text-[13.5px] font-medium text-[#111827]">
+                            Min Originality (%)
+                          </span>
+                          <input
+                            type="number"
+                            min={40}
+                            max={100}
+                            value={settings.qualityGate.minOriginalityScore}
+                            onChange={(e) =>
+                              setSettings({
+                                ...settings,
+                                qualityGate: {
+                                  ...settings.qualityGate,
+                                  minOriginalityScore: Number(e.target.value) || 78,
+                                },
+                              })
+                            }
+                            className={cn(INPUT_CLASS, "tabular-nums")}
+                          />
+                        </label>
+
+                        <label className="block">
+                          <span className="text-[13.5px] font-medium text-[#111827]">
+                            Max 5-Gram Overlap (%)
+                          </span>
+                          <input
+                            type="number"
+                            min={2}
+                            max={50}
+                            value={settings.qualityGate.maxNgramOverlapPercent}
+                            onChange={(e) =>
+                              setSettings({
+                                ...settings,
+                                qualityGate: {
+                                  ...settings.qualityGate,
+                                  maxNgramOverlapPercent: Number(e.target.value) || 18,
+                                },
+                              })
+                            }
+                            className={cn(INPUT_CLASS, "tabular-nums")}
+                          />
+                        </label>
+
+                        <label className="block sm:col-span-2">
+                          <span className="text-[13.5px] font-medium text-[#111827]">
+                            Attribution Style
+                          </span>
+                          <select
+                            value={settings.attributionDisplay}
+                            onChange={(e) =>
+                              setSettings({
+                                ...settings,
+                                attributionDisplay: e.target.value as AutomationSettings["attributionDisplay"],
+                              })
+                            }
+                            className={INPUT_CLASS}
+                          >
+                            <option value="full">Full Reference Box</option>
+                            <option value="inline">Compact Inline Links</option>
+                            <option value="minimal">Minimal Source Names</option>
+                          </select>
+                        </label>
+                      </div>
+
+                      <label className="flex cursor-pointer items-center gap-2.5 text-[13.5px] text-[#374151]">
                         <input
                           type="checkbox"
                           checked={settings.qualityGate.requireMultipleSourcesOrPrimary}
@@ -4169,146 +4181,361 @@ export function AdminDashboard() {
                               },
                             })
                           }
-                          className="h-4 w-4 rounded accent-[#487fff]"
+                          className="h-4 w-4 rounded accent-[#1e3a8a]"
                         />
-                        Require 2+ sources OR 1 primary SEC filing to auto-publish
+                        Require 2+ sources OR 1 primary filing to pass quality gate
                       </label>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div className={CARD_CLASS}>
-                <div className="border-b border-[#ebeef3] px-6 py-4">
-                  <h2 className="text-[17px] font-semibold text-[#111827]">
-                    All Prompts (Stored in PostgreSQL)
-                  </h2>
-                  <p className="mt-0.5 text-[13.5px] text-[#6b7280]">
-                    Every prompt sent to the text LLM and image generator is controlled directly here — zero hidden runtime prompts in code.
-                  </p>
-                </div>
-                <div className="p-6 space-y-6">
-                  <div>
-                    <div className="mb-2 flex items-center justify-between gap-2">
-                      <span className="text-[14px] font-semibold text-[#111827]">
-                        1. Editorial Synthesis System Prompt
-                      </span>
-                      <span className="text-[12.5px] text-[#6b7280]">
-                        Overridden per key if Custom System Prompt is set
-                      </span>
-                    </div>
-                    <textarea
-                      rows={6}
-                      value={settings.editorialSystemPrompt}
-                      onChange={(e) =>
-                        setSettings({ ...settings, editorialSystemPrompt: e.target.value })
-                      }
-                      className="w-full rounded-lg border border-[#d1d5db] p-4 text-[14px] leading-relaxed text-[#111827] focus:border-[#487fff] focus:outline-none focus:ring-2 focus:ring-[#487fff]/15"
-                    />
-                  </div>
-
-                  <div>
-                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[14px] font-semibold text-[#111827]">
-                        2. Article User Prompt Template
-                      </span>
-                      <div className="flex flex-wrap items-center gap-2 text-[12px]">
-                        <code className="rounded bg-[#f5f6fa] px-2 py-0.5 text-[#487fff]">
-                          {"{{category}}"}
-                        </code>
-                        <code className="rounded bg-[#f5f6fa] px-2 py-0.5 text-[#487fff]">
-                          {"{{encodedCategory}}"}
-                        </code>
-                        <code className="rounded bg-[#f5f6fa] px-2 py-0.5 text-[#487fff]">
-                          {"{{sourceFacts}}"}
-                        </code>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setSettings({
-                              ...settings,
-                              articleUserPromptTemplate:
-                                DEFAULT_ARTICLE_USER_PROMPT_TEMPLATE,
-                            })
-                          }
-                          className="font-medium text-[#487fff] hover:underline"
-                        >
-                          Reset default
-                        </button>
+                {/* COLLAPSIBLE ADVANCED: AI Providers, Storage Cleanup & Prompts */}
+                <div className={cn(CARD_CLASS, "overflow-hidden")}>
+                  <button
+                    type="button"
+                    onClick={() => setShowAdvancedRules((v) => !v)}
+                    className="flex w-full items-center justify-between gap-3 px-6 py-4 text-left transition hover:bg-[#f8fafc]"
+                  >
+                    <div>
+                      <div className="text-[15px] font-semibold text-[#111827]">
+                        AI Providers, Storage Cleanup &amp; Custom Prompts
+                      </div>
+                      <div className="mt-0.5 text-[12.5px] text-[#6b7280]">
+                        Text/image model defaults, retention cleanup, and PostgreSQL prompts — collapsed to keep daily publishing clean.
                       </div>
                     </div>
-                    <textarea
-                      rows={10}
-                      value={
-                        settings.articleUserPromptTemplate ??
-                        DEFAULT_ARTICLE_USER_PROMPT_TEMPLATE
-                      }
-                      onChange={(e) =>
-                        setSettings({
-                          ...settings,
-                          articleUserPromptTemplate: e.target.value,
-                        })
-                      }
-                      className="w-full rounded-lg border border-[#d1d5db] p-4 text-[13.5px] leading-relaxed text-[#111827] focus:border-[#487fff] focus:outline-none focus:ring-2 focus:ring-[#487fff]/15"
-                    />
-                  </div>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#d1d5db] bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#374151]">
+                      {showAdvancedRules ? "Collapse" : "Expand"}
+                      <ChevronDown
+                        className={cn(
+                          "h-3.5 w-3.5 transition-transform",
+                          showAdvancedRules && "rotate-180"
+                        )}
+                      />
+                    </span>
+                  </button>
 
-                  <div>
-                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[14px] font-semibold text-[#111827]">
-                        3. Image Style Prompt Suffix
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setSettings({
-                            ...settings,
-                            imageStylePrompt: DEFAULT_IMAGE_STYLE_PROMPT,
-                          })
-                        }
-                        className="text-[12.5px] font-medium text-[#487fff] hover:underline"
-                      >
-                        Reset default
-                      </button>
-                    </div>
-                    <textarea
-                      rows={2}
-                      value={settings.imageStylePrompt ?? DEFAULT_IMAGE_STYLE_PROMPT}
-                      onChange={(e) =>
-                        setSettings({
-                          ...settings,
-                          imageStylePrompt: e.target.value,
-                        })
-                      }
-                      className="w-full rounded-lg border border-[#d1d5db] p-3.5 text-[14px] leading-relaxed text-[#111827] focus:border-[#487fff] focus:outline-none focus:ring-2 focus:ring-[#487fff]/15"
-                    />
-                  </div>
+                  {showAdvancedRules && (
+                    <div className="space-y-6 border-t border-[#ebeef3] p-6">
+                      {/* Providers & Retention */}
+                      <div className="space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h3 className="text-[14.5px] font-semibold text-[#111827]">
+                            AI Providers &amp; Retention
+                          </h3>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setLlmSection("add");
+                              navigateTo("llm");
+                            }}
+                            className="text-[13px] font-medium text-[#1e3a8a] hover:underline"
+                          >
+                            Manage Saved Models ›
+                          </button>
+                        </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ebeef3] pt-4">
-                    <div className="text-[14px] text-[#6b7280]">
-                      Cron endpoint:{" "}
-                      <span className="rounded bg-[#f5f6fa] px-2 py-1 text-[13.5px] font-medium text-[#111827]">
-                        GET /api/cron/run
-                      </span>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                          <label className="block">
+                            <span className="text-[13.5px] font-medium text-[#111827]">
+                              Text Provider Preference
+                            </span>
+                            <select
+                              value={settings.textProvider}
+                              onChange={(e) =>
+                                setSettings({
+                                  ...settings,
+                                  textProvider: e.target.value as AutomationSettings["textProvider"],
+                                })
+                              }
+                              className={INPUT_CLASS}
+                            >
+                              <option value="auto">Auto-Rotate All Enabled Keys</option>
+                              <option value="gemini">Prefer Google Gemini</option>
+                              <option value="groq">Prefer Groq</option>
+                              <option value="openrouter">Prefer OpenRouter</option>
+                              <option value="mistral">Prefer Mistral AI</option>
+                              <option value="deepseek">Prefer DeepSeek</option>
+                              <option value="openai">Prefer OpenAI</option>
+                              <option value="openai_compatible">Prefer Custom Compatible</option>
+                            </select>
+                          </label>
+
+                          <label className="block">
+                            <span className="text-[13.5px] font-medium text-[#111827]">
+                              Image Provider
+                            </span>
+                            <select
+                              value={settings.imageProvider}
+                              onChange={(e) =>
+                                setSettings({
+                                  ...settings,
+                                  imageProvider: e.target.value as AutomationSettings["imageProvider"],
+                                })
+                              }
+                              className={INPUT_CLASS}
+                            >
+                              <option value="auto">Auto (Unsplash/Pixabay → Paid Keys → Free AI → SVG)</option>
+                              <option value="stock_photos">Stock Photos (Unsplash / Pixabay — Free HD)</option>
+                              <option value="pollinations">Pollinations AI (Free Unique Photos)</option>
+                              <option value="fal">fal.ai FLUX.1 [schnell]</option>
+                              <option value="gemini">Google Gemini Imagen</option>
+                              <option value="openai">OpenAI gpt-image-1</option>
+                              <option value="svg_editorial">Topic-Aware Editorial SVGs (Free)</option>
+                            </select>
+                          </label>
+
+                          <label className="block sm:col-span-2">
+                            <span className="text-[13.5px] font-medium text-[#111827]">
+                              Default / Preferred Model (Active Keys Only)
+                            </span>
+                            <select
+                              value={settings.defaultTextModel || "auto"}
+                              onChange={(e) =>
+                                setSettings({
+                                  ...settings,
+                                  defaultTextModel: e.target.value,
+                                })
+                              }
+                              className={INPUT_CLASS}
+                            >
+                              <option value="auto">
+                                Auto — Rotate All Active Keys Evenly
+                              </option>
+                              {Array.from(
+                                new Map(
+                                  llmKeys
+                                    .filter(
+                                      (k) =>
+                                        k.enabled &&
+                                        (k.capability === "text" ||
+                                          k.capability === "both")
+                                    )
+                                    .map((k) => [`${k.provider}::${k.model}`, k])
+                                ).entries()
+                              ).map(([value, k]) => (
+                                <option key={value} value={value}>
+                                  {k.model} ({k.provider} · {k.label} · Priority {k.priority})
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+
+                          <label className="block">
+                            <span className="text-[13.5px] font-medium text-[#111827]">
+                              Fetched Items Expiry (days)
+                            </span>
+                            <input
+                              type="number"
+                              min={0}
+                              max={365}
+                              value={settings.rawItemRetentionDays ?? 7}
+                              onChange={(e) =>
+                                setSettings({
+                                  ...settings,
+                                  rawItemRetentionDays: Math.max(
+                                    0,
+                                    Number(e.target.value) || 0
+                                  ),
+                                })
+                              }
+                              className={cn(INPUT_CLASS, "tabular-nums")}
+                            />
+                            <span className="mt-1 block text-[11.5px] text-[#6b7280]">
+                              0 = never delete unprocessed feeds.
+                            </span>
+                          </label>
+
+                          <label className="block">
+                            <span className="text-[13.5px] font-medium text-[#111827]">
+                              Draft / Flagged Expiry (days)
+                            </span>
+                            <input
+                              type="number"
+                              min={0}
+                              max={365}
+                              value={settings.draftArticleRetentionDays ?? 14}
+                              onChange={(e) =>
+                                setSettings({
+                                  ...settings,
+                                  draftArticleRetentionDays: Math.max(
+                                    0,
+                                    Number(e.target.value) || 0
+                                  ),
+                                })
+                              }
+                              className={cn(INPUT_CLASS, "tabular-nums")}
+                            />
+                            <span className="mt-1 block text-[11.5px] text-[#6b7280]">
+                              Published articles are never deleted.
+                            </span>
+                          </label>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#ebeef3] bg-[#f8fafc] px-4 py-3">
+                          <span className="text-[13px] text-[#4b5563]">
+                            Expired unpublished drafts &amp; unprocessed items auto-clean after every pipeline run.
+                          </span>
+                          <button
+                            type="button"
+                            disabled={cleaningStorage}
+                            onClick={() => void handleManualCleanup()}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d1d5db] bg-white px-3 py-1.5 text-[13px] font-medium text-[#374151] hover:bg-[#f3f4f6] disabled:opacity-60"
+                          >
+                            {cleaningStorage ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <Trash2 className="h-3.5 w-3.5 text-[#dc2626]" />
+                            )}
+                            {cleaningStorage ? "Cleaning..." : "Clean Up Now"}
+                          </button>
+                        </div>
+
+                        <label className="flex cursor-pointer items-center gap-2.5 text-[13.5px] text-[#374151]">
+                          <input
+                            type="checkbox"
+                            checked={settings.enableAiImages}
+                            onChange={(e) =>
+                              setSettings({
+                                ...settings,
+                                enableAiImages: e.target.checked,
+                              })
+                            }
+                            className="h-4 w-4 rounded accent-[#1e3a8a]"
+                          />
+                          Enable AI Cover Image Generation (falls back to editorial SVG)
+                        </label>
+                      </div>
+
+                      {/* Prompts */}
+                      <div className="space-y-5 border-t border-[#ebeef3] pt-5">
+                        <div>
+                          <div className="mb-2 flex items-center justify-between gap-2">
+                            <span className="text-[14px] font-semibold text-[#111827]">
+                              1. Editorial Synthesis System Prompt
+                            </span>
+                            <span className="text-[12px] text-[#6b7280]">
+                              Overridden per key if Custom System Prompt is set
+                            </span>
+                          </div>
+                          <textarea
+                            rows={6}
+                            value={settings.editorialSystemPrompt}
+                            onChange={(e) =>
+                              setSettings({
+                                ...settings,
+                                editorialSystemPrompt: e.target.value,
+                              })
+                            }
+                            className="w-full rounded-lg border border-[#d1d5db] p-4 text-[13.5px] leading-relaxed text-[#111827] focus:border-[#1e3a8a] focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]/15"
+                          />
+                        </div>
+
+                        <div>
+                          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[14px] font-semibold text-[#111827]">
+                              2. Article User Prompt Template
+                            </span>
+                            <div className="flex flex-wrap items-center gap-2 text-[12px]">
+                              <code className="rounded bg-[#f5f6fa] px-2 py-0.5 text-[#1e3a8a]">
+                                {"{{category}}"}
+                              </code>
+                              <code className="rounded bg-[#f5f6fa] px-2 py-0.5 text-[#1e3a8a]">
+                                {"{{encodedCategory}}"}
+                              </code>
+                              <code className="rounded bg-[#f5f6fa] px-2 py-0.5 text-[#1e3a8a]">
+                                {"{{sourceFacts}}"}
+                              </code>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setSettings({
+                                    ...settings,
+                                    articleUserPromptTemplate:
+                                      DEFAULT_ARTICLE_USER_PROMPT_TEMPLATE,
+                                  })
+                                }
+                                className="font-medium text-[#1e3a8a] hover:underline"
+                              >
+                                Reset default
+                              </button>
+                            </div>
+                          </div>
+                          <textarea
+                            rows={10}
+                            value={
+                              settings.articleUserPromptTemplate ??
+                              DEFAULT_ARTICLE_USER_PROMPT_TEMPLATE
+                            }
+                            onChange={(e) =>
+                              setSettings({
+                                ...settings,
+                                articleUserPromptTemplate: e.target.value,
+                              })
+                            }
+                            className="w-full rounded-lg border border-[#d1d5db] p-4 text-[13.5px] leading-relaxed text-[#111827] focus:border-[#1e3a8a] focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]/15"
+                          />
+                        </div>
+
+                        <div>
+                          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[14px] font-semibold text-[#111827]">
+                              3. Image Style Prompt Suffix
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setSettings({
+                                  ...settings,
+                                  imageStylePrompt: DEFAULT_IMAGE_STYLE_PROMPT,
+                                })
+                              }
+                              className="text-[12.5px] font-medium text-[#1e3a8a] hover:underline"
+                            >
+                              Reset default
+                            </button>
+                          </div>
+                          <textarea
+                            rows={2}
+                            value={settings.imageStylePrompt ?? DEFAULT_IMAGE_STYLE_PROMPT}
+                            onChange={(e) =>
+                              setSettings({
+                                ...settings,
+                                imageStylePrompt: e.target.value,
+                              })
+                            }
+                            className="w-full rounded-lg border border-[#d1d5db] p-3.5 text-[13.5px] leading-relaxed text-[#111827] focus:border-[#1e3a8a] focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]/15"
+                          />
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ebeef3] pt-4">
+                          <div className="text-[13.5px] text-[#6b7280]">
+                            Cron endpoint:{" "}
+                            <span className="rounded bg-[#f5f6fa] px-2 py-1 text-[13px] font-medium text-[#111827]">
+                              POST /api/cron/run
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleSaveSettings()}
+                            disabled={savingSettings}
+                            className="inline-flex items-center gap-2 rounded-lg bg-[#1e3a8a] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#162d6b] disabled:opacity-60"
+                          >
+                            {savingSettings ? (
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                            ) : (
+                              <Save className="h-4 w-4" />
+                            )}
+                            Save All Settings
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleSaveSettings()}
-                      disabled={savingSettings}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[#487fff] px-5 py-2.5 text-[14.5px] font-medium text-white hover:bg-[#376ee8] disabled:opacity-60"
-                    >
-                      {savingSettings ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <Save className="h-4 w-4" />
-                      )}
-                      Save All Settings
-                    </button>
-                  </div>
+                  )}
                 </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {/* ==================== ADMIN SETTINGS: API KEYS & INTEGRATIONS ==================== */}
           {view === "secrets" && (
