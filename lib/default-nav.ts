@@ -140,6 +140,16 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
     openInNewTab: false,
   },
   {
+    id: "nav-main-learn",
+    label: "Learn",
+    href: "/learn",
+    location: "main",
+    parentId: null,
+    sortOrder: 55,
+    enabled: true,
+    openInNewTab: false,
+  },
+  {
     id: "nav-main-economy",
     label: "Economy",
     href: "/category/economy",

@@ -232,16 +232,18 @@ body {
   color: #475569;
 }
 .rich-prose .ir-callout {
-  border-left: 3px solid #1e3a8a;
-  background: #f8fafc;
-  padding: 0.9rem 1.15rem;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafafa;
+  padding: 0.9rem 1rem;
   margin: 1.4rem 0;
   color: #1f2937;
   font-size: 0.95em;
 }
 .rich-prose .ir-callout-red {
-  border-left-color: #b91c1c;
-  background: #f8fafc;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafafa;
 }
 .rich-prose .ir-pros-cons {
   display: grid;

@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { saveEditorialSvgCover } from "./cover";
 import { DEFAULT_NAV_ITEMS } from "./default-nav";
+import { DEFAULT_LEARNING_CHAPTERS, DEFAULT_LEARNING_MODULES } from "./learn-seed";
 import { ensureDatabase } from "./pg";
 import { extractArticleSlugFromPath } from "./routes";
 import { DEFAULT_SETTINGS } from "./seed";
@@ -10,6 +11,10 @@ import type {
   AuthorProfile,
   AutomationSettings,
   DatabaseSchema,
+  LearnLevel,
+  LearnQuizItem,
+  LearningChapter,
+  LearningModule,
   NavItem,
   NavLocation,
   NewsCategory,
@@ -1866,6 +1871,20 @@ let navSeededInProcess = false;
 export async function ensureNavItemsSeeded(): Promise<void> {
   if (navSeededInProcess) return;
   const pool = await ensureDatabase();
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS nav_items (
+      id TEXT PRIMARY KEY,
+      label TEXT NOT NULL,
+      href TEXT NOT NULL,
+      location TEXT NOT NULL DEFAULT 'main',
+      parent_id TEXT,
+      sort_order INT NOT NULL DEFAULT 100,
+      enabled BOOLEAN NOT NULL DEFAULT TRUE,
+      open_in_new_tab BOOLEAN NOT NULL DEFAULT FALSE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
   const countRes = await pool.query<{ cnt: number }>(
     `SELECT count(*)::int AS cnt FROM nav_items`
   );
@@ -1992,5 +2011,371 @@ export async function deleteNavItem(id: string): Promise<boolean> {
   await pool.query(`DELETE FROM nav_items WHERE parent_id = $1`, [id]);
   const res = await pool.query(`DELETE FROM nav_items WHERE id = $1`, [id]);
   invalidateNavCache();
+  return (res.rowCount ?? 0) > 0;
+}
+
+// =========================================================================
+// Learning Academy (Modules & Graphical Chapters — /learn)
+// =========================================================================
+
+function mapLearnModuleRow(row: Record<string, unknown>): LearningModule {
+  const lvl = String(row.level ?? "Beginner");
+  const level: LearnLevel =
+    lvl === "Intermediate" || lvl === "Advanced" ? lvl : "Beginner";
+  return {
+    id: String(row.id),
+    slug: String(row.slug),
+    moduleNumber: Number(row.module_number ?? 1),
+    title: String(row.title),
+    description: String(row.description ?? ""),
+    accentColor: String(row.accent_color ?? "#1e3a8a"),
+    level,
+    plannedChapterCount: Number(row.planned_chapter_count ?? 6),
+    sortOrder: Number(row.sort_order ?? 10),
+    status: row.status === "draft" ? "draft" : "published",
+    createdAt: row.created_at ? new Date(String(row.created_at)).toISOString() : undefined,
+    updatedAt: row.updated_at ? new Date(String(row.updated_at)).toISOString() : undefined,
+  };
+}
+
+function mapLearnChapterRow(row: Record<string, unknown>): LearningChapter {
+  const takeaways = Array.isArray(row.key_takeaways)
+    ? row.key_takeaways.map((t) => String(t))
+    : [];
+  const quiz = Array.isArray(row.quiz)
+    ? (row.quiz as LearnQuizItem[])
+    : [];
+  return {
+    id: String(row.id),
+    moduleId: String(row.module_id),
+    slug: String(row.slug),
+    chapterNumber: Number(row.chapter_number ?? 1),
+    title: String(row.title),
+    summary: String(row.summary ?? ""),
+    contentHtml: String(row.content_html ?? ""),
+    readTimeMinutes: Number(row.read_time_minutes ?? 5),
+    keyTakeaways: takeaways,
+    quiz,
+    status: row.status === "draft" ? "draft" : "published",
+    sortOrder: Number(row.sort_order ?? 10),
+    createdAt: row.created_at ? new Date(String(row.created_at)).toISOString() : undefined,
+    updatedAt: row.updated_at ? new Date(String(row.updated_at)).toISOString() : undefined,
+  };
+}
+
+let learnSeededInProcess = false;
+
+export async function ensureLearnSeeded(): Promise<void> {
+  if (learnSeededInProcess) return;
+  const pool = await ensureDatabase();
+  // Ensure tables exist even if an already-running dev server cached an older ensureDatabase() init promise
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS learning_modules (
+      id TEXT PRIMARY KEY,
+      slug TEXT UNIQUE NOT NULL,
+      module_number INT NOT NULL DEFAULT 1,
+      title TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      accent_color TEXT NOT NULL DEFAULT '#1e3a8a',
+      level TEXT NOT NULL DEFAULT 'Beginner',
+      planned_chapter_count INT NOT NULL DEFAULT 6,
+      sort_order INT NOT NULL DEFAULT 10,
+      status TEXT NOT NULL DEFAULT 'published',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE TABLE IF NOT EXISTS learning_chapters (
+      id TEXT PRIMARY KEY,
+      module_id TEXT NOT NULL REFERENCES learning_modules(id) ON DELETE CASCADE,
+      slug TEXT NOT NULL,
+      chapter_number INT NOT NULL DEFAULT 1,
+      title TEXT NOT NULL,
+      summary TEXT NOT NULL DEFAULT '',
+      content_html TEXT NOT NULL DEFAULT '',
+      read_time_minutes INT NOT NULL DEFAULT 5,
+      key_takeaways JSONB NOT NULL DEFAULT '[]'::jsonb,
+      quiz JSONB NOT NULL DEFAULT '[]'::jsonb,
+      status TEXT NOT NULL DEFAULT 'published',
+      sort_order INT NOT NULL DEFAULT 10,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE (module_id, slug)
+    );
+  `);
+  const countRes = await pool.query<{ cnt: number }>(
+    `SELECT count(*)::int AS cnt FROM learning_modules`
+  );
+  if ((countRes.rows[0]?.cnt ?? 0) === 0) {
+    for (const m of DEFAULT_LEARNING_MODULES) {
+      await pool.query(
+        `INSERT INTO learning_modules
+           (id, slug, module_number, title, description, accent_color, level, planned_chapter_count, sort_order, status)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+         ON CONFLICT (id) DO NOTHING`,
+        [
+          m.id,
+          m.slug,
+          m.moduleNumber,
+          m.title,
+          m.description,
+          m.accentColor,
+          m.level,
+          m.plannedChapterCount,
+          m.sortOrder,
+          m.status,
+        ]
+      );
+    }
+  }
+  // Always ensure all seeded chapters exist (safely skips existing IDs without overwriting admin edits)
+  const chCountRes = await pool.query<{ cnt: number }>(
+    `SELECT count(*)::int AS cnt FROM learning_chapters`
+  );
+  if ((chCountRes.rows[0]?.cnt ?? 0) < DEFAULT_LEARNING_CHAPTERS.length) {
+    for (const c of DEFAULT_LEARNING_CHAPTERS) {
+      await pool.query(
+        `INSERT INTO learning_chapters
+           (id, module_id, slug, chapter_number, title, summary, content_html, read_time_minutes, key_takeaways, quiz, status, sort_order)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb,$11,$12)
+         ON CONFLICT (id) DO NOTHING`,
+        [
+          c.id,
+          c.moduleId,
+          c.slug,
+          c.chapterNumber,
+          c.title,
+          c.summary,
+          c.contentHtml,
+          c.readTimeMinutes,
+          JSON.stringify(c.keyTakeaways),
+          JSON.stringify(c.quiz),
+          c.status,
+          c.sortOrder,
+        ]
+      );
+    }
+  }
+  // Also make sure "Learn" exists in live nav_items if nav_items was seeded earlier
+  try {
+    await ensureNavItemsSeeded();
+    await pool.query(
+      `INSERT INTO nav_items (id, label, href, location, parent_id, sort_order, enabled, open_in_new_tab)
+       VALUES ('nav-main-learn', 'Learn', '/learn', 'main', NULL, 55, TRUE, FALSE)
+       ON CONFLICT (id) DO NOTHING`
+    );
+  } catch {
+    // Non-fatal: nav_items falls back to DEFAULT_NAV_ITEMS
+  }
+  learnSeededInProcess = true;
+  safeRevalidateTag("learn");
+}
+
+export function invalidateLearnCache(): void {
+  safeRevalidateTag("learn");
+}
+
+export async function getLearningModules(options?: {
+  includeDrafts?: boolean;
+}): Promise<LearningModule[]> {
+  await ensureLearnSeeded();
+  const pool = await ensureDatabase();
+  const where = options?.includeDrafts ? "" : `WHERE status = 'published'`;
+  const res = await pool.query(
+    `SELECT id, slug, module_number, title, description, accent_color, level, planned_chapter_count, sort_order, status, created_at, updated_at
+     FROM learning_modules
+     ${where}
+     ORDER BY sort_order ASC, module_number ASC`
+  );
+  return res.rows.map(mapLearnModuleRow);
+}
+
+export async function getLearningModuleBySlug(
+  slug: string,
+  options?: { includeDrafts?: boolean }
+): Promise<LearningModule | null> {
+  await ensureLearnSeeded();
+  const pool = await ensureDatabase();
+  const where = options?.includeDrafts
+    ? `WHERE slug = $1`
+    : `WHERE slug = $1 AND status = 'published'`;
+  const res = await pool.query(
+    `SELECT id, slug, module_number, title, description, accent_color, level, planned_chapter_count, sort_order, status, created_at, updated_at
+     FROM learning_modules
+     ${where}
+     LIMIT 1`,
+    [slug]
+  );
+  return res.rows[0] ? mapLearnModuleRow(res.rows[0]) : null;
+}
+
+export async function getLearningChapters(options?: {
+  moduleId?: string;
+  includeDrafts?: boolean;
+}): Promise<LearningChapter[]> {
+  await ensureLearnSeeded();
+  const pool = await ensureDatabase();
+  const conds: string[] = [];
+  const params: unknown[] = [];
+  if (!options?.includeDrafts) conds.push(`status = 'published'`);
+  if (options?.moduleId) {
+    params.push(options.moduleId);
+    conds.push(`module_id = $${params.length}`);
+  }
+  const where = conds.length > 0 ? `WHERE ${conds.join(" AND ")}` : "";
+  const res = await pool.query(
+    `SELECT id, module_id, slug, chapter_number, title, summary, content_html, read_time_minutes, key_takeaways, quiz, status, sort_order, created_at, updated_at
+     FROM learning_chapters
+     ${where}
+     ORDER BY sort_order ASC, chapter_number ASC`,
+    params
+  );
+  return res.rows.map(mapLearnChapterRow);
+}
+
+export async function createLearningModule(
+  m: Omit<LearningModule, "createdAt" | "updatedAt">
+): Promise<LearningModule> {
+  await ensureLearnSeeded();
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `INSERT INTO learning_modules
+       (id, slug, module_number, title, description, accent_color, level, planned_chapter_count, sort_order, status)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+     RETURNING *`,
+    [
+      m.id,
+      m.slug,
+      m.moduleNumber,
+      m.title,
+      m.description,
+      m.accentColor,
+      m.level,
+      m.plannedChapterCount,
+      m.sortOrder,
+      m.status,
+    ]
+  );
+  invalidateLearnCache();
+  return mapLearnModuleRow(res.rows[0]);
+}
+
+export async function patchLearningModule(
+  id: string,
+  patch: Partial<Omit<LearningModule, "id" | "createdAt" | "updatedAt">>
+): Promise<LearningModule | null> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `UPDATE learning_modules
+     SET
+       slug = COALESCE($2, slug),
+       module_number = COALESCE($3, module_number),
+       title = COALESCE($4, title),
+       description = COALESCE($5, description),
+       accent_color = COALESCE($6, accent_color),
+       level = COALESCE($7, level),
+       planned_chapter_count = COALESCE($8, planned_chapter_count),
+       sort_order = COALESCE($9, sort_order),
+       status = COALESCE($10, status),
+       updated_at = NOW()
+     WHERE id = $1
+     RETURNING *`,
+    [
+      id,
+      patch.slug ?? null,
+      patch.moduleNumber ?? null,
+      patch.title ?? null,
+      patch.description ?? null,
+      patch.accentColor ?? null,
+      patch.level ?? null,
+      patch.plannedChapterCount ?? null,
+      patch.sortOrder ?? null,
+      patch.status ?? null,
+    ]
+  );
+  invalidateLearnCache();
+  return res.rows[0] ? mapLearnModuleRow(res.rows[0]) : null;
+}
+
+export async function deleteLearningModule(id: string): Promise<boolean> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(`DELETE FROM learning_modules WHERE id = $1`, [id]);
+  invalidateLearnCache();
+  return (res.rowCount ?? 0) > 0;
+}
+
+export async function createLearningChapter(
+  c: Omit<LearningChapter, "createdAt" | "updatedAt">
+): Promise<LearningChapter> {
+  await ensureLearnSeeded();
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `INSERT INTO learning_chapters
+       (id, module_id, slug, chapter_number, title, summary, content_html, read_time_minutes, key_takeaways, quiz, status, sort_order)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb,$11,$12)
+     RETURNING *`,
+    [
+      c.id,
+      c.moduleId,
+      c.slug,
+      c.chapterNumber,
+      c.title,
+      c.summary,
+      c.contentHtml,
+      c.readTimeMinutes,
+      JSON.stringify(c.keyTakeaways),
+      JSON.stringify(c.quiz),
+      c.status,
+      c.sortOrder,
+    ]
+  );
+  invalidateLearnCache();
+  return mapLearnChapterRow(res.rows[0]);
+}
+
+export async function patchLearningChapter(
+  id: string,
+  patch: Partial<Omit<LearningChapter, "id" | "createdAt" | "updatedAt">>
+): Promise<LearningChapter | null> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `UPDATE learning_chapters
+     SET
+       module_id = COALESCE($2, module_id),
+       slug = COALESCE($3, slug),
+       chapter_number = COALESCE($4, chapter_number),
+       title = COALESCE($5, title),
+       summary = COALESCE($6, summary),
+       content_html = COALESCE($7, content_html),
+       read_time_minutes = COALESCE($8, read_time_minutes),
+       key_takeaways = COALESCE($9::jsonb, key_takeaways),
+       quiz = COALESCE($10::jsonb, quiz),
+       status = COALESCE($11, status),
+       sort_order = COALESCE($12, sort_order),
+       updated_at = NOW()
+     WHERE id = $1
+     RETURNING *`,
+    [
+      id,
+      patch.moduleId ?? null,
+      patch.slug ?? null,
+      patch.chapterNumber ?? null,
+      patch.title ?? null,
+      patch.summary ?? null,
+      patch.contentHtml ?? null,
+      patch.readTimeMinutes ?? null,
+      patch.keyTakeaways ? JSON.stringify(patch.keyTakeaways) : null,
+      patch.quiz ? JSON.stringify(patch.quiz) : null,
+      patch.status ?? null,
+      patch.sortOrder ?? null,
+    ]
+  );
+  invalidateLearnCache();
+  return res.rows[0] ? mapLearnChapterRow(res.rows[0]) : null;
+}
+
+export async function deleteLearningChapter(id: string): Promise<boolean> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(`DELETE FROM learning_chapters WHERE id = $1`, [id]);
+  invalidateLearnCache();
   return (res.rowCount ?? 0) > 0;
 }

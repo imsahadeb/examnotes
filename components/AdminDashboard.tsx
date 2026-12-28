@@ -54,6 +54,7 @@ import {
 import { AdminAiFab } from "@/components/AdminAiFab";
 import { AdminAnalyticsPanel } from "@/components/AdminAnalyticsPanel";
 import { AdminIntegrationsPanel } from "@/components/AdminIntegrationsPanel";
+import { AdminLearnPanel } from "@/components/AdminLearnPanel";
 import { AdminMenusPanel } from "@/components/AdminMenusPanel";
 import { AdminOverviewPanel } from "@/components/AdminOverviewPanel";
 import { AdminSecurityCard } from "@/components/AdminSecurityCard";
@@ -98,6 +99,7 @@ type AdminPageView =
   | "authors"
   | "pages"
   | "menus"
+  | "learn"
   | "fetched"
   | "sources"
   | "llm"
@@ -1518,6 +1520,9 @@ export function AdminDashboard() {
   } else if (view === "menus") {
     pageTitle = "Menus & Navigation";
     breadcrumbTail = "Menus";
+  } else if (view === "learn") {
+    pageTitle = "Learn Academy";
+    breadcrumbTail = "Learn";
   } else if (view === "fetched") {
     pageTitle = "Fetched Articles";
     breadcrumbTail = "Fetched Articles";
@@ -1732,6 +1737,14 @@ export function AdminDashboard() {
                 label="Menus"
                 badge={navItems.length > 0 ? navItems.length : undefined}
                 onClick={() => navigateTo("menus")}
+              />
+
+              <SidebarItem
+                compact={compact}
+                active={view === "learn"}
+                icon={<FileText className="h-[19px] w-[19px]" />}
+                label="Learn"
+                onClick={() => navigateTo("learn")}
               />
 
               <SidebarItem
@@ -2609,6 +2622,14 @@ export function AdminDashboard() {
               pages={sitePages}
               authHeaders={authHeaders}
               onChange={(next) => setNavItems(next)}
+              onToast={showToast}
+            />
+          )}
+
+          {/* ==================== LEARN ACADEMY ==================== */}
+          {view === "learn" && (
+            <AdminLearnPanel
+              authHeaders={authHeaders}
               onToast={showToast}
             />
           )}

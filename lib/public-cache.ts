@@ -2,6 +2,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import {
   getArticleBySlug,
   getAuthors,
+  getLearningChapters,
+  getLearningModules,
   getNavItems,
   getPublishedArticleCards,
   getPublishedArticleNeighbors,
@@ -25,7 +27,14 @@ import {
 } from "./mutual-fund-analytics";
 import { getNseLiveSnapshot, type NseLiveSnapshot } from "./nse-live";
 import { withDbRetry } from "./pg";
-import type { Article, AuthorProfile, AutomationSettings, NavItem } from "./types";
+import type {
+  Article,
+  AuthorProfile,
+  AutomationSettings,
+  LearningChapter,
+  LearningModule,
+  NavItem,
+} from "./types";
 
 const EMPTY_NSE_FALLBACK: NseLiveSnapshot = {
   gainers: [],
@@ -73,6 +82,24 @@ export async function getCachedNavItems(): Promise<NavItem[]> {
   cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
   cacheTag("nav");
   return withDbRetry(() => getNavItems({ includeDisabled: false })).catch(() => []);
+}
+
+export async function getCachedLearningModules(): Promise<LearningModule[]> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
+  cacheTag("learn");
+  return withDbRetry(() => getLearningModules({ includeDrafts: false })).catch(() => []);
+}
+
+export async function getCachedLearningChapters(
+  moduleId?: string
+): Promise<LearningChapter[]> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
+  cacheTag("learn");
+  return withDbRetry(() =>
+    getLearningChapters({ moduleId, includeDrafts: false })
+  ).catch(() => []);
 }
 
 export async function getCachedPublishedArticleCards(

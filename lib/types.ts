@@ -385,6 +385,47 @@ export interface SitePage {
   updatedAt: string;
 }
 
+export type LearnLevel = "Beginner" | "Intermediate" | "Advanced";
+
+export interface LearnQuizItem {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface LearningModule {
+  id: string;
+  slug: string;
+  moduleNumber: number;
+  title: string;
+  description: string;
+  accentColor: string;
+  level: LearnLevel;
+  plannedChapterCount: number;
+  sortOrder: number;
+  status: PageStatus;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface LearningChapter {
+  id: string;
+  moduleId: string;
+  slug: string;
+  chapterNumber: number;
+  title: string;
+  summary: string;
+  contentHtml: string;
+  readTimeMinutes: number;
+  keyTakeaways: string[];
+  quiz: LearnQuizItem[];
+  status: PageStatus;
+  sortOrder: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export const NEWS_CATEGORIES: NewsCategory[] = [
   "Markets",
   "Stocks",

@@ -1,5 +1,11 @@
 import type { MetadataRoute } from "next";
-import { getAuthors, getPublishedArticles, getSitePages } from "@/lib/db";
+import {
+  getAuthors,
+  getLearningChapters,
+  getLearningModules,
+  getPublishedArticles,
+  getSitePages,
+} from "@/lib/db";
 import { getPublicPagePath } from "@/lib/default-pages";
 import { getArticlePath, getCategoryPath } from "@/lib/routes";
 import { getSiteUrl } from "@/lib/site-url";
@@ -19,10 +25,12 @@ const CORE_MARKET_SLUGS = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
-  const [articles, pages, authors] = await Promise.all([
+  const [articles, pages, authors, learnModules, learnChapters] = await Promise.all([
     getPublishedArticles(),
     getSitePages({ includeDrafts: false }).catch(() => []),
     getAuthors().catch(() => []),
+    getLearningModules({ includeDrafts: false }).catch(() => []),
+    getLearningChapters({ includeDrafts: false }).catch(() => []),
   ]);
 
   const homeRoute: MetadataRoute.Sitemap = [
@@ -47,6 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "/mutual-funds",
       "/personal-finance",
       "/brokers",
+      "/learn",
     ].map(
       (path) => ({
         url: `${siteUrl}${path}`,
@@ -99,6 +108,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  const modById = new Map(learnModules.map((m) => [m.id, m]));
+  const learnRoutes: MetadataRoute.Sitemap = [
+    ...learnModules.map((m) => ({
+      url: `${siteUrl}/learn/${m.slug}`,
+      lastModified: m.updatedAt ? new Date(m.updatedAt) : new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.75,
+    })),
+    ...learnChapters
+      .filter((c) => modById.has(c.moduleId))
+      .map((c) => ({
+        url: `${siteUrl}/learn/${modById.get(c.moduleId)!.slug}/${c.slug}`,
+        lastModified: c.updatedAt ? new Date(c.updatedAt) : new Date(),
+        changeFrequency: "weekly" as const,
+        priority: 0.8,
+      })),
+  ];
+
   const categoryRoutes: MetadataRoute.Sitemap = NEWS_CATEGORIES.map((cat) => ({
     url: `${siteUrl}${getCategoryPath(cat)}`,
     lastModified: new Date(),
@@ -113,5 +140,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...homeRoute, ...categoryRoutes, ...marketRoutes, ...cmsRoutes, ...authorRoutes, ...articleRoutes];
+  return [...homeRoute, ...categoryRoutes, ...marketRoutes, ...learnRoutes, ...cmsRoutes, ...authorRoutes, ...articleRoutes];
 }

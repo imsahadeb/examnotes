@@ -296,6 +296,45 @@ async function bootstrapDatabase(): Promise<void> {
     CREATE INDEX IF NOT EXISTS idx_nav_items_location_order
       ON nav_items (location, sort_order ASC, created_at ASC);
 
+    CREATE TABLE IF NOT EXISTS learning_modules (
+      id TEXT PRIMARY KEY,
+      slug TEXT UNIQUE NOT NULL,
+      module_number INT NOT NULL DEFAULT 1,
+      title TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      accent_color TEXT NOT NULL DEFAULT '#1e3a8a',
+      level TEXT NOT NULL DEFAULT 'Beginner',
+      planned_chapter_count INT NOT NULL DEFAULT 6,
+      sort_order INT NOT NULL DEFAULT 10,
+      status TEXT NOT NULL DEFAULT 'published',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_learning_modules_order
+      ON learning_modules (status, sort_order ASC, module_number ASC);
+
+    CREATE TABLE IF NOT EXISTS learning_chapters (
+      id TEXT PRIMARY KEY,
+      module_id TEXT NOT NULL REFERENCES learning_modules(id) ON DELETE CASCADE,
+      slug TEXT NOT NULL,
+      chapter_number INT NOT NULL DEFAULT 1,
+      title TEXT NOT NULL,
+      summary TEXT NOT NULL DEFAULT '',
+      content_html TEXT NOT NULL DEFAULT '',
+      read_time_minutes INT NOT NULL DEFAULT 5,
+      key_takeaways JSONB NOT NULL DEFAULT '[]'::jsonb,
+      quiz JSONB NOT NULL DEFAULT '[]'::jsonb,
+      status TEXT NOT NULL DEFAULT 'published',
+      sort_order INT NOT NULL DEFAULT 10,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE (module_id, slug)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_learning_chapters_module_order
+      ON learning_chapters (module_id, sort_order ASC, chapter_number ASC);
+
     CREATE TABLE IF NOT EXISTS stock_fundamentals (
       symbol TEXT PRIMARY KEY,
       data JSONB NOT NULL,

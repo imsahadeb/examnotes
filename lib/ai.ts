@@ -1869,3 +1869,117 @@ Return ONLY valid JSON: { "translations": ["english or null", ...] } with EXACTL
   }
   return queries.map(() => null);
 }
+
+// =========================================================================
+// Graphical Learning Chapter Generator (/admin -> Learn -> AI Generate)
+// =========================================================================
+
+const GeneratedLearnChapterSchema = z.object({
+  title: z.string().min(4).max(160),
+  slug: z.string().min(2).max(120),
+  summary: z.string().min(15).max(380),
+  readTimeMinutes: z.number().int().min(3).max(25).default(7),
+  contentHtml: z.string().min(200),
+  keyTakeaways: z.array(z.string().min(8)).min(3).max(6),
+  quiz: z
+    .array(
+      z.object({
+        question: z.string().min(8),
+        options: z.array(z.string().min(1)).length(4),
+        correctIndex: z.number().int().min(0).max(3),
+        explanation: z.string().min(8),
+      })
+    )
+    .min(2)
+    .max(5),
+});
+
+export async function generateLearnChapterWithLlm(params: {
+  moduleTitle: string;
+  chapterNumber: number;
+  topic: string;
+  level: string;
+  settings: AutomationSettings;
+}) {
+  const systemPrompt = `You are a lead curriculum designer at InvestingRadar Academy (investingradar.in), crafting visual, crystal-clear stock market lessons modeled after Zerodha Varsity + GeeksforGeeks.
+Write a 100% ORIGINAL, beginner-friendly yet rigorous chapter in Indian context (₹, NSE, BSE, SEBI).
+You MAY embed these built-in crisp React SVG visuals anywhere appropriate (on their own line):
+- [[visual:market-ecosystem]] (Investor -> Broker -> NSE/BSE -> Clearing -> CDSL/NSDL flow)
+- [[visual:candlestick-anatomy]] (Bullish vs Bearish OHLC candle graphic)
+- [[visual:inflation-vs-investing]] (20-yr Cash vs FD vs Equity chart)
+- [[visual:asset-risk-return]] (Risk vs Return matrix)
+- [[visual:why-cash-loses-grid]] (4-card visual summary)
+- [[visual:three-rules-grid]] (3-step card grid)
+- [[calc:sip]] (Interactive SIP/Compounding slider calculator)
+
+Use clean semantic HTML (no <h1>, <script>, <style>). Make it visual and scannable:
+- Use numbered <h2> headings (e.g. "${params.chapterNumber}.1 — ...", "${params.chapterNumber}.2 — ...")
+- Include at least 1 crisp comparison/example HTML <table> with real illustrative Indian numbers (clearly labeled Illustrative)
+- Include 1–2 understated <div class="ir-callout"><strong>Key Concept:</strong> ...</div> boxes
+- Include clear bulleted/numbered lists and concrete examples.
+
+Return ONLY valid JSON:
+{
+  "title": "Chapter title",
+  "slug": "lowercase-hyphenated-slug",
+  "summary": "Crisp 1-2 sentence summary",
+  "readTimeMinutes": 7,
+  "contentHtml": "Rich graphical HTML body",
+  "keyTakeaways": ["3-5 sharp takeaway sentences"],
+  "quiz": [
+    {
+      "question": "Clear MCQ question",
+      "options": ["A", "B", "C", "D"],
+      "correctIndex": 0,
+      "explanation": "Why this answer is correct"
+    }
+  ]
+}`;
+
+  const userPrompt = `Module: ${params.moduleTitle} (${params.level})
+Chapter Number: ${params.chapterNumber}
+Topic / Title: ${params.topic}`;
+
+  let candidates = await getOrderedLlmCandidates({
+    capability: "text",
+    strategy: params.settings.llmRotationStrategy ?? "balanced_round_robin",
+    preferredProvider: params.settings.textProvider,
+    preferredModel: params.settings.defaultTextModel,
+    allowCrossProviderFallback: params.settings.llmAllowCrossProviderFallback ?? true,
+  });
+  if (candidates.length === 0) {
+    candidates = buildEnvFallbackTextCandidates(params.settings);
+  }
+  if (candidates.length === 0) {
+    throw new Error("No LLM text API key configured.");
+  }
+
+  let lastError = "All LLM keys failed";
+  for (const key of candidates) {
+    const tag = `${key.provider}:${key.model} [${key.label}]`;
+    const isDbKey = !key.id.startsWith("__env_");
+    try {
+      const raw = await callTextKey(key, systemPrompt, userPrompt, {
+        jsonMode: true,
+        maxTokens: 6000,
+        timeoutMs: 85_000,
+      });
+      const parsed = GeneratedLearnChapterSchema.parse(parseJsonResponse(raw));
+      if (isDbKey) await recordLlmSuccess(key.id).catch(() => {});
+      return {
+        ...parsed,
+        providerUsed: tag,
+      };
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : String(err);
+      const statusCode = err instanceof LlmRequestError ? err.statusCode : undefined;
+      if (isDbKey) {
+        await recordLlmFailure(key.id, lastError, {
+          statusCode,
+          baseCooldownMinutes: params.settings.llmCooldownMinutes ?? 5,
+        }).catch(() => {});
+      }
+    }
+  }
+  throw new Error(`Chapter generation failed: ${lastError}`);
+}

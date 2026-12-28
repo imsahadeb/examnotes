@@ -1,46 +1,48 @@
 ---
 name: marketdesk-design
-description: Persistent visual design system and editorial standards for MarketDesk. Always apply this when creating or modifying any public UI component, page, typography, color token, or generated cover graphic in this repo.
+description: Persistent visual design system and anti-vibe-coded editorial standards for InvestingRadar (investingradar.in). Always apply this when creating or modifying any public UI component, page, learning module, typography, color token, chart, diagram, or generated graphic in this repo.
 ---
 
-# MarketDesk Design System (Editorial Magazine + White / Blue / Red)
+# InvestingRadar Design System (Classic Broadsheet + Anti–Vibe-Coded Standards)
 
-Always make MarketDesk look like a **classic, airy, human-edited broadsheet/magazine publication** (inspired by **News5** typography/layout + **Investopedia** clarity). Never make it look AI-generated or like a dark SaaS dashboard.
+Always make **InvestingRadar** (`investingradar.in`) look like an **authentic, calm, human-edited financial publication** modeled after **Investopedia, Zerodha Varsity, GeeksforGeeks (flat left rail), Investing.com (tabular numbers), and Financial Times**. Never make any page look AI-generated, "vibe coded", or like a generic SaaS landing page.
 
 ## 1. Color Palette (White + Navy Blue + Editorial Red)
-- **Canvas & Surfaces:** Pure white `#ffffff` for header, nav, body, cards, and main sections. Subtle tint `#f8fafc` / `#f5f7fa` for ticker strip and footer.
-- **Avoid Heavy Black:** Do NOT use large black (`#000`, `#0b0d10`, `#0f1318`) hero banners, headers, footers, or dark neon SVG cards. (A subtle dark gradient scrim strictly at the bottom edge of a featured magazine photo for legible white headline text is fine.)
-- **Primary Red (Brand):** Crisp editorial crimson `#b91c1c` (hover `#dc2626`, subtle tint `#fef2f2`). Use for masthead wordmark, logo mark, links, primary buttons, section borders, and hover states.
-- **Secondary Blue (Contrast Accent):** Deep navy `#1e3a8a` (used sparingly for subtle underline/accent contrast, category/ticker tags where helpful).
+- **Canvas & Surfaces:** Pure white `#ffffff` for header, nav, body, cards, and main sections. Subtle neutral `#f8fafc` / `#f8f9fa` for ticker strip, flat sidebars, zebra rows, and footer.
+- **Avoid Heavy Black:** Do NOT use large black (`#000`, `#0b0d10`, `#0f1318`) hero banners, headers, or dark neon SVG cards. (A subtle dark gradient scrim strictly at the bottom edge of a featured photo for legible white text is fine.)
+- **Primary Red (Brand):** Crisp editorial crimson `#b91c1c` (`#be1f24` / hover `#dc2626`, subtle tint `#fef2f2`). Use for brand mark, active nav underlines, key links, and primary CTAs.
+- **Secondary Blue (Contrast Accent):** Deep navy `#1e3a8a` (used sparingly for contrast accents, category/module rules, links, and primary chart lines).
 - **Positive Market Moves:** Muted editorial green `#047857`.
-- **Borders:** Subtle `1px` hairlines `#e5e7eb` between editorial rows and columns.
+- **Borders:** Subtle `1px` hairlines `#e5e7eb` between rows, columns, and flat sidebars.
 
 ## 2. Typography (Classic Editorial Pairing)
-- **Display Masthead (`font-display`):** `Antonio` (700) — tall condensed newspaper masthead for **MARKETDESK**.
-- **Headlines & Story Titles (`font-serif`):** `Source Serif 4` (400/500/600) — refined, airy regular/medium-weight serif titles (NOT chunky ultra-bold sans-serif cards!).
+- **Display Masthead (`font-display`):** `Antonio` (700) — tall condensed wordmark.
+- **Headlines & Story Titles (`font-serif`):** `Source Serif 4` (400/500/600) — crisp, airy titles.
 - **UI, Nav, Metadata & Body (`font-sans`):** `Inter` (400/500/600/700).
-- **Numeric Quotes (`font-mono tabular-nums`):** `Geist Mono`.
+- **Market Numbers & Tables (`font-sans tabular-nums`):** Crisp Investing.com-style `tabular-nums` — `font-medium #1f2937` for primary prices, `font-normal #334155` for secondary numbers, muted uppercase `#64748b` headers on `#f8fafc`. Avoid heavy bold black `font-mono` walls.
 - **Standard Sizes:**
-  - Top nav links: `12px–13px` medium/semibold
-  - Section headers (`MARKETS ›`, `HOT NOW`): `12px–13px` bold uppercase, tracking `0.06em`
-  - Editorial row headline: `15px` medium serif, leading `1.35`
-  - Hot Now strip headline: `14px–15px` medium serif, leading `1.35`
-  - Featured overlay headline: `26px–32px` medium/semibold serif, leading `1.2`
-  - Article H1 title: `34px–42px` semibold serif, leading `1.15`
-  - Article body prose: `16px–17px` regular Inter, leading `1.78`
-  - Timestamps & bylines: `11px–12px` muted `#6b7280`
+  - Top nav links: `11.5px–12.5px` semibold uppercase
+  - Section headers: `12px–13px` bold uppercase, tracking `0.05em–0.06em`
+  - Article / Chapter H1: `32px–40px` semibold serif, leading `1.15`
+  - Body prose: `15.5px–16.5px` regular Inter, leading `1.78`
+  - Timestamps, captions & metadata: `11.5px–12.5px` muted `#64748b`
 
 ## 3. Editorial Layout Rhythm
 - **Container Width:** Wide crisp desktop layout (`max-w-[1440px] px-4 sm:px-6 lg:px-8`).
-- **Header:** Single clean pure-white row: custom `BrandLogo` (navy/red candlestick SVG emblem + condensed **MARKETDESK.** wordmark) left, crisp horizontal uppercase nav centered (`NEWS`, `MARKETS`, `STOCKS`, `COMMODITIES`, `CURRENCIES`, `CRYPTO`, `ECONOMY`, `ANALYSIS`), minimal search toggle + navy `MARKETS` button right.
-- **Ticker Strip:** Smooth continuous right-to-left marquee (`animate-ticker-marquee`, pauses on hover) beneath the header.
-- **Homepage Grid:**
-  1. 3-column editorial trio (left stacked text-left/square-thumb-right column, center large featured overlay story, right stacked column).
-  2. 5-column `HOT NOW` horizontal strip with clean rectangular images and concise serif titles.
-  3. Crisp white/navy/red **Markets Overview** table.
-  4. Split editorial band (2 stacked columns left + large featured overlay story right).
-- **Corners:** Sharp/editorial (`rounded-none` or `rounded-[2px]`), flat design with crisp `1px` hairlines — no puffy SaaS shadows.
+- **Corners:** Sharp / editorial (`rounded-none`, `rounded-[2px]`, or `rounded-[4px]`). Flat design with crisp `1px` hairlines — no puffy SaaS drop shadows or oversized rounded-2xl cards on public content.
+- **Tables:** Top rule `2px solid #171725`, clean horizontal row hairlines `#e5e7eb`, zero vertical cell borders, alternating `#f8fafc` rows, right-aligned `tabular-nums` numeric columns.
 
 ## 4. Public Visitor Rules (NEVER Expose Internal Tooling)
 - NEVER show `Admin Panel` links, AI/automation badges (`Verified Synthesis`, `Automated Engine`, `E-E-A-T Ready`), originality scores (`96% Original`), or quality-gate metrics on public pages. All admin controls live quietly at `/admin`.
-- Generated fallback cover images (`lib/cover.ts`) must stay **text-free, light white/slate/navy/red editorial chart graphics** so they never overlap headline overlays or clip inside square thumbnails.
+- Generated fallback cover images (`lib/cover.ts`) must stay **text-free, light white/slate/navy/red editorial chart graphics**.
+
+## 5. Anti–Vibe-Coded Editorial Rules (MANDATORY)
+NEVER introduce these AI-template / "vibe-coded" anti-patterns on ANY public page, CMS page, article, or `/learn` chapter:
+- **NO rainbow icon card grids:** Never build 2×2 or 3-column card grids with red/blue/green/amber left borders and solid colored square icon badges. Use **real data charts**, **plain numbered editorial rows (`01`, `02`, `03` with hairline dividers)**, or **flat typographic columns** instead.
+- **NO pastel alert/box soup OR colored border stripes on boxes:** Never wrap callouts, Key Takeaways, Pros/Cons, Risk Notes, or diagram step cards in tinted pastel fills (`#f0fdf4`, `#fef2f2`, `#eff6ff`) OR colored top/left border stripes (`border-t-2 border-red-*`, `border-l-4 border-blue-*`). Use **pure white surfaces, neutral `1px solid #e5e7eb` horizontal hairlines, and crisp dark typography (`#111827`)** — just like a real printed textbook or Zerodha Varsity chapter.
+- **NO pill/badge soup:** Avoid rounded colored pills (`BEGINNER`, `INTERMEDIATE`, `1 live · 15 planned`, eyebrow labels above every heading, or pill filter bars). Use **clean underline tabs**, plain muted text metadata (`15 chapters · Beginner`), and quiet typography.
+- **NO boxed floating sidebars or rainbow dots:** Learning/doc sidebars (GeeksforGeeks style) must be **flat, full-height `#f8f9fa` hairline-ruled rails** with clean text items and a single thin `#b91c1c` left rule on the active item — never rounded floating card boxes or colored dots beside every item.
+- **NO heavy chrome in reading headers:** Keep article/chapter metadata rows calm (`7 min read · Updated Dec 28, 2026`). Place secondary interactive actions (like `Mark as Complete`) quietly in the bottom footer alongside `Prev / Next`.
+- **NO outer "VISUAL SUMMARY" badge bars around charts:** Render charts/diagrams directly on white with a subtle bottom figure caption, just like Investopedia or The Economist.
+- **NO AI marketing / meta copy:** Never write *"featuring interactive calculators, SVG diagrams, real numeric examples"*, *"revolutionized dramatically"*, *"In today's fast-paced world"*, or *"delve into"*. Always use the **current real year** (`2026+`, never stale `2023`/`2024`).
+- **NO italic gimmick headings** in main page headers unless directly requested (prefer clean straight editorial headings like `Modules` or `Stock Market Basics`).

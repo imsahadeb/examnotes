@@ -1,0 +1,90 @@
+import { LearnSipCalculator } from "@/components/LearnCalculators";
+import { LearnVisualBlock } from "@/components/LearnVisuals";
+
+const TOKEN_RE = /\[\[(visual|calc):([a-z0-9-]+)\]\]/gi;
+
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/<[^>]+>/g, "")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .slice(0, 60);
+}
+
+/**
+ * Adds deterministic anchor IDs to <h2> tags and returns extracted TOC headings.
+ */
+export function extractChapterHeadings(html: string): {
+  htmlWithIds: string;
+  headings: Array<{ id: string; text: string }>;
+} {
+  const headings: Array<{ id: string; text: string }> = [];
+  const used = new Set<string>();
+  const htmlWithIds = html.replace(
+    /<h2([^>]*)>([\s\S]*?)<\/h2>/gi,
+    (full, attrs: string, inner: string) => {
+      const text = inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
+      if (!text) return full;
+      let id = slugifyHeading(text) || `sec-${headings.length + 1}`;
+      let n = 2;
+      while (used.has(id)) {
+        id = `${slugifyHeading(text)}-${n++}`;
+      }
+      used.add(id);
+      headings.push({ id, text });
+      if (/id\s*=/i.test(attrs)) return full;
+      return `<h2${attrs} id="${id}" class="scroll-mt-24">${inner}</h2>`;
+    }
+  );
+  return { htmlWithIds, headings };
+}
+
+export function LearnChapterBody({ html }: { html: string }) {
+  const parts: Array<
+    | { kind: "html"; content: string }
+    | { kind: "token"; tokenType: string; tokenId: string }
+  > = [];
+
+  let lastIndex = 0;
+  for (const m of html.matchAll(TOKEN_RE)) {
+    const idx = m.index ?? 0;
+    if (idx > lastIndex) {
+      parts.push({ kind: "html", content: html.slice(lastIndex, idx) });
+    }
+    parts.push({
+      kind: "token",
+      tokenType: m[1].toLowerCase(),
+      tokenId: m[2].toLowerCase(),
+    });
+    lastIndex = idx + m[0].length;
+  }
+  if (lastIndex < html.length) {
+    parts.push({ kind: "html", content: html.slice(lastIndex) });
+  }
+
+  return (
+    <div className="space-y-1">
+      {parts.map((part, idx) => {
+        if (part.kind === "token") {
+          if (part.tokenType === "visual") {
+            return <LearnVisualBlock key={idx} id={part.tokenId} />;
+          }
+          if (part.tokenType === "calc" && part.tokenId === "sip") {
+            return <LearnSipCalculator key={idx} />;
+          }
+          return null;
+        }
+        if (!part.content.trim()) return null;
+        return (
+          <div
+            key={idx}
+            className="rich-prose overflow-x-auto text-[15.5px] leading-[1.8] text-[#1f2937]"
+            dangerouslySetInnerHTML={{ __html: part.content }}
+          />
+        );
+      })}
+    </div>
+  );
+}
