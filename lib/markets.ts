@@ -5,10 +5,99 @@ let cachedQuotes: { data: MarketQuote[]; fetchedAt: number } | null = null;
 let refreshInFlight: Promise<void> | null = null;
 const CACHE_TTL_MS = 60_000; // serve fresh for 60s; SWR refreshes silently in background
 
-interface YahooChartMeta {
+export interface YahooChartMeta {
   regularMarketPrice?: number;
+  regularMarketPreviousClose?: number;
+  regularMarketTime?: number;
+  exchangeTimezoneName?: string;
   chartPreviousClose?: number;
   previousClose?: number;
+}
+
+function formatDateInTz(unixSeconds: number, timeZone?: string): string {
+  const date = new Date(unixSeconds * 1000);
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: timeZone || "UTC",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(date);
+  } catch {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "UTC",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(date);
+  }
+}
+
+export function resolveYahooPrevClose(
+  meta: YahooChartMeta | undefined,
+  timestamps: Array<number | null> | undefined,
+  closes: Array<number | null> | undefined,
+  fallbackPrice: number
+): number {
+  if (
+    typeof meta?.previousClose === "number" &&
+    Number.isFinite(meta.previousClose) &&
+    meta.previousClose > 0
+  ) {
+    return meta.previousClose;
+  }
+  if (
+    typeof meta?.regularMarketPreviousClose === "number" &&
+    Number.isFinite(meta.regularMarketPreviousClose) &&
+    meta.regularMarketPreviousClose > 0
+  ) {
+    return meta.regularMarketPreviousClose;
+  }
+
+  const bars: Array<{ ts: number; close: number }> = [];
+  if (Array.isArray(timestamps) && Array.isArray(closes)) {
+    const len = Math.min(timestamps.length, closes.length);
+    for (let i = 0; i < len; i++) {
+      const ts = timestamps[i];
+      const close = closes[i];
+      if (
+        typeof ts === "number" &&
+        Number.isFinite(ts) &&
+        typeof close === "number" &&
+        Number.isFinite(close) &&
+        close > 0
+      ) {
+        bars.push({ ts, close });
+      }
+    }
+  }
+
+  if (bars.length >= 2) {
+    if (
+      typeof meta?.regularMarketTime === "number" &&
+      Number.isFinite(meta.regularMarketTime)
+    ) {
+      const lastDay = formatDateInTz(
+        bars[bars.length - 1].ts,
+        meta.exchangeTimezoneName
+      );
+      const marketDay = formatDateInTz(
+        meta.regularMarketTime,
+        meta.exchangeTimezoneName
+      );
+      // Use prior session close when the latest bar is today's bar; otherwise the latest bar IS the prior close.
+      return lastDay === marketDay
+        ? bars[bars.length - 2].close
+        : bars[bars.length - 1].close;
+    }
+    return bars[bars.length - 2].close;
+  }
+
+  if (bars.length === 1) {
+    return bars[0].close;
+  }
+
+  return meta?.chartPreviousClose ?? fallbackPrice;
 }
 
 const TV_INDIAN_SYMBOL_MAP: Record<string, string> = {
@@ -116,6 +205,7 @@ async function fetchYahooQuickQuote(yahooSymbol: string): Promise<{
       chart?: {
         result?: Array<{
           meta?: YahooChartMeta;
+          timestamp?: Array<number | null>;
           indicators?: { quote?: Array<{ close?: Array<number | null> }> };
         }>;
       };
@@ -123,11 +213,12 @@ async function fetchYahooQuickQuote(yahooSymbol: string): Promise<{
     const r = json.chart?.result?.[0];
     const price = r?.meta?.regularMarketPrice;
     if (typeof price !== "number") return null;
-    const prev = r?.meta?.previousClose ?? r?.meta?.chartPreviousClose ?? price;
+    const rawCloseArr = r?.indicators?.quote?.[0]?.close;
+    const prev = resolveYahooPrevClose(r?.meta, r?.timestamp, rawCloseArr, price);
     const change = price - prev;
     const changePercent = prev ? (change / prev) * 100 : 0;
-    const rawCloses = (r?.indicators?.quote?.[0]?.close ?? []).filter(
-      (v): v is number => typeof v === "number"
+    const rawCloses = (rawCloseArr ?? []).filter(
+      (v): v is number => typeof v === "number" && Number.isFinite(v) && v > 0
     );
     const sparkline = rawCloses.length >= 2 ? rawCloses.slice(-7) : [prev, price];
     return {

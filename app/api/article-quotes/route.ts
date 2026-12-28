@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getMarketQuotes } from "@/lib/markets";
+import { getMarketQuotes, resolveYahooPrevClose, type YahooChartMeta } from "@/lib/markets";
 import { resolveInstrument, symbolToSlug } from "@/lib/tradingview";
 
 export interface LiveTickerQuote {
@@ -65,7 +65,7 @@ async function fetchSingleYahooQuote(symbol: string): Promise<LiveTickerQuote | 
     const res = await fetch(
       `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(
         yahooSymbol
-      )}?interval=1d&range=2d`,
+      )}?interval=1d&range=5d`,
       {
         headers: { "User-Agent": "Mozilla/5.0 (compatible; InvestingRadar/1.0)" },
         signal: AbortSignal.timeout(4000),
@@ -76,19 +76,22 @@ async function fetchSingleYahooQuote(symbol: string): Promise<LiveTickerQuote | 
     const json = (await res.json()) as {
       chart?: {
         result?: Array<{
-          meta?: {
-            regularMarketPrice?: number;
-            previousClose?: number;
-            chartPreviousClose?: number;
-            shortName?: string;
-          };
+          meta?: YahooChartMeta & { shortName?: string };
+          timestamp?: Array<number | null>;
+          indicators?: { quote?: Array<{ close?: Array<number | null> }> };
         }>;
       };
     };
-    const meta = json.chart?.result?.[0]?.meta;
+    const result = json.chart?.result?.[0];
+    const meta = result?.meta;
     const price = meta?.regularMarketPrice;
     if (typeof price !== "number" || price <= 0) return null;
-    const prev = meta?.previousClose ?? meta?.chartPreviousClose ?? price;
+    const prev = resolveYahooPrevClose(
+      meta,
+      result?.timestamp,
+      result?.indicators?.quote?.[0]?.close,
+      price
+    );
     const changePercent = prev ? ((price - prev) / prev) * 100 : 0;
 
     const quote: LiveTickerQuote = {
