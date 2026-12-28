@@ -183,6 +183,9 @@ export const DEFAULT_SETTINGS: AutomationSettings = {
     mode: "most_visited",
     days: 7,
   },
+  snowEffectEnabled: false,
+  snowEffectIntensity: "light",
+  snowEffectColor: "#ffffff",
   qualityGate: {
     minWordCount: 300,
     minQualityScore: 70,

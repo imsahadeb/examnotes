@@ -308,6 +308,9 @@ export interface AutomationSettings {
     mode: "most_visited" | "trending" | "latest";
     days: 1 | 7 | 30 | 0;
   };
+  snowEffectEnabled?: boolean;
+  snowEffectIntensity?: "light" | "medium" | "heavy";
+  snowEffectColor?: string;
   qualityGate: QualityGateConfig;
 }
 

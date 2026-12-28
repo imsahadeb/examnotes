@@ -1,10 +1,25 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Antonio, Geist_Mono, Inter, Source_Serif_4 } from "next/font/google";
+import { SnowEffect } from "@/components/SnowEffect";
 import { VisitorTracker } from "@/components/VisitorTracker";
+import { getCachedSettings } from "@/lib/public-cache";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
+
+async function SnowEffectLoader() {
+  const settings = await getCachedSettings().catch(() => null);
+  if (!settings?.snowEffectEnabled) return null;
+  return (
+    <SnowEffect
+      enabled={true}
+      intensity={settings.snowEffectIntensity ?? "light"}
+      color={settings.snowEffectColor ?? "#ffffff"}
+    />
+  );
+}
 
 const inter = Inter({
   variable: "--font-inter",
@@ -122,6 +137,9 @@ export default function RootLayout({
             ]),
           }}
         />
+        <Suspense fallback={null}>
+          <SnowEffectLoader />
+        </Suspense>
         <VisitorTracker />
         <Analytics />
         <SpeedInsights />

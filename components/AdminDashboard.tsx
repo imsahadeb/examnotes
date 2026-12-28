@@ -3490,6 +3490,111 @@ export function AdminDashboard() {
                 </div>
               </div>
 
+              {/* Seasonal Snow Effect */}
+              <div className={CARD_CLASS}>
+                <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
+                  <div>
+                    <h2 className="text-[16.5px] font-semibold text-[#111827]">
+                      Seasonal Snow Effect
+                    </h2>
+                    <p className="mt-0.5 text-[13px] text-[#6b7280]">
+                      Soft layered winter snow across public pages (best in white or pale ice tones; never shown inside Admin, auto-respects reduced motion).
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {/* Preset winter color swatches + custom picker */}
+                    <div
+                      className={cn(
+                        "flex items-center gap-1.5 rounded-lg border border-[#e5e7eb] bg-[#f8fafc] px-2.5 py-1",
+                        !settings.snowEffectEnabled && "opacity-50 pointer-events-none"
+                      )}
+                    >
+                      {[
+                        { label: "Frost White", hex: "#ffffff" },
+                        { label: "Moonlight Ice", hex: "#dbeafe" },
+                        { label: "Silver Mist", hex: "#cbd5e1" },
+                        { label: "Soft Sky", hex: "#93c5fd" },
+                      ].map((sw) => {
+                        const active =
+                          (settings.snowEffectColor ?? "#ffffff").toLowerCase() ===
+                          sw.hex;
+                        return (
+                          <button
+                            key={sw.hex}
+                            type="button"
+                            title={sw.label}
+                            disabled={savingSettings}
+                            onClick={() =>
+                              handleSaveSettings({ snowEffectColor: sw.hex })
+                            }
+                            className={cn(
+                              "h-5 w-5 rounded-full border transition",
+                              active
+                                ? "scale-110 border-[#111827] ring-2 ring-[#111827]/20"
+                                : "border-[#cbd5e1] hover:scale-105"
+                            )}
+                            style={{ backgroundColor: sw.hex }}
+                            aria-label={`Set snow color to ${sw.label}`}
+                          />
+                        );
+                      })}
+                      <input
+                        type="color"
+                        value={settings.snowEffectColor ?? "#ffffff"}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            snowEffectColor: e.target.value,
+                          })
+                        }
+                        onBlur={(e) =>
+                          handleSaveSettings({ snowEffectColor: e.target.value })
+                        }
+                        title="Custom snow color"
+                        aria-label="Custom snow color"
+                        className="ml-1 h-5 w-6 cursor-pointer rounded border border-[#cbd5e1] bg-transparent p-0"
+                      />
+                    </div>
+
+                    <select
+                      value={settings.snowEffectIntensity ?? "light"}
+                      disabled={!settings.snowEffectEnabled || savingSettings}
+                      onChange={(e) =>
+                        handleSaveSettings({
+                          snowEffectIntensity: e.target.value as
+                            | "light"
+                            | "medium"
+                            | "heavy",
+                        })
+                      }
+                      className="rounded-lg border border-[#d1d5db] bg-white px-3 py-1.5 text-[13px] font-medium text-[#111827] disabled:opacity-50"
+                      aria-label="Snow intensity"
+                    >
+                      <option value="light">Light</option>
+                      <option value="medium">Medium</option>
+                      <option value="heavy">Heavy</option>
+                    </select>
+                    <button
+                      type="button"
+                      disabled={savingSettings}
+                      onClick={() =>
+                        handleSaveSettings({
+                          snowEffectEnabled: !settings.snowEffectEnabled,
+                        })
+                      }
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-[13px] font-semibold transition disabled:opacity-60",
+                        settings.snowEffectEnabled
+                          ? "bg-[#1e3a8a] text-white hover:bg-[#162d6b]"
+                          : "border border-[#d1d5db] bg-white text-[#374151] hover:bg-[#f8fafc]"
+                      )}
+                    >
+                      {settings.snowEffectEnabled ? "Snow: ON" : "Snow: OFF"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               <MarketPulseSettingsCard
                 settings={settings}
                 onChange={setSettings}

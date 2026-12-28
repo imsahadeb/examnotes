@@ -83,6 +83,9 @@ const PatchSettingsSchema = z.object({
       days: z.union([z.literal(1), z.literal(7), z.literal(30), z.literal(0)]),
     })
     .optional(),
+  snowEffectEnabled: z.boolean().optional(),
+  snowEffectIntensity: z.enum(["light", "medium", "heavy"]).optional(),
+  snowEffectColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
   qualityGate: z
     .object({
       minWordCount: z.number().int().min(100).max(1200).optional(),
