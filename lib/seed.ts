@@ -174,6 +174,7 @@ export const DEFAULT_SETTINGS: AutomationSettings = {
   trendingCacheHours: 5,
   pipelineGenerationMode: "trending_only",
   minTrendingScoreForAuto: 40,
+  autoPublishTrendingAlways: true,
   rawItemRetentionDays: 7,
   draftArticleRetentionDays: 14,
   marketPulseSymbols: DEFAULT_MARKET_PULSE_SYMBOLS,

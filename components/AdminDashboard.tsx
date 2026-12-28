@@ -3673,6 +3673,28 @@ export function AdminDashboard() {
                     );
                   })}
                 </div>
+                <div className="border-t border-[#ebeef3] px-6 py-4">
+                  <label className="flex cursor-pointer items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(settings.autoPublishTrendingAlways)}
+                      onChange={(e) =>
+                        handleSaveSettings({
+                          autoPublishTrendingAlways: e.target.checked,
+                        })
+                      }
+                      className="mt-0.5 h-4 w-4 rounded accent-[#be1f24]"
+                    />
+                    <span>
+                      <span className="block text-[13.5px] font-semibold text-[#111827]">
+                        Always auto-publish trending topics (bypass quality gate)
+                      </span>
+                      <span className="block text-[12.5px] text-[#6b7280]">
+                        When enabled, any story flagged as Trending publishes straight to live even if the quality score is below threshold — never stuck in Draft or Flagged.
+                      </span>
+                    </span>
+                  </label>
+                </div>
               </div>
 
               <div className="grid gap-6 xl:grid-cols-2">

@@ -295,6 +295,7 @@ export interface AutomationSettings {
   trendingCacheHours?: number;
   pipelineGenerationMode?: PipelineGenerationMode;
   minTrendingScoreForAuto?: number;
+  autoPublishTrendingAlways?: boolean;
   rawItemRetentionDays?: number;
   draftArticleRetentionDays?: number;
   marketPulseSymbols?: string[];

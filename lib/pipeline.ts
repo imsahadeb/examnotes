@@ -656,9 +656,13 @@ async function executePipeline(
         settings,
       });
 
-      // Apply admin-configurable publishing mode
+      // Apply admin-configurable publishing mode.
+      // When autoPublishTrendingAlways is enabled, trending topics publish immediately
+      // irrespective of quality gate so they never get stuck in draft/flagged.
       let status: ArticleStatus = "draft";
-      if (settings.publishingMode === "auto_publish") {
+      const forceTrendingPublish =
+        Boolean(settings.autoPublishTrendingAlways) && trending.isTrending;
+      if (settings.publishingMode === "auto_publish" || forceTrendingPublish) {
         status = "published";
         autoPublished++;
       } else if (settings.publishingMode === "auto_publish_gated") {

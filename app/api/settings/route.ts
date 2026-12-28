@@ -62,6 +62,7 @@ const PatchSettingsSchema = z.object({
   trendingCacheHours: z.number().int().min(1).max(24).optional(),
   pipelineGenerationMode: z.enum(["trending_only", "fetch_only", "all"]).optional(),
   minTrendingScoreForAuto: z.number().int().min(0).max(100).optional(),
+  autoPublishTrendingAlways: z.boolean().optional(),
   rawItemRetentionDays: z.number().int().min(0).max(365).optional(),
   draftArticleRetentionDays: z.number().int().min(0).max(365).optional(),
   marketPulseSymbols: z
