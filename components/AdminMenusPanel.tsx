@@ -2,11 +2,10 @@
 
 import { useMemo, useState } from "react";
 import {
-  ArrowDown,
-  ArrowUp,
   CornerDownRight,
   Eye,
   EyeOff,
+  GripVertical,
   Loader2,
   Menu as MenuIcon,
   Pencil,
@@ -60,6 +59,15 @@ export function AdminMenusPanel({
   const [tab, setTab] = useState<NavLocation>("main");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [reordering, setReordering] = useState(false);
+  const [dragState, setDragState] = useState<{
+    id: string;
+    parentKey: string;
+  } | null>(null);
+  const [dropTarget, setDropTarget] = useState<{
+    id: string;
+    pos: "before" | "after";
+  } | null>(null);
 
   // Modal state: undefined = closed, null = create new, object = edit
   const [editing, setEditing] = useState<NavItem | null | undefined>(undefined);
@@ -243,33 +251,117 @@ export function AdminMenusPanel({
     }
   }
 
-  async function handleMove(siblings: NavItem[], index: number, dir: -1 | 1) {
-    const targetIdx = index + dir;
-    if (targetIdx < 0 || targetIdx >= siblings.length) return;
-    const a = siblings[index];
-    const b = siblings[targetIdx];
-    const aOrder = a.sortOrder === b.sortOrder ? (index + 1) * 10 : a.sortOrder;
-    const bOrder = a.sortOrder === b.sortOrder ? (targetIdx + 1) * 10 : b.sortOrder;
-    setBusyId(a.id);
+  function clearDrag() {
+    setDragState(null);
+    setDropTarget(null);
+  }
+
+  function handleDragStart(
+    e: React.DragEvent<HTMLDivElement>,
+    id: string,
+    parentKey: string
+  ) {
+    if (reordering) {
+      e.preventDefault();
+      return;
+    }
+    e.dataTransfer.effectAllowed = "move";
     try {
-      const [r1, r2] = await Promise.all([
-        fetch(`/api/nav-items/${encodeURIComponent(a.id)}`, {
-          method: "PATCH",
-          headers: authHeaders(),
-          body: JSON.stringify({ sortOrder: bOrder }),
-        }),
-        fetch(`/api/nav-items/${encodeURIComponent(b.id)}`, {
-          method: "PATCH",
-          headers: authHeaders(),
-          body: JSON.stringify({ sortOrder: aOrder }),
-        }),
-      ]);
-      if (!r1.ok || !r2.ok) throw new Error("Could not reorder items");
+      e.dataTransfer.setData("text/plain", id);
+    } catch {
+      // Ignore synthetic drag errors
+    }
+    setDragState({ id, parentKey });
+    setDropTarget(null);
+  }
+
+  function handleDragOverRow(
+    e: React.DragEvent<HTMLDivElement>,
+    targetId: string,
+    parentKey: string
+  ) {
+    if (!dragState || dragState.parentKey !== parentKey || dragState.id === targetId) {
+      return;
+    }
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pos: "before" | "after" =
+      e.clientY < rect.top + rect.height / 2 ? "before" : "after";
+    setDropTarget((cur) =>
+      cur && cur.id === targetId && cur.pos === pos ? cur : { id: targetId, pos }
+    );
+  }
+
+  async function handleDropOnRow(
+    e: React.DragEvent<HTMLDivElement>,
+    siblings: NavItem[],
+    targetId: string,
+    parentKey: string
+  ) {
+    e.preventDefault();
+    if (!dragState || dragState.parentKey !== parentKey || dragState.id === targetId) {
+      clearDrag();
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pos: "before" | "after" =
+      dropTarget?.id === targetId
+        ? dropTarget.pos
+        : e.clientY < rect.top + rect.height / 2
+        ? "before"
+        : "after";
+
+    const fromIdx = siblings.findIndex((s) => s.id === dragState.id);
+    const targetIdx = siblings.findIndex((s) => s.id === targetId);
+    clearDrag();
+    if (fromIdx === -1 || targetIdx === -1) return;
+
+    const reordered = [...siblings];
+    const [moved] = reordered.splice(fromIdx, 1);
+    const insertIdx =
+      targetIdx > fromIdx
+        ? pos === "before"
+          ? targetIdx - 1
+          : targetIdx
+        : pos === "before"
+        ? targetIdx
+        : targetIdx + 1;
+    reordered.splice(insertIdx, 0, moved);
+
+    const updates = reordered
+      .map((item, idx) => ({ id: item.id, oldOrder: item.sortOrder, sortOrder: (idx + 1) * 10 }))
+      .filter((u) => u.oldOrder !== u.sortOrder);
+
+    if (updates.length === 0) return;
+
+    // Optimistic local update for zero flicker
+    const orderById = new Map(updates.map((u) => [u.id, u.sortOrder]));
+    onChange(
+      items.map((it) =>
+        orderById.has(it.id) ? { ...it, sortOrder: orderById.get(it.id)! } : it
+      )
+    );
+
+    setReordering(true);
+    try {
+      const results = await Promise.all(
+        updates.map((u) =>
+          fetch(`/api/nav-items/${encodeURIComponent(u.id)}`, {
+            method: "PATCH",
+            headers: authHeaders(),
+            body: JSON.stringify({ sortOrder: u.sortOrder }),
+          })
+        )
+      );
+      if (results.some((r) => !r.ok)) throw new Error("Could not save new order");
       await refreshFromServer();
+      onToast("ok", "Menu order saved.");
     } catch (err) {
+      await refreshFromServer();
       onToast("err", err instanceof Error ? err.message : "Reorder failed.");
     } finally {
-      setBusyId(null);
+      setReordering(false);
     }
   }
 
@@ -304,31 +396,46 @@ export function AdminMenusPanel({
 
       {/* Tabs + Tree Table */}
       <div className={CARD_CLASS}>
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#ebeef3] px-5 py-3.5">
-          <button
-            type="button"
-            onClick={() => setTab("main")}
-            className={cn(
-              "rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition",
-              tab === "main"
-                ? "bg-[#1e3a8a] text-white"
-                : "text-[#4b5563] hover:bg-[#f1f5f9] hover:text-[#111827]"
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebeef3] px-5 py-3.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setTab("main")}
+              className={cn(
+                "rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition",
+                tab === "main"
+                  ? "bg-[#1e3a8a] text-white"
+                  : "text-[#4b5563] hover:bg-[#f1f5f9] hover:text-[#111827]"
+              )}
+            >
+              Main Header ({items.filter((i) => i.location === "main").length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("sub_markets")}
+              className={cn(
+                "rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition",
+                tab === "sub_markets"
+                  ? "bg-[#1e3a8a] text-white"
+                  : "text-[#4b5563] hover:bg-[#f1f5f9] hover:text-[#111827]"
+              )}
+            >
+              Markets Sub-Header ({items.filter((i) => i.location === "sub_markets").length})
+            </button>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-[12px] text-[#6b7280]">
+            {reordering ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#1e3a8a]" />
+                Saving order…
+              </>
+            ) : (
+              <>
+                <GripVertical className="h-3.5 w-3.5 text-[#9ca3af]" />
+                Drag rows to reorder
+              </>
             )}
-          >
-            Main Header ({items.filter((i) => i.location === "main").length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("sub_markets")}
-            className={cn(
-              "rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition",
-              tab === "sub_markets"
-                ? "bg-[#1e3a8a] text-white"
-                : "text-[#4b5563] hover:bg-[#f1f5f9] hover:text-[#111827]"
-            )}
-          >
-            Markets Sub-Header ({items.filter((i) => i.location === "sub_markets").length})
-          </button>
+          </span>
         </div>
 
         <div className="divide-y divide-[#ebeef3]">
@@ -337,41 +444,64 @@ export function AdminMenusPanel({
               No items in this menu yet. Click <strong>Add Menu Item</strong> to create one.
             </div>
           ) : (
-            topLevel.map((item, idx) => {
+            topLevel.map((item) => {
               const children = childrenByParent.get(item.id) ?? [];
               const busy = busyId === item.id;
+              const isDragging = dragState?.id === item.id;
+              const isDropBefore =
+                dropTarget?.id === item.id &&
+                dropTarget.pos === "before" &&
+                dragState?.parentKey === "root";
+              const isDropAfter =
+                dropTarget?.id === item.id &&
+                dropTarget.pos === "after" &&
+                dragState?.parentKey === "root";
               return (
                 <div key={item.id}>
                   {/* Parent Row */}
                   <div
+                    draggable={!busy && !reordering}
+                    onDragStart={(e) => handleDragStart(e, item.id, "root")}
+                    onDragOver={(e) => handleDragOverRow(e, item.id, "root")}
+                    onDrop={(e) => void handleDropOnRow(e, topLevel, item.id, "root")}
+                    onDragEnd={clearDrag}
                     className={cn(
-                      "flex flex-wrap items-center justify-between gap-3 px-6 py-3.5 transition hover:bg-[#f8fafc]",
-                      !item.enabled && "opacity-60"
+                      "flex flex-wrap items-center justify-between gap-3 border-y-2 border-transparent px-4 py-3.5 transition hover:bg-[#f8fafc] sm:px-6 cursor-grab active:cursor-grabbing",
+                      !item.enabled && "opacity-60",
+                      isDragging && "opacity-40 bg-[#eff6ff]",
+                      isDropBefore && "border-t-[#1e3a8a]",
+                      isDropAfter && "border-b-[#1e3a8a]"
                     )}
                   >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-[#111827]">
-                          {item.label}
-                        </span>
-                        {children.length > 0 && (
-                          <span className="rounded-full bg-[#e8f0ff] px-2 py-0.5 text-[11px] font-semibold text-[#1e3a8a]">
-                            Dropdown · {children.length}
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <GripVertical
+                        className="h-4 w-4 shrink-0 text-[#9ca3af] transition group-hover:text-[#4b5563]"
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-semibold text-[#111827]">
+                            {item.label}
                           </span>
-                        )}
-                        {!item.enabled && (
-                          <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-600">
-                            Hidden
-                          </span>
-                        )}
-                        {item.openInNewTab && (
-                          <span className="rounded-full bg-[#fef2f2] px-2 py-0.5 text-[11px] font-medium text-[#b91c1c]">
-                            New tab
-                          </span>
-                        )}
-                      </div>
-                      <div className="mt-0.5 font-mono text-[12px] text-[#6b7280]">
-                        {item.href}
+                          {children.length > 0 && (
+                            <span className="rounded-full bg-[#e8f0ff] px-2 py-0.5 text-[11px] font-semibold text-[#1e3a8a]">
+                              Dropdown · {children.length}
+                            </span>
+                          )}
+                          {!item.enabled && (
+                            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-600">
+                              Hidden
+                            </span>
+                          )}
+                          {item.openInNewTab && (
+                            <span className="rounded-full bg-[#fef2f2] px-2 py-0.5 text-[11px] font-medium text-[#b91c1c]">
+                              New tab
+                            </span>
+                          )}
+                        </div>
+                        <div className="mt-0.5 font-mono text-[12px] text-[#6b7280]">
+                          {item.href}
+                        </div>
                       </div>
                     </div>
 
@@ -387,24 +517,6 @@ export function AdminMenusPanel({
                           Sub-item
                         </button>
                       )}
-                      <button
-                        type="button"
-                        disabled={idx === 0 || busy}
-                        onClick={() => void handleMove(topLevel, idx, -1)}
-                        className="rounded-lg border border-[#e5e7eb] p-1.5 text-[#4b5563] hover:bg-[#f1f5f9] disabled:opacity-35"
-                        aria-label="Move up"
-                      >
-                        <ArrowUp className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        disabled={idx === topLevel.length - 1 || busy}
-                        onClick={() => void handleMove(topLevel, idx, 1)}
-                        className="rounded-lg border border-[#e5e7eb] p-1.5 text-[#4b5563] hover:bg-[#f1f5f9] disabled:opacity-35"
-                        aria-label="Move down"
-                      >
-                        <ArrowDown className="h-3.5 w-3.5" />
-                      </button>
                       <button
                         type="button"
                         disabled={busy}
@@ -446,17 +558,39 @@ export function AdminMenusPanel({
                   {/* Nested Dropdown Children */}
                   {children.length > 0 && (
                     <div className="divide-y divide-[#f1f5f9] border-t border-[#f1f5f9] bg-[#f8fafc]">
-                      {children.map((child, cIdx) => {
+                      {children.map((child) => {
                         const cBusy = busyId === child.id;
+                        const cKey = `parent:${item.id}`;
+                        const isChildDragging = dragState?.id === child.id;
+                        const isChildBefore =
+                          dropTarget?.id === child.id &&
+                          dropTarget.pos === "before" &&
+                          dragState?.parentKey === cKey;
+                        const isChildAfter =
+                          dropTarget?.id === child.id &&
+                          dropTarget.pos === "after" &&
+                          dragState?.parentKey === cKey;
                         return (
                           <div
                             key={child.id}
+                            draggable={!cBusy && !reordering}
+                            onDragStart={(e) => handleDragStart(e, child.id, cKey)}
+                            onDragOver={(e) => handleDragOverRow(e, child.id, cKey)}
+                            onDrop={(e) => void handleDropOnRow(e, children, child.id, cKey)}
+                            onDragEnd={clearDrag}
                             className={cn(
-                              "flex flex-wrap items-center justify-between gap-3 py-2.5 pl-12 pr-6 hover:bg-[#f1f5f9]/70",
-                              !child.enabled && "opacity-60"
+                              "flex flex-wrap items-center justify-between gap-3 border-y-2 border-transparent py-2.5 pl-10 pr-6 hover:bg-[#f1f5f9]/70 cursor-grab active:cursor-grabbing",
+                              !child.enabled && "opacity-60",
+                              isChildDragging && "opacity-40 bg-[#eff6ff]",
+                              isChildBefore && "border-t-[#1e3a8a]",
+                              isChildAfter && "border-b-[#1e3a8a]"
                             )}
                           >
                             <div className="flex min-w-0 flex-1 items-center gap-2">
+                              <GripVertical
+                                className="h-3.5 w-3.5 shrink-0 text-[#9ca3af]"
+                                aria-hidden="true"
+                              />
                               <CornerDownRight className="h-3.5 w-3.5 shrink-0 text-[#94a3b8]" />
                               <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-2 text-[13.5px]">
@@ -475,24 +609,6 @@ export function AdminMenusPanel({
                               </div>
                             </div>
                             <div className="flex items-center gap-1.5">
-                              <button
-                                type="button"
-                                disabled={cIdx === 0 || cBusy}
-                                onClick={() => void handleMove(children, cIdx, -1)}
-                                className="rounded-lg border border-[#e5e7eb] bg-white p-1.5 text-[#4b5563] hover:bg-[#f1f5f9] disabled:opacity-35"
-                                aria-label="Move submenu up"
-                              >
-                                <ArrowUp className="h-3.5 w-3.5" />
-                              </button>
-                              <button
-                                type="button"
-                                disabled={cIdx === children.length - 1 || cBusy}
-                                onClick={() => void handleMove(children, cIdx, 1)}
-                                className="rounded-lg border border-[#e5e7eb] bg-white p-1.5 text-[#4b5563] hover:bg-[#f1f5f9] disabled:opacity-35"
-                                aria-label="Move submenu down"
-                              >
-                                <ArrowDown className="h-3.5 w-3.5" />
-                              </button>
                               <button
                                 type="button"
                                 disabled={cBusy}
