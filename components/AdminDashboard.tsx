@@ -1388,7 +1388,9 @@ export function AdminDashboard() {
   });
 
   const trendingArticlesCount = articles.filter((a) => Boolean(a.isTrending)).length;
-  const rawTrendingCount = rawItems.filter((i) => Boolean(i.isTrending)).length;
+  const rawTrendingCount = rawItems.filter(
+    (i) => Boolean(i.isTrending) && !i.generatedArticleId && !i.processed
+  ).length;
 
   const filteredSources = q
     ? sources.filter(
@@ -1433,7 +1435,7 @@ export function AdminDashboard() {
         : rawFilter === "latest_run"
         ? isInRunWindow(item)
         : rawFilter === "trending"
-        ? Boolean(item.isTrending)
+        ? Boolean(item.isTrending) && !item.generatedArticleId && !item.processed
         : rawFilter === "unprocessed"
         ? !item.generatedArticleId && !item.processed
         : rawFilter === "pending_publish"
