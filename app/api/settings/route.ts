@@ -55,9 +55,9 @@ const PatchSettingsSchema = z.object({
   showAiDisclosure: z.boolean().optional(),
   showAdSlots: z.boolean().optional(),
   adsenseClientId: z.string().max(60).optional(),
-  editorialSystemPrompt: z.string().min(20).max(3000).optional(),
-  articleUserPromptTemplate: z.string().min(20).max(6000).optional(),
-  imageStylePrompt: z.string().min(5).max(800).optional(),
+  editorialSystemPrompt: z.string().min(20).max(10000).optional(),
+  articleUserPromptTemplate: z.string().min(20).max(25000).optional(),
+  imageStylePrompt: z.string().min(5).max(2000).optional(),
   trendingGeo: z.enum(["IN", "IN_US", "US"]).optional(),
   trendingCacheHours: z.number().int().min(1).max(24).optional(),
   pipelineGenerationMode: z.enum(["trending_only", "fetch_only", "all"]).optional(),
@@ -148,8 +148,15 @@ export async function PATCH(request: Request) {
   }
   const parsed = PatchSettingsSchema.safeParse(body);
   if (!parsed.success) {
+    const flat = parsed.error.flatten();
+    const firstField = Object.entries(flat.fieldErrors).find(
+      ([, msgs]) => Array.isArray(msgs) && msgs.length > 0
+    );
+    const fieldMsg = firstField
+      ? `${firstField[0]}: ${firstField[1]?.[0]}`
+      : flat.formErrors[0] || "Invalid settings payload";
     return NextResponse.json(
-      { error: "Validation failed", details: parsed.error.flatten() },
+      { error: `Validation failed (${fieldMsg})`, details: flat },
       { status: 400 }
     );
   }
