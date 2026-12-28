@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!mod) return { title: "Module Not Found" };
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/learn/${mod.slug}`;
-  const fullTitle = `Module ${mod.moduleNumber}: ${mod.title} — Learn`;
+  const fullTitle = mod.title;
   const ogImg = `${siteUrl}/api/learn/og?v=2&module=${encodeURIComponent(mod.slug)}`;
 
   return {

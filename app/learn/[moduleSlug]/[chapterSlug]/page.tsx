@@ -51,8 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/learn/${mod.slug}/${ch.slug}`;
-  const pageTitle = `${ch.title} — Module ${mod.moduleNumber} | Learn`;
-  const ogTitle = `${ch.title} — Module ${mod.moduleNumber} | InvestingRadar`;
+  const pageTitle = `${ch.title} - ${mod.title}`;
+  const ogTitle = `${ch.title} - ${mod.title} | InvestingRadar`;
   const customImg = CHAPTER_OG_IMAGES[ch.slug];
   const imgUrl = customImg
     ? `${siteUrl}${customImg.path}`
@@ -301,7 +301,10 @@ async function ChapterContent({
       {/* Right Minimal Sticky TOC Rail */}
       <aside className="hidden xl:block xl:w-[228px] xl:shrink-0">
         <div className="sticky top-[116px] space-y-5 pl-2">
-          <LearnShareButtons url={shareUrl} title={chapter.title} />
+          <LearnShareButtons
+            url={shareUrl}
+            title={`${chapter.title} - ${mod.title}`}
+          />
 
           <LearnTocNav items={tocItems} />
 
