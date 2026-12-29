@@ -7,6 +7,7 @@ import {
   LearnChapterBody,
   extractChapterHeadings,
 } from "@/components/LearnChapterBody";
+import { LearnBookReaderTrigger } from "@/components/LearnBookReader";
 import { LearnCompleteButton } from "@/components/LearnCompleteButton";
 import { LearnQuiz } from "@/components/LearnQuiz";
 import { LearnShareButtons } from "@/components/LearnShareButtons";
@@ -191,7 +192,63 @@ async function ChapterContent({
             </span>
             <span>Updated {updatedLabel}</span>
           </div>
-          <LearnCompleteButton chapterId={chapter.id} />
+          <div className="flex flex-wrap items-center gap-2">
+            <LearnBookReaderTrigger
+              moduleSlug={mod.slug}
+              moduleNumber={mod.moduleNumber}
+              moduleTitle={mod.title}
+              moduleLevel={mod.level}
+              chapterSlug={chapter.slug}
+              chapterNumber={chapter.chapterNumber}
+              chapterTitle={chapter.title}
+              summary={chapter.summary}
+              readTimeMinutes={chapter.readTimeMinutes}
+              updatedLabel={updatedLabel}
+              contentHtml={htmlWithIds}
+              customCoverPath={CHAPTER_OG_IMAGES[chapter.slug]?.path}
+              keyTakeaways={chapter.keyTakeaways}
+              quiz={chapter.quiz}
+              prevChapter={
+                prevChapter
+                  ? {
+                      slug: prevChapter.slug,
+                      chapterNumber: prevChapter.chapterNumber,
+                      title: prevChapter.title,
+                    }
+                  : null
+              }
+              nextChapter={
+                nextChapter
+                  ? {
+                      slug: nextChapter.slug,
+                      chapterNumber: nextChapter.chapterNumber,
+                      title: nextChapter.title,
+                    }
+                  : null
+              }
+              allModules={[...modules]
+                .sort((a, b) => a.moduleNumber - b.moduleNumber)
+                .map((m) => ({
+                  id: m.id,
+                  moduleNumber: m.moduleNumber,
+                  slug: m.slug,
+                  title: m.title,
+                }))}
+              allChapters={[...chapters]
+                .sort(
+                  (a, b) =>
+                    a.sortOrder - b.sortOrder || a.chapterNumber - b.chapterNumber
+                )
+                .map((c) => ({
+                  id: c.id,
+                  moduleId: c.moduleId,
+                  chapterNumber: c.chapterNumber,
+                  slug: c.slug,
+                  title: c.title,
+                }))}
+            />
+            <LearnCompleteButton chapterId={chapter.id} />
+          </div>
         </div>
 
         {/* Ensure every chapter has a cohesive visual graphic (unless custom ink art exists) */}
