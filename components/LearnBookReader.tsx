@@ -12,6 +12,8 @@ import {
   ChevronLeft,
   ChevronRight,
   List,
+  Maximize2,
+  Minimize2,
   Volume2,
   VolumeX,
   X,
@@ -27,6 +29,8 @@ type ReaderTheme = "paper" | "white" | "sepia";
 
 const PREFS_KEY = "ir_book_reader_prefs_v1";
 const REOPEN_KEY = "ir_book_reopen_v1";
+const TOC_KEY = "ir_book_toc_open_v1";
+const START_FIRST_KEY = "ir_book_start_first_v1";
 
 interface BookNavRef {
   slug: string;
@@ -224,10 +228,39 @@ function BookReaderOverlay({
   const [orientation, setOrientation] = useState<"portrait" | "landscape">(
     "landscape"
   );
-  const [tocOpen, setTocOpen] = useState(false);
+  const [tocOpen, setTocOpen] = useState<boolean>(() => {
+    try {
+      const saved = window.sessionStorage.getItem(TOC_KEY);
+      if (saved === "1") return true;
+      if (saved === "0") return false;
+      return Boolean(document.fullscreenElement) && window.innerWidth >= 1024;
+    } catch {
+      return false;
+    }
+  });
   const [expandedModuleSlug, setExpandedModuleSlug] = useState<string>(
     props.moduleSlug
   );
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(() =>
+    typeof document !== "undefined" ? Boolean(document.fullscreenElement) : false
+  );
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 1024 : true
+  );
+  const [bookBox, setBookBox] = useState<{ w: number; h: number }>({
+    w: 1080,
+    h: 640,
+  });
+
+  const isDockedSidebar =
+    isFullscreen &&
+    isDesktop &&
+    tocOpen &&
+    Boolean(props.allModules && props.allModules.length > 0);
+  const isOverlayDrawer =
+    tocOpen &&
+    !(isFullscreen && isDesktop) &&
+    Boolean(props.allModules && props.allModules.length > 0);
 
   const bookRootRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -237,14 +270,42 @@ function BookReaderOverlay({
   const wheelLockRef = useRef(0);
   const onCloseRef = useRef(onClose);
   const tocOpenRef = useRef(tocOpen);
+  const isDockedRef = useRef(isDockedSidebar);
 
   useEffect(() => {
     tocOpenRef.current = tocOpen;
-  }, [tocOpen]);
+    isDockedRef.current = isDockedSidebar;
+    try {
+      window.sessionStorage.setItem(TOC_KEY, tocOpen ? "1" : "0");
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [tocOpen, isDockedSidebar]);
+
+  const handleClose = useCallback(() => {
+    try {
+      window.sessionStorage.removeItem(REOPEN_KEY);
+      window.sessionStorage.removeItem(TOC_KEY);
+      window.sessionStorage.removeItem(START_FIRST_KEY);
+    } catch {
+      // Ignore storage restrictions
+    }
+    if (document.fullscreenElement && document.exitFullscreen) {
+      void document.exitFullscreen().catch(() => undefined);
+    }
+    onCloseRef.current();
+  }, []);
+
+  useEffect(() => {
+    const onResize = () => setIsDesktop(window.innerWidth >= 1024);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   const markReopen = useCallback(() => {
     try {
       window.sessionStorage.setItem(REOPEN_KEY, "1");
+      window.sessionStorage.setItem(START_FIRST_KEY, "1");
     } catch {
       // Ignore storage restrictions
     }
@@ -260,8 +321,14 @@ function BookReaderOverlay({
 
   const htmlHasCustomCover = useMemo(() => {
     if (!props.customCoverPath) return false;
-    return props.contentHtml.includes(props.customCoverPath);
-  }, [props.contentHtml, props.customCoverPath]);
+    return (
+      props.contentHtml.includes(props.customCoverPath) ||
+      (props.chapterSlug === "why-you-should-invest" &&
+        props.contentHtml.includes("img-ch1-saving")) ||
+      (props.chapterSlug === "stock-market-intermediaries-explained" &&
+        props.contentHtml.includes("img-ch3-intermediaries"))
+    );
+  }, [props.contentHtml, props.customCoverPath, props.chapterSlug]);
 
   const pages = useMemo<BookPageModel[]>(() => {
     const out: BookPageModel[] = [];
@@ -349,6 +416,55 @@ function BookReaderOverlay({
     pfRef.current?.flipNext("bottom");
   }, []);
 
+  // Exact viewport-fitted book dimensions locked to StPageFlip's exact 640:760 aspect ratio
+  // so rendered height NEVER exceeds the container (zero bottom clipping) + equal top/bottom padding.
+  const computeBookBox = useCallback(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const availW = Math.max(260, stage.clientWidth - 48);
+    // stage uses symmetrical py-5 (20px top + 20px bottom = 40px)
+    const availH = Math.max(320, stage.clientHeight - 40);
+    const portrait = availW < 720;
+    const PAGE_W = 640;
+    const PAGE_H = 760;
+    const ratio = PAGE_W / PAGE_H;
+
+    if (portrait) {
+      let h = Math.min(availH, 760);
+      let w = h * ratio;
+      if (w > availW) {
+        w = availW;
+        h = w / ratio;
+      }
+      setBookBox({ w: Math.floor(w), h: Math.floor(h) });
+      return;
+    }
+
+    const capPageH = isFullscreen ? 940 : 800;
+    let pageH = Math.min(availH, capPageH);
+    let pageW = pageH * ratio;
+
+    if (pageW * 2 > availW) {
+      pageW = availW / 2;
+      pageH = pageW / ratio;
+    }
+
+    setBookBox({
+      w: Math.floor(pageW * 2),
+      h: Math.floor(pageH),
+    });
+  }, [isFullscreen]);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(computeBookBox);
+    const onResize = () => computeBookBox();
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [computeBookBox, isDockedSidebar, isDesktop]);
+
   // Initialize StPageFlip with real hardcover front & back covers
   useEffect(() => {
     const root = bookRootRef.current;
@@ -359,14 +475,25 @@ function BookReaderOverlay({
     );
     if (pageNodes.length === 0) return;
 
+    // When switching chapters inside Book Mode, open directly on the 1st readable spread (index 1)
+    let startPage = 0;
+    try {
+      if (window.sessionStorage.getItem(START_FIRST_KEY) === "1" && pageNodes.length > 1) {
+        startPage = 1;
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+
     const pf = new PageFlip(root, {
-      width: 560,
-      height: 700,
+      startPage,
+      width: 640,
+      height: 760,
       size: "stretch",
-      minWidth: 300,
-      maxWidth: 660,
-      minHeight: 420,
-      maxHeight: 820,
+      minWidth: 260,
+      maxWidth: 900,
+      minHeight: 320,
+      maxHeight: 1000,
       drawShadow: true,
       maxShadowOpacity: 0.48,
       flippingTime: 680,
@@ -385,6 +512,14 @@ function BookReaderOverlay({
     pf.on("init", () => {
       setCurrentPage(pf.getCurrentPageIndex());
       setOrientation(pf.getOrientation());
+      // Clear flag only after StPageFlip confirms initialization (Strict-Mode safe)
+      if (startPage === 1) {
+        try {
+          window.sessionStorage.removeItem(START_FIRST_KEY);
+        } catch {
+          // Ignore storage restrictions
+        }
+      }
     });
 
     pf.on("flip", (e) => {
@@ -418,21 +553,61 @@ function BookReaderOverlay({
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        if (tocOpenRef.current) setTocOpen(false);
-        else onCloseRef.current();
-      } else if (!tocOpenRef.current && e.key === "ArrowRight") {
+        // Let the browser exit fullscreen first without immediately closing Book Mode
+        if (document.fullscreenElement) return;
+        if (tocOpenRef.current && !isDockedRef.current) setTocOpen(false);
+        else handleClose();
+      } else if ((!tocOpenRef.current || isDockedRef.current) && e.key === "ArrowRight") {
         pfRef.current?.flipNext("bottom");
-      } else if (!tocOpenRef.current && e.key === "ArrowLeft") {
+      } else if ((!tocOpenRef.current || isDockedRef.current) && e.key === "ArrowLeft") {
         pfRef.current?.flipPrev("bottom");
       }
     };
+    const onFullscreenChange = () => {
+      const active = Boolean(document.fullscreenElement);
+      setIsFullscreen(active);
+      // Auto-open fixed Chapters sidebar when entering fullscreen on desktop
+      if (active && window.innerWidth >= 1024) {
+        setTocOpen(true);
+      }
+    };
     window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("fullscreenchange", onFullscreenChange);
 
+    // Do NOT exitFullscreen() on unmount so chapter switches stay in fullscreen!
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
     };
+  }, [handleClose]);
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      // Request fullscreen on documentElement so Next.js chapter switches stay in fullscreen!
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore fullscreen denial on restricted browsers
+    }
   }, []);
+
+  // Recalculate & recenter StPageFlip smoothly whenever the fitted bookBox updates
+  useEffect(() => {
+    const syncLayout = () => {
+      pfRef.current?.update();
+      window.dispatchEvent(new Event("resize"));
+    };
+    const raf = window.requestAnimationFrame(syncLayout);
+    const t = window.setTimeout(syncLayout, 180);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(t);
+    };
+  }, [bookBox.w, bookBox.h]);
 
   // Scroll inside long pages first; flip cleanly when hitting top/bottom boundary
   useEffect(() => {
@@ -581,7 +756,7 @@ function BookReaderOverlay({
               ) : (
                 <Link
                   href={`/learn/${props.moduleSlug}`}
-                  onClick={onClose}
+                  onClick={handleClose}
                   className="inline-flex items-center gap-1.5 rounded-[3px] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#991b1b] transition hover:bg-[#fef2f2]"
                 >
                   <span>All Chapters</span>
@@ -590,7 +765,7 @@ function BookReaderOverlay({
               )}
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 className="rounded-[3px] border border-white/40 px-4 py-2 text-[12.5px] font-medium text-white transition hover:bg-white/10"
               >
                 Exit Book Mode
@@ -786,7 +961,7 @@ function BookReaderOverlay({
           ) : (
             <Link
               href={`/learn/${props.moduleSlug}`}
-              onClick={onClose}
+              onClick={handleClose}
               className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-[#b91c1c] px-4 py-2.5 text-[12.5px] font-semibold text-white transition hover:bg-[#991b1b]"
             >
               <span>Back to Module {props.moduleNumber}</span>
@@ -809,7 +984,7 @@ function BookReaderOverlay({
           )}
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="mt-1 text-[12px] font-medium underline-offset-2 hover:underline"
             style={{ color: "var(--ir-muted)" }}
           >
@@ -865,7 +1040,7 @@ function BookReaderOverlay({
         <div className="flex min-w-0 items-center gap-2.5">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-[#e5e7eb] text-[#374151] transition hover:border-[#b91c1c] hover:text-[#b91c1c]"
             aria-label="Close book reader"
             title="Close (Esc)"
@@ -969,6 +1144,25 @@ function BookReaderOverlay({
               {soundOn ? "Sound" : "Muted"}
             </span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => void toggleFullscreen()}
+            aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+            title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+            className={cn(
+              "inline-flex h-8 w-8 items-center justify-center rounded-[3px] border transition",
+              isFullscreen
+                ? "border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c]"
+                : "border-[#d1d5db] bg-white text-[#374151] hover:border-[#b91c1c] hover:text-[#b91c1c]"
+            )}
+          >
+            {isFullscreen ? (
+              <Minimize2 className="h-3.5 w-3.5" />
+            ) : (
+              <Maximize2 className="h-3.5 w-3.5" />
+            )}
+          </button>
         </div>
 
         {/* Slim reading progress bar along bottom edge of header */}
@@ -978,8 +1172,8 @@ function BookReaderOverlay({
         />
       </header>
 
-      {/* Slide-Over Modules & Chapters Drawer inside Book Mode */}
-      {tocOpen && props.allModules && (
+      {/* Slide-Over Modules & Chapters Drawer (outside fullscreen or on smaller screens) */}
+      {isOverlayDrawer && props.allModules && (
         <div className="fixed inset-0 z-[90] flex" role="dialog" aria-modal="true" aria-label="Modules and chapters">
           <div
             className="absolute inset-0 bg-black/30 backdrop-blur-[1px]"
@@ -1083,7 +1277,7 @@ function BookReaderOverlay({
             <div className="shrink-0 border-t border-[#e5e7eb] bg-white px-4 py-2.5 text-[11.5px]">
               <Link
                 href="/learn"
-                onClick={onClose}
+                onClick={handleClose}
                 className="font-semibold text-[#1e3a8a] hover:underline"
               >
                 &larr; All Modules Overview
@@ -1093,45 +1287,131 @@ function BookReaderOverlay({
         </div>
       )}
 
-      {/* Full-Height Book Stage (Zero bottom bar -> bigger pages!) */}
+      {/* Main Content Row: Optional Docked Sidebar (Fullscreen) + Centered Auto-Sized Book Stage */}
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        {isDockedSidebar && props.allModules && (
+          <aside className="flex h-full w-[288px] shrink-0 flex-col border-r border-black/10 bg-[#f8f9fa]">
+            <div className="flex items-center justify-between border-b border-[#e5e7eb] bg-white px-4 py-2.5">
+              <div>
+                <div className="text-[10.5px] font-bold uppercase tracking-[0.07em] text-[#b91c1c]">
+                  Contents
+                </div>
+                <div className="text-[12px] font-semibold text-[#171725]">
+                  Modules &amp; Chapters
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTocOpen(false)}
+                aria-label="Hide chapters sidebar"
+                title="Hide sidebar"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-[3px] text-[#64748b] transition hover:bg-[#f1f5f9] hover:text-[#111827]"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto py-1.5">
+              {props.allModules.map((m) => {
+                const modChapters = (props.allChapters ?? []).filter(
+                  (c) => c.moduleId === m.id
+                );
+                const isExpanded = expandedModuleSlug === m.slug;
+                const isCurrentMod = m.slug === props.moduleSlug;
+
+                return (
+                  <div key={m.id} className="border-b border-[#e5e7eb]/80">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedModuleSlug((prev) =>
+                          prev === m.slug ? "" : m.slug
+                        )
+                      }
+                      aria-expanded={isExpanded}
+                      className={cn(
+                        "flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left transition hover:bg-white",
+                        isCurrentMod ? "text-[#111827]" : "text-[#374151]"
+                      )}
+                    >
+                      <span className="min-w-0 text-[12.5px] font-semibold leading-snug">
+                        {m.moduleNumber}. {m.title}
+                      </span>
+                      <ChevronDown
+                        className={cn(
+                          "h-3.5 w-3.5 shrink-0 text-[#64748b] transition-transform duration-150",
+                          isExpanded && "rotate-180"
+                        )}
+                      />
+                    </button>
+
+                    {isExpanded && (
+                      <div className="bg-white py-1">
+                        {modChapters.length === 0 ? (
+                          <div className="px-6 py-2 text-[12px] italic text-[#94a3b8]">
+                            Coming soon
+                          </div>
+                        ) : (
+                          modChapters.map((c) => {
+                            const active =
+                              m.slug === props.moduleSlug &&
+                              c.slug === props.chapterSlug;
+                            return (
+                              <Link
+                                key={c.id}
+                                href={`/learn/${m.slug}/${c.slug}`}
+                                onClick={() => {
+                                  if (!active) markReopen();
+                                }}
+                                className={cn(
+                                  "flex items-baseline gap-2 border-l-[3px] px-4 py-2 text-[12.5px] leading-snug transition",
+                                  active
+                                    ? "border-[#b91c1c] bg-[#fef2f2] font-semibold text-[#b91c1c]"
+                                    : "border-transparent text-[#334155] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
+                                )}
+                              >
+                                <span className="shrink-0 tabular-nums text-[11px] opacity-70">
+                                  {c.chapterNumber}.
+                                </span>
+                                <span>{c.title}</span>
+                              </Link>
+                            );
+                          })
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="shrink-0 border-t border-[#e5e7eb] bg-white px-4 py-2.5 text-[11.5px]">
+              <Link
+                href="/learn"
+                onClick={handleClose}
+                className="font-semibold text-[#1e3a8a] hover:underline"
+              >
+                &larr; All Modules Overview
+              </Link>
+            </div>
+          </aside>
+        )}
+
+      {/* Full-Height Centered Book Stage (exact symmetrical top & bottom padding) */}
       <div
         ref={stageRef}
-        className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-3 py-3 sm:px-14 sm:py-4"
+        className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden px-3 py-5 sm:px-6"
       >
-        {/* Floating Previous Page Button */}
-        <button
-          type="button"
-          onClick={flipPrev}
-          disabled={isAtStart}
-          aria-label="Previous page"
-          title="Previous page (←)"
-          className="absolute left-2 top-1/2 z-30 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#d6d3d1] bg-white/90 text-[#1f2937] shadow-lg backdrop-blur transition hover:border-[#b91c1c] hover:bg-white hover:text-[#b91c1c] disabled:pointer-events-none disabled:opacity-25 sm:left-4 sm:h-11 sm:w-11"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-
-        {/* Floating Next Page Button */}
-        <button
-          type="button"
-          onClick={flipNext}
-          disabled={isAtEnd}
-          aria-label="Next page"
-          title="Next page (→)"
-          className="absolute right-2 top-1/2 z-30 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#d6d3d1] bg-white/90 text-[#1f2937] shadow-lg backdrop-blur transition hover:border-[#b91c1c] hover:bg-white hover:text-[#b91c1c] disabled:pointer-events-none disabled:opacity-25 sm:right-4 sm:h-11 sm:w-11"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
-
         <div
-          className="relative flex w-full max-w-[1320px] items-center justify-center"
+          className="relative mx-auto flex shrink-0 items-center justify-center transition-[width,height] duration-150"
           style={{
-            height: "calc(100vh - 78px)",
-            minHeight: "420px",
+            width: `${bookBox.w}px`,
+            height: `${bookBox.h}px`,
           }}
         >
           <div
             ref={bookRootRef}
-            className="h-full w-full drop-shadow-[0_24px_42px_rgba(15,23,42,0.22)]"
+            className="h-full w-full drop-shadow-[0_20px_36px_rgba(15,23,42,0.2)]"
           >
             {pages.map((page, idx) => {
               const isCover =
@@ -1203,6 +1483,38 @@ function BookReaderOverlay({
             })}
           </div>
         </div>
+
+        {/* Floating Prev / Next Pill tucked neatly at bottom margin */}
+        <div className="pointer-events-auto absolute bottom-2.5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-0.5 rounded-full border border-[#d6d3d1] bg-white/92 px-1 py-0.5 shadow-lg backdrop-blur">
+          <button
+            type="button"
+            onClick={flipPrev}
+            disabled={isAtStart}
+            aria-label="Previous page"
+            title="Previous page (←)"
+            className="inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11.5px] font-semibold text-[#1f2937] transition hover:bg-[#fef2f2] hover:text-[#b91c1c] disabled:pointer-events-none disabled:opacity-30"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            <span>Prev</span>
+          </button>
+          <span className="h-3.5 w-px bg-[#e5e7eb]" />
+          <span className="px-2 text-[11px] font-semibold tabular-nums text-[#64748b] sm:hidden">
+            {currentPage + 1}/{pages.length}
+          </span>
+          <span className="h-3.5 w-px bg-[#e5e7eb] sm:hidden" />
+          <button
+            type="button"
+            onClick={flipNext}
+            disabled={isAtEnd}
+            aria-label="Next page"
+            title="Next page (→)"
+            className="inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11.5px] font-semibold text-[#1f2937] transition hover:bg-[#fef2f2] hover:text-[#b91c1c] disabled:pointer-events-none disabled:opacity-30"
+          >
+            <span>Next</span>
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
       </div>
     </div>
   );
