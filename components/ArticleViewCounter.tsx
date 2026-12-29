@@ -9,10 +9,12 @@ export function ArticleViewCounter({ path }: { path: string }) {
 
   useEffect(() => {
     let active = true;
-    const load = () => {
-      fetch(`/api/analytics/summary?path=${encodeURIComponent(path)}`, {
-        cache: "no-store",
-      })
+    let lastLoadedAt = 0;
+    const load = (force = false) => {
+      if (!force && document.visibilityState !== "visible") return;
+      if (!force && Date.now() - lastLoadedAt < 15_000) return;
+      lastLoadedAt = Date.now();
+      fetch(`/api/analytics/summary?path=${encodeURIComponent(path)}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((data: { pageViews?: number; readingNow?: number } | null) => {
           if (!active || !data) return;
@@ -21,10 +23,10 @@ export function ArticleViewCounter({ path }: { path: string }) {
         })
         .catch(() => undefined);
     };
-    load();
-    const onUpdated = () => load();
+    load(true);
+    const onUpdated = () => load(false);
     window.addEventListener("md:traffic-updated", onUpdated);
-    const timer = window.setInterval(load, 30_000);
+    const timer = window.setInterval(() => load(false), 120_000);
     return () => {
       active = false;
       window.removeEventListener("md:traffic-updated", onUpdated);

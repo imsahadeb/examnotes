@@ -194,13 +194,21 @@ export async function resolveGeoFromRequest(
   return { city: "", region: "", country: "", lat: null, lon: null };
 }
 
+const SUMMARY_TTL_MS = 60_000;
+const PATH_CACHE_MAX = 300;
+
 let cachedSummary: {
   data: { totalVisits: number; totalPageviews: number; activeNow: number };
   at: number;
 } | null = null;
 
+const cachedPathSummaries = new Map<
+  string,
+  { data: { pageViews: number; readingNow: number }; at: number }
+>();
+
 export function getCachedSummary() {
-  if (cachedSummary && Date.now() - cachedSummary.at < 5_000) {
+  if (cachedSummary && Date.now() - cachedSummary.at < SUMMARY_TTL_MS) {
     return cachedSummary.data;
   }
   return null;
@@ -214,8 +222,29 @@ export function setCachedSummary(data: {
   cachedSummary = { data, at: Date.now() };
 }
 
+export function getCachedPathSummary(key: string) {
+  const entry = cachedPathSummaries.get(key);
+  if (entry && Date.now() - entry.at < SUMMARY_TTL_MS) {
+    return entry.data;
+  }
+  if (entry) cachedPathSummaries.delete(key);
+  return null;
+}
+
+export function setCachedPathSummary(
+  key: string,
+  data: { pageViews: number; readingNow: number }
+) {
+  if (cachedPathSummaries.size >= PATH_CACHE_MAX) {
+    const oldestKey = cachedPathSummaries.keys().next().value;
+    if (oldestKey) cachedPathSummaries.delete(oldestKey);
+  }
+  cachedPathSummaries.set(key, { data, at: Date.now() });
+}
+
 export function invalidateAnalyticsSummaryCache() {
   cachedSummary = null;
+  cachedPathSummaries.clear();
 }
 
 let lastPruneAt = 0;

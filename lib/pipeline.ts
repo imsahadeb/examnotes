@@ -613,7 +613,17 @@ async function executePipeline(
     };
   };
   const scoredPendingToPersist = pendingRawItems
-    .filter((item) => rawItemTrending.has(item.id))
+    .filter((item) => {
+      const next = rawItemTrending.get(item.id);
+      if (!next) return false;
+      const prevKeywords = (item.trendingKeywords ?? []).join("|");
+      const nextKeywords = next.trendingKeywords.join("|");
+      return (
+        Boolean(item.isTrending) !== next.isTrending ||
+        (item.trendingScore ?? 0) !== next.trendingScore ||
+        prevKeywords !== nextKeywords
+      );
+    })
     .map(attachTrending);
   const scoredFreshToPersist = freshlyFetched.map(attachTrending);
   await persistPipelineFetchStage({

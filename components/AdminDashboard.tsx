@@ -546,7 +546,7 @@ export function AdminDashboard() {
       }
     };
     void poll();
-    const timer = setInterval(() => void poll(), 1500);
+    const timer = setInterval(() => void poll(), 4000);
     return () => {
       cancelled = true;
       clearInterval(timer);

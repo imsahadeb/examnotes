@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 const SESSION_KEY = "md_visitor_session_v1";
 const SESSION_TIMEOUT_MS = 1000 * 60 * 30; // 30-minute inactivity session window
-const HEARTBEAT_MS = 45_000;
+const HEARTBEAT_MS = 180_000;
 
 function getOrRotateSessionId(): string {
   try {

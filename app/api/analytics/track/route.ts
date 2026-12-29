@@ -4,7 +4,6 @@ import {
   cleanReferrer,
   extractClientIp,
   hashIpDaily,
-  invalidateAnalyticsSummaryCache,
   isBotUserAgent,
   maskIp,
   maybePruneOldAnalytics,
@@ -66,40 +65,47 @@ export async function POST(request: Request) {
     const { deviceType, os, browser } = parseUserAgent(ua);
     const ref = cleanReferrer(referrer || "");
 
-    // Check if session already exists (fast PK lookup)
-    const existing = await pool.query<{ exists: boolean }>(
-      `SELECT TRUE AS exists FROM visitor_sessions WHERE session_id = $1 LIMIT 1`,
-      [sessionId]
+    // Single upsert replaces the separate SELECT + INSERT roundtrip
+    const hasVercelGeo = Boolean(
+      request.headers.get("x-vercel-ip-country")?.trim() ||
+        request.headers.get("x-vercel-ip-city")?.trim()
     );
-    const isNewSession = (existing.rowCount ?? 0) === 0;
+    const geo = hasVercelGeo
+      ? await resolveGeoFromRequest(request, ip)
+      : { city: "", region: "", country: "", lat: null, lon: null };
+
+    const upsertRes = await pool.query<{ is_new: boolean }>(
+      `INSERT INTO visitor_sessions
+         (session_id, masked_ip, ip_hash, city, region, country, latitude, longitude, device_type, os, browser, referrer, entry_path, last_path, page_count, started_at, last_seen_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$13,1,NOW(),NOW())
+       ON CONFLICT (session_id) DO UPDATE SET
+         last_path = EXCLUDED.last_path,
+         city = COALESCE(NULLIF(visitor_sessions.city, ''), EXCLUDED.city),
+         region = COALESCE(NULLIF(visitor_sessions.region, ''), EXCLUDED.region),
+         country = COALESCE(NULLIF(visitor_sessions.country, ''), EXCLUDED.country),
+         latitude = COALESCE(visitor_sessions.latitude, EXCLUDED.latitude),
+         longitude = COALESCE(visitor_sessions.longitude, EXCLUDED.longitude),
+         last_seen_at = NOW()
+       RETURNING (xmax = 0) AS is_new`,
+      [
+        sessionId,
+        masked,
+        ipHash,
+        geo.city,
+        geo.region,
+        geo.country,
+        geo.lat,
+        geo.lon,
+        deviceType,
+        os,
+        browser,
+        ref,
+        cleanPath,
+      ]
+    );
+    const isNewSession = Boolean(upsertRes.rows[0]?.is_new);
 
     if (isNewSession) {
-      const geo = await resolveGeoFromRequest(request, ip);
-      await pool.query(
-        `INSERT INTO visitor_sessions
-           (session_id, masked_ip, ip_hash, city, region, country, latitude, longitude, device_type, os, browser, referrer, entry_path, last_path, page_count, started_at, last_seen_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$13,1,NOW(),NOW())
-         ON CONFLICT (session_id) DO UPDATE SET
-           last_path = EXCLUDED.last_path,
-           latitude = COALESCE(visitor_sessions.latitude, EXCLUDED.latitude),
-           longitude = COALESCE(visitor_sessions.longitude, EXCLUDED.longitude),
-           last_seen_at = NOW()`,
-        [
-          sessionId,
-          masked,
-          ipHash,
-          geo.city,
-          geo.region,
-          geo.country,
-          geo.lat,
-          geo.lon,
-          deviceType,
-          os,
-          browser,
-          ref,
-          cleanPath,
-        ]
-      );
       await pool.query(
         `INSERT INTO site_stats (id, total_visits, total_pageviews, updated_at)
          VALUES ('global', 1, 1, NOW())
@@ -108,43 +114,54 @@ export async function POST(request: Request) {
            total_pageviews = site_stats.total_pageviews + 1,
            updated_at = NOW()`
       );
-    } else {
+      if (!hasVercelGeo) {
+        const fallbackGeo = await resolveGeoFromRequest(request, ip).catch(() => null);
+        if (fallbackGeo && (fallbackGeo.country || fallbackGeo.city)) {
+          await pool.query(
+            `UPDATE visitor_sessions
+             SET city = $2, region = $3, country = $4, latitude = $5, longitude = $6
+             WHERE session_id = $1`,
+            [
+              sessionId,
+              fallbackGeo.city,
+              fallbackGeo.region,
+              fallbackGeo.country,
+              fallbackGeo.lat,
+              fallbackGeo.lon,
+            ]
+          );
+        }
+      }
+    } else if (type === "pageview") {
       // Unique page per session: log EVERY event below, but only increment page_count / total_pageviews
       // the FIRST time this session visits this page/article.
-      let isUniquePageview = false;
-      if (type === "pageview") {
-        const articleSlug = extractArticleSlugFromPath(cleanPath);
-        const dupRes = articleSlug
-          ? await pool.query<{ exists: boolean }>(
-              `SELECT TRUE AS exists FROM visitor_events
-               WHERE session_id = $1 AND event_type = 'pageview'
-                 AND (path = $2 OR path = $3 OR path LIKE $4)
-               LIMIT 1`,
-              [
-                sessionId,
-                cleanPath,
-                `/articles/${articleSlug}`,
-                `/article/%/${articleSlug}`,
-              ]
-            )
-          : await pool.query<{ exists: boolean }>(
-              `SELECT TRUE AS exists FROM visitor_events
-               WHERE session_id = $1 AND event_type = 'pageview' AND path = $2
-               LIMIT 1`,
-              [sessionId, cleanPath]
-            );
-        isUniquePageview = (dupRes.rowCount ?? 0) === 0;
-      }
+      const articleSlug = extractArticleSlugFromPath(cleanPath);
+      const dupRes = articleSlug
+        ? await pool.query<{ exists: boolean }>(
+            `SELECT TRUE AS exists FROM visitor_events
+             WHERE session_id = $1 AND event_type = 'pageview'
+               AND (path = $2 OR path = $3 OR path LIKE $4)
+             LIMIT 1`,
+            [
+              sessionId,
+              cleanPath,
+              `/articles/${articleSlug}`,
+              `/article/%/${articleSlug}`,
+            ]
+          )
+        : await pool.query<{ exists: boolean }>(
+            `SELECT TRUE AS exists FROM visitor_events
+             WHERE session_id = $1 AND event_type = 'pageview' AND path = $2
+             LIMIT 1`,
+            [sessionId, cleanPath]
+          );
+      const isUniquePageview = (dupRes.rowCount ?? 0) === 0;
 
-      await pool.query(
-        `UPDATE visitor_sessions
-         SET last_path = $2,
-             page_count = CASE WHEN $3::boolean THEN page_count + 1 ELSE page_count END,
-             last_seen_at = NOW()
-         WHERE session_id = $1`,
-        [sessionId, cleanPath, isUniquePageview]
-      );
       if (isUniquePageview) {
+        await pool.query(
+          `UPDATE visitor_sessions SET page_count = page_count + 1 WHERE session_id = $1`,
+          [sessionId]
+        );
         await pool.query(
           `UPDATE site_stats
            SET total_pageviews = total_pageviews + 1, updated_at = NOW()
@@ -160,8 +177,8 @@ export async function POST(request: Request) {
       [sessionId, type, cleanPath, cleanSearch]
     );
 
-    // Opportunistic hourly retention cleanup (30-day rolling window)
-    invalidateAnalyticsSummaryCache();
+    // Opportunistic hourly retention cleanup (30-day rolling window).
+    // Leave summary cache intact so its 60s TTL prevents query thrashing.
     void maybePruneOldAnalytics();
 
     return NextResponse.json({ ok: true });

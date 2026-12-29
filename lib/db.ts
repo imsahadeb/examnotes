@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import type { PoolClient } from "pg";
 import { saveEditorialSvgCover } from "./cover";
 import { DEFAULT_NAV_ITEMS } from "./default-nav";
 import { DEFAULT_LEARNING_CHAPTERS, DEFAULT_LEARNING_MODULES } from "./learn-seed";
@@ -1337,6 +1338,66 @@ export async function getPipelineSnapshot(): Promise<{
   };
 }
 
+async function batchUpdateNewsSources(
+  client: PoolClient,
+  sourceUpdates: Map<
+    string,
+    { lastFetchedAt: string; lastError: string | null; ingestedDelta: number }
+  >
+): Promise<void> {
+  if (sourceUpdates.size === 0) return;
+  const ids: string[] = [];
+  const fetchedAts: string[] = [];
+  const errors: Array<string | null> = [];
+  const deltas: number[] = [];
+  for (const [srcId, update] of sourceUpdates.entries()) {
+    ids.push(srcId);
+    fetchedAts.push(update.lastFetchedAt);
+    errors.push(update.lastError);
+    deltas.push(update.ingestedDelta);
+  }
+  await client.query(
+    `UPDATE news_sources AS s
+     SET
+       last_fetched_at = u.last_fetched_at,
+       last_error = u.last_error,
+       articles_ingested = s.articles_ingested + u.delta,
+       updated_at = NOW()
+     FROM unnest($1::text[], $2::timestamptz[], $3::text[], $4::int[])
+       AS u(id, last_fetched_at, last_error, delta)
+     WHERE s.id = u.id`,
+    [ids, fetchedAts, errors, deltas]
+  );
+}
+
+async function batchUpsertRawItems(
+  client: PoolClient,
+  items: RawFeedItem[]
+): Promise<void> {
+  if (items.length === 0) return;
+  // Deduplicate by id so Postgres never errors with 21000 on duplicate conflict keys
+  const deduped = new Map<string, RawFeedItem>();
+  for (const item of items) {
+    deduped.set(item.id, item);
+  }
+  const ids: string[] = [];
+  const payloads: string[] = [];
+  const fetchedAts: string[] = [];
+  for (const item of deduped.values()) {
+    ids.push(item.id);
+    payloads.push(JSON.stringify(item));
+    fetchedAts.push(item.fetchedAt);
+  }
+  await client.query(
+    `INSERT INTO raw_items (id, data, fetched_at)
+     SELECT u.id, u.data, u.fetched_at
+     FROM unnest($1::text[], $2::jsonb[], $3::timestamptz[])
+       AS u(id, data, fetched_at)
+     ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data`,
+    [ids, payloads, fetchedAts]
+  );
+}
+
 export async function persistPipelineResult(params: {
   sourceUpdates: Map<
     string,
@@ -1351,35 +1412,18 @@ export async function persistPipelineResult(params: {
   try {
     await client.query("BEGIN");
 
-    for (const [srcId, update] of params.sourceUpdates.entries()) {
-      await client.query(
-        `UPDATE news_sources
-         SET
-           last_fetched_at = $2,
-           last_error = $3,
-           articles_ingested = articles_ingested + $4,
-           updated_at = NOW()
-         WHERE id = $1`,
-        [srcId, update.lastFetchedAt, update.lastError, update.ingestedDelta]
-      );
-    }
-
-    for (const item of params.rawItems) {
-      await client.query(
-        `INSERT INTO raw_items (id, data, fetched_at)
-         VALUES ($1, $2::jsonb, $3)
-         ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data`,
-        [item.id, JSON.stringify(item), item.fetchedAt]
-      );
-    }
+    await batchUpdateNewsSources(client, params.sourceUpdates);
+    await batchUpsertRawItems(client, params.rawItems);
 
     // Keep latest 500 raw items
-    await client.query(`
-      DELETE FROM raw_items
-      WHERE id NOT IN (
-        SELECT id FROM raw_items ORDER BY fetched_at DESC LIMIT 500
-      )
-    `);
+    if (params.rawItems.length > 0) {
+      await client.query(`
+        DELETE FROM raw_items
+        WHERE id NOT IN (
+          SELECT id FROM raw_items ORDER BY fetched_at DESC LIMIT 500
+        )
+      `);
+    }
 
     for (const a of params.articles) {
       await client.query(
@@ -1430,40 +1474,24 @@ export async function persistPipelineFetchStage(params: {
   >;
   rawItems: RawFeedItem[];
 }): Promise<void> {
+  if (params.sourceUpdates.size === 0 && params.rawItems.length === 0) return;
   const pool = await ensureDatabase();
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
 
-    for (const [srcId, update] of params.sourceUpdates.entries()) {
-      await client.query(
-        `UPDATE news_sources
-         SET
-           last_fetched_at = $2,
-           last_error = $3,
-           articles_ingested = articles_ingested + $4,
-           updated_at = NOW()
-         WHERE id = $1`,
-        [srcId, update.lastFetchedAt, update.lastError, update.ingestedDelta]
-      );
-    }
-
-    for (const item of params.rawItems) {
-      await client.query(
-        `INSERT INTO raw_items (id, data, fetched_at)
-         VALUES ($1, $2::jsonb, $3)
-         ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data`,
-        [item.id, JSON.stringify(item), item.fetchedAt]
-      );
-    }
+    await batchUpdateNewsSources(client, params.sourceUpdates);
+    await batchUpsertRawItems(client, params.rawItems);
 
     // Keep latest 500 raw items
-    await client.query(`
-      DELETE FROM raw_items
-      WHERE id NOT IN (
-        SELECT id FROM raw_items ORDER BY fetched_at DESC LIMIT 500
-      )
-    `);
+    if (params.rawItems.length > 0) {
+      await client.query(`
+        DELETE FROM raw_items
+        WHERE id NOT IN (
+          SELECT id FROM raw_items ORDER BY fetched_at DESC LIMIT 500
+        )
+      `);
+    }
 
     await client.query("COMMIT");
   } catch (err) {
@@ -1500,14 +1528,7 @@ export async function persistPipelineArticle(params: {
       ]
     );
 
-    for (const item of params.rawItems) {
-      await client.query(
-        `INSERT INTO raw_items (id, data, fetched_at)
-         VALUES ($1, $2::jsonb, $3)
-         ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data`,
-        [item.id, JSON.stringify(item), item.fetchedAt]
-      );
-    }
+    await batchUpsertRawItems(client, params.rawItems);
 
     await client.query("COMMIT");
   } catch (err) {
