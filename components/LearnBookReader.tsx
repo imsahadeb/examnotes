@@ -21,7 +21,13 @@ import {
 import { LearnChapterBody } from "@/components/LearnChapterBody";
 import { LearnQuiz } from "@/components/LearnQuiz";
 import { LearnChapterCoverGraphic } from "@/components/LearnVisuals";
-import { splitChapterHtmlIntoBookSections } from "@/lib/learn-book-pages";
+import {
+  compileBlocksToPageHtml,
+  estimateTokenHeight,
+  splitChapterHtmlIntoBookSections,
+  splitHtmlIntoFlowBlocks,
+  type BookFlowBlock,
+} from "@/lib/learn-book-pages";
 import type { LearnQuizItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -251,6 +257,13 @@ function BookReaderOverlay({
     w: 1080,
     h: 640,
   });
+  const [flowPages, setFlowPages] = useState<{
+    key: string;
+    items: Array<{ label: string; html: string }>;
+  } | null>(null);
+  const currentPageRef = useRef(0);
+  const pageCountRef = useRef(0);
+  const savedRatioRef = useRef<number | null>(null);
 
   const isDockedSidebar =
     isFullscreen &&
@@ -330,6 +343,128 @@ function BookReaderOverlay({
     );
   }, [props.contentHtml, props.customCoverPath, props.chapterSlug]);
 
+  // Measure atomic HTML blocks in an offscreen clone at exact live page width & font size
+  // and pack strictly to page height so there are ZERO inner vertical scrollbars!
+  useEffect(() => {
+    const runMeasure = () => {
+      const blocks = splitHtmlIntoFlowBlocks(props.contentHtml);
+      if (blocks.length === 0) {
+        setFlowPages({ key: `${props.chapterSlug}-0`, items: [] });
+        return;
+      }
+
+      const isSingle = bookBox.w < 720;
+      const pageW = isSingle ? bookBox.w : bookBox.w / 2;
+      const horizPad = isSingle ? 40 : 64; // px-5 vs sm:px-8
+      const innerW = Math.max(200, Math.floor(pageW - horizPad - 4));
+      // Vertical chrome: top pad (24) + running header (32) + bottom folio (30) + bottom pad (14) + safety (18)
+      const maxH = Math.max(220, Math.floor(bookBox.h - 118));
+
+      const measurer = document.createElement("div");
+      measurer.className = "ir-book-prose rich-prose";
+      measurer.style.position = "fixed";
+      measurer.style.left = "-99999px";
+      measurer.style.top = "0";
+      measurer.style.width = `${innerW}px`;
+      measurer.style.fontSize = `${fontSize}px`;
+      measurer.style.lineHeight = "1.66";
+      measurer.style.visibility = "hidden";
+      measurer.style.pointerEvents = "none";
+      measurer.style.boxSizing = "border-box";
+      document.body.appendChild(measurer);
+
+      const heights: number[] = [];
+      const tableHeadHeights = new Map<number, number>();
+
+      try {
+        for (const b of blocks) {
+          if (b.kind === "token" && b.tokenType && b.tokenId) {
+            heights.push(estimateTokenHeight(b.tokenType, b.tokenId, innerW));
+            continue;
+          }
+          if (b.tableGroupId && b.tableHeadHtml && !tableHeadHeights.has(b.tableGroupId)) {
+            measurer.innerHTML = `<table>${b.tableHeadHtml}<tbody></tbody></table>`;
+            tableHeadHeights.set(
+              b.tableGroupId,
+              measurer.getBoundingClientRect().height
+            );
+          }
+          measurer.innerHTML = b.html || "";
+          // Include subtle vertical margin cushion for inter-block spacing
+          heights.push(measurer.getBoundingClientRect().height + 8);
+        }
+      } finally {
+        measurer.remove();
+      }
+
+      // Greedy exact-height packing with keepWithNext + table row merging
+      const packed: Array<{ label: string; html: string }> = [];
+      let curBlocks: BookFlowBlock[] = [];
+      let curH = 0;
+      let curLabel = blocks[0].label;
+
+      const flush = () => {
+        if (curBlocks.length === 0) return;
+        packed.push({
+          label: curLabel,
+          html: compileBlocksToPageHtml(curBlocks),
+        });
+        curBlocks = [];
+        curH = 0;
+      };
+
+      const marginalHeight = (idx: number, prevBlock: BookFlowBlock | undefined): number => {
+        const b = blocks[idx];
+        if (
+          b.tableGroupId &&
+          prevBlock?.tableGroupId === b.tableGroupId
+        ) {
+          // Same table continuing on the same page: <thead> is already counted!
+          const theadH = tableHeadHeights.get(b.tableGroupId) ?? 34;
+          return Math.max(20, heights[idx] - theadH - 8);
+        }
+        return heights[idx];
+      };
+
+      for (let i = 0; i < blocks.length; i++) {
+        const b = blocks[i];
+        const prev = curBlocks[curBlocks.length - 1];
+        const addH = marginalHeight(i, prev);
+
+        // Keep headings / table captions glued with the very next block
+        let requiredH = addH;
+        if (b.keepWithNext && i + 1 < blocks.length) {
+          requiredH += marginalHeight(i + 1, b);
+        }
+
+        if (curBlocks.length > 0 && curH + requiredH > maxH) {
+          flush();
+          curLabel = b.label;
+        }
+
+        if (curBlocks.length === 0) {
+          curLabel = b.label;
+        }
+        const effectiveAdd = marginalHeight(i, curBlocks[curBlocks.length - 1]);
+        curBlocks.push(b);
+        curH += effectiveAdd;
+      }
+      flush();
+
+      // Remember proportional reading position before re-paginating on resize/font change
+      if (pageCountRef.current > 2 && currentPageRef.current > 1) {
+        savedRatioRef.current =
+          currentPageRef.current / (pageCountRef.current - 1);
+      }
+
+      const nextKey = `${props.chapterSlug}-${bookBox.w}x${bookBox.h}-f${fontSize}-p${packed.length}`;
+      setFlowPages((prev) => (prev?.key === nextKey ? prev : { key: nextKey, items: packed }));
+    };
+
+    const t = window.setTimeout(runMeasure, 60);
+    return () => window.clearTimeout(t);
+  }, [props.contentHtml, props.chapterSlug, bookBox.w, bookBox.h, fontSize]);
+
   const pages = useMemo<BookPageModel[]>(() => {
     const out: BookPageModel[] = [];
     const modShort = `Module ${props.moduleNumber} · ${props.moduleTitle}`;
@@ -350,8 +485,9 @@ function BookReaderOverlay({
       kind: "title",
     });
 
-    const sections = splitChapterHtmlIntoBookSections(props.contentHtml);
-    sections.forEach((sec, idx) => {
+    const contentChunks =
+      flowPages?.items ?? splitChapterHtmlIntoBookSections(props.contentHtml);
+    contentChunks.forEach((sec, idx) => {
       out.push({
         headLeft: idx % 2 === 0 ? props.chapterTitle : modShort,
         headRight: sec.label,
@@ -406,7 +542,17 @@ function BookReaderOverlay({
     });
 
     return out;
-  }, [props]);
+  }, [props, flowPages]);
+
+  const pageInstanceKey = flowPages?.key ?? `${props.chapterSlug}-init`;
+
+  useEffect(() => {
+    currentPageRef.current = currentPage;
+  }, [currentPage]);
+
+  useEffect(() => {
+    pageCountRef.current = pages.length;
+  }, [pages.length]);
 
   const flipPrev = useCallback(() => {
     pfRef.current?.flipPrev("bottom");
@@ -475,11 +621,16 @@ function BookReaderOverlay({
     );
     if (pageNodes.length === 0) return;
 
-    // When switching chapters inside Book Mode, open directly on the 1st readable spread (index 1)
+    // When switching chapters inside Book Mode, open directly on the 1st readable spread (index 1);
+    // when re-paginating on resize/font change, restore the user's approximate reading position.
     let startPage = 0;
     try {
       if (window.sessionStorage.getItem(START_FIRST_KEY) === "1" && pageNodes.length > 1) {
         startPage = 1;
+      } else if (savedRatioRef.current !== null && pageNodes.length > 2) {
+        const approx = Math.round(savedRatioRef.current * (pageNodes.length - 1));
+        startPage = Math.max(0, Math.min(pageNodes.length - 1, approx));
+        savedRatioRef.current = null;
       }
     } catch {
       // Ignore storage restrictions
@@ -513,7 +664,7 @@ function BookReaderOverlay({
       setCurrentPage(pf.getCurrentPageIndex());
       setOrientation(pf.getOrientation());
       // Clear flag only after StPageFlip confirms initialization (Strict-Mode safe)
-      if (startPage === 1) {
+      if (startPage === 1 && flowPages !== null) {
         try {
           window.sessionStorage.removeItem(START_FIRST_KEY);
         } catch {
@@ -545,7 +696,7 @@ function BookReaderOverlay({
       }
       pfRef.current = null;
     };
-  }, [pages.length]);
+  }, [pageInstanceKey, flowPages]);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -1410,6 +1561,7 @@ function BookReaderOverlay({
           }}
         >
           <div
+            key={pageInstanceKey}
             ref={bookRootRef}
             className="h-full w-full drop-shadow-[0_20px_36px_rgba(15,23,42,0.2)]"
           >
@@ -1456,9 +1608,9 @@ function BookReaderOverlay({
                       <span className="shrink-0">{page.headRight}</span>
                     </div>
 
-                    {/* Inner Scrollable Content */}
+                    {/* Clean zero-scroll book page body (overflow-hidden — content flows to next page!) */}
                     <div
-                      className="ir-book-page-scroll min-h-0 flex-1 overflow-y-auto pr-1 select-text"
+                      className="ir-book-page-scroll min-h-0 flex-1 overflow-hidden select-text"
                       onMouseDown={stopForInteractive}
                       onPointerDown={stopForInteractive}
                       onTouchStart={stopForInteractive}
