@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { PageFlip } from "page-flip";
@@ -995,18 +995,18 @@ function BookReaderOverlay({
               {props.summary}
             </p>
 
-            {/* Show cover graphic here only when NOT already embedded inside chapter HTML */}
+            {/* Show FULL uncropped cover graphic when NOT already embedded inside chapter HTML */}
             {!htmlHasCustomCover && (
-              <div className="mt-5 overflow-hidden rounded-[2px] border border-black/10 bg-white">
+              <div className="mt-4 w-full overflow-hidden rounded-[2px] border border-black/10 bg-white">
                 {props.customCoverPath ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={props.customCoverPath}
                     alt={props.chapterTitle}
-                    className="block max-h-[260px] w-full object-cover"
+                    className="block h-auto w-full object-contain"
                   />
                 ) : (
-                  <div className="max-h-[260px] overflow-hidden [&>figure]:m-0 [&>figure]:border-0">
+                  <div className="w-full [&>figure]:m-0 [&>figure]:border-0 [&_img]:block [&_img]:h-auto [&_img]:w-full [&_img]:object-contain">
                     <LearnChapterCoverGraphic
                       moduleSlug={props.moduleSlug}
                       chapterSlug={props.chapterSlug}
@@ -1707,12 +1707,81 @@ function BookReaderOverlay({
   );
 }
 
-export function LearnBookReaderTrigger(props: LearnBookReaderProps) {
-  const [open, setOpen] = useState(false);
+interface LearnBookContextValue {
+  open: boolean;
+  openBook: (props: LearnBookReaderProps) => void;
+  syncChapter: (props: LearnBookReaderProps) => void;
+  closeBook: () => void;
+}
 
-  // Seamlessly stay/reopen in Book Mode when switching chapters (Strict-Mode safe:
-  // remove flag ONLY inside requestAnimationFrame after state update runs).
+const LearnBookContext = createContext<LearnBookContextValue | null>(null);
+
+/**
+ * Persistent Book Mode provider mounted in app/learn/[moduleSlug]/layout.tsx.
+ * Keeps the Book Reader overlay mounted across chapter switches so the website
+ * header and Suspense skeleton NEVER flash between chapters!
+ */
+export function LearnBookProvider({ children }: { children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const [chapterProps, setChapterProps] = useState<LearnBookReaderProps | null>(null);
+
+  const openBook = useCallback((next: LearnBookReaderProps) => {
+    setChapterProps(next);
+    setOpen(true);
+  }, []);
+
+  const syncChapter = useCallback((next: LearnBookReaderProps) => {
+    setChapterProps((prev) => {
+      if (
+        prev &&
+        prev.moduleSlug === next.moduleSlug &&
+        prev.chapterSlug === next.chapterSlug &&
+        prev.contentHtml === next.contentHtml
+      ) {
+        return prev;
+      }
+      return next;
+    });
+  }, []);
+
+  const closeBook = useCallback(() => {
+    setOpen(false);
+  }, []);
+
+  const value = useMemo(
+    () => ({ open, openBook, syncChapter, closeBook }),
+    [open, openBook, syncChapter, closeBook]
+  );
+
+  return (
+    <LearnBookContext.Provider value={value}>
+      {children}
+      {open &&
+        chapterProps &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <BookReaderOverlay
+            key={`${chapterProps.moduleSlug}/${chapterProps.chapterSlug}`}
+            props={chapterProps}
+            onClose={closeBook}
+          />,
+          document.body
+        )}
+    </LearnBookContext.Provider>
+  );
+}
+
+export function LearnBookReaderTrigger(props: LearnBookReaderProps) {
+  const ctx = useContext(LearnBookContext);
+  const [localOpen, setLocalOpen] = useState(false);
+
+  // When inside LearnBookProvider, keep active book updated seamlessly as chapters switch
   useEffect(() => {
+    if (!ctx) return;
+    if (ctx.open) {
+      ctx.syncChapter(props);
+      return;
+    }
     try {
       if (window.sessionStorage.getItem(REOPEN_KEY) === "1") {
         const raf = window.requestAnimationFrame(() => {
@@ -1721,7 +1790,7 @@ export function LearnBookReaderTrigger(props: LearnBookReaderProps) {
           } catch {
             // Ignore storage restrictions
           }
-          setOpen(true);
+          ctx.openBook(props);
         });
         return () => window.cancelAnimationFrame(raf);
       }
@@ -1729,26 +1798,51 @@ export function LearnBookReaderTrigger(props: LearnBookReaderProps) {
       // Ignore storage restrictions
     }
     return undefined;
-  }, [props.chapterSlug]);
+  }, [ctx, props]);
+
+  // Fallback for standalone usage outside LearnBookProvider
+  useEffect(() => {
+    if (ctx) return;
+    try {
+      if (window.sessionStorage.getItem(REOPEN_KEY) === "1") {
+        const raf = window.requestAnimationFrame(() => {
+          try {
+            window.sessionStorage.removeItem(REOPEN_KEY);
+          } catch {
+            // Ignore storage restrictions
+          }
+          setLocalOpen(true);
+        });
+        return () => window.cancelAnimationFrame(raf);
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+    return undefined;
+  }, [ctx, props.chapterSlug]);
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          if (ctx) ctx.openBook(props);
+          else setLocalOpen(true);
+        }}
         className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#d1d5db] bg-white px-3.5 py-2 text-[13px] font-medium text-[#374151] transition hover:border-[#b91c1c] hover:text-[#b91c1c]"
       >
         <BookOpen className="h-4 w-4" />
         <span>Read as Book</span>
       </button>
 
-      {open &&
+      {!ctx &&
+        localOpen &&
         typeof document !== "undefined" &&
         createPortal(
           <BookReaderOverlay
             key={`${props.moduleSlug}/${props.chapterSlug}`}
             props={props}
-            onClose={() => setOpen(false)}
+            onClose={() => setLocalOpen(false)}
           />,
           document.body
         )}
