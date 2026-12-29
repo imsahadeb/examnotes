@@ -72,8 +72,8 @@ export function SiteFooter({ siteName = "InvestingRadar" }: { siteName?: string 
           </p>
         </div>
 
-        {/* 4-Column Directory */}
-        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 5-Column Directory */}
+        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <h3 className="mb-3 text-[13px] font-bold text-white">
               Markets &amp; Data
@@ -102,6 +102,59 @@ export function SiteFooter({ siteName = "InvestingRadar" }: { siteName?: string 
               <li>
                 <Link href="/markets/XAU-USD" className="transition hover:text-white">
                   › Gold Spot
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-3 text-[13px] font-bold text-white">
+              Calculators
+            </h3>
+            <ul className="space-y-1.5 text-[12.5px] text-white/65">
+              <li>
+                <Link href="/calculators" className="transition hover:text-white">
+                  › All Calculators
+                </Link>
+              </li>
+              <li>
+                <Link href="/calculators/nps" className="transition hover:text-white">
+                  › NPS Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/calculators/epf" className="transition hover:text-white">
+                  › EPF Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/calculators/eps" className="transition hover:text-white">
+                  › EPS-95 Pension
+                </Link>
+              </li>
+              <li>
+                <Link href="/calculators/ppf" className="transition hover:text-white">
+                  › PPF Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/calculators/sip" className="transition hover:text-white">
+                  › SIP Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/calculators/swp" className="transition hover:text-white">
+                  › SWP Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/calculators/fd" className="transition hover:text-white">
+                  › FD Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/calculators/emi" className="transition hover:text-white">
+                  › EMI Calculator
                 </Link>
               </li>
             </ul>

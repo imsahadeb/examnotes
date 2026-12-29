@@ -6,6 +6,7 @@ import {
   getPublishedArticles,
   getSitePages,
 } from "@/lib/db";
+import { CALCULATORS } from "@/lib/calculators";
 import { getPublicPagePath } from "@/lib/default-pages";
 import { getArticlePath, getCategoryPath } from "@/lib/routes";
 import { getSiteUrl } from "@/lib/site-url";
@@ -54,6 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "/markets/forex",
       "/mutual-funds",
       "/personal-finance",
+      "/calculators",
       "/brokers",
       "/learn",
     ].map(
@@ -64,6 +66,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.85,
       })
     ),
+    ...CALCULATORS.map((calc) => ({
+      url: `${siteUrl}/calculators/${calc.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
     {
       url: `${siteUrl}/authors`,
       lastModified: new Date(),

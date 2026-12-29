@@ -276,55 +276,167 @@ function NavRow({
 
       {/* Fixed dropdown avoids overflow-x clipping on mobile & desktop */}
       {openParentId && activeChildren.length > 0 && menuPos && (
-        <div
-          ref={menuRef}
-          role="menu"
-          aria-label={`${activeParent?.label ?? "Sub"} menu`}
-          onMouseEnter={() => {
-            if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-          }}
-          onMouseLeave={scheduleClose}
-          style={{ top: menuPos.top, left: menuPos.left }}
-          className="fixed z-50 w-[212px] overflow-hidden rounded-b-[6px] border border-gray-200 border-t-2 border-t-[#be1f24] bg-white py-1 shadow-xl"
-        >
-          {activeChildren.map((child) => {
-            const active = navHrefMatches(
-              child.href,
-              pathname,
-              effectiveCategorySlug,
-              isHomeActive
-            );
-            const isExt = /^https?:\/\//i.test(child.href) || child.openInNewTab;
-            return isExt ? (
-              <a
-                key={child.id}
-                role="menuitem"
-                href={child.href}
-                target={child.openInNewTab ? "_blank" : undefined}
-                rel={child.openInNewTab ? "noopener noreferrer" : undefined}
-                onClick={() => setOpenParentId(null)}
-                className="block px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.025em] text-[#171725] transition hover:bg-[#be1f24] hover:text-white"
-              >
-                {child.label}
-              </a>
-            ) : (
-              <Link
-                key={child.id}
-                role="menuitem"
-                href={child.href}
-                onClick={() => setOpenParentId(null)}
-                className={cn(
-                  "block px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.025em] transition",
-                  active
-                    ? "bg-[#be1f24] text-white"
-                    : "text-[#171725] hover:bg-[#be1f24] hover:text-white"
-                )}
-              >
-                {child.label}
-              </Link>
-            );
-          })}
-        </div>
+        activeParent?.id === "nav-main-more" ||
+        activeParent?.label.trim().toLowerCase() === "more" ? (
+          <div
+            ref={menuRef}
+            role="menu"
+            aria-label="Tools and Calculators menu"
+            onMouseEnter={() => {
+              if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+            }}
+            onMouseLeave={scheduleClose}
+            style={{
+              top: menuPos.top,
+              left: Math.max(
+                16,
+                Math.min(
+                  menuPos.left - 220,
+                  typeof window !== "undefined" ? window.innerWidth - 656 : menuPos.left
+                )
+              ),
+            }}
+            className="fixed z-50 w-[min(640px,calc(100vw-32px))] overflow-hidden rounded-b-[6px] border border-gray-200 border-t-2 border-t-[#be1f24] bg-white p-6 shadow-xl"
+          >
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+              <div>
+                <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b]">
+                  Tools &amp; Calculators
+                </div>
+                <ul className="space-y-2.5 text-[13px] font-medium normal-case tracking-normal">
+                  {[
+                    { label: "SIP Calculator", href: "/calculators/sip" },
+                    { label: "Step up SIP", href: "/calculators/step-up-sip" },
+                    { label: "Lumpsum Calculator", href: "/calculators/lumpsum" },
+                    { label: "SWP Calculator", href: "/calculators/swp" },
+                    { label: "FD Calculator", href: "/calculators/fd" },
+                    { label: "EMI Calculator", href: "/calculators/emi" },
+                  ].map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        role="menuitem"
+                        href={link.href}
+                        onClick={() => setOpenParentId(null)}
+                        className="text-[#171725] transition hover:text-[#be1f24]"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  role="menuitem"
+                  href="/calculators"
+                  onClick={() => setOpenParentId(null)}
+                  className="mt-4 inline-flex items-center gap-1 text-[12.5px] font-semibold normal-case text-[#be1f24] hover:underline"
+                >
+                  See all calculators ›
+                </Link>
+              </div>
+
+              <div>
+                <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b]">
+                  Retirement &amp; Pension
+                </div>
+                <ul className="space-y-2.5 text-[13px] font-medium normal-case tracking-normal">
+                  {[
+                    { label: "NPS Calculator", href: "/calculators/nps" },
+                    { label: "EPF Calculator", href: "/calculators/epf" },
+                    { label: "EPS-95 Pension", href: "/calculators/eps" },
+                    { label: "PPF Calculator", href: "/calculators/ppf" },
+                  ].map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        role="menuitem"
+                        href={link.href}
+                        onClick={() => setOpenParentId(null)}
+                        className="text-[#171725] transition hover:text-[#be1f24]"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b]">
+                  Explore
+                </div>
+                <ul className="space-y-2.5 text-[13px] font-medium normal-case tracking-normal">
+                  {[
+                    { label: "Personal Finance", href: "/personal-finance" },
+                    { label: "Mutual Funds", href: "/mutual-funds" },
+                    { label: "Brokers", href: "/brokers" },
+                    { label: "Learn", href: "/learn" },
+                    { label: "About Us", href: "/about" },
+                  ].map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        role="menuitem"
+                        href={link.href}
+                        onClick={() => setOpenParentId(null)}
+                        className="text-[#171725] transition hover:text-[#be1f24]"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div
+            ref={menuRef}
+            role="menu"
+            aria-label={`${activeParent?.label ?? "Sub"} menu`}
+            onMouseEnter={() => {
+              if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+            }}
+            onMouseLeave={scheduleClose}
+            style={{ top: menuPos.top, left: menuPos.left }}
+            className="fixed z-50 w-[212px] overflow-hidden rounded-b-[6px] border border-gray-200 border-t-2 border-t-[#be1f24] bg-white py-1 shadow-xl"
+          >
+            {activeChildren.map((child) => {
+              const active = navHrefMatches(
+                child.href,
+                pathname,
+                effectiveCategorySlug,
+                isHomeActive
+              );
+              const isExt = /^https?:\/\//i.test(child.href) || child.openInNewTab;
+              return isExt ? (
+                <a
+                  key={child.id}
+                  role="menuitem"
+                  href={child.href}
+                  target={child.openInNewTab ? "_blank" : undefined}
+                  rel={child.openInNewTab ? "noopener noreferrer" : undefined}
+                  onClick={() => setOpenParentId(null)}
+                  className="block px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.025em] text-[#171725] transition hover:bg-[#be1f24] hover:text-white"
+                >
+                  {child.label}
+                </a>
+              ) : (
+                <Link
+                  key={child.id}
+                  role="menuitem"
+                  href={child.href}
+                  onClick={() => setOpenParentId(null)}
+                  className={cn(
+                    "block px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.025em] transition",
+                    active
+                      ? "bg-[#be1f24] text-white"
+                      : "text-[#171725] hover:bg-[#be1f24] hover:text-white"
+                  )}
+                >
+                  {child.label}
+                </Link>
+              );
+            })}
+          </div>
+        )
       )}
     </div>
   );

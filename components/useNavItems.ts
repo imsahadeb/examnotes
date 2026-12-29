@@ -7,6 +7,24 @@ import type { NavItem } from "@/lib/types";
 let cachedClientNav: NavItem[] | null = null;
 let inflightNavPromise: Promise<NavItem[]> | null = null;
 
+function mergeCalculatorNavFallback(items: NavItem[]): NavItem[] {
+  const hasCalculatorsOrMore = items.some(
+    (item) =>
+      item.href.startsWith("/calculators") ||
+      item.id === "nav-main-more" ||
+      (item.location === "main" &&
+        !item.parentId &&
+        item.label.trim().toLowerCase() === "more")
+  );
+  if (hasCalculatorsOrMore) return items;
+
+  const defaultMoreItems = DEFAULT_NAV_ITEMS.filter(
+    (item) => item.id === "nav-main-more" || item.parentId === "nav-main-more"
+  );
+  if (defaultMoreItems.length === 0) return items;
+  return [...items, ...defaultMoreItems];
+}
+
 async function fetchPublicNavItems(force = false): Promise<NavItem[]> {
   if (!force && cachedClientNav) return cachedClientNav;
   if (!force && inflightNavPromise) return inflightNavPromise;
@@ -15,10 +33,11 @@ async function fetchPublicNavItems(force = false): Promise<NavItem[]> {
     .then(async (res) => {
       if (!res.ok) return cachedClientNav ?? DEFAULT_NAV_ITEMS;
       const data = (await res.json()) as { items?: NavItem[] };
-      const list =
+      const rawList =
         Array.isArray(data.items) && data.items.length > 0
           ? data.items
           : DEFAULT_NAV_ITEMS;
+      const list = mergeCalculatorNavFallback(rawList);
       cachedClientNav = list;
       return list;
     })

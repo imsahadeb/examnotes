@@ -106,6 +106,42 @@ async function PersonalFinanceContent() {
           </div>
         )}
 
+        <section className="mb-7 rounded-[6px] border border-gray-200 bg-white p-5">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-[17px] font-semibold text-[#171725]">
+              Retirement &amp; Financial Calculators
+            </h2>
+            <Link
+              href="/calculators"
+              className="text-[13px] font-medium text-[#be1f24] hover:underline"
+            >
+              View all calculators →
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-2 text-[13px]">
+            {[
+              { href: "/calculators/nps", label: "NPS Calculator" },
+              { href: "/calculators/epf", label: "EPF Calculator" },
+              { href: "/calculators/eps", label: "EPS-95 Pension" },
+              { href: "/calculators/ppf", label: "PPF Calculator" },
+              { href: "/calculators/sip", label: "SIP Calculator" },
+              { href: "/calculators/step-up-sip", label: "Step up SIP" },
+              { href: "/calculators/lumpsum", label: "Lumpsum" },
+              { href: "/calculators/swp", label: "SWP Calculator" },
+              { href: "/calculators/fd", label: "FD Calculator" },
+              { href: "/calculators/emi", label: "EMI Calculator" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-[4px] border border-[#e6e6e6] bg-[#fafafa] px-3 py-1.5 font-medium text-[#333333] transition hover:border-[#be1f24] hover:text-[#be1f24]"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <PersonalFinanceClient />
 
         {news.length > 0 && (

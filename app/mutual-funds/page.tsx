@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import { ArticleCard } from "@/components/ArticleCard";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -60,6 +61,28 @@ async function MutualFundsContent() {
           <p className="mt-1.5 text-[13.5px] text-gray-600">
             Live Indian AMFI scheme NAV search, popular Direct Growth funds, and interactive SIP calculator.
           </p>
+        </div>
+
+        <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-gray-200 pb-3 text-[13px]">
+          <span className="font-semibold text-[#171725]">Tools:</span>
+          <Link href="/calculators/sip" className="text-[#be1f24] hover:underline">
+            SIP Calculator
+          </Link>
+          <Link href="/calculators/step-up-sip" className="text-[#be1f24] hover:underline">
+            Step up SIP
+          </Link>
+          <Link href="/calculators/lumpsum" className="text-[#be1f24] hover:underline">
+            Lumpsum
+          </Link>
+          <Link href="/calculators/swp" className="text-[#be1f24] hover:underline">
+            SWP Calculator
+          </Link>
+          <Link href="/calculators/nps" className="text-[#be1f24] hover:underline">
+            NPS Calculator
+          </Link>
+          <Link href="/calculators" className="font-medium text-[#171725] hover:text-[#be1f24] hover:underline">
+            All Calculators →
+          </Link>
         </div>
 
         <MutualFundsClient />
