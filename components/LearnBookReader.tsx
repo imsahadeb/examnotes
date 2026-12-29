@@ -173,6 +173,34 @@ function savePrefs(theme: ReaderTheme, soundOn: boolean, fontSize: number) {
   }
 }
 
+function calcInitialBookBox(
+  fullscreen: boolean,
+  dockedSidebar: boolean
+): { w: number; h: number } {
+  if (typeof window === "undefined") return { w: 960, h: 570 };
+  const sidebarW = dockedSidebar ? 288 : 0;
+  const availW = Math.max(260, window.innerWidth - sidebarW - 48);
+  const availH = Math.max(320, window.innerHeight - 50 - 40);
+  const ratio = 640 / 760;
+  if (availW < 720) {
+    let h = Math.min(availH, 760);
+    let w = h * ratio;
+    if (w > availW) {
+      w = availW;
+      h = w / ratio;
+    }
+    return { w: Math.floor(w), h: Math.floor(h) };
+  }
+  const capPageH = fullscreen ? 940 : 800;
+  let pageH = Math.min(availH, capPageH);
+  let pageW = pageH * ratio;
+  if (pageW * 2 > availW) {
+    pageW = availW / 2;
+    pageH = pageW / ratio;
+  }
+  return { w: Math.floor(pageW * 2), h: Math.floor(pageH) };
+}
+
 function stopForInteractive(e: React.SyntheticEvent) {
   const target = e.target as HTMLElement | null;
   if (target?.closest("button, a, input, label, select, textarea")) {
@@ -253,9 +281,19 @@ function BookReaderOverlay({
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.innerWidth >= 1024 : true
   );
-  const [bookBox, setBookBox] = useState<{ w: number; h: number }>({
-    w: 1080,
-    h: 640,
+  const [bookBox, setBookBox] = useState<{ w: number; h: number }>(() => {
+    const fs =
+      typeof document !== "undefined" ? Boolean(document.fullscreenElement) : false;
+    const desktop = typeof window !== "undefined" ? window.innerWidth >= 1024 : true;
+    let docked = false;
+    if (fs && desktop && props.allModules && props.allModules.length > 0) {
+      try {
+        docked = window.sessionStorage.getItem(TOC_KEY) !== "0";
+      } catch {
+        docked = true;
+      }
+    }
+    return calcInitialBookBox(fs, docked);
   });
   const [flowPages, setFlowPages] = useState<{
     key: string;
@@ -461,8 +499,9 @@ function BookReaderOverlay({
       setFlowPages((prev) => (prev?.key === nextKey ? prev : { key: nextKey, items: packed }));
     };
 
-    const t = window.setTimeout(runMeasure, 60);
-    return () => window.clearTimeout(t);
+    // Measure synchronously on next frame (0ms delay after chapter opens — no double mount!)
+    const raf = window.requestAnimationFrame(runMeasure);
+    return () => window.cancelAnimationFrame(raf);
   }, [props.contentHtml, props.chapterSlug, bookBox.w, bookBox.h, fontSize]);
 
   const pages = useMemo<BookPageModel[]>(() => {
@@ -611,8 +650,9 @@ function BookReaderOverlay({
     };
   }, [computeBookBox, isDockedSidebar, isDesktop]);
 
-  // Initialize StPageFlip with real hardcover front & back covers
+  // Initialize StPageFlip ONCE per paginated layout (wait for flowPages so zero double-mount shake!)
   useEffect(() => {
+    if (!flowPages) return;
     const root = bookRootRef.current;
     if (!root) return;
 
@@ -646,8 +686,8 @@ function BookReaderOverlay({
       minHeight: 320,
       maxHeight: 1000,
       drawShadow: true,
-      maxShadowOpacity: 0.48,
-      flippingTime: 680,
+      maxShadowOpacity: 0.34,
+      flippingTime: 520,
       usePortrait: true,
       showCover: true,
       showPageCorners: true,
@@ -664,7 +704,7 @@ function BookReaderOverlay({
       setCurrentPage(pf.getCurrentPageIndex());
       setOrientation(pf.getOrientation());
       // Clear flag only after StPageFlip confirms initialization (Strict-Mode safe)
-      if (startPage === 1 && flowPages !== null) {
+      if (startPage === 1) {
         try {
           window.sessionStorage.removeItem(START_FIRST_KEY);
         } catch {
@@ -746,18 +786,12 @@ function BookReaderOverlay({
     }
   }, []);
 
-  // Recalculate & recenter StPageFlip smoothly whenever the fitted bookBox updates
+  // Recalculate & recenter StPageFlip directly (no synthetic resize event feedback loop!)
   useEffect(() => {
-    const syncLayout = () => {
+    const raf = window.requestAnimationFrame(() => {
       pfRef.current?.update();
-      window.dispatchEvent(new Event("resize"));
-    };
-    const raf = window.requestAnimationFrame(syncLayout);
-    const t = window.setTimeout(syncLayout, 180);
-    return () => {
-      window.cancelAnimationFrame(raf);
-      window.clearTimeout(t);
-    };
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [bookBox.w, bookBox.h]);
 
   // Scroll inside long pages first; flip cleanly when hitting top/bottom boundary
@@ -1554,16 +1588,17 @@ function BookReaderOverlay({
         className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden px-3 py-5 sm:px-6"
       >
         <div
-          className="relative mx-auto flex shrink-0 items-center justify-center transition-[width,height] duration-150"
+          className="relative mx-auto flex shrink-0 items-center justify-center shadow-[0_18px_38px_rgba(15,23,42,0.18)]"
           style={{
             width: `${bookBox.w}px`,
             height: `${bookBox.h}px`,
+            opacity: flowPages ? 1 : 0,
           }}
         >
           <div
             key={pageInstanceKey}
             ref={bookRootRef}
-            className="h-full w-full drop-shadow-[0_20px_36px_rgba(15,23,42,0.2)]"
+            className="h-full w-full"
           >
             {pages.map((page, idx) => {
               const isCover =

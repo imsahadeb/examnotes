@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { LearnHubClient } from "@/components/LearnHubClient";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -17,7 +16,6 @@ export const metadata: Metadata = {
 };
 
 async function LearnHubContent() {
-  await connection();
   const [settings, modules, chapters] = await Promise.all([
     getCachedSettings(),
     getCachedLearningModules(),
