@@ -1,4 +1,4 @@
-import { generateArticleCover, synthesizeBriefing } from "./ai";
+import { generateArticleCover, SynthesisBudgetError, synthesizeBriefing } from "./ai";
 import { pickAuthorFromList } from "./authors";
 import { resolveArticleCategories } from "./categorize";
 import {
@@ -8,8 +8,10 @@ import {
   getPipelineSnapshot,
   getRawItemById,
   getSettings,
-  persistPipelineResult,
+  persistPipelineArticle,
+  persistPipelineFetchStage,
   saveSingleGeneratedArticle,
+  upsertPipelineLog,
 } from "./db";
 import { clusterFeedItems, fetchFromSource } from "./ingestion";
 import { getSecret } from "./llm-store";
@@ -152,7 +154,11 @@ export function isPipelineRunning(): boolean {
 
 export function runAutomationPipeline(
   trigger: "manual" | "cron" = "manual",
-  options?: { customKeywords?: string[] }
+  options?: {
+    customKeywords?: string[];
+    timeBudgetMs?: number;
+    llmTimeoutMs?: number;
+  }
 ): Promise<PipelineRunLog> {
   if (activeRunPromise) {
     return activeRunPromise;
@@ -188,7 +194,11 @@ export function runAutomationPipeline(
     currentArticleTitle: null,
     events: [{ at: startedAt, level: "info", text: `Pipeline started (${trigger}).` }],
   };
-  activeRunPromise = executePipeline(trigger, customKeywords).finally(() => {
+  activeRunPromise = executePipeline(trigger, {
+    customKeywords,
+    timeBudgetMs: options?.timeBudgetMs,
+    llmTimeoutMs: options?.llmTimeoutMs,
+  }).finally(() => {
     const endElapsed = liveProgress.startedAt
       ? Math.max(
           0,
@@ -212,8 +222,20 @@ export function runAutomationPipeline(
 
 async function executePipeline(
   trigger: "manual" | "cron",
-  customKeywords: string[] = []
+  options: {
+    customKeywords?: string[];
+    timeBudgetMs?: number;
+    llmTimeoutMs?: number;
+  } = {}
 ): Promise<PipelineRunLog> {
+  const customKeywords = options.customKeywords ?? [];
+  const deadlineMs =
+    typeof options.timeBudgetMs === "number" && options.timeBudgetMs > 0
+      ? Date.now() + options.timeBudgetMs
+      : undefined;
+  const llmTimeoutMs = options.llmTimeoutMs ?? (trigger === "cron" ? 32_000 : 85_000);
+
+  const runLogId = createId("log");
   const startedAt = new Date().toISOString();
   const errors: string[] = [];
   const notes: string[] = [];
@@ -226,6 +248,27 @@ async function executePipeline(
   let autoPublished = 0;
   let queuedForReview = 0;
   let flagged = 0;
+
+  // Record cron run start immediately so overlapping serverless invocations see the active timestamp
+  if (trigger === "cron") {
+    await upsertPipelineLog({
+      id: runLogId,
+      startedAt,
+      finishedAt: startedAt,
+      trigger,
+      status: "partial",
+      sourcesChecked: 0,
+      itemsFetched: 0,
+      newItems: 0,
+      clustersCreated: 0,
+      articlesGenerated: 0,
+      autoPublished: 0,
+      queuedForReview: 0,
+      flagged: 0,
+      errors: [],
+      notes: ["Cron run started in background — fetching sources and scoring trends..."],
+    }).catch(() => {});
+  }
 
   // Step 1: Read current settings, sources, authors, and existing IDs from PostgreSQL
   const [snapshot, dbAuthors] = await Promise.all([
@@ -556,14 +599,32 @@ async function executePipeline(
     );
   }
 
-  // Step 4: Synthesize original briefings + AI cover image + quality gate
-  const generatedArticles: Article[] = [];
-  const rawItemLinks = new Map<
-    string,
-    { processed: boolean; articleId: string; slug: string; status: ArticleStatus }
-  >();
+  // Persist fetched + trending-scored raw items immediately BEFORE generation begins.
+  // Even if a serverless timeout stops generation later, zero fetched/trending items are lost.
+  const attachTrending = (item: RawFeedItem): RawFeedItem => {
+    const trending = rawItemTrending.get(item.id);
+    if (!trending) return item;
+    return {
+      ...item,
+      isTrending: trending.isTrending,
+      trendingScore: trending.trendingScore,
+      trendingKeywords: trending.trendingKeywords,
+      trendingReasons: trending.trendingReasons,
+    };
+  };
+  const scoredPendingToPersist = pendingRawItems
+    .filter((item) => rawItemTrending.has(item.id))
+    .map(attachTrending);
+  const scoredFreshToPersist = freshlyFetched.map(attachTrending);
+  await persistPipelineFetchStage({
+    sourceUpdates,
+    rawItems: [...scoredFreshToPersist, ...scoredPendingToPersist],
+  });
 
+  // Step 4: Synthesize original briefings + cover image + quality gate (saving each article immediately)
   let cancelledByAdmin = false;
+  let stoppedForTimeBudget = false;
+  const MIN_ARTICLE_START_MS = 16_000;
   for (let idx = 0; idx < selectedClusters.length; idx++) {
     const { cluster, trending } = selectedClusters[idx];
     if (cancelRequested) {
@@ -576,6 +637,17 @@ async function executePipeline(
         `Pipeline cancelled by admin after generating ${articlesGenerated} article(s). Remaining items stayed unprocessed.`
       );
       break;
+    }
+    if (typeof deadlineMs === "number") {
+      const remainingMs = deadlineMs - Date.now();
+      if (remainingMs < MIN_ARTICLE_START_MS) {
+        stoppedForTimeBudget = true;
+        const deferred = selectedClusters.length - idx;
+        const budgetNote = `Time budget reached (${Math.max(0, Math.round(remainingMs / 1000))}s left) after saving ${articlesGenerated} article(s). ${deferred} queued topic(s) remain saved in PostgreSQL for the next cron run.`;
+        pushProgressEvent("warn", budgetNote);
+        notes.push(budgetNote);
+        break;
+      }
     }
     const headlineHint = cluster.items[0]?.title?.slice(0, 80) || "Untitled topic";
     liveProgress.currentArticleTitle = headlineHint;
@@ -591,7 +663,11 @@ async function executePipeline(
       const briefing = await synthesizeBriefing(
         cluster.items,
         sourceHintCategory,
-        settings
+        settings,
+        {
+          timeoutMs: llmTimeoutMs,
+          deadlineMs,
+        }
       );
 
       if (briefing.attempts.length > 0) {
@@ -737,7 +813,19 @@ async function executePipeline(
         trendingReasons: trending.trendingReasons,
       };
 
-      generatedArticles.push(article);
+      // Persist this article + linked raw_items immediately so progress is never lost on timeout
+      const linkedRawItems: RawFeedItem[] = cluster.items.map((item) => ({
+        ...attachTrending(item),
+        processed: status === "published",
+        generatedArticleId: article.id,
+        generatedArticleSlug: article.slug,
+        generatedArticleStatus: article.status,
+      }));
+      await persistPipelineArticle({
+        article,
+        rawItems: linkedRawItems,
+      });
+
       articlesGenerated++;
       liveProgress.articlesDone = articlesGenerated;
       liveProgress.autoPublished = autoPublished;
@@ -747,25 +835,42 @@ async function executePipeline(
         status === "published" ? "ok" : status === "flagged" ? "warn" : "ok",
         `Saved "${article.title.slice(0, 68)}" → ${status.toUpperCase()} (${briefing.providerUsed})`
       );
-      for (const item of cluster.items) {
-        // Mark raw item processed ONLY when the generated article is published!
-        rawItemLinks.set(item.id, {
-          processed: status === "published",
-          articleId: article.id,
-          slug: article.slug,
-          status: article.status,
-        });
-      }
     } catch (err) {
+      if (err instanceof SynthesisBudgetError) {
+        stoppedForTimeBudget = true;
+        const deferred = selectedClusters.length - idx;
+        const budgetNote = `${err.message} Saved ${articlesGenerated} article(s); ${deferred} queued topic(s) remain saved for the next cron run.`;
+        pushProgressEvent("warn", budgetNote);
+        notes.push(budgetNote);
+        break;
+      }
       const msg = err instanceof Error ? err.message : String(err);
       pushProgressEvent("err", `Synthesis failed: ${msg.slice(0, 110)}`);
       errors.push(`Cluster synthesis failed: ${msg.slice(0, 160)}`);
     }
   }
 
+  // Auto-purge expired unpublished drafts/flagged articles and old unprocessed raw items
+  // (only if enough time budget remains on cron runs)
+  if (!deadlineMs || deadlineMs - Date.now() >= 6_000) {
+    try {
+      const cleaned = await cleanupExpiredStorage({
+        rawItemRetentionDays: settings.rawItemRetentionDays ?? 7,
+        draftArticleRetentionDays: settings.draftArticleRetentionDays ?? 14,
+      });
+      if (cleaned.deletedArticles > 0 || cleaned.deletedRawItems > 0) {
+        const cleanNote = `Storage cleanup: removed ${cleaned.deletedRawItems} expired fetched item(s), ${cleaned.deletedArticles} expired draft/flagged article(s), and ${cleaned.deletedFiles} unused local image(s).`;
+        pushProgressEvent("info", cleanNote);
+        notes.push(cleanNote);
+      }
+    } catch {
+      // Non-fatal cleanup error
+    }
+  }
+
   const finishedAt = new Date().toISOString();
   const status: PipelineRunLog["status"] =
-    cancelledByAdmin
+    cancelledByAdmin || stoppedForTimeBudget
       ? "partial"
       : errors.length === 0
       ? "success"
@@ -778,7 +883,7 @@ async function executePipeline(
   );
 
   const runLog: PipelineRunLog = {
-    id: createId("log"),
+    id: runLogId,
     startedAt,
     finishedAt,
     trigger,
@@ -795,60 +900,11 @@ async function executePipeline(
     notes,
   };
 
-  // Step 5: Persist everything atomically in PostgreSQL.
-  // A raw item is marked processed = true ONLY when its generated article is published.
-  const applyLink = (item: RawFeedItem): RawFeedItem => {
-    const link = rawItemLinks.get(item.id);
-    const trending = rawItemTrending.get(item.id);
-    const withTrending: RawFeedItem = trending
-      ? {
-          ...item,
-          isTrending: trending.isTrending,
-          trendingScore: trending.trendingScore,
-          trendingKeywords: trending.trendingKeywords,
-          trendingReasons: trending.trendingReasons,
-        }
-      : item;
-    if (!link) return withTrending;
-    return {
-      ...withTrending,
-      processed: link.processed,
-      generatedArticleId: link.articleId,
-      generatedArticleSlug: link.slug,
-      generatedArticleStatus: link.status,
-    };
-  };
-
-  const processedBacklog = pendingRawItems
-    .filter((item) => rawItemLinks.has(item.id) || rawItemTrending.has(item.id))
-    .map(applyLink);
-  const markedFresh = freshlyFetched.map(applyLink);
-
   liveProgress.phase = "saving";
-  liveProgress.phaseLabel = "Saving articles, feed queue, and run log to PostgreSQL...";
-  pushProgressEvent("info", "Saving results to PostgreSQL...");
+  liveProgress.phaseLabel = "Saving final run log to PostgreSQL...";
+  pushProgressEvent("info", "Saving run log to PostgreSQL...");
 
-  await persistPipelineResult({
-    sourceUpdates,
-    rawItems: [...markedFresh, ...processedBacklog],
-    articles: generatedArticles,
-    log: runLog,
-  });
-
-  // Auto-purge expired unpublished drafts/flagged articles and old unprocessed raw items
-  try {
-    const cleaned = await cleanupExpiredStorage({
-      rawItemRetentionDays: settings.rawItemRetentionDays ?? 7,
-      draftArticleRetentionDays: settings.draftArticleRetentionDays ?? 14,
-    });
-    if (cleaned.deletedArticles > 0 || cleaned.deletedRawItems > 0) {
-      const cleanNote = `Storage cleanup: removed ${cleaned.deletedRawItems} expired fetched item(s), ${cleaned.deletedArticles} expired draft/flagged article(s), and ${cleaned.deletedFiles} unused local image(s).`;
-      pushProgressEvent("info", cleanNote);
-      notes.push(cleanNote);
-    }
-  } catch {
-    // Non-fatal cleanup error
-  }
+  await upsertPipelineLog(runLog);
 
   pushProgressEvent(
     "ok",

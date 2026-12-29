@@ -457,10 +457,18 @@ function buildEnvFallbackTextCandidates(settings: AutomationSettings): LlmKeyInt
   return out;
 }
 
+export class SynthesisBudgetError extends Error {
+  constructor(message = "Time budget reached before synthesis completed") {
+    super(message);
+    this.name = "SynthesisBudgetError";
+  }
+}
+
 export async function synthesizeBriefing(
   items: RawFeedItem[],
   category: NewsCategory,
-  settings: AutomationSettings
+  settings: AutomationSettings,
+  options?: { timeoutMs?: number; deadlineMs?: number }
 ): Promise<GeneratedBriefing> {
   const attempts: string[] = [];
   // Autonomous live NSE/BSE screener & symbol resolution (skips automatically on macro/crypto/FX)
@@ -486,7 +494,21 @@ export async function synthesizeBriefing(
     candidates = buildEnvFallbackTextCandidates(settings);
   }
 
+  const baseTimeoutMs = options?.timeoutMs ?? 85_000;
+  const deadlineMs = options?.deadlineMs;
+
   for (const key of candidates) {
+    let callTimeoutMs = baseTimeoutMs;
+    if (typeof deadlineMs === "number") {
+      const remainingMs = deadlineMs - Date.now();
+      if (remainingMs < 7_000) {
+        throw new SynthesisBudgetError(
+          `Time budget reached (${Math.max(0, Math.round(remainingMs / 1000))}s left) — deferred to next run.`
+        );
+      }
+      callTimeoutMs = Math.min(baseTimeoutMs, Math.max(6_000, remainingMs - 2_000));
+    }
+
     const tag = `${key.provider}:${key.model} [${key.label}]`;
     const isDbKey = !key.id.startsWith("__env_");
     const effectiveSystemPrompt =
@@ -495,7 +517,7 @@ export async function synthesizeBriefing(
       const raw = await callTextKey(key, effectiveSystemPrompt, userPrompt, {
         jsonMode: true,
         maxTokens: 6000,
-        timeoutMs: 85_000,
+        timeoutMs: callTimeoutMs,
       });
       const validated = GeneratedBriefingSchema.parse(parseJsonResponse(raw));
       if (isDbKey) {
@@ -522,6 +544,15 @@ export async function synthesizeBriefing(
       };
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
+      const isTimeoutAbort =
+        typeof deadlineMs === "number" &&
+        deadlineMs - Date.now() < 6_000 &&
+        /abort|timeout/i.test(msg);
+      if (isTimeoutAbort) {
+        throw new SynthesisBudgetError(
+          `LLM call interrupted by run time budget (${tag}) — deferred to next run without cooldown.`
+        );
+      }
       const statusCode = err instanceof LlmRequestError ? err.statusCode : undefined;
       if (isDbKey) {
         const cooldownMin = await recordLlmFailure(key.id, msg, {

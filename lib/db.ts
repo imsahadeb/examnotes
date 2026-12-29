@@ -1423,6 +1423,133 @@ export async function persistPipelineResult(params: {
   }
 }
 
+export async function persistPipelineFetchStage(params: {
+  sourceUpdates: Map<
+    string,
+    { lastFetchedAt: string; lastError: string | null; ingestedDelta: number }
+  >;
+  rawItems: RawFeedItem[];
+}): Promise<void> {
+  const pool = await ensureDatabase();
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+
+    for (const [srcId, update] of params.sourceUpdates.entries()) {
+      await client.query(
+        `UPDATE news_sources
+         SET
+           last_fetched_at = $2,
+           last_error = $3,
+           articles_ingested = articles_ingested + $4,
+           updated_at = NOW()
+         WHERE id = $1`,
+        [srcId, update.lastFetchedAt, update.lastError, update.ingestedDelta]
+      );
+    }
+
+    for (const item of params.rawItems) {
+      await client.query(
+        `INSERT INTO raw_items (id, data, fetched_at)
+         VALUES ($1, $2::jsonb, $3)
+         ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data`,
+        [item.id, JSON.stringify(item), item.fetchedAt]
+      );
+    }
+
+    // Keep latest 500 raw items
+    await client.query(`
+      DELETE FROM raw_items
+      WHERE id NOT IN (
+        SELECT id FROM raw_items ORDER BY fetched_at DESC LIMIT 500
+      )
+    `);
+
+    await client.query("COMMIT");
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+export async function persistPipelineArticle(params: {
+  article: Article;
+  rawItems: RawFeedItem[];
+}): Promise<void> {
+  const pool = await ensureDatabase();
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+
+    await client.query(
+      `INSERT INTO articles (id, slug, status, category, featured, published_at, created_at, updated_at, data)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb)
+       ON CONFLICT (id) DO NOTHING`,
+      [
+        params.article.id,
+        params.article.slug,
+        params.article.status,
+        params.article.category,
+        params.article.featured,
+        params.article.publishedAt,
+        params.article.createdAt,
+        params.article.updatedAt,
+        JSON.stringify(params.article),
+      ]
+    );
+
+    for (const item of params.rawItems) {
+      await client.query(
+        `INSERT INTO raw_items (id, data, fetched_at)
+         VALUES ($1, $2::jsonb, $3)
+         ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data`,
+        [item.id, JSON.stringify(item), item.fetchedAt]
+      );
+    }
+
+    await client.query("COMMIT");
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+export async function upsertPipelineLog(log: PipelineRunLog): Promise<void> {
+  const pool = await ensureDatabase();
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+
+    await client.query(
+      `INSERT INTO pipeline_logs (id, started_at, data)
+       VALUES ($1, $2, $3::jsonb)
+       ON CONFLICT (id) DO UPDATE SET
+         started_at = EXCLUDED.started_at,
+         data = EXCLUDED.data`,
+      [log.id, log.startedAt, JSON.stringify(log)]
+    );
+
+    // Keep latest 60 pipeline logs
+    await client.query(`
+      DELETE FROM pipeline_logs
+      WHERE id NOT IN (
+        SELECT id FROM pipeline_logs ORDER BY started_at DESC LIMIT 60
+      )
+    `);
+
+    await client.query("COMMIT");
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
 export async function getDatabase(): Promise<DatabaseSchema> {
   const pool = await ensureDatabase();
   const [settings, sources, rawRes, articles, logs] = await Promise.all([

@@ -1,9 +1,15 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { checkCronAuth } from "@/lib/auth";
 import { getLogs, getSettings } from "@/lib/db";
 import { isPipelineRunning, runAutomationPipeline } from "@/lib/pipeline";
 
 export const maxDuration = 60;
+
+// Keep generation safely under Vercel Hobby's 60s maxDuration so fetched items,
+// completed articles, and the final run log always persist cleanly.
+// Remaining trending stories stay queued in PostgreSQL for the next cron tick.
+const CRON_TIME_BUDGET_MS = 44_000;
+const CRON_LLM_TIMEOUT_MS = 32_000;
 
 async function handleCron(request: Request) {
   const denied = await checkCronAuth(request);
@@ -19,6 +25,7 @@ async function handleCron(request: Request) {
 
   const url = new URL(request.url);
   const force = url.searchParams.get("force") === "1";
+  const sync = url.searchParams.get("sync") === "1";
 
   if (!force) {
     const [settings, recentLogs] = await Promise.all([
@@ -44,8 +51,33 @@ async function handleCron(request: Request) {
     }
   }
 
-  const log = await runAutomationPipeline("cron");
-  return NextResponse.json({ ok: true, skipped: false, log });
+  if (sync) {
+    const log = await runAutomationPipeline("cron", {
+      timeBudgetMs: CRON_TIME_BUDGET_MS,
+      llmTimeoutMs: CRON_LLM_TIMEOUT_MS,
+    });
+    return NextResponse.json({ ok: true, skipped: false, sync: true, log });
+  }
+
+  // Respond immediately (<1s) so external schedulers like cron-job.org (30s cap)
+  // never mark the run as Failed (timeout), while executing within Vercel's maxDuration.
+  after(async () => {
+    try {
+      await runAutomationPipeline("cron", {
+        timeBudgetMs: CRON_TIME_BUDGET_MS,
+        llmTimeoutMs: CRON_LLM_TIMEOUT_MS,
+      });
+    } catch (err) {
+      console.error("[Cron Pipeline] Unhandled background error:", err);
+    }
+  });
+
+  return NextResponse.json({
+    ok: true,
+    accepted: true,
+    skipped: false,
+    message: "Pipeline scheduled to run immediately in background.",
+  });
 }
 
 export async function GET(request: Request) {
