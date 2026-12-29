@@ -54,7 +54,7 @@ function formatIstStamp(now: Date): string {
   return `${dayDate.replace(",", "").toUpperCase()} · ${time} IST`;
 }
 
-export function HeaderMetaWidget() {
+function useHeaderMetaState() {
   const [stamp, setStamp] = useState<string>(() => cachedStamp);
   const [weather, setWeather] = useState<WeatherState | null>(() => cachedWeather);
   const [traffic, setTraffic] = useState<TrafficSummary | null>(() => cachedTraffic);
@@ -127,6 +127,89 @@ export function HeaderMetaWidget() {
       window.removeEventListener("md:traffic-updated", onTrafficUpdated);
     };
   }, []);
+
+  return { stamp, weather, traffic };
+}
+
+export function MobileLiveBadge() {
+  const { traffic } = useHeaderMetaState();
+
+  if (!traffic) {
+    return (
+      <span
+        className="inline-block h-[24px] w-[56px] rounded-[3px] bg-gray-100 sm:w-[116px] lg:hidden"
+        aria-hidden="true"
+      />
+    );
+  }
+
+  const label = `${traffic.totalVisits.toLocaleString("en-IN")} total site visits, ${traffic.totalPageviews.toLocaleString("en-IN")} pageviews, ${traffic.activeNow} active now`;
+
+  return (
+    <span
+      className="inline-flex h-[24px] shrink-0 items-stretch overflow-hidden rounded-[3px] border border-[#be1f24] text-[10px] font-bold uppercase leading-none tracking-[0.02em] lg:hidden"
+      title={label}
+      aria-label={label}
+    >
+      <span className="flex items-center gap-1 bg-[#be1f24] px-1.5 font-sans tabular-nums text-white">
+        <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-emerald-300" />
+        <span>{traffic.activeNow}</span>
+        <span className="hidden sm:inline">LIVE</span>
+      </span>
+      <span className="flex items-center bg-white px-1.5 font-sans tabular-nums text-[#be1f24]">
+        <span>{formatCompactCount(traffic.totalVisits)}</span>
+        <span className="ml-1 hidden sm:inline">
+          {traffic.totalVisits === 1 ? "VISIT" : "VISITS"}
+        </span>
+      </span>
+    </span>
+  );
+}
+
+export function DrawerMetaSummary() {
+  const { stamp, weather, traffic } = useHeaderMetaState();
+
+  return (
+    <div className="shrink-0 space-y-1.5 border-b border-[#e5e7eb] bg-[#f8fafc] px-4 py-2.5">
+      {traffic ? (
+        <span
+          className="inline-flex h-[20px] items-stretch overflow-hidden rounded-[2px] border border-[#be1f24] text-[9.5px] font-bold uppercase leading-none tracking-[0.03em]"
+          title={`${traffic.totalVisits.toLocaleString("en-IN")} total site visits · ${traffic.totalPageviews.toLocaleString("en-IN")} pageviews · ${traffic.activeNow} active now`}
+        >
+          <span className="flex items-center gap-1 bg-[#be1f24] px-1.5 font-sans tabular-nums text-white">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" />
+            {traffic.activeNow} LIVE
+          </span>
+          <span className="flex items-center bg-white px-1.5 font-sans tabular-nums text-[#be1f24]">
+            {formatCompactCount(traffic.totalVisits)} TOTAL{" "}
+            {traffic.totalVisits === 1 ? "VISIT" : "VISITS"}
+          </span>
+        </span>
+      ) : (
+        <span
+          className="inline-block h-[20px] w-[142px] rounded-[2px] bg-gray-200"
+          aria-hidden="true"
+        />
+      )}
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-medium text-[#64748b] tabular-nums">
+        {stamp && <span>{stamp}</span>}
+        {weather && weather.tempC !== null && (
+          <>
+            {stamp && <span>&middot;</span>}
+            <span className="inline-flex items-center gap-1 text-[#334155]">
+              <WeatherIcon code={weather.code} />
+              <span>{weather.tempC}°C</span>
+              <span>{weather.city}</span>
+            </span>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function HeaderMetaWidget() {
+  const { stamp, weather, traffic } = useHeaderMetaState();
 
   if (!stamp) {
     return (

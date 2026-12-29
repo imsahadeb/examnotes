@@ -20,6 +20,7 @@ import {
   getCachedSettings,
   getCachedStockFundamentals,
 } from "@/lib/public-cache";
+import { getSiteUrl } from "@/lib/site-url";
 import { INSTRUMENTS, resolveInstrument } from "@/lib/tradingview";
 
 interface MarketSymbolPageProps {
@@ -31,13 +32,74 @@ export async function generateMetadata({
 }: MarketSymbolPageProps): Promise<Metadata> {
   const { symbol } = await params;
   const inst = resolveInstrument(symbol);
-  const titleLabel =
-    inst.name === inst.symbol
-      ? `${inst.symbol} Share Price, Chart & Financials`
-      : `${inst.name} (${inst.symbol}) Share Price, Chart & Financials`;
+  const siteUrl = getSiteUrl();
+  const canonicalUrl = `${siteUrl}/markets/${inst.slug}`;
+  const isIndianEquity =
+    inst.assetClass === "Stocks" && !inst.symbol.includes("/");
+  const exchange: "NSE" | "BSE" = inst.exchange?.toUpperCase().includes("BSE")
+    ? "BSE"
+    : "NSE";
+
+  let displayName = inst.name;
+  if (isIndianEquity && displayName === inst.symbol) {
+    const fundamentals = await getCachedStockFundamentals(
+      inst.symbol,
+      exchange
+    ).catch(() => null);
+    if (fundamentals?.name) {
+      displayName = fundamentals.name;
+    }
+  }
+
+  const label =
+    displayName === inst.symbol
+      ? inst.symbol
+      : `${displayName} (${inst.symbol})`;
+
+  let titleLabel: string;
+  let description: string;
+
+  switch (inst.assetClass) {
+    case "Indices":
+      titleLabel = `${label} Live Level, Chart & Performance`;
+      description = `Track ${label} live index level, historical chart, intraday range, daily change, and latest market news on InvestingRadar.`;
+      break;
+    case "Currencies":
+      titleLabel = `${label} Live Rate, Chart & News`;
+      description = `Check live ${label} exchange rate, interactive chart, historical trend, and latest forex & central bank news on InvestingRadar.`;
+      break;
+    case "Commodities":
+      titleLabel = `${label} Live Price, Chart & Market News`;
+      description = `Track live ${label} benchmark price, interactive chart, daily highs & lows, and global commodity market news on InvestingRadar.`;
+      break;
+    case "Crypto":
+      titleLabel = `${label} Live Price, Chart & News`;
+      description = `Follow live ${label} price, 24-hour change, interactive chart, and latest cryptocurrency market news on InvestingRadar.`;
+      break;
+    default: {
+      const exLabel = isIndianEquity ? exchange : (inst.exchange || "stock");
+      titleLabel = `${label} Share Price, Chart & Financials`;
+      description = `Live ${label} share price on ${exLabel}, interactive chart, valuation ratios, quarterly results, and latest market news on InvestingRadar.`;
+      break;
+    }
+  }
+
   return {
     title: titleLabel,
-    description: `Live share price, interactive chart, valuation ratios, quarterly results, and market news for ${inst.name} (${inst.symbol}).`,
+    description,
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      type: "website",
+      url: canonicalUrl,
+      title: `${titleLabel} | InvestingRadar`,
+      description,
+      siteName: "InvestingRadar",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${titleLabel} | InvestingRadar`,
+      description,
+    },
   };
 }
 

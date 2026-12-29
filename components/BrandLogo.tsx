@@ -6,11 +6,13 @@ export function BrandLogo({
   size = "md",
   variant = "light",
   surfaceBorder,
+  responsiveCompact = false,
 }: {
   siteName?: string;
   size?: "sm" | "md";
   variant?: "light" | "dark";
   surfaceBorder?: "light" | "dark";
+  responsiveCompact?: boolean;
 }) {
   const isDark = variant === "dark";
   const borderOnLight = surfaceBorder === "light";
@@ -25,7 +27,11 @@ export function BrandLogo({
     lower === "marketdesk" ||
     lower === "marketsdaily" ||
     lower === "markets daily";
-  const heightClass = size === "sm" ? "h-[30px]" : "h-[36px]";
+  const heightClass = responsiveCompact
+    ? "h-[20px] sm:h-[26px] md:h-[30px]"
+    : size === "sm"
+      ? "h-[30px]"
+      : "h-[36px]";
   const src =
     isDark && !borderOnLight
       ? "/logo-investingradar-dark.svg"

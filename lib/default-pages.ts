@@ -36,7 +36,7 @@ export const DEFAULT_SITE_PAGES: DefaultPageSeed[] = [
       "An independent financial briefing desk focused on clarity, transparency, and verifiable public data.",
     seoTitle: "About InvestingRadar",
     seoDescription:
-      "How InvestingRadar produces original, multi-source financial market briefings.",
+      "Learn how InvestingRadar covers Indian and global stock markets, RBI & SEBI filings, IPOs, and economy news with transparent, multi-source reporting.",
     status: "published",
     showInFooter: true,
     isSystem: true,
@@ -59,7 +59,7 @@ export const DEFAULT_SITE_PAGES: DefaultPageSeed[] = [
       "Strict standards governing multi-source reporting, copyright respect, and editorial accuracy.",
     seoTitle: "Editorial Policy",
     seoDescription:
-      "Our standards for editorial integrity, source attribution, and accuracy.",
+      "Read InvestingRadar's editorial standards for independent financial reporting, primary source verification, fair attribution, and prompt corrections.",
     status: "published",
     showInFooter: true,
     isSystem: true,
@@ -84,7 +84,8 @@ export const DEFAULT_SITE_PAGES: DefaultPageSeed[] = [
     subtitle:
       "Please read carefully before relying on any market data or editorial briefing.",
     seoTitle: "Financial & Risk Disclaimer",
-    seoDescription: "Important investment risk disclaimer for InvestingRadar readers.",
+    seoDescription:
+      "Important financial and investment risk disclaimer explaining that InvestingRadar content, charts, and market data are for educational purposes only.",
     status: "published",
     showInFooter: true,
     isSystem: true,
@@ -102,7 +103,7 @@ export const DEFAULT_SITE_PAGES: DefaultPageSeed[] = [
       "Transparency on analytics, cookies, and third-party advertising services.",
     seoTitle: "Privacy Policy",
     seoDescription:
-      "How InvestingRadar handles visitor data, cookies, and advertising disclosures.",
+      "Understand how InvestingRadar handles analytics, cookies, server logs, external links, and advertising disclosures across our financial news platform.",
     status: "published",
     showInFooter: true,
     isSystem: true,
@@ -120,7 +121,8 @@ export const DEFAULT_SITE_PAGES: DefaultPageSeed[] = [
     title: "Terms of Service",
     subtitle: "Rules and conditions for accessing InvestingRadar.",
     seoTitle: "Terms of Service",
-    seoDescription: "Terms governing use of InvestingRadar content and market dashboards.",
+    seoDescription:
+      "Review the terms of service governing your access to InvestingRadar news briefings, live market dashboards, stock charts, and educational modules.",
     status: "published",
     showInFooter: true,
     isSystem: true,
@@ -138,7 +140,7 @@ export const DEFAULT_SITE_PAGES: DefaultPageSeed[] = [
       "Corrections, source attribution inquiries, and partnership questions.",
     seoTitle: "Contact Editorial Desk",
     seoDescription:
-      "Reach the InvestingRadar team for corrections, partnerships, or feed inquiries.",
+      "Contact the InvestingRadar editorial desk for factual corrections, source attribution inquiries, publisher rights questions, and newsroom partnerships.",
     status: "published",
     showInFooter: true,
     isSystem: true,

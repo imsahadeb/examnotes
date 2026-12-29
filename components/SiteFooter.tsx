@@ -61,12 +61,12 @@ export function SiteFooter({ siteName = "InvestingRadar" }: { siteName?: string 
         <div className="flex flex-col items-start justify-between gap-6 border-b border-white/15 pb-7 md:flex-row md:items-center">
           <div>
             <BrandLogo siteName={siteName} size="md" variant="dark" />
-            <p className="mt-2.5 max-w-md text-[12.5px] leading-relaxed text-white/65">
+            <p data-nosnippet className="mt-2.5 max-w-md text-[12.5px] leading-relaxed text-white/65">
               Independent financial news, live market quotes, and macroeconomic coverage
               across Indian &amp; global equities, commodities, currencies, and digital assets.
             </p>
           </div>
-          <p className="max-w-sm border-l-2 border-[#be1f24] pl-3.5 text-[12px] leading-relaxed text-white/60">
+          <p data-nosnippet className="max-w-sm border-l-2 border-[#be1f24] pl-3.5 text-[12px] leading-relaxed text-white/60">
             Information published on {siteName} is for informational and educational purposes
             only and does not constitute personalized financial, investment, tax, or legal advice.
           </p>

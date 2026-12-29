@@ -3,8 +3,12 @@
 import { Suspense, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Home, Loader2, Search, User, X } from "lucide-react";
-import { HeaderMetaWidget } from "@/components/HeaderMetaWidget";
+import { ArrowRight, ChevronDown, Home, Loader2, Menu, Search, User, X } from "lucide-react";
+import {
+  DrawerMetaSummary,
+  HeaderMetaWidget,
+  MobileLiveBadge,
+} from "@/components/HeaderMetaWidget";
 import { StockBadge } from "@/components/StockBadge";
 import { useNavItems } from "@/components/useNavItems";
 import { categoryToSlug, getArticlePath } from "@/lib/routes";
@@ -326,6 +330,258 @@ function NavRow({
   );
 }
 
+function MobileNavDrawer({
+  open,
+  onClose,
+  onOpenSignIn,
+  siteName,
+  activeCategory,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onOpenSignIn: () => void;
+  siteName: string;
+  activeCategory?: string;
+}) {
+  const pathname = usePathname();
+  const navItems = useNavItems();
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const prevPathRef = useRef(pathname);
+
+  // Close drawer automatically when navigating to a new route
+  useEffect(() => {
+    if (prevPathRef.current !== pathname) {
+      prevPathRef.current = pathname;
+      if (open) onClose();
+    }
+  }, [pathname, open, onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+
+  const mainItems = navItems.filter((n) => n.location === "main" && n.enabled);
+  const topLevel = mainItems
+    .filter((n) => !n.parentId)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const childrenByParent = new Map<string, NavItem[]>();
+  for (const item of mainItems) {
+    if (!item.parentId) continue;
+    const arr = childrenByParent.get(item.parentId) ?? [];
+    arr.push(item);
+    childrenByParent.set(item.parentId, arr);
+  }
+  for (const [, list] of childrenByParent) {
+    list.sort((a, b) => a.sortOrder - b.sortOrder);
+  }
+
+  const match = pathname.match(/^\/(?:category|article)\/([^/]+)/i);
+  const pathCategorySlug = match ? match[1].toLowerCase() : null;
+  const propCategorySlug = activeCategory ? categoryToSlug(activeCategory) : null;
+  const effectiveCategorySlug = pathCategorySlug ?? propCategorySlug;
+  const isHomeActive =
+    pathname === "/" && (!activeCategory || activeCategory === "All");
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 lg:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation menu"
+    >
+      <div
+        className="absolute inset-0 bg-black/40 transition-opacity"
+        onClick={onClose}
+      />
+      <aside className="absolute bottom-0 left-0 top-0 flex w-[280px] max-w-[85vw] flex-col border-r border-[#e5e7eb] bg-white shadow-2xl">
+        {/* Top bar */}
+        <div className="flex h-[56px] shrink-0 items-center justify-between border-b border-[#e5e7eb] px-4">
+          <BrandLogo siteName={siteName} size="sm" variant="dark" surfaceBorder="light" responsiveCompact />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close navigation menu"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] text-[#475569] transition hover:bg-[#f8fafc] hover:text-[#171725]"
+          >
+            <X className="h-4.5 w-4.5" strokeWidth={2.2} />
+          </button>
+        </div>
+
+        {/* Full Live/Visits + Date/Weather summary */}
+        <DrawerMetaSummary />
+
+        {/* Dynamic nav items synced with Admin -> Menus */}
+        <nav aria-label="Mobile sections" className="flex-1 overflow-y-auto py-1">
+          <Link
+            href="/"
+            onClick={onClose}
+            className={cn(
+              "flex items-center gap-2 px-4 py-2.5 text-[13px] font-semibold transition",
+              isHomeActive
+                ? "border-l-[3px] border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c]"
+                : "border-l-[3px] border-transparent text-[#171725] hover:bg-[#f8fafc]"
+            )}
+          >
+            <Home className="h-3.5 w-3.5" strokeWidth={2.2} />
+            <span>Home</span>
+          </Link>
+
+          {topLevel.map((item) => {
+            const children = childrenByParent.get(item.id) ?? [];
+            const hasChildren = children.length > 0;
+            const isItemActive =
+              navHrefMatches(item.href, pathname, effectiveCategorySlug, isHomeActive) ||
+              children.some((c) =>
+                navHrefMatches(c.href, pathname, effectiveCategorySlug, isHomeActive)
+              );
+            const isExpanded = expandedId === item.id;
+            const isExternal = /^https?:\/\//i.test(item.href) || item.openInNewTab;
+
+            if (hasChildren) {
+              return (
+                <div key={item.id} className="border-t border-[#f1f5f9]">
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() =>
+                      setExpandedId((prev) => (prev === item.id ? null : item.id))
+                    }
+                    className={cn(
+                      "flex w-full items-center justify-between px-4 py-2.5 text-[13px] font-semibold transition",
+                      isItemActive
+                        ? "border-l-[3px] border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c]"
+                        : "border-l-[3px] border-transparent text-[#171725] hover:bg-[#f8fafc]"
+                    )}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={cn(
+                        "h-4 w-4 text-[#64748b] transition-transform duration-150",
+                        isExpanded && "rotate-180"
+                      )}
+                      strokeWidth={2.2}
+                    />
+                  </button>
+                  {isExpanded && (
+                    <div className="border-t border-[#f1f5f9] bg-[#f8fafc] py-1">
+                      {children.map((child) => {
+                        const childActive = navHrefMatches(
+                          child.href,
+                          pathname,
+                          effectiveCategorySlug,
+                          isHomeActive
+                        );
+                        const childExt =
+                          /^https?:\/\//i.test(child.href) || child.openInNewTab;
+                        return childExt ? (
+                          <a
+                            key={child.id}
+                            href={child.href}
+                            target={child.openInNewTab ? "_blank" : undefined}
+                            rel={child.openInNewTab ? "noopener noreferrer" : undefined}
+                            onClick={onClose}
+                            className="block py-2 pl-7 pr-4 text-[12.5px] font-medium text-[#334155] transition hover:text-[#b91c1c]"
+                          >
+                            {child.label}
+                          </a>
+                        ) : (
+                          <Link
+                            key={child.id}
+                            href={child.href}
+                            onClick={onClose}
+                            className={cn(
+                              "block py-2 pl-7 pr-4 text-[12.5px] transition",
+                              childActive
+                                ? "font-semibold text-[#b91c1c]"
+                                : "font-medium text-[#334155] hover:text-[#b91c1c]"
+                            )}
+                          >
+                            {child.label}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            return isExternal ? (
+              <a
+                key={item.id}
+                href={item.href}
+                target={item.openInNewTab ? "_blank" : undefined}
+                rel={item.openInNewTab ? "noopener noreferrer" : undefined}
+                onClick={onClose}
+                className="flex items-center border-t border-[#f1f5f9] border-l-[3px] border-l-transparent px-4 py-2.5 text-[13px] font-semibold text-[#171725] transition hover:bg-[#f8fafc] hover:text-[#b91c1c]"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.id}
+                href={item.href}
+                onClick={onClose}
+                className={cn(
+                  "flex items-center border-t border-[#f1f5f9] px-4 py-2.5 text-[13px] font-semibold transition",
+                  isItemActive
+                    ? "border-l-[3px] border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c]"
+                    : "border-l-[3px] border-transparent text-[#171725] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Bottom CTA & links */}
+        <div className="shrink-0 border-t border-[#e5e7eb] bg-white p-3.5">
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onOpenSignIn();
+            }}
+            className="h-9 w-full rounded-[4px] bg-[#be1f24] text-[12.5px] font-semibold text-white transition hover:bg-[#9f191d]"
+          >
+            Reader Sign In
+          </button>
+          <div className="mt-2.5 flex items-center justify-center gap-2.5 text-[11px] text-[#64748b]">
+            <Link href="/about" onClick={onClose} className="hover:text-[#171725]">
+              About
+            </Link>
+            <span>&middot;</span>
+            <Link
+              href="/editorial-policy"
+              onClick={onClose}
+              className="hover:text-[#171725]"
+            >
+              Editorial Policy
+            </Link>
+            <span>&middot;</span>
+            <Link href="/contact" onClick={onClose} className="hover:text-[#171725]">
+              Contact
+            </Link>
+          </div>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
 export function SiteHeader({
   siteName = "InvestingRadar",
   activeCategory,
@@ -333,6 +589,7 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searching, setSearching] = useState(false);
@@ -433,10 +690,28 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 w-full border-t border-b border-black/25 bg-white">
-      {/* Row 1: Option E Brand + Date/Time/Weather + Pill Search + Sign In (60px) */}
-      <div className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
-        <div className="flex min-w-0 shrink-0 items-center gap-3">
-          <BrandLogo siteName={siteName} size="sm" variant="dark" surfaceBorder="light" />
+      {/* Row 1: Single-row mobile (Hamburger + Logo + Live/Visits + Search + User) & full desktop */}
+      <div className="mx-auto flex h-[54px] max-w-[1440px] items-center justify-between gap-1.5 px-2.5 sm:h-[60px] sm:gap-3 sm:px-6 lg:gap-4 lg:px-8">
+        <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileSearchOpen(false);
+              setMobileMenuOpen(true);
+            }}
+            aria-label="Open navigation menu"
+            aria-expanded={mobileMenuOpen}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#e5e7eb] text-[#171725] transition hover:border-[#be1f24] hover:text-[#be1f24] lg:hidden"
+          >
+            <Menu className="h-4 w-4" strokeWidth={2.2} />
+          </button>
+          <BrandLogo
+            siteName={siteName}
+            size="sm"
+            variant="dark"
+            surfaceBorder="light"
+            responsiveCompact
+          />
           <HeaderMetaWidget />
         </div>
 
@@ -613,17 +888,19 @@ export function SiteHeader({
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <MobileLiveBadge />
+
           <button
             type="button"
             onClick={() => setMobileSearchOpen((o) => !o)}
             aria-label="Toggle search"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-gray-700 md:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-[#e5e7eb] text-gray-700 transition hover:border-[#be1f24] md:hidden"
           >
             {mobileSearchOpen ? (
               <X className="h-4 w-4" />
             ) : (
-              <Search className="h-4 w-4" />
+              <Search className="h-3.5 w-3.5" strokeWidth={2.2} />
             )}
           </button>
 
@@ -633,10 +910,11 @@ export function SiteHeader({
               setMemberSubmitted(false);
               setSignInOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#be1f24] px-2.5 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#9f191d] sm:px-3.5"
+            aria-label="Sign in"
+            className="inline-flex h-8 w-8 items-center justify-center gap-1.5 rounded-[4px] bg-[#be1f24] text-[12px] font-semibold text-white transition hover:bg-[#9f191d] sm:w-auto sm:px-3.5"
           >
             <User className="h-3.5 w-3.5" />
-            <span>Sign In</span>
+            <span className="hidden sm:inline">Sign In</span>
           </button>
         </div>
       </div>
@@ -665,11 +943,11 @@ export function SiteHeader({
         </form>
       )}
 
-      {/* Row 2: Pipe-separated 36px navigation bar */}
+      {/* Row 2: Pipe-separated 36px navigation bar (desktop only; mobile uses slide-over drawer) */}
       {!hideNavRow && (
         <nav
           aria-label="Primary categories"
-          className="border-t border-black/20 bg-white"
+          className="hidden border-t border-black/20 bg-white lg:block"
         >
           <Suspense
             fallback={<NavRow pathname="" activeCategory={activeCategory} />}
@@ -678,6 +956,20 @@ export function SiteHeader({
           </Suspense>
         </nav>
       )}
+
+      {/* Slide-over Mobile Navigation Drawer */}
+      <Suspense fallback={null}>
+        <MobileNavDrawer
+          open={mobileMenuOpen}
+          onClose={() => setMobileMenuOpen(false)}
+          onOpenSignIn={() => {
+            setMemberSubmitted(false);
+            setSignInOpen(true);
+          }}
+          siteName={siteName}
+          activeCategory={activeCategory}
+        />
+      </Suspense>
 
       {/* Clean Reader Sign-In Modal */}
       {signInOpen && (

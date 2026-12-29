@@ -4,8 +4,9 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { TrustPageLayout } from "@/components/TrustPageLayout";
 import { getSitePageBySlug } from "@/lib/db";
-import { getDefaultPageBySlug } from "@/lib/default-pages";
+import { getDefaultPageBySlug, getPublicPagePath } from "@/lib/default-pages";
 import { sanitizeRichHtml } from "@/lib/html-sanitize";
+import { getSiteUrl } from "@/lib/site-url";
 import { formatShortDate } from "@/lib/utils";
 
 export async function buildCmsPageMetadata(slug: string): Promise<Metadata> {
@@ -14,13 +15,34 @@ export async function buildCmsPageMetadata(slug: string): Promise<Metadata> {
   if (!page && !fallback) {
     return { title: "Page Not Found" };
   }
+
+  const rawTitle =
+    page?.seoTitle || page?.title || fallback?.seoTitle || fallback?.title || "InvestingRadar";
+  const description =
+    page?.seoDescription ||
+    page?.subtitle ||
+    fallback?.seoDescription ||
+    fallback?.subtitle;
+  const siteUrl = getSiteUrl();
+  const canonicalUrl = `${siteUrl}${getPublicPagePath(slug)}`;
+  const hasBrand = /investingradar/i.test(rawTitle);
+
   return {
-    title: page?.seoTitle || page?.title || fallback?.seoTitle || fallback?.title,
-    description:
-      page?.seoDescription ||
-      page?.subtitle ||
-      fallback?.seoDescription ||
-      fallback?.subtitle,
+    title: hasBrand ? { absolute: rawTitle } : rawTitle,
+    description,
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      type: "website",
+      url: canonicalUrl,
+      title: hasBrand ? rawTitle : `${rawTitle} | InvestingRadar`,
+      description,
+      siteName: "InvestingRadar",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: hasBrand ? rawTitle : `${rawTitle} | InvestingRadar`,
+      description,
+    },
   };
 }
 
