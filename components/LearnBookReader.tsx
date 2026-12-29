@@ -203,7 +203,7 @@ function calcInitialBookBox(
 
 function stopForInteractive(e: React.SyntheticEvent) {
   const target = e.target as HTMLElement | null;
-  if (target?.closest("button, a, input, label, select, textarea")) {
+  if (target?.closest("button, a, input, label, select, textarea, table")) {
     e.stopPropagation();
   }
 }
@@ -272,6 +272,7 @@ function BookReaderOverlay({
       return false;
     }
   });
+  const [aaMenuOpen, setAaMenuOpen] = useState(false);
   const [expandedModuleSlug, setExpandedModuleSlug] = useState<string>(
     props.moduleSlug
   );
@@ -606,15 +607,21 @@ function BookReaderOverlay({
   const computeBookBox = useCallback(() => {
     const stage = stageRef.current;
     if (!stage) return;
-    const availW = Math.max(260, stage.clientWidth - 48);
-    // stage uses symmetrical py-5 (20px top + 20px bottom = 40px)
-    const availH = Math.max(320, stage.clientHeight - 40);
+    const isPhone = stage.clientWidth < 640;
+    const availW = Math.max(260, stage.clientWidth - (isPhone ? 20 : 48));
+    // stage uses symmetrical py-3 on phones (24px) and py-5 on desktop (40px)
+    const availH = Math.max(320, stage.clientHeight - (isPhone ? 24 : 40));
     const portrait = availW < 720;
     const PAGE_W = 640;
     const PAGE_H = 760;
     const ratio = PAGE_W / PAGE_H;
 
     if (portrait) {
+      if (isPhone) {
+        // Fill mobile screen comfortably while keeping crisp card edges
+        setBookBox({ w: Math.floor(availW), h: Math.floor(Math.min(availH, 760)) });
+        return;
+      }
       let h = Math.min(availH, 760);
       let w = h * ratio;
       if (w > availW) {
@@ -1220,8 +1227,8 @@ function BookReaderOverlay({
       aria-modal="true"
       aria-label={`Book reader: ${props.chapterTitle}`}
     >
-      {/* Top Reader Toolbar (with slim bottom progress rule) */}
-      <header className="relative flex h-[50px] shrink-0 items-center justify-between gap-2 border-b border-black/10 bg-white/95 px-3 backdrop-blur sm:px-5">
+      {/* Top Reader Toolbar (compact 46px on phones, 50px on desktop) */}
+      <header className="relative flex h-[46px] shrink-0 items-center justify-between gap-2 border-b border-black/10 bg-white/95 px-2.5 backdrop-blur sm:h-[50px] sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
             type="button"
@@ -1264,6 +1271,23 @@ function BookReaderOverlay({
           <span className="hidden rounded-[3px] bg-[#f8fafc] px-2 py-1 text-[11.5px] font-semibold tabular-nums text-[#334155] border border-[#e5e7eb] sm:inline">
             {pageLabel}
           </span>
+
+          {/* Mobile/Tablet Aa Settings Trigger */}
+          <button
+            type="button"
+            onClick={() => setAaMenuOpen((o) => !o)}
+            aria-expanded={aaMenuOpen}
+            aria-label="Reading settings"
+            title="Font & paper theme"
+            className={cn(
+              "inline-flex h-8 items-center justify-center rounded-[3px] border px-2.5 text-[12px] font-bold transition md:hidden",
+              aaMenuOpen
+                ? "border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c]"
+                : "border-[#d1d5db] bg-white text-[#374151]"
+            )}
+          >
+            Aa
+          </button>
 
           <div className="hidden items-center overflow-hidden rounded-[3px] border border-[#d1d5db] bg-white sm:flex">
             <button
@@ -1336,7 +1360,7 @@ function BookReaderOverlay({
             aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
             title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
             className={cn(
-              "inline-flex h-8 w-8 items-center justify-center rounded-[3px] border transition",
+              "hidden h-8 w-8 items-center justify-center rounded-[3px] border transition sm:inline-flex",
               isFullscreen
                 ? "border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c]"
                 : "border-[#d1d5db] bg-white text-[#374151] hover:border-[#b91c1c] hover:text-[#b91c1c]"
@@ -1356,6 +1380,88 @@ function BookReaderOverlay({
           style={{ width: `${progressPct}%` }}
         />
       </header>
+
+      {/* Mobile/Tablet Aa Settings Popover */}
+      {aaMenuOpen && (
+        <div className="fixed inset-0 z-[85] md:hidden" onClick={() => setAaMenuOpen(false)}>
+          <div
+            className="absolute right-2.5 top-[52px] w-[240px] rounded-[6px] border border-[#e5e7eb] bg-white p-3.5 shadow-2xl space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div>
+              <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.07em] text-[#64748b]">
+                Text Size
+              </div>
+              <div className="flex items-center overflow-hidden rounded-[4px] border border-[#d1d5db]">
+                <button
+                  type="button"
+                  onClick={() => changeFontSize(-1)}
+                  className="flex-1 py-1.5 text-[13px] font-semibold text-[#374151] hover:bg-[#f8fafc]"
+                >
+                  A&minus;
+                </button>
+                <span className="border-x border-[#e5e7eb] px-3 text-[11.5px] font-semibold tabular-nums text-[#64748b]">
+                  {fontSize.toFixed(1)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => changeFontSize(1)}
+                  className="flex-1 py-1.5 text-[13px] font-semibold text-[#374151] hover:bg-[#f8fafc]"
+                >
+                  A+
+                </button>
+              </div>
+            </div>
+            <div>
+              <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.07em] text-[#64748b]">
+                Paper Theme
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {(
+                  [
+                    { id: "paper", label: "Paper", bg: "bg-[#faf8f3]" },
+                    { id: "white", label: "White", bg: "bg-white" },
+                    { id: "sepia", label: "Sepia", bg: "bg-[#f3e8d2]" },
+                  ] as const
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => updateTheme(t.id)}
+                    className={cn(
+                      "rounded-[4px] border py-1.5 text-[11.5px] transition",
+                      t.bg,
+                      theme === t.id
+                        ? "border-[#b91c1c] font-semibold text-[#b91c1c]"
+                        : "border-[#d1d5db] font-medium text-[#475569]"
+                    )}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center justify-between border-t border-[#f1f5f9] pt-2.5 text-[12px]">
+              <span className="font-medium text-[#374151]">Page Flip Sound</span>
+              <button
+                type="button"
+                onClick={toggleSound}
+                className={cn(
+                  "rounded-[3px] px-2.5 py-0.5 text-[10.5px] font-bold",
+                  soundOn
+                    ? "bg-[#eff6ff] text-[#1e3a8a]"
+                    : "bg-[#f1f5f9] text-[#64748b]"
+                )}
+              >
+                {soundOn ? "ON" : "OFF"}
+              </button>
+            </div>
+            <div className="text-center text-[11px] text-[#64748b]">
+              Swipe left or right to turn pages
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Slide-Over Modules & Chapters Drawer (outside fullscreen or on smaller screens) */}
       {isOverlayDrawer && props.allModules && (
@@ -1582,10 +1688,10 @@ function BookReaderOverlay({
           </aside>
         )}
 
-      {/* Full-Height Centered Book Stage (exact symmetrical top & bottom padding) */}
+      {/* Full-Height Centered Book Stage (tighter padding on phones for full-width pages) */}
       <div
         ref={stageRef}
-        className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden px-3 py-5 sm:px-6"
+        className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden px-2.5 py-3 sm:px-6 sm:py-5"
       >
         <div
           className="relative mx-auto flex shrink-0 items-center justify-center shadow-[0_18px_38px_rgba(15,23,42,0.18)]"
@@ -1630,7 +1736,7 @@ function BookReaderOverlay({
                   data-density="soft"
                   className="ir-stf-page"
                 >
-                  <div className="flex h-full flex-col overflow-hidden px-5 pb-3.5 pt-5 sm:px-8 sm:pt-6">
+                  <div className="flex h-full flex-col overflow-hidden px-4 pb-3 pt-4 sm:px-8 sm:pb-3.5 sm:pt-6">
                     {/* Running Header */}
                     <div
                       className="mb-3 flex shrink-0 items-center justify-between gap-3 border-b pb-1.5 text-[10px] font-bold uppercase tracking-[0.07em]"
@@ -1671,8 +1777,8 @@ function BookReaderOverlay({
           </div>
         </div>
 
-        {/* Floating Prev / Next Pill tucked neatly at bottom margin */}
-        <div className="pointer-events-auto absolute bottom-2.5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-0.5 rounded-full border border-[#d6d3d1] bg-white/92 px-1 py-0.5 shadow-lg backdrop-blur">
+        {/* Desktop Floating Prev / Next Pill tucked neatly at bottom margin */}
+        <div className="pointer-events-auto absolute bottom-2.5 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-[#d6d3d1] bg-white/92 px-1 py-0.5 shadow-lg backdrop-blur sm:flex">
           <button
             type="button"
             onClick={flipPrev}
@@ -1685,10 +1791,6 @@ function BookReaderOverlay({
             <span>Prev</span>
           </button>
           <span className="h-3.5 w-px bg-[#e5e7eb]" />
-          <span className="px-2 text-[11px] font-semibold tabular-nums text-[#64748b] sm:hidden">
-            {currentPage + 1}/{pages.length}
-          </span>
-          <span className="h-3.5 w-px bg-[#e5e7eb] sm:hidden" />
           <button
             type="button"
             onClick={flipNext}
@@ -1703,6 +1805,31 @@ function BookReaderOverlay({
         </div>
       </div>
       </div>
+
+      {/* Mobile Thumb-Zone Bottom Bar (never overlaps page text on phones) */}
+      <footer className="flex h-[46px] shrink-0 items-center justify-between border-t border-black/10 bg-white px-3 sm:hidden">
+        <button
+          type="button"
+          onClick={flipPrev}
+          disabled={isAtStart}
+          className="inline-flex h-8 items-center gap-1 rounded-full border border-[#d6d3d1] px-3 text-[12px] font-semibold text-[#1f2937] transition hover:border-[#b91c1c] hover:text-[#b91c1c] disabled:pointer-events-none disabled:opacity-35"
+        >
+          <ChevronLeft className="h-3.5 w-3.5" />
+          <span>Prev</span>
+        </button>
+        <span className="text-[11.5px] font-semibold tabular-nums text-[#475569]">
+          {currentPage + 1} / {pages.length}
+        </span>
+        <button
+          type="button"
+          onClick={flipNext}
+          disabled={isAtEnd}
+          className="inline-flex h-8 items-center gap-1 rounded-full border border-[#d6d3d1] px-3 text-[12px] font-semibold text-[#1f2937] transition hover:border-[#b91c1c] hover:text-[#b91c1c] disabled:pointer-events-none disabled:opacity-35"
+        >
+          <span>Next</span>
+          <ChevronRight className="h-3.5 w-3.5" />
+        </button>
+      </footer>
     </div>
   );
 }
