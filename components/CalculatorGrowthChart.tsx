@@ -24,12 +24,18 @@ export function CalculatorGrowthChart({
   legendB,
   points,
   caption,
+  colorA = "#64748b",
+  colorB = "#059669",
+  areaColorB = "#ecfdf5",
 }: {
   title: string;
   legendA: string;
   legendB: string;
   points: ChartSeriesPoint[];
   caption?: string;
+  colorA?: string;
+  colorB?: string;
+  areaColorB?: string;
 }) {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
@@ -54,7 +60,16 @@ export function CalculatorGrowthChart({
   const lineB = points
     .map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${yAt(p.b).toFixed(1)}`)
     .join(" ");
-  const areaB = `${lineB} L${xAt(points.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)} L${xAt(0).toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+  const baselineY = (padT + plotH).toFixed(1);
+  const areaA = `${lineA} L${xAt(points.length - 1).toFixed(1)},${baselineY} L${xAt(0).toFixed(1)},${baselineY} Z`;
+  const areaBetween = `${lineB} ${[...points]
+    .reverse()
+    .map((p, ri) => {
+      const idx = points.length - 1 - ri;
+      return `L${xAt(idx).toFixed(1)},${yAt(p.a).toFixed(1)}`;
+    })
+    .join(" ")} Z`;
+  const gradId = `ir-grad-${title.replace(/[^a-z0-9]/gi, "").slice(0, 16)}`;
 
   const yTickSteps = [0, 0.25, 0.5, 0.75, 1];
   const xStep = Math.max(1, Math.ceil((points.length - 1) / 6));
@@ -73,11 +88,17 @@ export function CalculatorGrowthChart({
         <h2 className="text-[15px] font-medium text-[#333333]">{title}</h2>
         <div className="flex flex-wrap items-center gap-4 text-[12px] text-[#666666]">
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#1e3a8a]" />
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: colorA }}
+            />
             <span>{legendA}</span>
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#be1f24]" />
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: colorB }}
+            />
             <span>{legendB}</span>
           </span>
         </div>
@@ -92,6 +113,17 @@ export function CalculatorGrowthChart({
             viewBox={`0 0 ${W} ${H}`}
             className="h-auto w-full select-none"
           >
+          <defs>
+            <linearGradient id={`${gradId}-a`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={colorA} stopOpacity="0.22" />
+              <stop offset="100%" stopColor={colorA} stopOpacity="0.03" />
+            </linearGradient>
+            <linearGradient id={`${gradId}-b`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={colorB} stopOpacity="0.26" />
+              <stop offset="100%" stopColor={areaColorB} stopOpacity="0.16" />
+            </linearGradient>
+          </defs>
+
           {/* Horizontal gridlines */}
           {yTickSteps.map((t) => {
             const val = maxY * t;
@@ -119,12 +151,13 @@ export function CalculatorGrowthChart({
             );
           })}
 
-          {/* Area & Lines */}
-          <path d={areaB} fill="#fef2f2" opacity="0.85" />
+          {/* Layered Overlapping Area Fills & Curves */}
+          <path d={areaA} fill={`url(#${gradId}-a)`} />
+          <path d={areaBetween} fill={`url(#${gradId}-b)`} />
           <path
             d={lineA}
             fill="none"
-            stroke="#1e3a8a"
+            stroke={colorA}
             strokeWidth="2"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -132,7 +165,7 @@ export function CalculatorGrowthChart({
           <path
             d={lineB}
             fill="none"
-            stroke="#be1f24"
+            stroke={colorB}
             strokeWidth="2.25"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -172,7 +205,7 @@ export function CalculatorGrowthChart({
                 cx={activeX}
                 cy={yAt(activePoint.a)}
                 r="4"
-                fill="#1e3a8a"
+                fill={colorA}
                 stroke="#ffffff"
                 strokeWidth="1.5"
               />
@@ -180,27 +213,9 @@ export function CalculatorGrowthChart({
                 cx={activeX}
                 cy={yAt(activePoint.b)}
                 r="4.5"
-                fill="#be1f24"
+                fill={colorB}
                 stroke="#ffffff"
                 strokeWidth="1.5"
-              />
-            </g>
-          )}
-
-          {/* End markers when not hovering */}
-          {hoverIdx === null && (
-            <g>
-              <circle
-                cx={xAt(points.length - 1)}
-                cy={yAt(points[points.length - 1].a)}
-                r="3.5"
-                fill="#1e3a8a"
-              />
-              <circle
-                cx={xAt(points.length - 1)}
-                cy={yAt(points[points.length - 1].b)}
-                r="4"
-                fill="#be1f24"
               />
             </g>
           )}
@@ -242,19 +257,25 @@ export function CalculatorGrowthChart({
               </div>
               <div className="flex items-center justify-between gap-4 py-0.5 text-[#334155]">
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#1e3a8a]" />
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: colorA }}
+                  />
                   <span>{legendA}</span>
                 </span>
-                <span className="font-semibold text-[#1e3a8a]">
+                <span className="font-semibold" style={{ color: colorA }}>
                   {fmtFullINR(activePoint.a)}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-4 py-0.5 text-[#334155]">
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#be1f24]" />
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: colorB }}
+                  />
                   <span>{legendB}</span>
                 </span>
-                <span className="font-semibold text-[#be1f24]">
+                <span className="font-semibold" style={{ color: colorB }}>
                   {fmtFullINR(activePoint.b)}
                 </span>
               </div>

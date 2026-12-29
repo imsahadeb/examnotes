@@ -13,6 +13,13 @@ import {
 import { CalculatorDonutChart } from "./CalculatorDonutChart";
 
 const fmtINR = (n: number) => `₹ ${Math.round(n).toLocaleString("en-IN")}`;
+const fmtShortINR = (n: number) => {
+  const abs = Math.abs(n);
+  if (abs >= 1e7) return `₹${(n / 1e7).toFixed(2)} Cr`;
+  if (abs >= 1e5) return `₹${(n / 1e5).toFixed(2)} L`;
+  if (abs >= 1e3) return `₹${Math.round(n / 1e3)} K`;
+  return `₹${Math.round(n)}`;
+};
 
 type Frequency = "monthly" | "quarterly" | "yearly";
 
@@ -199,19 +206,22 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
     let chartCaption =
       "Projected nominal growth assuming steady annual compounding. Actual market returns vary.";
     let headers: string[] = [];
-    let gridMetrics: Array<{ label: string; value: string }> = [];
-    let barA = 50;
-    let showBar = true;
-    let barALabel = "";
-    let barBLabel = "";
+    let gridMetrics: Array<{ label: string; value: string; dotColor?: string }> = [];
+    let chartColorA = "#64748b";
+    let chartColorB = "#059669";
+    let chartAreaColorB = "#ecfdf5";
     let donut = {
       labelA: "Invested",
       valueA: 0,
-      labelB: "Returns",
+      labelB: "Est. returns",
       valueB: 0,
       pctA: 50,
-      centerValue: "50%",
-      centerLabel: "Returns",
+      centerValue: "₹0",
+      centerLabel: "Total value",
+      colorA: "#cbd5e1",
+      colorB: "#059669",
+      textColorA: "#475569",
+      textColorB: "#047857",
       isYears: false,
     };
     let warning = "";
@@ -245,15 +255,18 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
         { label: "Lump Sum Withdrawal", value: fmtINR(lumpSum) },
         { label: "Annuity Corpus", value: fmtINR(annCorpus) },
       ];
-      showBar = false;
       donut = {
         labelA: `Annuity (${npsAnnuityPct}%)`,
         valueA: annCorpus,
         labelB: `Lump sum (${100 - npsAnnuityPct}%)`,
         valueB: lumpSum,
         pctA: npsAnnuityPct,
-        centerValue: `${100 - npsAnnuityPct}%`,
-        centerLabel: "Lump sum",
+        centerValue: fmtShortINR(bal),
+        centerLabel: "Maturity value",
+        colorA: "#cbd5e1",
+        colorB: "#059669",
+        textColorA: "#475569",
+        textColorB: "#047857",
         isYears: false,
       };
       headers = ["Age", "Invested", "Wealth gain", "Maturity value"];
@@ -290,21 +303,22 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
       const contrib = epfBalance + empTot + emprTot;
       gridMetrics = [
         { label: "EPF maturity value", value: fmtINR(bal) },
-        { label: "Interest earned", value: fmtINR(bal - contrib) },
-        { label: "Employee share (12%)", value: fmtINR(empTot) },
+        { label: "Interest earned", value: fmtINR(bal - contrib), dotColor: "#059669" },
+        { label: "Employee share (12%)", value: fmtINR(empTot), dotColor: "#cbd5e1" },
         { label: "Employer EPF share", value: fmtINR(emprTot) },
       ];
-      barA = (contrib / Math.max(bal, 1)) * 100;
-      barALabel = "Contributed";
-      barBLabel = "Interest";
       donut = {
         labelA: "Contributed",
         valueA: contrib,
-        labelB: "Interest",
+        labelB: "Interest earned",
         valueB: Math.max(0, bal - contrib),
-        pctA: barA,
-        centerValue: `${Math.round(100 - barA)}%`,
-        centerLabel: "Interest",
+        pctA: (contrib / Math.max(bal, 1)) * 100,
+        centerValue: fmtShortINR(bal),
+        centerLabel: "Maturity value",
+        colorA: "#cbd5e1",
+        colorB: "#059669",
+        textColorA: "#475569",
+        textColorB: "#047857",
         isYears: false,
       };
       headers = ["Age", "Basic + DA", "Yearly contrib.", "Balance"];
@@ -340,7 +354,6 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
         { label: "Early reduction", value: yearsEarly > 0 ? `${Math.round((1 - factor) * 100)}%` : "0%" },
         { label: "Statutory minimum", value: "₹ 1,000 / mo" },
       ];
-      showBar = false;
       const servicePct = (eff / 35) * 100;
       donut = {
         labelA: "Remaining",
@@ -350,6 +363,10 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
         pctA: 100 - servicePct,
         centerValue: `${eff} / 35`,
         centerLabel: "Service yrs",
+        colorA: "#e2e8f0",
+        colorB: "#059669",
+        textColorA: "#64748b",
+        textColorB: "#047857",
         isYears: true,
       };
       headers = ["Start age", "Reduction", "Monthly pension", "Annual pension"];
@@ -370,21 +387,22 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
       chartCaption =
         "Assumes yearly deposit before April 5 with annual compounding. PPF interest rates are reviewed quarterly by the Government of India.";
       gridMetrics = [
-        { label: "Invested amount", value: fmtINR(inv) },
-        { label: "Total interest", value: fmtINR(bal - inv) },
+        { label: "Invested amount", value: fmtINR(inv), dotColor: "#cbd5e1" },
         { label: "Maturity value", value: fmtINR(bal) },
+        { label: "Total interest", value: fmtINR(bal - inv), dotColor: "#059669" },
       ];
-      barA = (inv / Math.max(bal, 1)) * 100;
-      barALabel = "Invested";
-      barBLabel = "Interest";
       donut = {
         labelA: "Total invested",
         valueA: inv,
         labelB: "Total interest",
         valueB: Math.max(0, bal - inv),
-        pctA: barA,
-        centerValue: `${Math.round(100 - barA)}%`,
-        centerLabel: "Tax-free interest",
+        pctA: (inv / Math.max(bal, 1)) * 100,
+        centerValue: fmtShortINR(bal),
+        centerLabel: "Maturity value",
+        colorA: "#cbd5e1",
+        colorB: "#059669",
+        textColorA: "#475569",
+        textColorB: "#047857",
         isYears: false,
       };
       headers = ["Year", "Invested", "Interest earned", "Closing balance"];
@@ -411,21 +429,22 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
       chartLegendA = "Invested amount";
       chartLegendB = "Total value";
       gridMetrics = [
-        { label: "Invested amount", value: fmtINR(inv) },
-        { label: "Estimated returns", value: fmtINR(bal - inv) },
+        { label: "Invested amount", value: fmtINR(inv), dotColor: "#cbd5e1" },
         { label: "Total value", value: fmtINR(bal) },
+        { label: "Estimated returns", value: fmtINR(bal - inv), dotColor: "#059669" },
       ];
-      barA = (inv / Math.max(bal, 1)) * 100;
-      barALabel = "Invested";
-      barBLabel = "Returns";
       donut = {
         labelA: "Invested",
         valueA: inv,
         labelB: "Est. returns",
         valueB: Math.max(0, bal - inv),
-        pctA: barA,
-        centerValue: `${Math.round(100 - barA)}%`,
-        centerLabel: "Est. returns",
+        pctA: (inv / Math.max(bal, 1)) * 100,
+        centerValue: fmtShortINR(bal),
+        centerLabel: "Total value",
+        colorA: "#cbd5e1",
+        colorB: "#059669",
+        textColorA: "#475569",
+        textColorB: "#047857",
         isYears: false,
       };
       headers = ["Year", "Installment", "Invested", "Value"];
@@ -440,21 +459,22 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
       chartLegendA = "Invested amount";
       chartLegendB = "Total value";
       gridMetrics = [
-        { label: "Invested amount", value: fmtINR(lumpAmount) },
-        { label: "Estimated returns", value: fmtINR(bal - lumpAmount) },
+        { label: "Invested amount", value: fmtINR(lumpAmount), dotColor: "#cbd5e1" },
         { label: "Total value", value: fmtINR(bal) },
+        { label: "Estimated returns", value: fmtINR(bal - lumpAmount), dotColor: "#059669" },
       ];
-      barA = (lumpAmount / Math.max(bal, 1)) * 100;
-      barALabel = "Invested";
-      barBLabel = "Returns";
       donut = {
         labelA: "Invested",
         valueA: lumpAmount,
         labelB: "Est. returns",
         valueB: Math.max(0, bal - lumpAmount),
-        pctA: barA,
-        centerValue: `${Math.round(100 - barA)}%`,
-        centerLabel: "Est. returns",
+        pctA: (lumpAmount / Math.max(bal, 1)) * 100,
+        centerValue: fmtShortINR(bal),
+        centerLabel: "Total value",
+        colorA: "#cbd5e1",
+        colorB: "#059669",
+        textColorA: "#475569",
+        textColorB: "#047857",
         isYears: false,
       };
       headers = ["Year", "Invested", "Gain", "Value"];
@@ -484,23 +504,24 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
         "Shows how steady monthly withdrawals impact your remaining invested balance across the chosen duration.";
       gridMetrics = [
         { label: "Initial corpus", value: fmtINR(swpCorpus) },
-        { label: "Total withdrawn", value: fmtINR(withdrawn) },
-        { label: "Final balance", value: fmtINR(bal) },
+        { label: "Total withdrawn", value: fmtINR(withdrawn), dotColor: "#cbd5e1" },
+        { label: "Final balance", value: fmtINR(bal), dotColor: "#059669" },
       ];
       if (depletedYear) {
         warning = `At this withdrawal rate, the corpus exhausts in Year ${depletedYear}.`;
       }
-      barA = (withdrawn / Math.max(withdrawn + bal, 1)) * 100;
-      barALabel = "Withdrawn";
-      barBLabel = "Remaining";
       donut = {
         labelA: "Withdrawn",
         valueA: withdrawn,
         labelB: "Remaining",
         valueB: bal,
-        pctA: barA,
-        centerValue: `${Math.round(barA)}%`,
-        centerLabel: "Withdrawn",
+        pctA: (withdrawn / Math.max(withdrawn + bal, 1)) * 100,
+        centerValue: fmtShortINR(bal),
+        centerLabel: "Final balance",
+        colorA: "#cbd5e1",
+        colorB: "#059669",
+        textColorA: "#475569",
+        textColorB: "#047857",
         isYears: false,
       };
       headers = ["Year", "Cumulative withdrawn", "Ending balance"];
@@ -516,21 +537,22 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
       chartLegendB = "Maturity value";
       chartCaption = "Pre-tax growth calculated using quarterly compounding (standard Indian bank FD).";
       gridMetrics = [
-        { label: "Deposit amount", value: fmtINR(fdAmount) },
-        { label: "Interest earned", value: fmtINR(bal - fdAmount) },
+        { label: "Deposit amount", value: fmtINR(fdAmount), dotColor: "#cbd5e1" },
         { label: "Maturity value", value: fmtINR(bal) },
+        { label: "Interest earned", value: fmtINR(bal - fdAmount), dotColor: "#059669" },
       ];
-      barA = (fdAmount / Math.max(bal, 1)) * 100;
-      barALabel = "Principal";
-      barBLabel = "Interest";
       donut = {
         labelA: "Principal",
         valueA: fdAmount,
         labelB: "Interest",
         valueB: Math.max(0, bal - fdAmount),
-        pctA: barA,
-        centerValue: `${Math.round(100 - barA)}%`,
-        centerLabel: "Interest",
+        pctA: (fdAmount / Math.max(bal, 1)) * 100,
+        centerValue: fmtShortINR(bal),
+        centerLabel: "Maturity value",
+        colorA: "#cbd5e1",
+        colorB: "#059669",
+        textColorA: "#475569",
+        textColorB: "#047857",
         isYears: false,
       };
       headers = ["Year", "Principal", "Interest", "Maturity"];
@@ -562,22 +584,26 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
       chartLegendA = "Principal repaid";
       chartLegendB = "Remaining balance";
       chartCaption = "Tracks declining outstanding balance against cumulative principal repaid each year.";
+      chartColorA = "#64748b";
+      chartColorB = "#be1f24";
+      chartAreaColorB = "#fef2f2";
       gridMetrics = [
         { label: "Monthly EMI", value: fmtINR(emi) },
-        { label: "Total interest", value: fmtINR(total - emiPrincipal) },
+        { label: "Total interest", value: fmtINR(total - emiPrincipal), dotColor: "#be1f24" },
         { label: "Total payable", value: fmtINR(total) },
       ];
-      barA = (emiPrincipal / Math.max(total, 1)) * 100;
-      barALabel = "Principal";
-      barBLabel = "Interest";
       donut = {
         labelA: "Principal",
         valueA: emiPrincipal,
-        labelB: "Interest",
+        labelB: "Total interest",
         valueB: Math.max(0, total - emiPrincipal),
-        pctA: barA,
-        centerValue: `${Math.round(100 - barA)}%`,
-        centerLabel: "Interest",
+        pctA: (emiPrincipal / Math.max(total, 1)) * 100,
+        centerValue: fmtShortINR(emi),
+        centerLabel: "Monthly EMI",
+        colorA: "#cbd5e1",
+        colorB: "#be1f24",
+        textColorA: "#475569",
+        textColorB: "#be1f24",
         isYears: false,
       };
       headers = ["Year", "Principal paid", "Interest paid", "Balance"];
@@ -591,11 +617,10 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
       chartLegendA,
       chartLegendB,
       chartCaption,
+      chartColorA,
+      chartColorB,
+      chartAreaColorB,
       gridMetrics,
-      showBar,
-      barA: Math.max(1, Math.min(99, Math.round(barA))),
-      barALabel,
-      barBLabel,
       donut,
       warning,
     };
@@ -838,6 +863,10 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
                 pctA={computed.donut.pctA}
                 centerValue={computed.donut.centerValue}
                 centerLabel={computed.donut.centerLabel}
+                colorA={computed.donut.colorA}
+                colorB={computed.donut.colorB}
+                textColorA={computed.donut.textColorA}
+                textColorB={computed.donut.textColorB}
                 formatValue={
                   computed.donut.isYears
                     ? (n) => `${Math.round(n)} yrs`
@@ -855,14 +884,14 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
                 twoColSummary ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-3"
               )}
             >
-              {computed.gridMetrics.map((m, i) => (
+              {computed.gridMetrics.map((m) => (
                 <div key={m.label}>
                   <div className="flex items-center gap-1.5 text-[12.5px] text-[#777777]">
-                    {computed.showBar && i === 0 && (
-                      <span className="h-2 w-2 rounded-full bg-[#1e3a8a]" />
-                    )}
-                    {computed.showBar && i === 1 && (
-                      <span className="h-2 w-2 rounded-full bg-[#be1f24]" />
+                    {m.dotColor && (
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: m.dotColor }}
+                      />
                     )}
                     <span>{m.label}</span>
                   </div>
@@ -878,25 +907,6 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
                 {computed.warning}
               </p>
             )}
-
-            {computed.showBar && (
-              <div className="mt-5">
-                <div className="flex h-7 w-full overflow-hidden rounded-[2px] text-[12px] font-medium text-white tabular-nums">
-                  <div
-                    className="flex items-center justify-center bg-[#1e3a8a] transition-all duration-150"
-                    style={{ width: `${computed.barA}%` }}
-                  >
-                    {computed.barA >= 12 ? `${computed.barA}%` : ""}
-                  </div>
-                  <div
-                    className="flex items-center justify-center bg-[#be1f24] transition-all duration-150"
-                    style={{ width: `${100 - computed.barA}%` }}
-                  >
-                    {100 - computed.barA >= 12 ? `${100 - computed.barA}%` : ""}
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         </div>
 
@@ -907,6 +917,9 @@ export function CalculatorToolClient({ slug }: { slug: CalculatorSlug }) {
           legendB={computed.chartLegendB}
           points={computed.chartPoints}
           caption={computed.chartCaption}
+          colorA={computed.chartColorA}
+          colorB={computed.chartColorB}
+          areaColorB={computed.chartAreaColorB}
         />
 
         {/* Yearly Projection Table */}
