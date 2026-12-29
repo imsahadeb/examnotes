@@ -44,9 +44,9 @@ function buildPoolConfig() {
   return {
     connectionString,
     ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
-    max: process.env.VERCEL ? 2 : 3,
-    idleTimeoutMillis: 10_000,
-    connectionTimeoutMillis: 8_000,
+    max: process.env.VERCEL ? 1 : 2,
+    idleTimeoutMillis: 2_000,
+    connectionTimeoutMillis: 10_000,
     allowExitOnIdle: true,
   };
 }
@@ -58,20 +58,31 @@ export function getPool(): Pool {
   return globalForPg.__marketdeskPool;
 }
 
-export async function withDbRetry<T>(fn: () => Promise<T>, delayMs = 250): Promise<T> {
-  try {
-    return await fn();
-  } catch (err) {
-    const code = (err as { code?: string })?.code || "";
-    const msg = err instanceof Error ? err.message : "";
-    const transient =
-      code === "53300" ||
-      code === "57P01" ||
-      code === "ECONNRESET" ||
-      /too many connections|Connection terminated|timeout/i.test(msg);
-    if (!transient) throw err;
-    await new Promise((r) => setTimeout(r, delayMs));
-    return await fn();
+export function isTransientDbError(err: unknown): boolean {
+  const code = (err as { code?: string })?.code || "";
+  const msg = err instanceof Error ? err.message : "";
+  return (
+    code === "53300" ||
+    code === "57P01" ||
+    code === "ECONNRESET" ||
+    /too many connections|Connection terminated|timeout/i.test(msg)
+  );
+}
+
+export async function withDbRetry<T>(
+  fn: () => Promise<T>,
+  delayMs = 250,
+  retries = 2
+): Promise<T> {
+  let attempt = 0;
+  for (;;) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (attempt >= retries || !isTransientDbError(err)) throw err;
+      attempt++;
+      await new Promise((r) => setTimeout(r, delayMs * attempt));
+    }
   }
 }
 
@@ -100,25 +111,29 @@ async function loadInitialSeed(): Promise<DatabaseSchema> {
 async function bootstrapDatabase(): Promise<void> {
   const pool = getPool();
 
-  // Fast path: skip multi-statement DDL & seed loops when DB is already initialized
+  // Fast path: skip multi-statement DDL & seed loops when DB is already initialized.
+  // Never fall through to heavy DDL on transient connection-limit errors (53300 / timeouts).
   try {
-    const check = await pool.query<{ ready: boolean }>(`
-      SELECT (
-        to_regclass('public.app_settings') IS NOT NULL AND
-        to_regclass('public.admin_security') IS NOT NULL AND
-        to_regclass('public.admin_sessions') IS NOT NULL AND
-        to_regclass('public.site_stats') IS NOT NULL AND
-        to_regclass('public.visitor_sessions') IS NOT NULL AND
-        to_regclass('public.visitor_events') IS NOT NULL AND
-        to_regclass('public.stock_fundamentals') IS NOT NULL AND
-        to_regclass('public.authors') IS NOT NULL AND
-        to_regclass('public.site_pages') IS NOT NULL AND
-        EXISTS (SELECT 1 FROM app_settings LIMIT 1)
-      ) AS ready
-    `);
+    const check = await withDbRetry(() =>
+      pool.query<{ ready: boolean }>(`
+        SELECT (
+          to_regclass('public.app_settings') IS NOT NULL AND
+          to_regclass('public.admin_security') IS NOT NULL AND
+          to_regclass('public.admin_sessions') IS NOT NULL AND
+          to_regclass('public.site_stats') IS NOT NULL AND
+          to_regclass('public.visitor_sessions') IS NOT NULL AND
+          to_regclass('public.visitor_events') IS NOT NULL AND
+          to_regclass('public.stock_fundamentals') IS NOT NULL AND
+          to_regclass('public.authors') IS NOT NULL AND
+          to_regclass('public.site_pages') IS NOT NULL AND
+          EXISTS (SELECT 1 FROM app_settings LIMIT 1)
+        ) AS ready
+      `)
+    );
     if (check.rows[0]?.ready) return;
-  } catch {
-    // Fall through to full idempotent bootstrap
+  } catch (err) {
+    if (isTransientDbError(err)) throw err;
+    // Fall through to full idempotent bootstrap only when schema is missing
   }
 
   await pool.query(`

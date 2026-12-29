@@ -17,6 +17,7 @@ import {
   listLlmKeysPublic,
 } from "@/lib/llm-store";
 import { getLatestCachedTrendingSnapshot } from "@/lib/trending";
+import { withDbRetry } from "@/lib/pg";
 
 export const maxDuration = 60;
 
@@ -25,33 +26,41 @@ export async function GET(request: Request) {
   if (denied) return denied;
 
   try {
-    // Run in small batches (<= 2-3 concurrent queries) to avoid exhausting Prisma Postgres connection limits
-    const [settings, secrets, adminSecurity] = await Promise.all([
-      getSettings(),
-      getAllSecretsStatus(),
-      getAdminAuthStatus(request).catch(() => null),
+    // Keep batches small (<= 2 concurrent) with retry so Prisma Postgres direct
+    // connection limits never cause transient /admin load failures.
+    const [settings, secrets] = await Promise.all([
+      withDbRetry(() => getSettings()),
+      withDbRetry(() => getAllSecretsStatus()),
     ]);
+    const adminSecurity = await withDbRetry(() => getAdminAuthStatus(request)).catch(
+      () => null
+    );
 
     const [models, llmKeys] = await Promise.all([
-      listCustomModels().catch(() => []),
-      listLlmKeysPublic().catch(() => []),
+      withDbRetry(() => listCustomModels()).catch(() => []),
+      withDbRetry(() => listLlmKeysPublic()).catch(() => []),
     ]);
 
     const [articles, sources] = await Promise.all([
-      getAdminArticleCards(500),
-      getSources(),
+      withDbRetry(() => getAdminArticleCards(500)),
+      withDbRetry(() => getSources()),
     ]);
 
-    const [logs, authors, pages, navItems] = await Promise.all([
-      getLogs().catch(() => []),
-      getAuthors().catch(() => []),
-      getSitePages({ includeDrafts: true }).catch(() => []),
-      getNavItems({ includeDisabled: true }).catch(() => []),
+    const [logs, authors] = await Promise.all([
+      withDbRetry(() => getLogs()).catch(() => []),
+      withDbRetry(() => getAuthors()).catch(() => []),
+    ]);
+
+    const [pages, navItems] = await Promise.all([
+      withDbRetry(() => getSitePages({ includeDrafts: true })).catch(() => []),
+      withDbRetry(() => getNavItems({ includeDisabled: true })).catch(() => []),
     ]);
 
     const [rawCount, trending] = await Promise.all([
-      getRawItemsCount().catch(() => 0),
-      getLatestCachedTrendingSnapshot(settings.trendingGeo ?? "IN").catch(() => null),
+      withDbRetry(() => getRawItemsCount()).catch(() => 0),
+      withDbRetry(() =>
+        getLatestCachedTrendingSnapshot(settings.trendingGeo ?? "IN")
+      ).catch(() => null),
     ]);
 
     const enabledTextKeys = llmKeys.filter(
