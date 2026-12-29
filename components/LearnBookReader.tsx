@@ -173,32 +173,37 @@ function savePrefs(theme: ReaderTheme, soundOn: boolean, fontSize: number) {
   }
 }
 
-function calcInitialBookBox(
-  fullscreen: boolean,
-  dockedSidebar: boolean
+function calcDynamicBookBox(
+  containerW: number,
+  containerH: number,
+  isPhone: boolean
 ): { w: number; h: number } {
-  if (typeof window === "undefined") return { w: 960, h: 570 };
+  const horizMargin = isPhone ? 20 : 48;
+  const vertMargin = isPhone ? 24 : 40;
+  const availW = Math.max(260, Math.floor(containerW - horizMargin));
+  const availH = Math.max(300, Math.floor(containerH - vertMargin));
+  const portrait = availW < 780;
+
+  if (portrait) {
+    return { w: availW, h: availH };
+  }
+
+  const pageW = Math.min(Math.floor(availW / 2), 920);
+  const pageH = Math.min(availH, 1020);
+  return { w: pageW * 2, h: pageH };
+}
+
+function calcInitialBookBox(dockedSidebar: boolean): { w: number; h: number } {
+  if (typeof window === "undefined") return { w: 960, h: 600 };
+  const isPhone = window.innerWidth < 640;
   const sidebarW = dockedSidebar ? 288 : 0;
-  const availW = Math.max(260, window.innerWidth - sidebarW - 48);
-  const availH = Math.max(320, window.innerHeight - 50 - 40);
-  const ratio = 640 / 760;
-  if (availW < 720) {
-    let h = Math.min(availH, 760);
-    let w = h * ratio;
-    if (w > availW) {
-      w = availW;
-      h = w / ratio;
-    }
-    return { w: Math.floor(w), h: Math.floor(h) };
-  }
-  const capPageH = fullscreen ? 940 : 800;
-  let pageH = Math.min(availH, capPageH);
-  let pageW = pageH * ratio;
-  if (pageW * 2 > availW) {
-    pageW = availW / 2;
-    pageH = pageW / ratio;
-  }
-  return { w: Math.floor(pageW * 2), h: Math.floor(pageH) };
+  const headerH = isPhone ? 46 : 50;
+  const mobileFooterH = isPhone ? 46 : 0;
+  return calcDynamicBookBox(
+    window.innerWidth - sidebarW,
+    window.innerHeight - headerH - mobileFooterH,
+    isPhone
+  );
 }
 
 function stopForInteractive(e: React.SyntheticEvent) {
@@ -294,7 +299,7 @@ function BookReaderOverlay({
         docked = true;
       }
     }
-    return calcInitialBookBox(fs, docked);
+    return calcInitialBookBox(docked);
   });
   const [flowPages, setFlowPages] = useState<{
     key: string;
@@ -392,9 +397,9 @@ function BookReaderOverlay({
         return;
       }
 
-      const isSingle = bookBox.w < 720;
-      const pageW = isSingle ? bookBox.w : bookBox.w / 2;
-      const horizPad = isSingle ? 40 : 64; // px-5 vs sm:px-8
+      const isSingle = bookBox.w < 780;
+      const pageW = isSingle ? bookBox.w : Math.floor(bookBox.w / 2);
+      const horizPad = isSingle ? 32 : 64; // px-4 vs sm:px-8
       const innerW = Math.max(200, Math.floor(pageW - horizPad - 4));
       // Vertical chrome: top pad (24) + running header (32) + bottom folio (30) + bottom pad (14) + safety (18)
       const maxH = Math.max(220, Math.floor(bookBox.h - 118));
@@ -602,62 +607,36 @@ function BookReaderOverlay({
     pfRef.current?.flipNext("bottom");
   }, []);
 
-  // Exact viewport-fitted book dimensions locked to StPageFlip's exact 640:760 aspect ratio
-  // so rendered height NEVER exceeds the container (zero bottom clipping) + equal top/bottom padding.
+  // True dynamic sizing: fills the actual live stage on EVERY phone, tablet, laptop & monitor
+  // with ZERO hardcoded aspect ratios!
   const computeBookBox = useCallback(() => {
     const stage = stageRef.current;
     if (!stage) return;
     const isPhone = stage.clientWidth < 640;
-    const availW = Math.max(260, stage.clientWidth - (isPhone ? 20 : 48));
-    // stage uses symmetrical py-3 on phones (24px) and py-5 on desktop (40px)
-    const availH = Math.max(320, stage.clientHeight - (isPhone ? 24 : 40));
-    const portrait = availW < 720;
-    const PAGE_W = 640;
-    const PAGE_H = 760;
-    const ratio = PAGE_W / PAGE_H;
-
-    if (portrait) {
-      if (isPhone) {
-        // Fill mobile screen comfortably while keeping crisp card edges
-        setBookBox({ w: Math.floor(availW), h: Math.floor(Math.min(availH, 760)) });
-        return;
-      }
-      let h = Math.min(availH, 760);
-      let w = h * ratio;
-      if (w > availW) {
-        w = availW;
-        h = w / ratio;
-      }
-      setBookBox({ w: Math.floor(w), h: Math.floor(h) });
-      return;
-    }
-
-    const capPageH = isFullscreen ? 940 : 800;
-    let pageH = Math.min(availH, capPageH);
-    let pageW = pageH * ratio;
-
-    if (pageW * 2 > availW) {
-      pageW = availW / 2;
-      pageH = pageW / ratio;
-    }
-
-    setBookBox({
-      w: Math.floor(pageW * 2),
-      h: Math.floor(pageH),
-    });
-  }, [isFullscreen]);
+    const next = calcDynamicBookBox(stage.clientWidth, stage.clientHeight, isPhone);
+    setBookBox((prev) =>
+      Math.abs(prev.w - next.w) <= 1 && Math.abs(prev.h - next.h) <= 1
+        ? prev
+        : next
+    );
+  }, []);
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(computeBookBox);
-    const onResize = () => computeBookBox();
+    let resizeTimer: number | null = null;
+    const onResize = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(computeBookBox, 120);
+    };
     window.addEventListener("resize", onResize);
     return () => {
       window.cancelAnimationFrame(raf);
+      if (resizeTimer) window.clearTimeout(resizeTimer);
       window.removeEventListener("resize", onResize);
     };
-  }, [computeBookBox, isDockedSidebar, isDesktop]);
+  }, [computeBookBox, isFullscreen, isDockedSidebar, isDesktop]);
 
-  // Initialize StPageFlip ONCE per paginated layout (wait for flowPages so zero double-mount shake!)
+  // Initialize StPageFlip ONCE per paginated layout with the exact dynamic page dimensions
   useEffect(() => {
     if (!flowPages) return;
     const root = bookRootRef.current;
@@ -667,6 +646,10 @@ function BookReaderOverlay({
       root.querySelectorAll<HTMLElement>(".ir-stf-page")
     );
     if (pageNodes.length === 0) return;
+
+    const isPortraitBox = bookBox.w < 780;
+    const dynamicPageW = isPortraitBox ? bookBox.w : Math.floor(bookBox.w / 2);
+    const dynamicPageH = bookBox.h;
 
     // When switching chapters inside Book Mode, open directly on the 1st readable spread (index 1);
     // when re-paginating on resize/font change, restore the user's approximate reading position.
@@ -685,13 +668,9 @@ function BookReaderOverlay({
 
     const pf = new PageFlip(root, {
       startPage,
-      width: 640,
-      height: 760,
-      size: "stretch",
-      minWidth: 260,
-      maxWidth: 900,
-      minHeight: 320,
-      maxHeight: 1000,
+      width: dynamicPageW,
+      height: dynamicPageH,
+      size: "fixed",
       drawShadow: true,
       maxShadowOpacity: 0.34,
       flippingTime: 520,
@@ -743,7 +722,7 @@ function BookReaderOverlay({
       }
       pfRef.current = null;
     };
-  }, [pageInstanceKey, flowPages]);
+  }, [pageInstanceKey, flowPages, bookBox.w, bookBox.h]);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
