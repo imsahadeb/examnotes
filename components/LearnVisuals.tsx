@@ -1405,19 +1405,46 @@ function TerpRightsIssueDiagram() {
 export function LearnVisualBlock({
   id,
   dbVisual,
+  lang = "en",
 }: {
   id: string;
   dbVisual?: LearningVisual;
+  lang?: "en" | "bn";
 }) {
   if (dbVisual && dbVisual.svgMarkup.trim()) {
+    const useBn = lang === "bn" && Boolean(dbVisual.bnSvgMarkup?.trim());
+    const activeTitle = (lang === "bn" && dbVisual.bnTitle?.trim()) || dbVisual.title;
+    const activeCaption = (lang === "bn" && dbVisual.bnCaption?.trim()) || dbVisual.caption;
+    const activeSvg = useBn ? dbVisual.bnSvgMarkup! : dbVisual.svgMarkup;
     return (
-      <FigureFrame title={dbVisual.title} caption={dbVisual.caption}>
+      <figure className="my-3 border-y border-[#cbd5e1] py-2.5">
         <div
-          className="mx-auto w-full [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full"
-          style={{ maxWidth: `${Math.max(320, Math.min(dbVisual.width || 640, 760))}px` }}
-          dangerouslySetInnerHTML={{ __html: sanitizeSvgMarkup(dbVisual.svgMarkup) }}
+          className="mb-2 text-[12px] font-bold uppercase tracking-[0.04em] text-[#1e3a8a]"
+          style={
+            lang === "bn"
+              ? { fontFamily: "var(--font-bengali), sans-serif" }
+              : undefined
+          }
+        >
+          {activeTitle}
+        </div>
+        <div
+          className="w-full [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
+          dangerouslySetInnerHTML={{ __html: sanitizeSvgMarkup(activeSvg) }}
         />
-      </FigureFrame>
+        {activeCaption && (
+          <figcaption
+            className="mt-2 text-[12px] leading-snug text-[#475569]"
+            style={
+              lang === "bn"
+                ? { fontFamily: "var(--font-bengali), sans-serif" }
+                : undefined
+            }
+          >
+            {activeCaption}
+          </figcaption>
+        )}
+      </figure>
     );
   }
   switch (id) {

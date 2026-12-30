@@ -429,6 +429,9 @@ export interface LearningVisual {
   title: string;
   caption?: string;
   svgMarkup: string;
+  bnTitle?: string;
+  bnCaption?: string;
+  bnSvgMarkup?: string;
   width: number;
   height: number;
   createdAt?: string;

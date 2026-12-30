@@ -243,7 +243,7 @@ export function LearnChapterView({
         </div>
 
         <div className="ir-nb-article mt-4 sm:mt-6">
-          <LearnChapterBody html={activeHtml} visuals={visuals} />
+          <LearnChapterBody html={activeHtml} visuals={visuals} lang={lang} />
 
           {activeTakeaways.length > 0 && (
             <section

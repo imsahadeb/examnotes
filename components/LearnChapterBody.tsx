@@ -55,20 +55,33 @@ export function extractChapterHeadings(html: string): {
 export function LearnChapterBody({
   html,
   visuals,
+  lang = "en",
 }: {
   html: string;
   visuals?: Record<string, LearningVisual>;
+  lang?: "en" | "bn";
 }) {
+  // Unwrap a single outer <div class="hand-sheet">...</div> when tokens split inside it,
+  // preventing unbalanced raw HTML chunks from triggering React hydration mismatches.
+  const wrappedSheetMatch = html.match(
+    /^\s*<div\s+class="hand-sheet">([\s\S]*)<\/div>\s*$/i
+  );
+  const hasToken = TOKEN_RE.test(html);
+  TOKEN_RE.lastIndex = 0;
+
+  const isUnwrappedSheet = Boolean(wrappedSheetMatch && hasToken);
+  const workingHtml = isUnwrappedSheet ? wrappedSheetMatch![1] : html;
+
   const parts: Array<
     | { kind: "html"; content: string }
     | { kind: "token"; tokenType: string; tokenId: string }
   > = [];
 
   let lastIndex = 0;
-  for (const m of html.matchAll(TOKEN_RE)) {
+  for (const m of workingHtml.matchAll(TOKEN_RE)) {
     const idx = m.index ?? 0;
     if (idx > lastIndex) {
-      parts.push({ kind: "html", content: html.slice(lastIndex, idx) });
+      parts.push({ kind: "html", content: workingHtml.slice(lastIndex, idx) });
     }
     parts.push({
       kind: "token",
@@ -77,12 +90,12 @@ export function LearnChapterBody({
     });
     lastIndex = idx + m[0].length;
   }
-  if (lastIndex < html.length) {
-    parts.push({ kind: "html", content: html.slice(lastIndex) });
+  if (lastIndex < workingHtml.length) {
+    parts.push({ kind: "html", content: workingHtml.slice(lastIndex) });
   }
 
   return (
-    <div className="space-y-1">
+    <div className={isUnwrappedSheet ? "hand-sheet space-y-1" : "space-y-1"}>
       {parts.map((part, idx) => {
         if (part.kind === "token") {
           if (part.tokenType === "visual") {
@@ -91,6 +104,7 @@ export function LearnChapterBody({
                 key={idx}
                 id={part.tokenId}
                 dbVisual={visuals?.[part.tokenId]}
+                lang={lang}
               />
             );
           }

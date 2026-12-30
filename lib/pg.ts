@@ -331,11 +331,19 @@ async function bootstrapDatabase(): Promise<void> {
       title TEXT NOT NULL,
       caption TEXT NOT NULL DEFAULT '',
       svg_markup TEXT NOT NULL,
+      bn_title TEXT DEFAULT NULL,
+      bn_caption TEXT DEFAULT NULL,
+      bn_svg_markup TEXT DEFAULT NULL,
       width INT NOT NULL DEFAULT 640,
       height INT NOT NULL DEFAULT 360,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+
+    ALTER TABLE learning_visuals
+      ADD COLUMN IF NOT EXISTS bn_title TEXT DEFAULT NULL,
+      ADD COLUMN IF NOT EXISTS bn_caption TEXT DEFAULT NULL,
+      ADD COLUMN IF NOT EXISTS bn_svg_markup TEXT DEFAULT NULL;
 
     CREATE INDEX IF NOT EXISTS idx_learning_chapters_module_order
       ON learning_chapters (module_id, sort_order ASC, chapter_number ASC);

@@ -2225,6 +2225,9 @@ function mapLearnVisualRow(row: Record<string, unknown>): LearningVisual {
     title: String(row.title ?? ""),
     caption: row.caption ? String(row.caption) : undefined,
     svgMarkup: String(row.svg_markup ?? ""),
+    bnTitle: row.bn_title ? String(row.bn_title) : undefined,
+    bnCaption: row.bn_caption ? String(row.bn_caption) : undefined,
+    bnSvgMarkup: row.bn_svg_markup ? String(row.bn_svg_markup) : undefined,
     width: Number(row.width ?? 640),
     height: Number(row.height ?? 360),
     createdAt: row.created_at ? new Date(String(row.created_at)).toISOString() : undefined,
@@ -2278,11 +2281,18 @@ async function runLearnSeed(): Promise<void> {
       title TEXT NOT NULL,
       caption TEXT NOT NULL DEFAULT '',
       svg_markup TEXT NOT NULL,
+      bn_title TEXT DEFAULT NULL,
+      bn_caption TEXT DEFAULT NULL,
+      bn_svg_markup TEXT DEFAULT NULL,
       width INT NOT NULL DEFAULT 640,
       height INT NOT NULL DEFAULT 360,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    ALTER TABLE learning_visuals
+      ADD COLUMN IF NOT EXISTS bn_title TEXT DEFAULT NULL,
+      ADD COLUMN IF NOT EXISTS bn_caption TEXT DEFAULT NULL,
+      ADD COLUMN IF NOT EXISTS bn_svg_markup TEXT DEFAULT NULL;
   `);
   const countRes = await pool.query<{ cnt: number }>(
     `SELECT count(*)::int AS cnt FROM learning_modules`
@@ -2443,7 +2453,7 @@ export async function getLearningVisuals(): Promise<LearningVisual[]> {
   await ensureLearnSeeded();
   const pool = await ensureDatabase();
   const res = await pool.query(
-    `SELECT id, title, caption, svg_markup, width, height, created_at, updated_at
+    `SELECT id, title, caption, svg_markup, bn_title, bn_caption, bn_svg_markup, width, height, created_at, updated_at
      FROM learning_visuals
      ORDER BY id ASC`
   );
@@ -2456,17 +2466,30 @@ export async function upsertLearningVisual(
   await ensureLearnSeeded();
   const pool = await ensureDatabase();
   const res = await pool.query(
-    `INSERT INTO learning_visuals (id, title, caption, svg_markup, width, height)
-     VALUES ($1,$2,$3,$4,$5,$6)
+    `INSERT INTO learning_visuals (id, title, caption, svg_markup, bn_title, bn_caption, bn_svg_markup, width, height)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
      ON CONFLICT (id) DO UPDATE SET
        title = EXCLUDED.title,
        caption = EXCLUDED.caption,
        svg_markup = EXCLUDED.svg_markup,
+       bn_title = EXCLUDED.bn_title,
+       bn_caption = EXCLUDED.bn_caption,
+       bn_svg_markup = EXCLUDED.bn_svg_markup,
        width = EXCLUDED.width,
        height = EXCLUDED.height,
        updated_at = NOW()
      RETURNING *`,
-    [v.id, v.title, v.caption ?? "", v.svgMarkup, v.width, v.height]
+    [
+      v.id,
+      v.title,
+      v.caption ?? "",
+      v.svgMarkup,
+      v.bnTitle ?? null,
+      v.bnCaption ?? null,
+      v.bnSvgMarkup ?? null,
+      v.width,
+      v.height,
+    ]
   );
   invalidateLearnCache();
   return mapLearnVisualRow(res.rows[0]);

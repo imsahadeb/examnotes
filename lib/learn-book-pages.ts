@@ -306,8 +306,7 @@ export function estimateTokenHeight(
   }
   const dbVis = visuals?.[tokenId];
   if (dbVis && dbVis.width > 0 && dbVis.height > 0) {
-    const renderedW = Math.min(innerWidth, Math.max(320, Math.min(dbVis.width, 760)));
-    return Math.round(renderedW * (dbVis.height / dbVis.width)) + 115;
+    return Math.round(innerWidth * (dbVis.height / dbVis.width)) + 42;
   }
   if (tokenId === "img-ch1-saving" || tokenId === "img-ch3-intermediaries") {
     // 16:9 image + caption + margins

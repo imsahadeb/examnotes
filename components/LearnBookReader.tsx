@@ -575,8 +575,30 @@ function BookReaderOverlay({
       let totalMeasuredPages = 0;
 
       try {
+        const esc = (s: string) =>
+          s
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+
         for (const ch of displayChapters) {
           const blocks = splitHtmlIntoFlowBlocks(ch.contentHtml, { splitRows });
+          if (ch.keyTakeaways.length > 0) {
+            const itemsHtml = ch.keyTakeaways
+              .map(
+                (pt, i) =>
+                  `<li style="display:flex;align-items:baseline;gap:0.55rem;padding:0.26rem 0;border-bottom:1px solid var(--ir-rule);color:var(--nb-ink);line-height:1.38;"><span style="min-width:1.4rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ir-accent);">${String(
+                    i + 1
+                  ).padStart(2, "0")}</span><span>${esc(pt)}</span></li>`
+              )
+              .join("");
+            blocks.push({
+              kind: "html",
+              label: `Ch. ${ch.chapterNumber} · Takeaways`,
+              html: `<div style="margin-top:0.5rem;border-top:2px solid #1e3a8a;background:rgba(254,249,195,0.45);padding:0.45rem 0.7rem;border-radius:3px;"><h2 class="hand-sec" style="margin-top:0;margin-bottom:0.3rem;">Key Takeaways</h2><ol style="list-style:none;margin:0;padding:0;">${itemsHtml}</ol></div>`,
+            });
+          }
           if (blocks.length === 0) {
             bySlug[ch.slug] = [];
             continue;
@@ -671,7 +693,7 @@ function BookReaderOverlay({
 
     const raf = window.requestAnimationFrame(runMeasure);
     return () => window.cancelAnimationFrame(raf);
-  }, [displayChapters, lang, props.moduleSlug, bookBox.w, bookBox.h, fontSize]);
+  }, [displayChapters, lang, props.moduleSlug, bookBox.w, bookBox.h, fontSize, props.visuals]);
 
   const { pages, chapterStartPages } = useMemo<{
     pages: BookPageModel[];
@@ -730,7 +752,9 @@ function BookReaderOverlay({
         });
       });
 
-      if (ch.keyTakeaways.length > 0) {
+      // Key Takeaways now flows inline into the chapter's measured pages above to avoid orphan blank pages.
+      // Only fall back to a dedicated Takeaways page before client measurement completes.
+      if (ch.keyTakeaways.length > 0 && !flowPages?.bySlug[ch.slug]?.length) {
         out.push({
           headLeft: modShort,
           headRight: `Ch. ${ch.chapterNumber} · Takeaways`,
@@ -1285,7 +1309,11 @@ function BookReaderOverlay({
             } as React.CSSProperties
           }
         >
-          <LearnChapterBody html={page.sectionHtml} visuals={props.visuals} />
+          <LearnChapterBody
+            html={page.sectionHtml}
+            visuals={props.visuals}
+            lang={lang}
+          />
         </div>
       );
     }
