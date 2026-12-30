@@ -7,6 +7,13 @@ import {
   CHAPTER_04_SHEET_HTML,
   CHAPTER_05_SHEET_HTML,
 } from "./polity-sheets-2-to-5.mjs";
+import {
+  CHAPTER_06_SHEET_HTML,
+  CHAPTER_07_SHEET_HTML,
+  CHAPTER_08_SHEET_HTML,
+  CHAPTER_09_SHEET_HTML,
+  CHAPTER_10_SHEET_HTML,
+} from "./polity-sheets-6-to-10.mjs";
 
 const ROOT = process.cwd();
 const NOTES_DIR = path.join(ROOT, "polity-notes");
@@ -75,6 +82,11 @@ const CHAPTER_CUSTOM_HTML = {
   3: CHAPTER_03_SHEET_HTML,
   4: CHAPTER_04_SHEET_HTML,
   5: CHAPTER_05_SHEET_HTML,
+  6: CHAPTER_06_SHEET_HTML,
+  7: CHAPTER_07_SHEET_HTML,
+  8: CHAPTER_08_SHEET_HTML,
+  9: CHAPTER_09_SHEET_HTML,
+  10: CHAPTER_10_SHEET_HTML,
 };
 
 const CHAPTER_SUMMARIES = {
