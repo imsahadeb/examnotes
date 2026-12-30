@@ -122,7 +122,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
         <li><strong>কারখানা:</strong> <mark>Temporary (T) — Machilipatnam (1611)</mark> · <strong>Battle of Swally (1612)</strong> &rarr; <mark class="hand-green">Permanent (Perm) — Surat (1613)</mark></li>
         <li><strong>1615–19:</strong> <strong>Sir Thomas Roe</strong> জাহাঙ্গীরের কাছ থেকে সারা মোগল সাম্রাজ্যে ব্যবসার ফরমান পান</li>
         <li><strong>3টি Presidency:</strong> <strong>Madras (1639)</strong> — <em>Francis Day</em> · <strong>Bombay (1668)</strong> — <em>Gerald Aungier</em> · <strong>Calcutta (1690)</strong> — <em>Job Charnock</em> (<em>Fort William</em>)</li>
-        <li><strong>1717 Farman:</strong> <em>Farrukhsiyar's Farman</em> — <em>&ldquo;Magna Carta of EIC&rdquo;</em></li>
+        <li><strong>1717 Farman:</strong> <em>Farrukhsiyar's Farman</em> (<em>John Surman</em>, দোভাষী <em>Khwaja Sarhad</em> ও চিকিৎসক <em>Dr. William Hamilton</em>) — <em>&ldquo;Magna Carta of EIC&rdquo;</em>; বাংলায় বার্ষিক <strong>₹3,000</strong>-এর বিনিময়ে <strong><em>dastak</em></strong> (শুল্কমুক্ত পাস), Surat (₹10,000/yr), Hyderabad শুল্কমুক্ত ও Bombay মুদ্রা সারা মোগল ভারতে বৈধ &rarr; বিস্তারিত <strong>Ch. 3</strong>!</li>
       </ul>
     </div>
     <div>
@@ -372,13 +372,33 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   "company-rule-bengal-plassey-buxar": {
     title: "Company Rule in Bengal: Plassey, Buxar & Dual System (1757–1772)",
     summary:
-      "Siraj-ud-Daulah ও Plassey-র যুদ্ধ (1757), Mir Jafar, Mir Qasim ও Munger, Buxar-এর যুদ্ধ (1764), Treaty of Allahabad (1765) এবং Dual System।",
+      "Farrukhsiyar's Farman (1717), Murshid Quli Khan, Alivardi Khan, Fort William পরিখা ও Black Hole Tragedy (1756), Plassey-র যুদ্ধ (1757), Mir Qasim, Buxar (1764), Treaty of Allahabad (1765) ও Dual System।",
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Battle of Plassey (23 June 1757)</h2>
+      <h2 class="hand-sec">1. Background: Farrukhsiyar's Farman (1717), Bengal Nawabs &amp; Black Hole Tragedy</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>তাৎক্ষণিক কারণ:</strong> <em>dastak</em> (শুল্কমুক্ত পাস)-এর অপব্যবহার · কলকাতায় Fort William দুর্গীকরণ · <strong>Black Hole tragedy (1756)</strong></li>
+        <li><mark>Farrukhsiyar's Farman (1717):</mark> <em>John Surman</em> ও চিকিৎসক <em>Dr. William Hamilton</em> (সম্রাটকে সুস্থ করার পুরস্কার) আদায় করেন — <em>&ldquo;Magna Carta of EIC&rdquo;</em></li>
+        <li><strong>বাংলার শর্ত:</strong> বার্ষিক <strong>₹3,000</strong>-এর বিনিময়ে শুল্কমুক্ত ব্যবসা, <strong><em>dastak</em> (ফ্রি ট্রেড পাস)</strong> ও কলকাতার 38টি গ্রাম। এতে EIC বিপুল ধনী হয় (Surat-এ ₹10,000/yr; Bombay মুদ্রা সারা ভারতে বৈধ)</li>
+        <li><strong><em>dastak</em> ও দুর্গ নির্মাণের বিরোধিতা করা 3 নবাব:</strong><br />
+          1. <strong>Murshid Quli Khan (1717–27):</strong> স্বাধীন বাংলা নবাবির প্রতিষ্ঠাতা; রাজধানী <strong>Dhaka &rarr; Murshidabad</strong>; <em>dastak</em> অপব্যবহার রোধ করেন<br />
+          2. <strong>Alivardi Khan (1740–56):</strong> ইংরেজ ও ফরাসিদের দুর্গ নির্মাণে কঠোর নিষেধাজ্ঞা <em>(ইউরোপীয়দের &ldquo;মৌমাছি&rdquo;-র সাথে তুলনা করেন!)</em><br />
+          3. <strong>Siraj-ud-Daulah (1756–57):</strong> Alivardi-র নাতি; <strong>Fort William-এর অবৈধ দুর্গ ও পরিখা (moat / Maratha Ditch)</strong> এবং <em>Krishna Das</em>-কে আশ্রয় দেওয়ার বিরোধিতা করেন</li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">Black Hole Tragedy (20 Jun 1756)</span>
+      EIC পরিখা ও দুর্গ নির্মাণ না থামানোয় <strong>Siraj-ud-Daulah</strong> কলকাতা দখল করেন।<br />
+      কথিত আছে, ছোট্ট ঘরে <strong>146 জন ব্রিটিশ বন্দিকে</strong> রাখলে শ্বাসরুদ্ধ হয়ে <mark class="hand-pink">123 জন মারা যান</mark> (<strong>23 জন বেঁচে যান</strong>; বর্ণনাকারী <strong>J. Z. Holwell</strong>)।<br />
+      <small>Robert Clive এটিকেই Plassey-র প্রচারণায় কাজে লাগান!</small>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">2. Battle of Plassey (23 June 1757)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>তাৎক্ষণিক কারণ:</strong> <em>dastak</em> (শুল্কমুক্ত পাস)-এর অপব্যবহার · কলকাতায় <strong>Fort William পরিখা (moat)</strong> ও দুর্গীকরণ · <strong>Black Hole tragedy (20 June 1756)</strong></li>
         <li>নবাব <strong>Siraj-ud-Daulah</strong> বনাম <mark>Robert Clive</mark> (ভাগীরথী নদীর তীরে)</li>
         <li><strong>ষড়যন্ত্র:</strong> Clive <strong>Mir Jafar</strong> (সেনাপতি), <strong>Jagat Seth</strong> (ব্যাংকার), <strong>Rai Durlabh</strong> ও <strong>Omichand</strong>-কে হাত করেন</li>
         <li>অনুগত সেনাপতি <em>Mir Madan ও Mohan Lal</em> লড়লেও Siraj পরাজিত ও নিহত হন</li>
@@ -395,7 +415,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Mir Qasim (1760–1763) — The Reformist Nawab</h2>
+      <h2 class="hand-sec">3. Mir Qasim (1760–1763) — The Reformist Nawab</h2>
       <ul class="hand-list hand-check">
         <li>Mir Jafar-এর জামাতা; <strong>Vansittart</strong>-এর সাথে <strong>1760-এর চুক্তি</strong> করেন</li>
         <li>EIC-কে <mark>Burdwan, Midnapore ও Chittagong</mark> ছেড়ে দেন</li>
@@ -414,7 +434,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Battle of Buxar (22 October 1764)</h2>
+      <h2 class="hand-sec">4. Battle of Buxar (22 October 1764)</h2>
       <ul class="hand-list">
         <li><strong>ব্রিটিশ সেনাপতি:</strong> <mark class="hand-pink">Major Hector Munro</mark></li>
         <li><strong>পরাজিত ত্রিশক্তি জোট:</strong><br />
@@ -442,7 +462,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 [[visual:history-dual-system-flow]]
 
 <div class="hand-sheet">
-  <h2 class="hand-sec">4. Dual System of Bengal (1765–1772)</h2>
+  <h2 class="hand-sec">5. Dual System of Bengal (1765–1772)</h2>
   <div class="hand-row">
     <div>
       <ul class="hand-list">
@@ -463,6 +483,8 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
+      <div>&#x2713; <strong>1717 Farman:</strong> Dastaks (বাংলা ₹3,000/yr)</div>
+      <div>&#x2713; <strong>Black Hole (1756):</strong> 123 / 146 মৃত (Holwell)</div>
       <div>&#x2713; <strong>Plassey:</strong> 23 Jun 1757 (Clive বনাম Siraj)</div>
       <div>&#x2713; <strong>Mir Qasim capital:</strong> Murshidabad &rarr; Munger</div>
       <div>&#x2713; <strong>Buxar:</strong> 22 Oct 1764 (Hector Munro)</div>
@@ -472,7 +494,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">6. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> Battle of Buxar (1764) সামরিক দিক থেকে Plassey (1757)-র চেয়ে বেশি নির্ণায়ক ছিল।</p>
@@ -492,6 +514,8 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   </div>
 </div>`,
     keyTakeaways: [
+      "Farrukhsiyar's Farman (1717, 'Magna Carta of EIC') বাংলায় বার্ষিক ₹3,000-এর বিনিময়ে dastak সুবিধা দেয়; এর অপব্যবহারের বিরোধিতা করেন Murshid Quli Khan, Alivardi Khan ও Siraj-ud-Daulah।",
+      "Black Hole Tragedy (20 June 1756): Fort William-এর পরিখা (moat) ও দুর্গ নির্মাণ ঘিরে সংঘাতে 146 জন ব্রিটিশ বন্দির মধ্যে 123 জনের মৃত্যু হয় (বর্ণনাকারী J. Z. Holwell)।",
       "Battle of Plassey (23 June 1757)-এ Clive ষড়যন্ত্রের (Mir Jafar, Jagat Seth) মাধ্যমে Siraj-ud-Daulah-কে হারিয়ে ব্রিটিশ শাসনের ভিত্তি গড়েন।",
       "Mir Qasim Burdwan, Midnapore ও Chittagong দেন, রাজধানী Munger-এ সরান এবং সব অভ্যন্তরীণ শুল্ক তুলে নেন।",
       "Battle of Buxar (22 Oct 1764)-এ Hector Munro Mir Qasim, Shuja-ud-Daulah ও Shah Alam II-এর জোটকে হারান।",

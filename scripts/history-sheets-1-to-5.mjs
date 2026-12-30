@@ -129,7 +129,7 @@ export const HISTORY_CH_1_TO_5 = [
         <li><strong>Factories:</strong> <mark>Temporary (T) — Machilipatnam (1611)</mark> &middot; <strong>Battle of Swally (1612)</strong> (<em>Thomas Best</em> beat Portuguese) &rarr; <mark class="hand-green">Permanent (Perm) — Surat (1613)</mark> (<em>Thomas Aldworth</em>)</li>
         <li><strong>1615–19:</strong> <strong>Sir Thomas Roe</strong> (ambassador of King James I) won royal farmans from Jahangir for trade across Mughal India</li>
         <li><strong>3 Presidencies:</strong> <strong>Madras (1639)</strong> — <em>Francis Day</em> (<em>Fort St. George</em>) &middot; <strong>Bombay (1668)</strong> — leased from Charles II for £10/yr (<em>Gerald Aungier</em>) &middot; <strong>Calcutta (1690)</strong> — <em>Job Charnock</em> (Sutanuti, Gobindapur, Kalikata; <em>Fort William</em>)</li>
-        <li><strong>1717 Farman:</strong> <em>Farrukhsiyar's Farman</em> (via <em>John Surman</em> &amp; surgeon <em>Dr. William Hamilton</em>) — <em>&ldquo;Magna Carta of EIC&rdquo;</em> (duty-free Bengal trade for ₹3,000/yr)</li>
+        <li><strong>1717 Farman:</strong> <em>Farrukhsiyar's Farman</em> (via <em>John Surman</em>, translator <em>Khwaja Sarhad</em> &amp; surgeon <em>Dr. William Hamilton</em>, who cured the Emperor) — called <em>&ldquo;Magna Carta of EIC&rdquo;</em> (Robert Orme). Granted duty-free trade in <strong>Bengal</strong> (₹3,000/yr + <strong><em>dastaks</em></strong> + 38 Calcutta villages), <strong>Surat</strong> (₹10,000/yr), <strong>Hyderabad</strong> (nominal dues confirmed) &amp; <strong>Bombay mint coins</strong> valid across Mughal India &rarr; see <strong>Ch. 3</strong> for <em>dastak</em> misuse &amp; Bengal Nawabs!</li>
       </ul>
     </div>
     <div>
@@ -358,9 +358,11 @@ export const HISTORY_CH_1_TO_5 = [
     slug: "company-rule-bengal-plassey-buxar",
     title: "Company Rule in Bengal: Plassey, Buxar & Dual System (1757–1772)",
     summary:
-      "Siraj-ud-Daulah and the Battle of Plassey (1757), Mir Jafar, Mir Qasim's reforms at Munger, Battle of Buxar (1764), Treaty of Allahabad (1765), and Dual System of Bengal.",
-    readTimeMinutes: 7,
+      "Farrukhsiyar's Farman (1717), Murshid Quli Khan, Alivardi Khan, Fort William moat & Black Hole Tragedy (1756), Battle of Plassey (1757), Mir Qasim, Battle of Buxar (1764), Treaty of Allahabad (1765), and Dual System of Bengal.",
+    readTimeMinutes: 8,
     keyTakeaways: [
+      "Farrukhsiyar's Farman (1717, 'Magna Carta of EIC') gave the EIC duty-free trade in Bengal (₹3,000/yr) via dastaks; misuse of dastaks for private trade angered Murshid Quli Khan, Alivardi Khan, and Siraj-ud-Daulah.",
+      "In the Black Hole Tragedy (20 June 1756), after Siraj captured Fort William (over unauthorized fortification & defensive moat), reportedly 123 of 146 British prisoners died of suffocation (recounted by J. Z. Holwell).",
       "Battle of Plassey (23 June 1757) was won by Robert Clive via conspiracy with Mir Jafar, Jagat Seth, and Rai Durlabh — establishing British political foothold.",
       "Mir Qasim (1760–63) ceded Burdwan, Midnapore & Chittagong, shifted his capital to Munger, and abolished internal duties to put Indian traders on par with the EIC.",
       "Battle of Buxar (22 October 1764) — Hector Munro defeated the triple alliance of Mir Qasim, Shuja-ud-Daulah (Awadh), and Shah Alam II (Mughal Emperor).",
@@ -370,9 +372,29 @@ export const HISTORY_CH_1_TO_5 = [
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Battle of Plassey (23 June 1757)</h2>
+      <h2 class="hand-sec">1. Background: Farrukhsiyar's Farman (1717), Bengal Nawabs &amp; Black Hole Tragedy</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>Immediate Causes:</strong> Misuse of duty-free passes (<em>dastaks</em>) by EIC servants · Fortification of Calcutta (Fort William) · <strong>Black Hole tragedy (1756)</strong></li>
+        <li><mark>Farrukhsiyar's Farman (1717):</mark> Obtained by <em>John Surman</em> &amp; surgeon <em>Dr. William Hamilton</em> (who cured the Emperor) — <em>&ldquo;Magna Carta of EIC&rdquo;</em></li>
+        <li><strong>Bengal term:</strong> Duty-free trade for <strong>₹3,000/yr</strong> + right to issue <strong><em>dastaks</em> (free trade passes)</strong> + 38 villages near Calcutta. Made EIC enormously wealthy (also <strong>Surat</strong> ₹10,000/yr; <strong>Bombay coins</strong> valid Mughal-wide)</li>
+        <li><strong>3 Bengal Nawabs who opposed <em>dastak</em> misuse &amp; forts:</strong><br />
+          1. <strong>Murshid Quli Khan (1717–27):</strong> Founder of independent Bengal Nawabdom; shifted capital <strong>Dhaka &rarr; Murshidabad</strong>; checked EIC misuse of passes<br />
+          2. <strong>Alivardi Khan (1740–56):</strong> Forbade British &amp; French from fortifying Calcutta/Chandernagore <em>(compared Europeans to &ldquo;bees&rdquo; — give honey if left alone, sting to death if disturbed!)</em><br />
+          3. <strong>Siraj-ud-Daulah (1756–57):</strong> Grandson of Alivardi; objected to EIC's unauthorized <strong>Fort William fortification &amp; defensive moat (Maratha Ditch)</strong> + shelter given to <em>Krishna Das</em></li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">Black Hole Tragedy (20 Jun 1756)</span>
+      When the EIC refused to halt Fort William's moat &amp; ramparts, <strong>Siraj-ud-Daulah</strong> captured Calcutta.<br />
+      Reportedly <strong>146 British prisoners</strong> were crammed into a tiny guardroom — <mark class="hand-pink">123 died of suffocation</mark> (<strong>23 survived</strong>, including <strong>J. Z. Holwell</strong>, who wrote the account).<br />
+      <small>Used by Robert Clive as the rallying pretext for Plassey!</small>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">2. Battle of Plassey (23 June 1757)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Immediate Causes:</strong> Misuse of duty-free passes (<em>dastaks</em>) by EIC servants · Unauthorized <strong>Fort William moat/fortification</strong> · <strong>Black Hole tragedy (20 June 1756)</strong></li>
         <li>Nawab <strong>Siraj-ud-Daulah</strong> vs <mark>Robert Clive</mark> (River Bhagirathi, near Murshidabad)</li>
         <li><strong>Conspiracy:</strong> Clive bribed <strong>Mir Jafar</strong> (Commander-in-Chief), <strong>Jagat Seth</strong> (banker), <strong>Rai Durlabh</strong> &amp; <strong>Omichand</strong></li>
         <li>Loyal commanders <em>Mir Madan &amp; Mohan Lal</em> fought bravely &rarr; Siraj fled &amp; was killed</li>
@@ -389,7 +411,7 @@ export const HISTORY_CH_1_TO_5 = [
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Mir Qasim (1760–1763) — The Reformist Nawab</h2>
+      <h2 class="hand-sec">3. Mir Qasim (1760–1763) — The Reformist Nawab</h2>
       <ul class="hand-list hand-check">
         <li>Son-in-law of Mir Jafar; signed <strong>Treaty of 1760</strong> with <strong>Vansittart</strong> (Gov. of Bengal)</li>
         <li>Ceded <mark>Burdwan, Midnapore &amp; Chittagong</mark> to the East India Company</li>
@@ -408,7 +430,7 @@ export const HISTORY_CH_1_TO_5 = [
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Battle of Buxar (22 October 1764)</h2>
+      <h2 class="hand-sec">4. Battle of Buxar (22 October 1764)</h2>
       <ul class="hand-list">
         <li><strong>British Commander:</strong> <mark class="hand-pink">Major Hector Munro</mark></li>
         <li><strong>Triple Alliance (defeated):</strong><br />
@@ -436,7 +458,7 @@ export const HISTORY_CH_1_TO_5 = [
 [[visual:history-dual-system-flow]]
 
 <div class="hand-sheet">
-  <h2 class="hand-sec">4. Dual System of Bengal (1765–1772)</h2>
+  <h2 class="hand-sec">5. Dual System of Bengal (1765–1772)</h2>
   <div class="hand-row">
     <div>
       <ul class="hand-list">
@@ -457,6 +479,8 @@ export const HISTORY_CH_1_TO_5 = [
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
+      <div>&#x2713; <strong>1717 Farman:</strong> Dastaks (₹3,000/yr Bengal)</div>
+      <div>&#x2713; <strong>Black Hole (1756):</strong> 123 / 146 died (Holwell)</div>
       <div>&#x2713; <strong>Plassey:</strong> 23 Jun 1757 (Clive vs Siraj)</div>
       <div>&#x2713; <strong>Mir Qasim capital:</strong> Murshidabad &rarr; Munger</div>
       <div>&#x2713; <strong>Buxar:</strong> 22 Oct 1764 (Hector Munro)</div>
@@ -466,7 +490,7 @@ export const HISTORY_CH_1_TO_5 = [
     </div>
   </div>
 
-  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">6. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> The Battle of Buxar (1764) was militarily more decisive than the Battle of Plassey (1757).</p>
