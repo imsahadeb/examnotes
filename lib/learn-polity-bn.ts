@@ -1,5 +1,9 @@
 import type { LearnQuizItem } from "./types";
 import { POLITY_BN_6_10 } from "./learn-polity-bn-6-10";
+import { POLITY_BN_11_15 } from "./learn-polity-bn-11-15";
+import { POLITY_BN_16_20 } from "./learn-polity-bn-16-20";
+import { POLITY_BN_21_25 } from "./learn-polity-bn-21-25";
+import { POLITY_BN_26_30 } from "./learn-polity-bn-26-30";
 
 export interface BengaliChapterOverlay {
   title: string;
@@ -840,4 +844,8 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     ],
   },
   ...POLITY_BN_6_10,
+  ...POLITY_BN_11_15,
+  ...POLITY_BN_16_20,
+  ...POLITY_BN_21_25,
+  ...POLITY_BN_26_30,
 };
