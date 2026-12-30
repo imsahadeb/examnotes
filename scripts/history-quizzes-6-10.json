@@ -1,0 +1,508 @@
+{
+  "6": [
+    {
+      "question": "Who enacted the Vernacular Press Act of 1878, often called the 'Gagging Act'?",
+      "options": ["Lord Ripon", "Lord Lytton", "Lord Curzon", "Lord Dalhousie"],
+      "correctIndex": 1,
+      "explanation": "Lord Lytton passed the Vernacular Press Act in 1878 to curb Indian-language press; Lord Ripon repealed it in 1882.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who repealed the Vernacular Press Act in 1882?",
+      "options": ["Lord Dufferin", "Lord Ripon", "Lord Lansdowne", "Lord Mayo"],
+      "correctIndex": 1,
+      "explanation": "Lord Ripon repealed the Vernacular Press Act in 1882 (along with launching Local Self-Government and the Hunter Commission).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who is remembered as the 'Liberator of the Indian Press' for repealing harsh 1823 licensing restrictions?",
+      "options": ["Lord Wellesley", "Charles Metcalfe", "Warren Hastings", "John Adams"],
+      "correctIndex": 1,
+      "explanation": "Charles Metcalfe (Acting GG, 1835–36) passed the Press Act of 1835 freeing Indian press from licensing burdens.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which Bengali newspaper famously switched to English overnight to escape the Vernacular Press Act (1878)?",
+      "options": ["Kesari", "Amrita Bazar Patrika", "Rast Goftar", "Swadesamitran"],
+      "correctIndex": 1,
+      "explanation": "Amrita Bazar Patrika converted overnight from Bengali to English so the Vernacular Press Act would not apply to it.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who established the Calcutta Madrasa (1781), the first educational institution set up by the EIC in India?",
+      "options": ["Jonathan Duncan", "Warren Hastings", "Lord Wellesley", "Lord Macaulay"],
+      "correctIndex": 1,
+      "explanation": "Warren Hastings founded the Calcutta Madrasa (1780–81) for Arabic, Persian, and Islamic law studies.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "The Wardha Scheme of Basic Education (1937, 'Nai Talim') committee was chaired by:",
+      "options": ["Mahatma Gandhi", "Dr. Zakir Hussain", "Jawaharlal Nehru", "Sir John Sargent"],
+      "correctIndex": 1,
+      "explanation": "Proposed by Mahatma Gandhi in Harijan (1937), the detailed Wardha syllabus was drafted by a committee chaired by Dr. Zakir Hussain.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "The Sargent Report (1944) was related to which field?",
+      "options": ["Railways", "Post-war Educational Development", "Police Reforms", "Land Revenue"],
+      "correctIndex": 1,
+      "explanation": "Sir John Sargent's 1944 blueprint proposed universal free elementary education (ages 6–14) and pre-primary schools (ages 3–6).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who founded the Sanskrit College at Banaras in 1791?",
+      "options": ["William Jones", "Jonathan Duncan", "David Hare", "Charles Wood"],
+      "correctIndex": 1,
+      "explanation": "Jonathan Duncan established Sanskrit College at Banaras in 1791 to study Hindu law and philosophy.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "India's first newspaper, 'Bengal Gazette' (1780), was started by:",
+      "options": ["Raja Ram Mohan Roy", "James Augustus Hicky", "G. Subramania Iyer", "Dadabhai Naoroji"],
+      "correctIndex": 1,
+      "explanation": "James Augustus Hicky launched the Bengal Gazette (Calcutta General Advertiser) in 1780.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which Commission (1882) was appointed by Lord Ripon to review primary and secondary education?",
+      "options": ["Raleigh Commission", "Hunter Commission", "Saddler Commission", "Hartog Committee"],
+      "correctIndex": 1,
+      "explanation": "The Hunter Commission (1882) focused on primary and secondary schooling; Raleigh (1902) covered universities.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who partnered with Raja Ram Mohan Roy to establish Hindu College, Calcutta in 1817?",
+      "options": ["David Hare", "Henry Derozio", "Charles Wilkins", "Jonathan Duncan"],
+      "correctIndex": 0,
+      "explanation": "Hindu College (1817) was founded through the efforts of Raja Ram Mohan Roy, David Hare, and Sir Edward Hyde East.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which 1917 commission studied Calcutta University and recommended a 12-year school course before degree?",
+      "options": ["Hunter Commission", "Saddler Commission", "Hartog Committee", "Wood's Despatch"],
+      "correctIndex": 1,
+      "explanation": "The Saddler Commission (1917) examined Calcutta University and shaped modern 10+2 schooling.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    }
+  ],
+  "7": [
+    {
+      "question": "Match Brahmo Samaj, Arya Samaj, Satyashodhak Samaj, and Ramakrishna Mission with their founders — who founded Brahmo Samaj (1828)?",
+      "options": ["Swami Dayanand Saraswati", "Raja Ram Mohan Roy", "Jyotirao Phule", "Swami Vivekananda"],
+      "correctIndex": 1,
+      "explanation": "Raja Ram Mohan Roy founded Brahmo Samaj (1828), Dayanand founded Arya Samaj (1875), Phule founded Satyashodhak (1873), Vivekananda founded Ramakrishna Mission (1897).",
+      "examTag": "UPSSSC PET (2021)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/match-the-following-a-brahmo-sama--612635b2d8faf32bf43198e3"
+    },
+    {
+      "question": "Who founded the Arya Samaj in Bombay in 1875 with the slogan 'Go Back to the Vedas'?",
+      "options": ["Raja Ram Mohan Roy", "Swami Dayanand Saraswati", "Atmaram Pandurang", "M. G. Ranade"],
+      "correctIndex": 1,
+      "explanation": "Swami Dayanand Saraswati founded Arya Samaj (1875) and authored Satyarth Prakash (Hindi).",
+      "examTag": "DSSSB AE (2024)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/which-of-the-following-social-reform-societies-was--69f2f088135f2651ef406631"
+    },
+    {
+      "question": "Who established the Satyashodhak Samaj (1873) in Pune to fight Brahmanical caste dominance?",
+      "options": ["B. R. Ambedkar", "Jyotirao Phule", "E. V. Ramasamy Periyar", "Sri Narayana Guru"],
+      "correctIndex": 1,
+      "explanation": "Jyotirao Phule founded Satyashodhak Samaj (1873) and wrote Gulamgiri (1873) to uplift Shudras & Ati-Shudras.",
+      "examTag": "MP Police SI (2026)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/which-of-the-following-social-reform-organisations--6af6b147a6814aeda8836272"
+    },
+    {
+      "question": "The newspaper 'Rast Goftar' (Voice of Truth) propagated socio-religious reforms among which community?",
+      "options": ["Sikhs", "Parsis", "Muslims", "Jains"],
+      "correctIndex": 1,
+      "explanation": "Rast Goftar served as the weekly organ of the Rahnumai Mazdayasnan Sabha (1851), led by Dadabhai Naoroji for Parsi reforms.",
+      "examTag": "SSC CHSL (2023)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/rast-goftar-a-newspaper-propagated-the-messages--64e963f43da0e6af11ff361e"
+    },
+    {
+      "question": "Which political association launched in Madras Presidency became popularly known as the 'Justice Party'?",
+      "options": ["Madras Mahajana Sabha", "South Indian Liberal Federation", "Self-Respect Movement", "Home Rule League"],
+      "correctIndex": 1,
+      "explanation": "Founded by T. M. Nair, P. Theagaraya Chetty & C. Natesa Mudaliar (1916–17), SILF became known as the Justice Party after its English daily 'Justice'.",
+      "examTag": "TNPSC Group 1 (2021)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/which-political-association-became-known-as-the-ju--60c0a026a4a6f7b2f328923e"
+    },
+    {
+      "question": "Who FIRST translated the Bhagavad Gita into English (1785)?",
+      "options": ["Annie Besant", "Max Müller", "Charles Wilkins", "William Jones"],
+      "correctIndex": 2,
+      "explanation": "Charles Wilkins (of the Asiatic Society) first translated the Bhagavad Gita into English in 1785 — Annie Besant translated it much later.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "The Central Hindu College at Banaras (1898), which evolved into Banaras Hindu University (1916), was founded by:",
+      "options": ["Madan Mohan Malaviya", "Annie Besant", "Raja Ram Mohan Roy", "G. K. Gokhale"],
+      "correctIndex": 1,
+      "explanation": "Annie Besant laid the foundation of Central Hindu College (1898), later expanded into BHU by Madan Mohan Malaviya in 1916.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "In which language was Swami Dayanand Saraswati's famous book 'Satyarth Prakash' written?",
+      "options": ["Sanskrit", "Hindi", "Gujarati", "English"],
+      "correctIndex": 1,
+      "explanation": "Satyarth Prakash was written in Hindi; Ved Bhashya Bhumika and Ved Bhashya were written in Sanskrit.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who led the Young Bengal Movement at Hindu College, Calcutta in the 1820s?",
+      "options": ["David Hare", "Henry Vivian Derozio", "Ishwar Chandra Vidyasagar", "Debendranath Tagore"],
+      "correctIndex": 1,
+      "explanation": "Henry Vivian Derozio inspired radical rationalist students known as the Derozians / Young Bengal.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who founded the Prarthana Samaj in Bombay in 1867?",
+      "options": ["Atmaram Pandurang", "Dayanand Saraswati", "Jyotirao Phule", "Keshab Chandra Sen"],
+      "correctIndex": 0,
+      "explanation": "Atmaram Pandurang founded Prarthana Samaj (1867); M. G. Ranade later became its driving force.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "The Wahabi Movement aimed to convert India from 'Dar-ul-Harb' into:",
+      "options": ["Dar-ul-Salam", "Dar-ul-Islam", "Dar-ul-Aman", "Khilafat"],
+      "correctIndex": 1,
+      "explanation": "Led by Syed Ahmad Barelvi, the Wahabi Movement sought to turn 'Dar-ul-Harb' (land of non-believers) into 'Dar-ul-Islam' (land of Islam).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Under which Governor-General was Sati abolished in 1829 following Raja Ram Mohan Roy's campaign?",
+      "options": ["Lord Cornwallis", "Lord William Bentinck", "Lord Dalhousie", "Lord Hastings"],
+      "correctIndex": 1,
+      "explanation": "Lord William Bentinck passed Bengal Sati Regulation XVII in December 1829.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    }
+  ],
+  "8": [
+    {
+      "question": "Kunwar Singh led the Revolt of 1857 from which region?",
+      "options": ["Kanpur", "Lucknow", "Bihar (Arrah / Jagdishpur)", "Bareilly"],
+      "correctIndex": 2,
+      "explanation": "80-year-old zamindar Babu Kunwar Singh led the 1857 resistance in Bihar (Arrah / Jagdishpur).",
+      "examTag": "45th BPSC Prelims (2002)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/kunwar-singh-held-the-revolt-of-1857-in--639593383437d0183843088b"
+    },
+    {
+      "question": "The Ilbert Bill Controversy (1883–84) under Lord Ripon was related to:",
+      "options": ["Banning Indian-language press", "Disarming Indian citizens", "Removing racial bar so Indian judges could try Europeans", "Lowering ICS exam age"],
+      "correctIndex": 2,
+      "explanation": "Drafted by Law Member C. P. Ilbert, the bill sought judicial equality by allowing Indian magistrates to try European subjects.",
+      "examTag": "UPSC Prelims (2013)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/the-ilbert-bill-controversy-was-related-to-the--60290531902b213b7ea6100d"
+    },
+    {
+      "question": "Which Viceroy faced the fierce European backlash known as the Ilbert Bill Controversy?",
+      "options": ["Lord Lytton", "Lord Ripon", "Lord Dufferin", "Lord Curzon"],
+      "correctIndex": 1,
+      "explanation": "Lord Ripon introduced the Ilbert Bill (1883); intense European opposition forced its dilution and sparked Indian nationalism.",
+      "examTag": "Delhi Police Constable (2026)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/what-was-the-ilbert-bill-controversy--69ef94e9c3599dd1867f2ed7"
+    },
+    {
+      "question": "Under the Indian Councils Act 1861, how many additional members could the Viceroy nominate for legislative purposes?",
+      "options": ["4 to 8", "6 to 12", "10 to 16", "12 to 24"],
+      "correctIndex": 1,
+      "explanation": "The 1861 Act allowed 6 to 12 additional members (2-year term), at least half non-officials, and introduced the portfolio system.",
+      "examTag": "SSC Grad. Level (2022)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/according-to-the-indian-councils-act-1861-for-pur--6308f8967fad062554bc5976"
+    },
+    {
+      "question": "Which Act introduced the portfolio system and gave the Viceroy 6-month emergency ordinance power?",
+      "options": ["GoI Act 1858", "Indian Councils Act 1861", "Indian Councils Act 1892", "Morley–Minto Act 1909"],
+      "correctIndex": 1,
+      "explanation": "Indian Councils Act 1861 formalised Lord Canning's portfolio system and granted 6-month ordinance powers.",
+      "examTag": "UGC NET History (2025)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/which-of-the-following-is-correct-about-indian-cou--686ce5c2bba458462dc5c6d1"
+    },
+    {
+      "question": "On which date did the Revolt of 1857 break out at Meerut?",
+      "options": ["29 March 1857", "10 May 1857", "15 August 1857", "1 November 1858"],
+      "correctIndex": 1,
+      "explanation": "On 10 May 1857, sepoys revolted at Meerut and marched to Delhi the next day.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who suppressed the Revolt of 1857 at Jhansi and described Rani Lakshmibai as 'the only man among the rebels'?",
+      "options": ["John Nicholson", "Colin Campbell", "Sir Hugh Rose", "Colonel Neill"],
+      "correctIndex": 2,
+      "explanation": "Sir Hugh Rose defeated Rani Lakshmibai at Jhansi/Gwalior; Colin Campbell recaptured Kanpur, Lucknow & Bareilly.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who became the first Viceroy of India under the Government of India Act, 1858?",
+      "options": ["Lord Dalhousie", "Lord Canning", "Lord Elgin I", "Lord Mayo"],
+      "correctIndex": 1,
+      "explanation": "Lord Canning was the last Governor-General of India (under EIC) and the first Viceroy (under the Crown).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who were the first three Indians nominated to the Viceroy's Legislative Council in 1862?",
+      "options": ["Naoroji, Gokhale & Tilak", "Maharaja of Patiala, Raja of Benares & Sir Dinkar Rao", "Bonnerjee, Tyabji & Mehta", "Syed Ahmad Khan, Badruddin & Ranade"],
+      "correctIndex": 1,
+      "explanation": "Lord Canning nominated the Maharaja of Patiala, Raja Sir Deo Narayan Singh of Benares, and Sir Dinkar Rao in 1862.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "In which year was the Durand Line drawn demarcating British India (now Pakistan) and Afghanistan?",
+      "options": ["1873", "1879", "1893", "1905"],
+      "correctIndex": 2,
+      "explanation": "The Durand Commission drew the Durand Line in 1893 during Lord Lansdowne's viceroyalty (NOT 1873).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which Viceroy passed the Indian Arms Act (1878) prohibiting Indians from carrying arms without a licence?",
+      "options": ["Lord Ripon", "Lord Lytton", "Lord Mayo", "Lord Curzon"],
+      "correctIndex": 1,
+      "explanation": "Lord Lytton passed both the Vernacular Press Act and the Arms Act in 1878.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "What new right did the Indian Councils Act 1892 grant to legislative council members?",
+      "options": ["Voting on the entire Budget", "Discussing the Budget & asking questions (no vote)", "Moving No-Confidence motions", "Passing Constitutional Amendments"],
+      "correctIndex": 1,
+      "explanation": "The 1892 Act permitted Budget discussion and asking questions (without voting or supplementary questions).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    }
+  ],
+  "9": [
+    {
+      "question": "Who was the first President of the Indian National Congress (1885)?",
+      "options": ["A. O. Hume", "W. C. Bonnerjee", "Dadabhai Naoroji", "Badruddin Tyabji"],
+      "correctIndex": 1,
+      "explanation": "W. C. Bonnerjee presided over the inaugural session (1885, Bombay); A. O. Hume was founder & General Secretary.",
+      "examTag": "Gujarat PSI (2017)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/who-was-the-first-president-of-the-indian-national--693029ff0ac3e11680bdb819"
+    },
+    {
+      "question": "In which year did Womesh Chunder Bonnerjee preside over the first session of the Indian National Congress?",
+      "options": ["1883", "1885", "1886", "1887"],
+      "correctIndex": 1,
+      "explanation": "The inaugural INC session met on 28 December 1885 at Gokuldas Tejpal Sanskrit College, Bombay (72 delegates).",
+      "examTag": "DSSSB TGT (2025)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/in-which-year-did-womesh-chandra-bonnerjee-preside--69a58ade6f05d74f7035f575"
+    },
+    {
+      "question": "Where was the first session of the Indian National Congress held in 1885?",
+      "options": ["Calcutta", "Poona", "Bombay", "Madras"],
+      "correctIndex": 2,
+      "explanation": "Originally planned at Poona, the venue shifted to Bombay due to a cholera outbreak.",
+      "examTag": "WBCS Prelims (2019)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/the-first-session-of-the-indian-national-congress--5f743b5dc0c9d04fbcf369e2"
+    },
+    {
+      "question": "During whose tenure was the First Factory Act (1881) passed to improve labour conditions?",
+      "options": ["Lord Lytton", "Lord Ripon", "Lord Lansdowne", "Lord Curzon"],
+      "correctIndex": 1,
+      "explanation": "Lord Ripon passed the First Factory Act (1881) barring child labour under age 7 and limiting 7–12 yr olds to 9 hrs/day.",
+      "examTag": "KSP Civil SI (2020)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/the-first-factory-act-in-india-to-improve-labor-co--60797c9894ff53a9bd7f92f6"
+    },
+    {
+      "question": "Who was the Viceroy of India when the Indian National Congress was founded in 1885?",
+      "options": ["Lord Ripon", "Lord Dufferin", "Lord Lytton", "Lord Lansdowne"],
+      "correctIndex": 1,
+      "explanation": "Lord Dufferin was Viceroy (1884–88) during the founding of INC in December 1885.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who was the first Muslim President of the Indian National Congress (Madras, 1887)?",
+      "options": ["Rahimtulla Sayani", "Badruddin Tyabji", "Maulana Azad", "M. A. Ansari"],
+      "correctIndex": 1,
+      "explanation": "First 4 Presidents trick (B–N–T–Y): Bonnerjee (1885), Naoroji (1886), Tyabji (1887), George Yule (1888).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who was the first English / non-Indian President of the INC (Allahabad, 1888)?",
+      "options": ["A. O. Hume", "William Wedderburn", "George Yule", "Henry Cotton"],
+      "correctIndex": 2,
+      "explanation": "George Yule presided over the 1888 Allahabad session; A. O. Hume never served as INC President.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which Moderate leader, known as the 'Grand Old Man of South India', founded 'The Hindu' and 'Swadesamitran'?",
+      "options": ["Dadabhai Naoroji", "G. Subramania Iyer", "P. Ananda Charlu", "Surendranath Banerjee"],
+      "correctIndex": 1,
+      "explanation": "G. Subramania Iyer founded The Hindu (English), Swadesamitran (Tamil), and the Madras Mahajana Sabha.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "A. O. Hume is also remembered in science as the 'Father of Indian ______'?",
+      "options": ["Botany", "Ornithology", "Geology", "Archaeology"],
+      "correctIndex": 1,
+      "explanation": "A. O. Hume authored 'The Nests and Eggs of Indian Birds' and is called the Father of Indian Ornithology.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "The Second Factory Act (1891), passed under Lord Lansdowne, raised the minimum age of child labour from 7 to:",
+      "options": ["8 years", "9 years", "12 years", "14 years"],
+      "correctIndex": 1,
+      "explanation": "The 1891 Act set minimum child age at 9 (max 7 hrs for 9–14), women at 11 hrs, and added a weekly holiday.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which sector was explicitly EXCLUDED from the Second Factory Act of 1891?",
+      "options": ["Cotton mills", "Jute mills", "Tea & coffee plantations", "Railways"],
+      "correctIndex": 2,
+      "explanation": "The Second Factory Act (1891) did NOT apply to tea and coffee plantations.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "How many delegates attended the inaugural session of the Indian National Congress in 1885?",
+      "options": ["52", "72", "96", "108"],
+      "correctIndex": 1,
+      "explanation": "72 delegates from across India attended the first INC session in Bombay in December 1885.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    }
+  ],
+  "10": [
+    {
+      "question": "In which year was Bengal partitioned by Lord Curzon?",
+      "options": ["1903", "1905", "1906", "1911"],
+      "correctIndex": 1,
+      "explanation": "Lord Curzon enforced the Partition of Bengal on 16 October 1905, sparking the Swadeshi & Boycott movements.",
+      "examTag": "Telangana HC (2025)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/when-was-bengal-partitioned--69851d2727307c1760e331f5"
+    },
+    {
+      "question": "Arrange in chronological order: 1. Partition of Bengal  2. Muslim League formed  3. Surat Split",
+      "options": ["1 – 2 – 3", "2 – 1 – 3", "1 – 3 – 2", "3 – 2 – 1"],
+      "correctIndex": 0,
+      "explanation": "Partition of Bengal (16 Oct 1905) → Muslim League at Dhaka (30 Dec 1906) → Surat Split (Dec 1907).",
+      "examTag": "TGPSC AEE (2023)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/what-is-the-correct-chronological-order-first-to--6a27ebe59f43b9e90222abe2"
+    },
+    {
+      "question": "Who presided over the historic Surat Split session of the INC in December 1907?",
+      "options": ["Dadabhai Naoroji", "Dr. Rash Behari Ghosh", "B. G. Tilak", "G. K. Gokhale"],
+      "correctIndex": 1,
+      "explanation": "Dr. Rash Behari Ghosh presided over the 1907 Surat session on the banks of River Tapti (not Rash Behari Bose).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Where was the All-India Muslim League founded on 30 December 1906?",
+      "options": ["Aligarh", "Simla", "Dhaka (Dacca)", "Lucknow"],
+      "correctIndex": 2,
+      "explanation": "Nawab Salimullah of Dhaka, Aga Khan III, and Mohsin-ul-Mulk founded the Muslim League in Dhaka on 30 Dec 1906.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which Viceroy passed the Ancient Monuments Preservation Act (1904) and Official Secrets Act (1904)?",
+      "options": ["Lord Minto II", "Lord Curzon", "Lord Hardinge II", "Lord Ripon"],
+      "correctIndex": 1,
+      "explanation": "Lord Curzon passed the Indian Universities Act, Official Secrets Act, and Ancient Monuments Preservation Act all in 1904.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who called for observing 'Raksha Bandhan' as a symbol of Hindu–Muslim unity during the Partition of Bengal (1905)?",
+      "options": ["Aurobindo Ghosh", "Rabindranath Tagore", "Bipin Chandra Pal", "Surendranath Banerjee"],
+      "correctIndex": 1,
+      "explanation": "Rabindranath Tagore urged Hindus and Muslims to tie rakhis on 16 October 1905 to demonstrate unity against partition.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who authored the nationalist book 'The Soul of India'?",
+      "options": ["Lala Lajpat Rai", "Bipin Chandra Pal", "Aurobindo Ghosh", "Dadabhai Naoroji"],
+      "correctIndex": 1,
+      "explanation": "Moderate-turned-Extremist leader Bipin Chandra Pal authored 'The Soul of India'.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "After his imprisonment during Swadeshi, Aurobindo Ghosh retired to which French territory for spiritual pursuits?",
+      "options": ["Chandernagore", "Pondicherry", "Mahe", "Goa"],
+      "correctIndex": 1,
+      "explanation": "Aurobindo Ghosh moved to French-held Pondicherry and focused on philosophy and yoga.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which delegation met Viceroy Lord Minto on 1 October 1906 demanding separate electorates for Muslims?",
+      "options": ["Dhaka Deputation", "Simla Deputation", "Lucknow Pact", "Aligarh Mission"],
+      "correctIndex": 1,
+      "explanation": "Led by Aga Khan, the Simla Deputation demanded separate electorates, later granted under Morley–Minto Reforms (1909).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "At which session did the Moderates and Extremists finally reunite after the 1907 Surat Split?",
+      "options": ["Calcutta (1911)", "Lucknow (1916)", "Nagpur (1920)", "Lahore (1929)"],
+      "correctIndex": 1,
+      "explanation": "After nine years of split, Moderates and Extremists reunited at the Lucknow Session (1916) alongside the Lucknow Pact.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "In which year was the Partition of Bengal officially annulled?",
+      "options": ["1909", "1911", "1916", "1919"],
+      "correctIndex": 1,
+      "explanation": "King George V announced the annulment of the Partition of Bengal and shift of capital to Delhi at the Delhi Durbar (1911).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which of the following Muslim leaders actively participated in the Swadeshi Movement?",
+      "options": ["Abdul Rasul & Liaqat Hussain", "Nawab Salimullah", "Lord Minto", "None of the above"],
+      "correctIndex": 0,
+      "explanation": "Barrister Abdul Rasul, Liaqat Hussain, Guznavi, and Maulana Azad supported Swadeshi despite upper-class abstention.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    }
+  ]
+}

@@ -1,0 +1,816 @@
+{
+  "1": [
+    {
+      "question": "Which treaty ended the Second Carnatic War (1749–1754)?",
+      "options": [
+        "Treaty of Aix-la-Chapelle (1748)",
+        "Treaty of Pondicherry (1754)",
+        "Treaty of Paris (1763)",
+        "Treaty of Madras (1769)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Treaty sequence trick (A–P–P): Aix-la-Chapelle (1748) ended 1st, Pondicherry (1754) ended 2nd, and Paris (1763) ended 3rd Carnatic War.",
+      "examTag": "KEA VAO (2024)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/with-reference-to-the-carnatic-wars-consider-the--6a842f03ab06e38098d75519"
+    },
+    {
+      "question": "In the Battle of Wandiwash (22 January 1760), who commanded the victorious British army?",
+      "options": [
+        "Robert Clive",
+        "Hector Munro",
+        "Sir Eyre Coote",
+        "Lord Wellesley"
+      ],
+      "correctIndex": 2,
+      "explanation": "General Eyre Coote led the British force that defeated Count de Lally (French) at Wandiwash in Tamil Nadu.",
+      "examTag": "BPSC 66th",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/the-famous-battle-of-wandiwash-in-1760-was-fought--601b89adec3c92a54d455dd6"
+    },
+    {
+      "question": "Which Carnatic War began over succession disputes INSIDE India rather than a war in Europe?",
+      "options": [
+        "First Carnatic War",
+        "Second Carnatic War",
+        "Third Carnatic War",
+        "None of the above"
+      ],
+      "correctIndex": 1,
+      "explanation": "The 1st (Austrian Succession) and 3rd (Seven Years' War) echoed European conflicts, whereas the 2nd started over succession in Hyderabad and Arcot.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "The First Carnatic War (1740–48) was the Indian extension of which European conflict?",
+      "options": [
+        "Seven Years' War",
+        "Austrian War of Succession",
+        "Crimean War",
+        "Napoleonic Wars"
+      ],
+      "correctIndex": 1,
+      "explanation": "The First Carnatic War broke out as an extension of the Austrian War of Succession in Europe and ended with the Treaty of Aix-la-Chapelle (1748).",
+      "examTag": "BSSC Steno (2025)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/which-treaty-brought-an-end-to-the-first-carnatic--6b23db72f53ebf4355e20f0d"
+    },
+    {
+      "question": "Who led the French army to victory in the Battle of Adyar / St. Thome (1746)?",
+      "options": [
+        "Count de Lally",
+        "Captain Paradise",
+        "La Bourdonnais",
+        "Marquis de Bussy"
+      ],
+      "correctIndex": 1,
+      "explanation": "A small disciplined French force under Captain Paradise defeated Anwaruddin's large army led by Mahfuz Khan on the banks of River Adyar.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who was the French Governor who captured Madras in 1746 with naval help from La Bourdonnais?",
+      "options": [
+        "Joseph François Dupleix",
+        "Count de Lally",
+        "Francois Martin",
+        "Bussy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dupleix was the French Governor-General at Pondicherry who captured Madras during the First Carnatic War before being recalled in 1754.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who carried out the daring capture and 50-day defence of Arcot in 1751?",
+      "options": [
+        "Stringer Lawrence",
+        "Robert Clive",
+        "Eyre Coote",
+        "Warren Hastings"
+      ],
+      "correctIndex": 1,
+      "explanation": "Robert Clive captured Arcot in 1751 and defended it for 50 days, breaking French dominance in the Second Carnatic War.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which European war triggered the Third Carnatic War (1758–63)?",
+      "options": [
+        "War of Spanish Succession",
+        "Seven Years' War",
+        "Franco-Prussian War",
+        "Crimean War"
+      ],
+      "correctIndex": 1,
+      "explanation": "When Britain and France clashed in Europe during the Seven Years' War (1756–63), the Third Carnatic War began in India.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Under the Treaty of Paris (1763), what restriction was placed on French factories in India?",
+      "options": [
+        "Total ban on Indian trade",
+        "Forced expulsion from Pondicherry",
+        "Returned as trading posts without fortifications or armies",
+        "Merged with English factories"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pondicherry and Chandernagore were returned to France solely as unfortified trading settlements with no military power.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Whom did the French back for the Nawabship of Arcot during the Second Carnatic War?",
+      "options": [
+        "Muhammad Ali",
+        "Anwaruddin",
+        "Chanda Sahib",
+        "Nasir Jung"
+      ],
+      "correctIndex": 2,
+      "explanation": "French (Dupleix) backed Muzaffar Jung (Hyderabad) and Chanda Sahib (Arcot), while the English backed Nasir Jung and Anwaruddin/Muhammad Ali.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Arrange the following treaties in correct chronological order: 1. Paris  2. Aix-la-Chapelle  3. Pondicherry",
+      "options": [
+        "2 – 3 – 1",
+        "1 – 2 – 3",
+        "3 – 2 – 1",
+        "2 – 1 – 3"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aix-la-Chapelle (1748) → Pondicherry (1754) → Paris (1763). Memory trick: A–P–P.",
+      "examTag": "UPPSC PCS (2016)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/match-list-i-with-list-ii-and-select-the-correct--607a7699ca2102cd420221ee"
+    },
+    {
+      "question": "Which was the main French headquarters on the Coromandel Coast of India?",
+      "options": [
+        "Madras",
+        "Pondicherry",
+        "Surat",
+        "Calcutta"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pondicherry served as the chief French headquarters, whereas the British held three major ports — Calcutta, Bombay, and Madras.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    }
+  ],
+  "2": [
+    {
+      "question": "Who commanded the British forces in the decisive Battle of Buxar (1764)?",
+      "options": [
+        "Robert Clive",
+        "Major Hector Munro",
+        "Warren Hastings",
+        "Eyre Coote"
+      ],
+      "correctIndex": 1,
+      "explanation": "Major Hector Munro led the British victory at Buxar (22 Oct 1764). Robert Clive returned later in 1765 to sign the Treaty of Allahabad.",
+      "examTag": "Bihar STET (2025)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/in-battle-of-buxar-english-army-was-led-by--6ab112c384679883529cc5cf"
+    },
+    {
+      "question": "On which date was the Battle of Plassey fought between Siraj-ud-Daulah and Robert Clive?",
+      "options": [
+        "23 June 1757",
+        "22 October 1764",
+        "22 January 1760",
+        "12 August 1765"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Battle of Plassey took place on 23 June 1757 on the banks of River Bhagirathi in Bengal.",
+      "examTag": "SSC MTS (2019)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/battle-of-plassey-was-fought-between-________--5e0dd66c2289fa0cfe73af88"
+    },
+    {
+      "question": "To which city did Mir Qasim shift his capital from Murshidabad to stay away from Calcutta?",
+      "options": [
+        "Patna",
+        "Buxar",
+        "Munger",
+        "Chittagong"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mir Qasim shifted his capital from Murshidabad to Munger (Bihar) and set up a modern arms factory there.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who abolished the Dual System of Bengal in 1772?",
+      "options": [
+        "Robert Clive",
+        "Warren Hastings",
+        "Lord Cornwallis",
+        "Vansittart"
+      ],
+      "correctIndex": 1,
+      "explanation": "Introduced by Robert Clive in 1765 after the Treaty of Allahabad, the Dual System was abolished by Warren Hastings in 1772.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Under the Treaty of Allahabad (1765), the Mughal Emperor Shah Alam II granted Diwani rights of which provinces to the EIC?",
+      "options": [
+        "Bengal, Assam & Bihar",
+        "Bengal, Bihar & Odisha",
+        "Awadh, Bengal & Delhi",
+        "Madras, Bengal & Bombay"
+      ],
+      "correctIndex": 1,
+      "explanation": "Shah Alam II granted the Diwani (revenue rights) of Bengal, Bihar, and Odisha in exchange for Allahabad, Kara, and ₹26 lakh annual pension.",
+      "examTag": "CDS-II (2026)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/consider-the-following-statements-about-the-treaty--6aab9293d10b627c1ce08c7a"
+    },
+    {
+      "question": "Which trio of Indian rulers fought against the British in the Battle of Buxar (1764)?",
+      "options": [
+        "Siraj-ud-Daulah, Mir Jafar & Tipu",
+        "Mir Qasim, Shuja-ud-Daulah & Shah Alam II",
+        "Mir Jafar, Nana Phadnavis & Hyder Ali",
+        "Alivardi Khan, Siraj & Shuja"
+      ],
+      "correctIndex": 1,
+      "explanation": "Buxar pitted Hector Munro against the triple alliance of Mir Qasim (Bengal), Shuja-ud-Daulah (Awadh), and Shah Alam II (Mughal Emperor).",
+      "examTag": "SSC CPO (2022)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/the-battle-of-buxar-was-fought-between-the-forces--6376bd5acd2462edfe8a8115"
+    },
+    {
+      "question": "Which Commander-in-Chief betrayed Nawab Siraj-ud-Daulah during the Battle of Plassey (1757)?",
+      "options": [
+        "Mir Qasim",
+        "Mir Jafar",
+        "Mir Madan",
+        "Mohan Lal"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mir Jafar stayed inactive during the battle after striking a secret deal with Robert Clive and became puppet Nawab of Bengal afterward.",
+      "examTag": "SSC CPO (2020)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/one-of-the-main-reasons-for-the-defeat-of-nawab-si--5fe6ce6e2500bdaafa737ef2"
+    },
+    {
+      "question": "Which three districts did Mir Qasim cede to the East India Company under the Treaty of 1760?",
+      "options": [
+        "Burdwan, Midnapore & Chittagong",
+        "Dhaka, Sylhet & Patna",
+        "Hooghly, Nadia & Malda",
+        "24 Parganas, Howrah & Gaya"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trick (B–M–C): Burdwan, Midnapore, and Chittagong were ceded by Mir Qasim to Governor Vansittart in 1760.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "How much annual pension did the EIC agree to pay Mughal Emperor Shah Alam II under the Treaty of Allahabad (1765)?",
+      "options": [
+        "₹10 lakh",
+        "₹26 lakh",
+        "₹50 lakh",
+        "₹53 lakh"
+      ],
+      "correctIndex": 1,
+      "explanation": "Shah Alam II received ₹26 lakh annually for Diwani rights; Shuja-ud-Daulah of Awadh paid ₹50 lakh as war indemnity.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which devastating disaster struck Bengal in 1770 during the Dual System of Government?",
+      "options": [
+        "Calcutta Cyclone",
+        "Great Bengal Famine",
+        "Santhal Rebellion",
+        "Sannyasi Revolt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Severe revenue extraction under Clive's Dual System aggravated the Great Bengal Famine of 1770, killing roughly one-third of Bengal's population.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "What does 'Diwani' mean in the Dual System of Bengal (1765–72)?",
+      "options": [
+        "Criminal justice & police",
+        "Military defence",
+        "Revenue collection & civil justice",
+        "Foreign affairs"
+      ],
+      "correctIndex": 2,
+      "explanation": "Diwani meant revenue collection & civil justice (held by EIC); Nizamat meant police & criminal justice (left nominally to the Nawab).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Arrange the following in chronological order: 1. Treaty of Allahabad  2. Battle of Plassey  3. Battle of Buxar",
+      "options": [
+        "2 – 3 – 1",
+        "1 – 2 – 3",
+        "3 – 2 – 1",
+        "2 – 1 – 3"
+      ],
+      "correctIndex": 0,
+      "explanation": "Plassey (1757) → Buxar (1764) → Treaty of Allahabad (1765).",
+      "examTag": "RRB NTPC CBT-I (2026)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/which-battle-is-regarded-as-the-turning-point-that--69d4d2fd72e8d65848e55e46"
+    }
+  ],
+  "3": [
+    {
+      "question": "Which treaty ended the Third Anglo-Mysore War (1790–92) and forced Tipu Sultan to cede half his kingdom?",
+      "options": [
+        "Treaty of Madras",
+        "Treaty of Mangalore",
+        "Treaty of Seringapatam",
+        "Treaty of Salbai"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mysore treaty trick (M–M–S–Dead): Madras (1769), Mangalore (1784), Seringapatam (1792), Tipu killed (1799).",
+      "examTag": "Karnataka Police (2020)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/treaty-of-seringapatamwas-signed-at-the-end--60bdc40faa802b1679e81bbe"
+    },
+    {
+      "question": "Which treaty gave the British 20 years of peace with the Marathas after the First Anglo-Maratha War?",
+      "options": [
+        "Treaty of Surat (1775)",
+        "Treaty of Salbai (1782)",
+        "Treaty of Bassein (1802)",
+        "Treaty of Poona (1817)"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Treaty of Salbai (1782) ended the First Anglo-Maratha War and secured 20 years of peace between the EIC and the Marathas.",
+      "examTag": "SSC MTS (2025)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/in-which-year-was-the-treaty-of-salbai-signed-betw--6afc36cf6e0469ab26da39ec"
+    },
+    {
+      "question": "Which war is also known as the 'Pindari War' and resulted in abolishing the Peshwaship?",
+      "options": [
+        "First Anglo-Maratha War",
+        "Second Anglo-Maratha War",
+        "Third Anglo-Maratha War",
+        "Fourth Anglo-Mysore War"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Third Anglo-Maratha War (1817–18) under Lord Hastings crushed the Pindaris, abolished Peshwaship, and carved out Satara for Pratap Singh.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which treaty ended the Second Anglo-Mysore War (1780–84) on equal terms?",
+      "options": [
+        "Treaty of Madras (1769)",
+        "Treaty of Mangalore (1784)",
+        "Treaty of Seringapatam (1792)",
+        "Treaty of Bassein (1802)"
+      ],
+      "correctIndex": 1,
+      "explanation": "After Hyder Ali's death (1782), Tipu Sultan concluded the Treaty of Mangalore (1784) with mutual restitution of territories.",
+      "examTag": "SSC CGL (2019)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/tipu-sultan-and-british-east-india-company-signed--5d4eb885fdb8bb5073d6b8a4"
+    },
+    {
+      "question": "Who was the British Governor-General during the Fourth Anglo-Mysore War (1799) in which Tipu Sultan died?",
+      "options": [
+        "Warren Hastings",
+        "Lord Cornwallis",
+        "Lord Wellesley",
+        "Lord Hastings"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lord Wellesley defeated Tipu Sultan on 4 May 1799 at Seringapatam and restored the Wodeyar dynasty under Subsidiary Alliance.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which Maratha Peshwa signed the Treaty of Bassein (1802) accepting the Subsidiary Alliance?",
+      "options": [
+        "Madhavrao I",
+        "Madhavrao II",
+        "Baji Rao II",
+        "Nana Saheb"
+      ],
+      "correctIndex": 2,
+      "explanation": "Peshwa Baji Rao II signed the Treaty of Bassein (31 Dec 1802) with Lord Wellesley, triggering the Second Anglo-Maratha War.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which Mysore ruler planted the 'Tree of Liberty' at Seringapatam and became a member of the Jacobin Club?",
+      "options": [
+        "Hyder Ali",
+        "Tipu Sultan",
+        "Krishnaraja Wodeyar",
+        "Nizam Ali"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tipu Sultan embraced French Revolutionary ideals, planted the Tree of Liberty, and pioneered iron-cased Mysorean rockets.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "The First Anglo-Mysore War (1767–69) concluded with which treaty?",
+      "options": [
+        "Treaty of Madras (1769)",
+        "Treaty of Mangalore (1784)",
+        "Treaty of Surat (1775)",
+        "Treaty of Aix-la-Chapelle (1748)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hyder Ali reached the gates of Madras, forcing the British to sign the defensive Treaty of Madras in April 1769.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who negotiated the Treaty of Salbai (1782) on behalf of the Marathas?",
+      "options": [
+        "Baji Rao II",
+        "Mahadji Scindia",
+        "Raghunath Rao",
+        "Malhar Rao Holkar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mahadji Scindia mediated the Treaty of Salbai (1782) between the Maratha Empire and Warren Hastings.",
+      "examTag": "UPSSSC VDO (2023)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/the-treaty-of-seringpatam-was-signed-between-tipu--65f983e4eaf4d46cf0c39130"
+    },
+    {
+      "question": "Where was Peshwa Baji Rao II pensioned off after the Third Anglo-Maratha War (1818)?",
+      "options": [
+        "Satara",
+        "Bithoor (near Kanpur)",
+        "Nagpur",
+        "Jhansi"
+      ],
+      "correctIndex": 1,
+      "explanation": "After abolishing Peshwaship in 1818, the British sent Baji Rao II to Bithoor on an annual pension.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "After 1818, the small Kingdom of Satara was carved out for which descendant of Chhatrapati Shivaji?",
+      "options": [
+        "Shahu II",
+        "Pratap Singh",
+        "Madhavrao II",
+        "Nana Phadnavis"
+      ],
+      "correctIndex": 1,
+      "explanation": "The British carved out Satara from the Peshwa's lands and handed it to Pratap Singh, a descendant of Shivaji.",
+      "examTag": "Delhi Police HC (2022)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/the-treaty-of-srirangapatnam-was-signed-in-1792-be--63663f1c4165102d523d8f58"
+    },
+    {
+      "question": "Which treaty started the First Anglo-Maratha War in 1775?",
+      "options": [
+        "Treaty of Salbai",
+        "Treaty of Surat",
+        "Treaty of Bassein",
+        "Treaty of Deogaon"
+      ],
+      "correctIndex": 1,
+      "explanation": "Raghunath Rao signed the Treaty of Surat (1775) with the Bombay Council, sparking the First Anglo-Maratha War; Salbai (1782) ended it.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    }
+  ],
+  "4": [
+    {
+      "question": "Which Indian state was the FIRST to accept Lord Wellesley's Subsidiary Alliance (1798)?",
+      "options": [
+        "Mysore",
+        "Awadh",
+        "Hyderabad",
+        "Tanjore"
+      ],
+      "correctIndex": 2,
+      "explanation": "Subsidiary Alliance order (H–M–T–A–P): Hyderabad (1798) was first, followed by Mysore (1799), Tanjore (1799), Awadh (1801), and Peshwa (1802).",
+      "examTag": "DSSSB Asst. Supt. (2026)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/the-subsidiary-alliance-was-introduced-by--6a7c71017b7e9580287ecd01"
+    },
+    {
+      "question": "Awadh (1856) was annexed by Lord Dalhousie on what official ground?",
+      "options": [
+        "Doctrine of Lapse",
+        "Subsidiary Alliance breach",
+        "Alleged misgovernance",
+        "War defeat"
+      ],
+      "correctIndex": 2,
+      "explanation": "Satara (1848) was first under Doctrine of Lapse, whereas Awadh (1856) was annexed citing alleged misgovernance.",
+      "examTag": "P&H HC Clerk (2026)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/what-was-the-principal-objective-of-the-doctrine-o--6aa8fdc490cb8dc534f2f374"
+    },
+    {
+      "question": "Which document is known as the 'Magna Carta of English Education in India'?",
+      "options": [
+        "Charter Act 1813",
+        "Macaulay's Minute 1835",
+        "Wood's Despatch 1854",
+        "Hunter Commission 1882"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wood's Despatch (1854) outlined the complete education hierarchy from vernacular primary schools to universities at Calcutta, Bombay & Madras (1857).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which princely state was the FIRST to be annexed under Lord Dalhousie's Doctrine of Lapse (1848)?",
+      "options": [
+        "Jhansi",
+        "Satara",
+        "Nagpur",
+        "Sambalpur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Doctrine of Lapse order: Satara (1848, 1st) → Jaitpur & Sambalpur (1849) → Baghat (1850) → Udaipur (1852) → Jhansi (1853) → Nagpur (1854).",
+      "examTag": "DSSSB PGT (2025)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/the-doctrine-of-lapse-leading-to-the-e--68d27b85854229a7c7a8e4e5"
+    },
+    {
+      "question": "Which Charter Act ended the East India Company's trade monopoly in India EXCEPT for tea and trade with China?",
+      "options": [
+        "Charter Act 1793",
+        "Charter Act 1813",
+        "Charter Act 1833",
+        "Charter Act 1853"
+      ],
+      "correctIndex": 1,
+      "explanation": "Charter Act 1813 ended monopoly except tea & China trade, allowed Christian missionaries, and allocated ₹1 lakh annually for education.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who became the first Governor-General of India under the Charter Act of 1833?",
+      "options": [
+        "Warren Hastings",
+        "Lord Cornwallis",
+        "Lord William Bentinck",
+        "Lord Dalhousie"
+      ],
+      "correctIndex": 2,
+      "explanation": "Charter Act 1833 converted the Governor-General of Bengal into the Governor-General of India — Lord William Bentinck was the first.",
+      "examTag": "UPSC Prelims (2023)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/by-which-one-of-the-following-acts-was-the-governo--647309384d164ca5e2edd254"
+    },
+    {
+      "question": "Which Act introduced open competitive examination for the Indian Civil Service (ICS)?",
+      "options": [
+        "Charter Act 1813",
+        "Charter Act 1833",
+        "Charter Act 1853",
+        "Government of India Act 1858"
+      ],
+      "correctIndex": 2,
+      "explanation": "Charter Act 1853 opened ICS recruitment to competitive exams, leading to the Macaulay Committee (1854).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who was the first Chief Justice of the Supreme Court established at Calcutta in 1774?",
+      "options": [
+        "Sir Elijah Impey",
+        "Lord Macaulay",
+        "John Shore",
+        "William Jones"
+      ],
+      "correctIndex": 0,
+      "explanation": "Under the Regulating Act 1773, the Supreme Court was set up at Calcutta (1774) with Sir Elijah Impey as Chief Justice plus 3 judges.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "In 1853, India's first passenger railway line ran between which two stations?",
+      "options": [
+        "Calcutta and Raniganj",
+        "Bombay and Thane",
+        "Madras and Arakkonam",
+        "Delhi and Agra"
+      ],
+      "correctIndex": 1,
+      "explanation": "Under Lord Dalhousie, India's first passenger train ran 34 km from Bombay (Bori Bunder) to Thane on 16 April 1853.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which Governor-General called himself the 'Bengal Tiger' and founded Fort William College (1800)?",
+      "options": [
+        "Lord Cornwallis",
+        "Lord Wellesley",
+        "Lord Dalhousie",
+        "Lord Hastings"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lord Wellesley (1798–1805) championed the Subsidiary Alliance and opened Fort William College at Calcutta in 1800.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which Act established the 'Double Government' of Court of Directors and Board of Control?",
+      "options": [
+        "Regulating Act 1773",
+        "Pitt's India Act 1784",
+        "Charter Act 1813",
+        "Charter Act 1853"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pitt's India Act 1784 separated commercial (Court of Directors) and political (Board of Control) affairs.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who was the first Law Member added to the Governor-General's Executive Council under the Charter Act of 1833?",
+      "options": [
+        "Lord Macaulay",
+        "Charles Wood",
+        "Sir Elijah Impey",
+        "Thomas Munro"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lord Macaulay became the 4th (Law) Member in 1833 and headed the first Law Commission.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    }
+  ],
+  "5": [
+    {
+      "question": "Which British land revenue system covered the LARGEST share (~51%) of British India's area?",
+      "options": [
+        "Permanent Settlement (Zamindari)",
+        "Ryotwari System",
+        "Mahalwari System",
+        "Izaredari System"
+      ],
+      "correctIndex": 1,
+      "explanation": "Area share trick (Z–R–M = 19–51–30): Ryotwari covered ~51% (largest), Mahalwari ~30%, and Permanent Settlement ~19%.",
+      "examTag": "SSC JE (2025)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/the-nature-of-land-revenue-settlements-introduced--6946bb3d43d82270c0cdfe1e"
+    },
+    {
+      "question": "The term 'Sunset Law' is famously associated with which land revenue system?",
+      "options": [
+        "Permanent Settlement (1793)",
+        "Ryotwari System (1820)",
+        "Mahalwari System (1822)",
+        "Taluqdari System"
+      ],
+      "correctIndex": 0,
+      "explanation": "Under the Permanent Settlement's Sunset Law, if a zamindar failed to deposit revenue before sunset on the due date, his estate was auctioned.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "In the Mahalwari System, who was responsible for collecting and paying revenue to the British?",
+      "options": [
+        "Zamindar",
+        "Individual ryot",
+        "Lambardar (village headman)",
+        "Diwan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Introduced by Holt Mackenzie and reformed under Bentinck (1833), the Mahalwari system used the village headman (Lambardar) for collective payment.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who introduced the Permanent Settlement (Zamindari System) in Bengal and Bihar in 1793?",
+      "options": [
+        "Warren Hastings",
+        "Lord Cornwallis",
+        "Thomas Munro",
+        "Holt Mackenzie"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lord Cornwallis introduced Permanent Settlement in 1793 based on John Shore's planning.",
+      "examTag": "OSSSC CRE (2025)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/what-was-the-effect-of-the-permanent-settlement-in--6a4e0cc41a51bfc80ecef484"
+    },
+    {
+      "question": "Who devised the Ryotwari System implemented across Madras and Bombay Presidencies?",
+      "options": [
+        "Lord Cornwallis & John Shore",
+        "Thomas Munro & Capt. Alexander Read",
+        "Holt Mackenzie & Bentinck",
+        "Robert Clive & Hastings"
+      ],
+      "correctIndex": 1,
+      "explanation": "Captain Alexander Read first tried Ryotwari in Baramahal and Sir Thomas Munro formally implemented it across Madras Presidency (1820).",
+      "examTag": "UPSC Prelims (2012)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/with-reference-to-ryotwari-settlement-consider-th--601c40f0284a3aafc44fe5fc"
+    },
+    {
+      "question": "Who authored 'Poverty and Un-British Rule in India' expounding the Drain of Wealth theory?",
+      "options": [
+        "R. C. Dutt",
+        "Dadabhai Naoroji",
+        "M. G. Ranade",
+        "G. K. Gokhale"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dadabhai Naoroji ('Grand Old Man of India') formulated the Drain of Wealth theory in 'Poverty and Un-British Rule in India' (1901).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "What share of collected land revenue went to the East India Company under Permanent Settlement (1793)?",
+      "options": [
+        "50%",
+        "10/11th (approx. 91%)",
+        "2/3rd",
+        "1/11th"
+      ],
+      "correctIndex": 1,
+      "explanation": "Under Permanent Settlement, zamindars deposited 10/11th of collected revenue to the EIC and retained 1/11th.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which Governor-General introduced the 'Policy of Ring Fence' (buffer states) toward Indian states?",
+      "options": [
+        "Warren Hastings",
+        "Lord Wellesley",
+        "Lord Dalhousie",
+        "Lord Curzon"
+      ],
+      "correctIndex": 0,
+      "explanation": "Warren Hastings (1765–1813 phase) pioneered the Policy of Ring Fence, defending Company borders by protecting neighbouring states like Awadh.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "The Mahalwari System was primarily introduced in which region of British India?",
+      "options": [
+        "Bengal, Bihar & Odisha",
+        "Madras & Bombay",
+        "Gangetic Valley, NW Provinces & Punjab",
+        "Assam & Coorg"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mahalwari operated across the Gangetic Valley, North-Western Provinces, parts of Central India, and Punjab.",
+      "examTag": "Punjab Police (2026)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/which-system-of-revenue-was-introduced-in-the-nort--6a7450d13357de107bdcfb16"
+    },
+    {
+      "question": "Which committee (1927) examined the relationship between the British Crown and Indian Princely States?",
+      "options": [
+        "Simon Commission",
+        "Butler Committee",
+        "Hunter Commission",
+        "Muddiman Committee"
+      ],
+      "correctIndex": 1,
+      "explanation": "During the Subordinate Union phase (1857–1935), the Butler Committee (1927) reviewed Crown paramountcy over Princely States.",
+      "examTag": "Allahabad HC APS (2021)",
+      "isPyq": true,
+      "refUrl": "https://testbook.com/question-answer/the-direct-settlement-between-the-government-and-t--6af185074aec114159161a36"
+    },
+    {
+      "question": "Who authored 'The Economic History of India' critiquing British land revenue policies?",
+      "options": [
+        "Dadabhai Naoroji",
+        "Romesh Chunder Dutt",
+        "B. G. Tilak",
+        "Gopal Hari Deshmukh"
+      ],
+      "correctIndex": 1,
+      "explanation": "R. C. Dutt authored 'The Economic History of India', complementing Dadabhai Naoroji's Drain Theory.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which stage of British policy toward Princely States was proposed by the Government of India Act, 1935?",
+      "options": [
+        "Ring Fence",
+        "Subordinate Isolation",
+        "Subordinate Union",
+        "Equal Federation"
+      ],
+      "correctIndex": 3,
+      "explanation": "Stages trick (E–R–SI–SU–EF): Equal Federation (1935–47) was proposed by the GoI Act 1935, though never implemented.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    }
+  ]
+}

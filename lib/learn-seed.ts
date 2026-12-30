@@ -1,4 +1,5 @@
 import { POLITY_PDF_CHAPTERS } from "./learn-polity-pdf";
+import { HISTORY_CHAPTERS } from "./learn-history";
 import type { LearningChapter, LearningModule } from "./types";
 
 /**
@@ -26,10 +27,10 @@ export const DEFAULT_LEARNING_MODULES: LearningModule[] = [
     moduleNumber: 2,
     title: "Modern Indian History",
     description:
-      "Decline of Mughals, British expansion, Revolt of 1857, socio-religious reforms, Indian National Movement, Gandhian era, and Independence.",
+      "Complete Modern Indian History textbook across 24 chapters — Carnatic Wars, Plassey & Buxar, Mysore & Maratha Wars, British Policies, Reforms, Freedom Struggle, Independence, and Governor-Generals.",
     accentColor: "#1e3a8a",
     level: "Beginner",
-    plannedChapterCount: 14,
+    plannedChapterCount: 24,
     sortOrder: 20,
     status: "published",
   },
@@ -174,4 +175,4 @@ export const MODULE_1_PLANNED_SYLLABUS: Array<{
 export const DEFAULT_LEARNING_CHAPTERS: Omit<
   LearningChapter,
   "createdAt" | "updatedAt"
->[] = [...POLITY_PDF_CHAPTERS];
+>[] = [...POLITY_PDF_CHAPTERS, ...HISTORY_CHAPTERS];

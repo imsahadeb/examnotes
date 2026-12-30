@@ -29,7 +29,7 @@ import {
   splitHtmlIntoFlowBlocks,
   type BookFlowBlock,
 } from "@/lib/learn-book-pages";
-import { POLITY_BN_CHAPTERS } from "@/lib/learn-polity-bn";
+import { getBengaliChapter, hasBengaliSupport } from "@/lib/learn-bn";
 import type { LearnQuizItem } from "@/lib/types";
 import { cn, formatShortDate } from "@/lib/utils";
 
@@ -107,6 +107,8 @@ interface BookPageModel {
   chapterUpdatedLabel: string;
   chapterTakeaways: string[];
   chapterQuiz: LearnQuizItem[];
+  quizSlice?: LearnQuizItem[];
+  quizStart?: number;
   kind:
     | "front-cover"
     | "title"
@@ -244,7 +246,7 @@ function BookReaderOverlay({
   onClose: () => void;
 }) {
   const { lang } = useLearnLanguage();
-  const isPolityModule = props.moduleSlug === "indian-polity-and-constitution";
+  const supportsBn = hasBengaliSupport(props.moduleSlug);
   const prevLangRef = useRef(lang);
 
   const [theme, setTheme] = useState<ReaderTheme>(() => {
@@ -357,9 +359,9 @@ function BookReaderOverlay({
     initialChapter,
   ]);
   const displayChapters = useMemo<LoadedBookChapter[]>(() => {
-    if (lang !== "bn" || !isPolityModule) return bookChapters;
+    if (lang !== "bn" || !supportsBn) return bookChapters;
     return bookChapters.map((ch) => {
-      const bn = POLITY_BN_CHAPTERS[ch.slug];
+      const bn = getBengaliChapter(props.moduleSlug, ch.slug);
       if (!bn) return ch;
       return {
         ...ch,
@@ -370,7 +372,7 @@ function BookReaderOverlay({
         quiz: bn.quiz,
       };
     });
-  }, [bookChapters, lang, isPolityModule]);
+  }, [bookChapters, lang, supportsBn, props.moduleSlug]);
 
   useEffect(() => {
     if (prevLangRef.current !== lang) {
@@ -723,13 +725,23 @@ function BookReaderOverlay({
       }
 
       if (ch.quiz.length > 0) {
-        out.push({
-          headLeft: ch.title,
-          headRight: `Ch. ${ch.chapterNumber} · Quiz`,
-          folio: out.length,
-          ...makeMeta(ch),
-          kind: "quiz",
-        });
+        const perPage = bookBox.w < 640 ? 2 : 3;
+        const totalQuizPages = Math.ceil(ch.quiz.length / perPage);
+        for (let qi = 0; qi < ch.quiz.length; qi += perPage) {
+          const pageNo = Math.floor(qi / perPage) + 1;
+          out.push({
+            headLeft: ch.title,
+            headRight:
+              totalQuizPages > 1
+                ? `Ch. ${ch.chapterNumber} · Quiz ${pageNo}/${totalQuizPages}`
+                : `Ch. ${ch.chapterNumber} · Quiz`,
+            folio: out.length,
+            ...makeMeta(ch),
+            quizSlice: ch.quiz.slice(qi, qi + perPage),
+            quizStart: qi + 1,
+            kind: "quiz",
+          });
+        }
       }
     }
 
@@ -761,7 +773,7 @@ function BookReaderOverlay({
     });
 
     return { pages: out, chapterStartPages: startMap };
-  }, [props.moduleNumber, props.moduleTitle, displayChapters, flowPages, initialChapter]);
+  }, [props.moduleNumber, props.moduleTitle, displayChapters, flowPages, initialChapter, bookBox.w]);
 
   useEffect(() => {
     chapterStartPagesRef.current = chapterStartPages;
@@ -1242,7 +1254,9 @@ function BookReaderOverlay({
 
     if (page.kind === "section" && page.sectionHtml) {
       const useBnLh =
-        lang === "bn" && isPolityModule && Boolean(POLITY_BN_CHAPTERS[page.chapterSlug]);
+        lang === "bn" &&
+        supportsBn &&
+        Boolean(getBengaliChapter(props.moduleSlug, page.chapterSlug));
       return (
         <div
           className="ir-book-prose rich-prose"
@@ -1291,8 +1305,11 @@ function BookReaderOverlay({
       return (
         <div className="[&>section]:mt-0 [&>section]:border-0 [&>section]:bg-transparent [&>section]:p-0">
           <LearnQuiz
-            key={`${lang}-${page.chapterSlug}`}
-            items={page.chapterQuiz}
+            key={`${lang}-${page.chapterSlug}-${page.quizStart ?? 1}`}
+            items={page.quizSlice ?? page.chapterQuiz}
+            startNumber={page.quizStart ?? 1}
+            totalCount={page.chapterQuiz.length}
+            compact
           />
         </div>
       );
@@ -1463,7 +1480,7 @@ function BookReaderOverlay({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 text-[12px] sm:gap-2">
-          {isPolityModule && <LearnLangToggle compact />}
+          {supportsBn && <LearnLangToggle compact />}
           <span className="hidden rounded-[3px] bg-[#f8fafc] px-2 py-1 text-[11.5px] font-semibold tabular-nums text-[#334155] border border-[#e5e7eb] sm:inline">
             {pageLabel}
           </span>
@@ -1733,8 +1750,8 @@ function BookReaderOverlay({
                               c.slug === activeChapterSlug;
                             const isSameMod = m.slug === props.moduleSlug;
                             const tocLabel =
-                              lang === "bn" && isSameMod && isPolityModule
-                                ? POLITY_BN_CHAPTERS[c.slug]?.title ?? c.title
+                              lang === "bn" && isSameMod && supportsBn
+                                ? getBengaliChapter(m.slug, c.slug)?.title ?? c.title
                                 : c.title;
                             if (isSameMod) {
                               return (
@@ -1871,8 +1888,8 @@ function BookReaderOverlay({
                               c.slug === activeChapterSlug;
                             const isSameMod = m.slug === props.moduleSlug;
                             const tocLabel =
-                              lang === "bn" && isSameMod && isPolityModule
-                                ? POLITY_BN_CHAPTERS[c.slug]?.title ?? c.title
+                              lang === "bn" && isSameMod && supportsBn
+                                ? getBengaliChapter(m.slug, c.slug)?.title ?? c.title
                                 : c.title;
                             if (isSameMod) {
                               return (

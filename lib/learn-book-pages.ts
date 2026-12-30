@@ -309,6 +309,21 @@ export function estimateTokenHeight(
     // Vertical timeline (600x410) + title + caption + margins
     return Math.round(Math.min(innerWidth, 580) * (410 / 600)) + 115;
   }
+  if (tokenId.startsWith("history-map-")) {
+    return Math.round(Math.min(innerWidth, 620) * (400 / 640)) + 110;
+  }
+  if (tokenId === "history-timeline-1740-1856" || tokenId === "history-timeline-1857-1909") {
+    return Math.round(Math.min(innerWidth, 590) * (452 / 600)) + 115;
+  }
+  if (tokenId === "history-reforms-matrix") {
+    return Math.round(Math.min(innerWidth, 620) * (288 / 640)) + 110;
+  }
+  if (tokenId === "history-princely-states-stages") {
+    return Math.round(Math.min(innerWidth, 620) * (132 / 640)) + 115;
+  }
+  if (tokenId === "history-carnatic-wars-matrix" || tokenId === "history-dual-system-flow") {
+    return Math.round(Math.min(innerWidth, 620) * (250 / 620)) + 110;
+  }
   // SVG editorial diagrams + caption + margins
   return Math.max(250, Math.min(360, Math.round(innerWidth * 0.52) + 70));
 }

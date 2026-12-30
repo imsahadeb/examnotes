@@ -396,6 +396,9 @@ export interface LearnQuizItem {
   options: string[];
   correctIndex: number;
   explanation: string;
+  examTag?: string;
+  isPyq?: boolean;
+  refUrl?: string;
 }
 
 export interface LearningModule {

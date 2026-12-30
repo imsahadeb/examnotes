@@ -17,7 +17,7 @@ import { LearnLangToggle, useLearnLanguage } from "@/components/LearnLanguage";
 import { LearnQuiz } from "@/components/LearnQuiz";
 import { LearnShareButtons } from "@/components/LearnShareButtons";
 import { LearnTocNav, type LearnTocItem } from "@/components/LearnTocNav";
-import { POLITY_BN_CHAPTERS } from "@/lib/learn-polity-bn";
+import { getBengaliChapter, hasBengaliSupport } from "@/lib/learn-bn";
 import type { LearnQuizItem } from "@/lib/types";
 
 interface NavChapterRef {
@@ -69,10 +69,10 @@ export function LearnChapterView({
 }: LearnChapterViewProps) {
   const { lang } = useLearnLanguage();
 
-  const isPolityModule = mod.slug === "indian-polity-and-constitution";
+  const supportsBn = hasBengaliSupport(mod.slug);
   const bnOverlay =
-    lang === "bn" && isPolityModule
-      ? POLITY_BN_CHAPTERS[chapter.slug]
+    lang === "bn" && supportsBn
+      ? getBengaliChapter(mod.slug, chapter.slug)
       : undefined;
   const usingBn = Boolean(bnOverlay);
 
@@ -96,13 +96,13 @@ export function LearnChapterView({
   const activeQuiz = bnOverlay?.quiz ?? chapter.quiz;
 
   const prevTitle = prevChapter
-    ? (lang === "bn" && isPolityModule
-        ? POLITY_BN_CHAPTERS[prevChapter.slug]?.title
+    ? (lang === "bn" && supportsBn
+        ? getBengaliChapter(mod.slug, prevChapter.slug)?.title
         : undefined) ?? prevChapter.title
     : "";
   const nextTitle = nextChapter
-    ? (lang === "bn" && isPolityModule
-        ? POLITY_BN_CHAPTERS[nextChapter.slug]?.title
+    ? (lang === "bn" && supportsBn
+        ? getBengaliChapter(mod.slug, nextChapter.slug)?.title
         : undefined) ?? nextChapter.title
     : "";
 
@@ -197,7 +197,7 @@ export function LearnChapterView({
               <span>Updated {updatedLabel}</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {isPolityModule && <LearnLangToggle />}
+              {supportsBn && <LearnLangToggle />}
               <LearnBookReaderTrigger
                 moduleId={mod.id}
                 moduleSlug={mod.slug}
@@ -222,7 +222,7 @@ export function LearnChapterView({
             </div>
           </div>
 
-          {lang === "bn" && isPolityModule && !usingBn && (
+          {lang === "bn" && supportsBn && !usingBn && (
             <div className="mt-3 rounded-[3px] border border-[#fde68a] bg-[#fffbeb] px-3.5 py-2 text-[13px] font-medium text-[#92400e]">
               বাংলা সংস্করণ শীঘ্রই আসছে — এখন ইংরেজি সংস্করণ দেখানো হচ্ছে।
             </div>

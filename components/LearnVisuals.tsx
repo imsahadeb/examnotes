@@ -1,4 +1,5 @@
 import { renderPolityVisual } from "@/components/LearnPolityVisuals";
+import { renderHistoryVisual } from "@/components/LearnHistoryVisuals";
 
 function FigureFrame({
   title,
@@ -1552,6 +1553,6 @@ export function LearnVisualBlock({ id }: { id: string }) {
     case "ch14-terp-example":
       return <TerpRightsIssueDiagram />;
     default:
-      return renderPolityVisual(id);
+      return renderPolityVisual(id) ?? renderHistoryVisual(id);
   }
 }
