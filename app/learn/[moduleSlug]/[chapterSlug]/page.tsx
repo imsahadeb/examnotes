@@ -124,6 +124,7 @@ async function ChapterContent({
   return (
     <div className="flex flex-col gap-6 lg:flex-row">
       <article className="min-w-0 flex-1">
+        <div className="px-3 sm:px-0">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-[12px] font-medium text-[#64748b]"
@@ -227,8 +228,9 @@ async function ChapterContent({
             <LearnCompleteButton chapterId={chapter.id} />
           </div>
         </div>
+        </div>
 
-        <div className="ir-nb-article mt-6">
+        <div className="ir-nb-article mt-4 sm:mt-6">
           <LearnChapterBody html={htmlWithIds} />
 
           {chapter.keyTakeaways.length > 0 && (
@@ -258,7 +260,7 @@ async function ChapterContent({
           <LearnQuiz items={chapter.quiz} />
         </div>
 
-        <div className="mt-10 border-t border-[#e5e7eb] pt-6">
+        <div className="mt-8 border-t border-[#e5e7eb] px-3 pt-6 sm:mt-10 sm:px-0">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {prevChapter ? (
               <Link

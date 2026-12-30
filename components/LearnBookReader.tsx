@@ -199,8 +199,8 @@ function calcDynamicBookBox(
   containerH: number,
   isPhone: boolean
 ): { w: number; h: number } {
-  const horizMargin = isPhone ? 20 : 48;
-  const vertMargin = isPhone ? 24 : 40;
+  const horizMargin = isPhone ? 8 : 48;
+  const vertMargin = isPhone ? 10 : 40;
   const availW = Math.max(260, Math.floor(containerW - horizMargin));
   const availH = Math.max(300, Math.floor(containerH - vertMargin));
   const portrait = availW < 780;
@@ -281,7 +281,7 @@ function BookReaderOverlay({
         }
       }
     } catch {}
-    return 17.5;
+    return typeof window !== "undefined" && window.innerWidth < 640 ? 15.5 : 17.5;
   });
 
   const [currentPage, setCurrentPage] = useState(0);
@@ -499,10 +499,13 @@ function BookReaderOverlay({
   useEffect(() => {
     const runMeasure = () => {
       const isSingle = bookBox.w < 780;
+      const isPhoneBox = bookBox.w < 640;
       const pageW = isSingle ? bookBox.w : Math.floor(bookBox.w / 2);
-      const horizPad = isSingle ? 32 : 64;
+      // Matches real CSS .ir-book-inner-pad: mobile (14px L + 10px R = 24px), desktop (35px L + 28px R = 63px)
+      const horizPad = isPhoneBox ? 24 : 63;
       const innerW = Math.max(200, Math.floor(pageW - horizPad - 4));
-      const maxH = Math.max(220, Math.floor(bookBox.h - 134));
+      const maxH = Math.max(220, Math.floor(bookBox.h - (isPhoneBox ? 116 : 134)));
+      const splitRows = innerW < 460;
 
       const measurer = document.createElement("div");
       measurer.className = "ir-book-prose rich-prose";
@@ -524,7 +527,7 @@ function BookReaderOverlay({
 
       try {
         for (const ch of bookChapters) {
-          const blocks = splitHtmlIntoFlowBlocks(ch.contentHtml);
+          const blocks = splitHtmlIntoFlowBlocks(ch.contentHtml, { splitRows });
           if (blocks.length === 0) {
             bySlug[ch.slug] = [];
             continue;
@@ -1893,7 +1896,7 @@ function BookReaderOverlay({
       {/* Full-Height Centered Book Stage (tighter padding on phones for full-width pages) */}
       <div
         ref={stageRef}
-        className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden px-2.5 py-3 sm:px-6 sm:py-5"
+        className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden px-1 py-1.5 sm:px-6 sm:py-5"
       >
         <div
           className="relative mx-auto flex shrink-0 items-center justify-center shadow-[0_18px_38px_rgba(15,23,42,0.18)]"
@@ -1939,7 +1942,7 @@ function BookReaderOverlay({
                   className="ir-stf-page"
                   style={{ "--nb-fs": `${fontSize}px` } as React.CSSProperties}
                 >
-                  <div className="ir-book-inner-pad flex h-full flex-col overflow-hidden pr-4 pb-3 pt-4 sm:pr-7 sm:pb-3.5 sm:pt-5">
+                  <div className="ir-book-inner-pad flex h-full flex-col overflow-hidden pb-2.5 pt-3 sm:pb-3.5 sm:pt-5">
                     {/* Running Header */}
                     <div
                       className="mb-3 flex shrink-0 items-center justify-between gap-3 border-b pb-1.5 text-[10px] font-bold uppercase tracking-[0.07em]"

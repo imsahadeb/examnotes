@@ -29,8 +29,8 @@ async function LearnModuleShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen flex-col bg-white">
         <SiteHeader siteName={siteName} />
 
-        <main className="w-full flex-1 px-4 py-7 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 lg:flex-row">
+        <main className="w-full flex-1 px-0 py-4 sm:px-6 sm:py-7 lg:px-8">
+          <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row">
             <LearnSidebar modules={modules} chapters={chapters} />
             <div className="min-w-0 flex-1">{children}</div>
           </div>

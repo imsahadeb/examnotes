@@ -602,7 +602,33 @@ body {
 }
 
 .ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .ir-book-inner-pad {
-  padding-left: 2.15rem;
+  padding-left: 2.18rem;
+  padding-right: 1.75rem;
+}
+
+@media (max-width: 639px) {
+  .ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) {
+    background-image:
+      linear-gradient(
+        to right,
+        transparent 0.38rem,
+        var(--nb-rule-v) 0.38rem,
+        var(--nb-rule-v) calc(0.38rem + 1px),
+        transparent calc(0.38rem + 1px)
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 27px,
+        var(--nb-rule-h) 27px,
+        var(--nb-rule-h) 28px
+      );
+  }
+
+  .ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .ir-book-inner-pad {
+    padding-left: 0.85rem;
+    padding-right: 0.625rem;
+  }
 }
 
 .ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .font-serif,
@@ -649,7 +675,7 @@ body {
 
 /* Uniform ruled-notebook styling in normal scrollable chapter web view */
 .ir-nb-article {
-  --nb-fs: 18px;
+  --nb-fs: 16.5px;
   font-family: var(--nb-font);
   font-size: var(--nb-fs);
   color: var(--nb-ink);
@@ -657,10 +683,10 @@ body {
   background-image:
     linear-gradient(
       to right,
-      transparent 1.75rem,
-      var(--nb-rule-v) 1.75rem,
-      var(--nb-rule-v) calc(1.75rem + 1.5px),
-      transparent calc(1.75rem + 1.5px)
+      transparent 0.38rem,
+      var(--nb-rule-v) 0.38rem,
+      var(--nb-rule-v) calc(0.38rem + 1px),
+      transparent calc(0.38rem + 1px)
     ),
     repeating-linear-gradient(
       to bottom,
@@ -669,9 +695,36 @@ body {
       var(--nb-rule-h) 29px,
       var(--nb-rule-h) 30px
     );
-  border: 1.5px solid #cbd5e1;
-  border-radius: 3px;
-  padding: 1.5rem 1.5rem 1.75rem 2.65rem;
+  border-top: 1.5px solid #cbd5e1;
+  border-bottom: 1.5px solid #cbd5e1;
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  padding: 1rem 0.75rem 1.35rem 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .ir-nb-article {
+    --nb-fs: 18px;
+    background-image:
+      linear-gradient(
+        to right,
+        transparent 1.75rem,
+        var(--nb-rule-v) 1.75rem,
+        var(--nb-rule-v) calc(1.75rem + 1.5px),
+        transparent calc(1.75rem + 1.5px)
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 29px,
+        var(--nb-rule-h) 29px,
+        var(--nb-rule-h) 30px
+      );
+    border: 1.5px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 1.5rem 1.5rem 1.75rem 2.65rem;
+  }
 }
 
 .ir-nb-article h1,
@@ -1020,12 +1073,12 @@ body {
 .ir-book-prose .hand-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.7rem;
+  gap: 0.65rem;
   align-items: start;
   margin: 0.24rem 0 0.58rem;
 }
 
-@media (min-width: 560px) {
+@media (min-width: 640px) {
   .rich-prose .hand-row {
     grid-template-columns: minmax(0, 1.58fr) minmax(168px, 0.96fr);
   }
@@ -1034,9 +1087,11 @@ body {
   }
 }
 
-.ir-book-prose .hand-row {
-  grid-template-columns: minmax(0, 1.42fr) minmax(145px, 0.96fr);
-  gap: 0.6rem;
+@media (min-width: 900px) {
+  .ir-book-prose .hand-row {
+    grid-template-columns: minmax(0, 1.42fr) minmax(145px, 0.96fr);
+    gap: 0.6rem;
+  }
 }
 
 .rich-prose .hand-grid-2,
@@ -1186,10 +1241,21 @@ body {
 .rich-prose .hand-table tbody td,
 .ir-book-prose .hand-table tbody td {
   border: 1px solid #93c5fd !important;
-  padding: 0.3rem 0.48rem !important;
-  line-height: 1.38 !important;
+  padding: 0.24rem 0.36rem !important;
+  line-height: 1.36 !important;
   vertical-align: top !important;
   color: var(--nb-ink) !important;
+  overflow-wrap: anywhere;
+}
+
+.ir-book-prose svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.ir-book-page-scroll {
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 .rich-prose .hand-table tbody tr:nth-child(even),

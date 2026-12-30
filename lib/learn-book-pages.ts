@@ -64,7 +64,11 @@ export function splitChapterHtmlIntoBookSections(
  * header-repeating table row chunks, and [[visual:...]] / [[calc:...]] tokens)
  * so the Book E-Reader can pack exact zero-scroll pages like a real printed book.
  */
-export function splitHtmlIntoFlowBlocks(html: string): BookFlowBlock[] {
+export function splitHtmlIntoFlowBlocks(
+  html: string,
+  opts?: { splitRows?: boolean }
+): BookFlowBlock[] {
+  const splitRows = Boolean(opts?.splitRows);
   if (typeof DOMParser === "undefined") {
     return splitChapterHtmlIntoBookSections(html).map((s) => ({
       kind: "html",
@@ -160,16 +164,19 @@ export function splitHtmlIntoFlowBlocks(html: string): BookFlowBlock[] {
     // Split long lists gently so they don't leave giant empty gaps at the bottom of a page
     if (tag === "ul" || tag === "ol") {
       const items = Array.from(el.querySelectorAll(":scope > li"));
-      if (items.length > 3) {
+      const threshold = splitRows ? 2 : 3;
+      if (items.length > threshold) {
         const startAttr = Number(el.getAttribute("start") || "1");
-        const chunkSize = 2;
+        const chunkSize = splitRows ? 1 : 2;
+        const cls = el.getAttribute("class");
+        const clsAttr = cls ? ` class="${cls}"` : "";
         for (let i = 0; i < items.length; i += chunkSize) {
           const slice = items.slice(i, i + chunkSize).map((li) => li.outerHTML);
           const extraStart = tag === "ol" ? ` start="${startAttr + i}"` : "";
           blocks.push({
             kind: "html",
             label: currentLabel,
-            html: `<${tag}${extraStart}>${slice.join("")}</${tag}>`,
+            html: `<${tag}${clsAttr}${extraStart}>${slice.join("")}</${tag}>`,
           });
         }
         return;
@@ -182,14 +189,16 @@ export function splitHtmlIntoFlowBlocks(html: string): BookFlowBlock[] {
       return;
     }
 
-    // Keep compact handwritten cheat-sheet blocks intact so side-by-side layout & cards stay preserved!
+    // Keep compact handwritten blocks intact on wide pages; unwrap rows on narrow mobile pages
+    // so tall stacked blocks NEVER get clipped inside a single phone screen!
     if (tag === "div") {
       const cls = el.getAttribute("class") || "";
-      if (
-        /\b(hand-row|hand-grid-2|hand-sticky|hand-oval|hand-oval-green|hand-oval-blue|hand-rev|hand-mcq|hand-sheet-head)\b/.test(
+      const isRowContainer = /\b(hand-row|hand-grid-2)\b/.test(cls);
+      const isAtomicCard =
+        /\b(hand-sticky|hand-oval|hand-oval-green|hand-oval-blue|hand-rev|hand-mcq|hand-sheet-head)\b/.test(
           cls
-        )
-      ) {
+        );
+      if (isAtomicCard || (isRowContainer && !splitRows)) {
         const headingEl = el.querySelector("h2.hand-sec");
         if (headingEl) {
           currentLabel = cleanHeadingLabel(headingEl.innerHTML, currentLabel);
@@ -201,7 +210,7 @@ export function splitHtmlIntoFlowBlocks(html: string): BookFlowBlock[] {
         });
         return;
       }
-      const hasTableOrHead = el.querySelector("table, h2, h3, ul, ol, p");
+      const hasTableOrHead = el.querySelector("table, h2, h3, ul, ol, p, div");
       if (hasTableOrHead) {
         for (const child of Array.from(el.children)) {
           pushElement(child);
