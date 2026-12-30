@@ -6,11 +6,24 @@ import { createLearningChapter, getLearningChapters } from "@/lib/db";
 import { sanitizeRichHtml } from "@/lib/html-sanitize";
 import { createId, slugify } from "@/lib/utils";
 
-const QuizItemSchema = z.object({
-  question: z.string().min(4).max(300),
-  options: z.array(z.string().min(1).max(200)).min(2).max(5),
-  correctIndex: z.number().int().min(0).max(4),
-  explanation: z.string().max(400).default(""),
+const QuizItemSchema = z
+  .object({
+    question: z.string().min(4).max(300),
+    options: z.array(z.string().min(1).max(200)).min(2).max(5),
+    correctIndex: z.number().int().min(0).max(4),
+    explanation: z.string().max(400).default(""),
+    examTag: z.string().max(120).optional(),
+    isPyq: z.boolean().optional(),
+    refUrl: z.string().url().max(500).optional(),
+  })
+  .passthrough();
+
+const BnContentSchema = z.object({
+  title: z.string().trim().min(2).max(200),
+  summary: z.string().trim().max(600).default(""),
+  contentHtml: z.string().default(""),
+  keyTakeaways: z.array(z.string().min(1).max(400)).default([]),
+  quiz: z.array(QuizItemSchema).default([]),
 });
 
 const CreateChapterSchema = z.object({
@@ -23,6 +36,7 @@ const CreateChapterSchema = z.object({
   readTimeMinutes: z.number().int().min(1).max(60).optional().default(6),
   keyTakeaways: z.array(z.string().min(1).max(300)).optional().default([]),
   quiz: z.array(QuizItemSchema).optional().default([]),
+  bnContent: BnContentSchema.nullable().optional(),
   status: z.enum(["published", "draft"]).optional().default("draft"),
   sortOrder: z.number().int().min(0).max(9999).optional().default(100),
 });
@@ -77,6 +91,9 @@ export async function POST(request: Request) {
       readTimeMinutes: d.readTimeMinutes,
       keyTakeaways: d.keyTakeaways,
       quiz: d.quiz,
+      bnContent: d.bnContent
+        ? { ...d.bnContent, contentHtml: sanitizeRichHtml(d.bnContent.contentHtml) }
+        : null,
       status: d.status,
       sortOrder: d.sortOrder,
     });

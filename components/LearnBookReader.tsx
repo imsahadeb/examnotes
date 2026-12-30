@@ -30,7 +30,11 @@ import {
   type BookFlowBlock,
 } from "@/lib/learn-book-pages";
 import { getBengaliChapter, hasBengaliSupport } from "@/lib/learn-bn";
-import type { LearnQuizItem } from "@/lib/types";
+import type {
+  LearnQuizItem,
+  LearningChapterBnContent,
+  LearningVisual,
+} from "@/lib/types";
 import { cn, formatShortDate } from "@/lib/utils";
 
 type ReaderTheme = "paper" | "white" | "sepia";
@@ -59,6 +63,7 @@ export interface BookCatalogChapter {
   chapterNumber: number;
   slug: string;
   title: string;
+  bnTitle?: string;
 }
 
 export interface LearnBookReaderProps {
@@ -77,6 +82,8 @@ export interface LearnBookReaderProps {
   customCoverPath?: string;
   keyTakeaways: string[];
   quiz: LearnQuizItem[];
+  bnContent?: LearningChapterBnContent | null;
+  visuals?: Record<string, LearningVisual>;
   prevChapter: BookNavRef | null;
   nextChapter: BookNavRef | null;
   allModules?: BookCatalogModule[];
@@ -93,6 +100,7 @@ interface LoadedBookChapter {
   contentHtml: string;
   keyTakeaways: string[];
   quiz: LearnQuizItem[];
+  bnContent?: LearningChapterBnContent | null;
 }
 
 interface BookPageModel {
@@ -246,7 +254,7 @@ function BookReaderOverlay({
   onClose: () => void;
 }) {
   const { lang } = useLearnLanguage();
-  const supportsBn = hasBengaliSupport(props.moduleSlug);
+  const hasCodeBn = hasBengaliSupport(props.moduleSlug);
   const prevLangRef = useRef(lang);
 
   const [theme, setTheme] = useState<ReaderTheme>(() => {
@@ -341,6 +349,7 @@ function BookReaderOverlay({
       contentHtml: props.contentHtml,
       keyTakeaways: props.keyTakeaways,
       quiz: props.quiz,
+      bnContent: props.bnContent ?? null,
     }),
     [
       props.chapterSlug,
@@ -352,16 +361,19 @@ function BookReaderOverlay({
       props.contentHtml,
       props.keyTakeaways,
       props.quiz,
+      props.bnContent,
     ]
   );
 
   const [bookChapters, setBookChapters] = useState<LoadedBookChapter[]>([
     initialChapter,
   ]);
+  const supportsBn =
+    hasCodeBn || bookChapters.some((c) => Boolean(c.bnContent));
   const displayChapters = useMemo<LoadedBookChapter[]>(() => {
     if (lang !== "bn" || !supportsBn) return bookChapters;
     return bookChapters.map((ch) => {
-      const bn = getBengaliChapter(props.moduleSlug, ch.slug);
+      const bn = ch.bnContent ?? getBengaliChapter(props.moduleSlug, ch.slug);
       if (!bn) return ch;
       return {
         ...ch,
@@ -499,6 +511,7 @@ function BookReaderOverlay({
               contentHtml?: string;
               keyTakeaways?: string[];
               quiz?: LearnQuizItem[];
+              bnContent?: LearningChapterBnContent | null;
             }) => ({
               slug: c.slug,
               chapterNumber: c.chapterNumber,
@@ -511,6 +524,7 @@ function BookReaderOverlay({
               contentHtml: c.contentHtml ?? "",
               keyTakeaways: Array.isArray(c.keyTakeaways) ? c.keyTakeaways : [],
               quiz: Array.isArray(c.quiz) ? c.quiz : [],
+              bnContent: c.bnContent ?? null,
             })
           );
         if (loaded.length > 0) {
@@ -573,7 +587,9 @@ function BookReaderOverlay({
 
           for (const b of blocks) {
             if (b.kind === "token" && b.tokenType && b.tokenId) {
-              heights.push(estimateTokenHeight(b.tokenType, b.tokenId, innerW));
+              heights.push(
+                estimateTokenHeight(b.tokenType, b.tokenId, innerW, props.visuals)
+              );
               continue;
             }
             if (b.tableGroupId && b.tableHeadHtml && !tableHeadHeights.has(b.tableGroupId)) {
@@ -1253,10 +1269,11 @@ function BookReaderOverlay({
     }
 
     if (page.kind === "section" && page.sectionHtml) {
+      const chData = bookChapters.find((c) => c.slug === page.chapterSlug);
       const useBnLh =
         lang === "bn" &&
         supportsBn &&
-        Boolean(getBengaliChapter(props.moduleSlug, page.chapterSlug));
+        Boolean(chData?.bnContent ?? getBengaliChapter(props.moduleSlug, page.chapterSlug));
       return (
         <div
           className="ir-book-prose rich-prose"
@@ -1268,7 +1285,7 @@ function BookReaderOverlay({
             } as React.CSSProperties
           }
         >
-          <LearnChapterBody html={page.sectionHtml} />
+          <LearnChapterBody html={page.sectionHtml} visuals={props.visuals} />
         </div>
       );
     }
@@ -1751,7 +1768,9 @@ function BookReaderOverlay({
                             const isSameMod = m.slug === props.moduleSlug;
                             const tocLabel =
                               lang === "bn" && isSameMod && supportsBn
-                                ? getBengaliChapter(m.slug, c.slug)?.title ?? c.title
+                                ? c.bnTitle ??
+                                  getBengaliChapter(m.slug, c.slug)?.title ??
+                                  c.title
                                 : c.title;
                             if (isSameMod) {
                               return (
@@ -1889,7 +1908,9 @@ function BookReaderOverlay({
                             const isSameMod = m.slug === props.moduleSlug;
                             const tocLabel =
                               lang === "bn" && isSameMod && supportsBn
-                                ? getBengaliChapter(m.slug, c.slug)?.title ?? c.title
+                                ? c.bnTitle ??
+                                  getBengaliChapter(m.slug, c.slug)?.title ??
+                                  c.title
                                 : c.title;
                             if (isSameMod) {
                               return (

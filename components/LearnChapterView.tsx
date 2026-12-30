@@ -18,12 +18,17 @@ import { LearnQuiz } from "@/components/LearnQuiz";
 import { LearnShareButtons } from "@/components/LearnShareButtons";
 import { LearnTocNav, type LearnTocItem } from "@/components/LearnTocNav";
 import { getBengaliChapter, hasBengaliSupport } from "@/lib/learn-bn";
-import type { LearnQuizItem } from "@/lib/types";
+import type {
+  LearnQuizItem,
+  LearningChapterBnContent,
+  LearningVisual,
+} from "@/lib/types";
 
 interface NavChapterRef {
   slug: string;
   chapterNumber: number;
   title: string;
+  bnTitle?: string;
 }
 
 export interface LearnChapterViewProps {
@@ -44,7 +49,9 @@ export interface LearnChapterViewProps {
     readTimeMinutes: number;
     keyTakeaways: string[];
     quiz: LearnQuizItem[];
+    bnContent?: LearningChapterBnContent | null;
   };
+  visuals?: Record<string, LearningVisual>;
   englishHtmlWithIds: string;
   englishHeadings: Array<{ id: string; text: string }>;
   updatedLabel: string;
@@ -58,6 +65,7 @@ export interface LearnChapterViewProps {
 export function LearnChapterView({
   mod,
   chapter,
+  visuals,
   englishHtmlWithIds,
   englishHeadings,
   updatedLabel,
@@ -69,10 +77,11 @@ export function LearnChapterView({
 }: LearnChapterViewProps) {
   const { lang } = useLearnLanguage();
 
-  const supportsBn = hasBengaliSupport(mod.slug);
+  const hasDbBn = Boolean(chapter.bnContent);
+  const supportsBn = hasDbBn || hasBengaliSupport(mod.slug);
   const bnOverlay =
     lang === "bn" && supportsBn
-      ? getBengaliChapter(mod.slug, chapter.slug)
+      ? chapter.bnContent ?? getBengaliChapter(mod.slug, chapter.slug)
       : undefined;
   const usingBn = Boolean(bnOverlay);
 
@@ -97,12 +106,14 @@ export function LearnChapterView({
 
   const prevTitle = prevChapter
     ? (lang === "bn" && supportsBn
-        ? getBengaliChapter(mod.slug, prevChapter.slug)?.title
+        ? prevChapter.bnTitle ??
+          getBengaliChapter(mod.slug, prevChapter.slug)?.title
         : undefined) ?? prevChapter.title
     : "";
   const nextTitle = nextChapter
     ? (lang === "bn" && supportsBn
-        ? getBengaliChapter(mod.slug, nextChapter.slug)?.title
+        ? nextChapter.bnTitle ??
+          getBengaliChapter(mod.slug, nextChapter.slug)?.title
         : undefined) ?? nextChapter.title
     : "";
 
@@ -206,13 +217,15 @@ export function LearnChapterView({
                 moduleLevel={mod.level}
                 chapterSlug={chapter.slug}
                 chapterNumber={chapter.chapterNumber}
-                chapterTitle={activeTitle}
-                summary={activeSummary}
+                chapterTitle={chapter.title}
+                summary={chapter.summary}
                 readTimeMinutes={chapter.readTimeMinutes}
                 updatedLabel={updatedLabel}
-                contentHtml={activeHtml}
-                keyTakeaways={activeTakeaways}
-                quiz={activeQuiz}
+                contentHtml={englishHtmlWithIds}
+                keyTakeaways={chapter.keyTakeaways}
+                quiz={chapter.quiz}
+                bnContent={chapter.bnContent ?? null}
+                visuals={visuals}
                 prevChapter={prevChapter}
                 nextChapter={nextChapter}
                 allModules={allModules}
@@ -230,7 +243,7 @@ export function LearnChapterView({
         </div>
 
         <div className="ir-nb-article mt-4 sm:mt-6">
-          <LearnChapterBody html={activeHtml} />
+          <LearnChapterBody html={activeHtml} visuals={visuals} />
 
           {activeTakeaways.length > 0 && (
             <section

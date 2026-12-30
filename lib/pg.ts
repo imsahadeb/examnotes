@@ -315,11 +315,26 @@ async function bootstrapDatabase(): Promise<void> {
       read_time_minutes INT NOT NULL DEFAULT 5,
       key_takeaways JSONB NOT NULL DEFAULT '[]'::jsonb,
       quiz JSONB NOT NULL DEFAULT '[]'::jsonb,
+      bn_content JSONB DEFAULT NULL,
       status TEXT NOT NULL DEFAULT 'published',
       sort_order INT NOT NULL DEFAULT 10,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       UNIQUE (module_id, slug)
+    );
+
+    ALTER TABLE learning_chapters
+      ADD COLUMN IF NOT EXISTS bn_content JSONB DEFAULT NULL;
+
+    CREATE TABLE IF NOT EXISTS learning_visuals (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      caption TEXT NOT NULL DEFAULT '',
+      svg_markup TEXT NOT NULL,
+      width INT NOT NULL DEFAULT 640,
+      height INT NOT NULL DEFAULT 360,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
 
     CREATE INDEX IF NOT EXISTS idx_learning_chapters_module_order

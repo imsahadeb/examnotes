@@ -15,7 +15,9 @@ import type {
   LearnLevel,
   LearnQuizItem,
   LearningChapter,
+  LearningChapterBnContent,
   LearningModule,
+  LearningVisual,
   NavItem,
   NavLocation,
   NewsCategory,
@@ -2193,6 +2195,11 @@ function mapLearnChapterRow(row: Record<string, unknown>): LearningChapter {
   const quiz = Array.isArray(row.quiz)
     ? (row.quiz as LearnQuizItem[])
     : [];
+  const rawBn = row.bn_content;
+  const bnContent =
+    rawBn && typeof rawBn === "object" && !Array.isArray(rawBn)
+      ? (rawBn as LearningChapterBnContent)
+      : null;
   return {
     id: String(row.id),
     moduleId: String(row.module_id),
@@ -2204,8 +2211,22 @@ function mapLearnChapterRow(row: Record<string, unknown>): LearningChapter {
     readTimeMinutes: Number(row.read_time_minutes ?? 5),
     keyTakeaways: takeaways,
     quiz,
+    bnContent,
     status: row.status === "draft" ? "draft" : "published",
     sortOrder: Number(row.sort_order ?? 10),
+    createdAt: row.created_at ? new Date(String(row.created_at)).toISOString() : undefined,
+    updatedAt: row.updated_at ? new Date(String(row.updated_at)).toISOString() : undefined,
+  };
+}
+
+function mapLearnVisualRow(row: Record<string, unknown>): LearningVisual {
+  return {
+    id: String(row.id),
+    title: String(row.title ?? ""),
+    caption: row.caption ? String(row.caption) : undefined,
+    svgMarkup: String(row.svg_markup ?? ""),
+    width: Number(row.width ?? 640),
+    height: Number(row.height ?? 360),
     createdAt: row.created_at ? new Date(String(row.created_at)).toISOString() : undefined,
     updatedAt: row.updated_at ? new Date(String(row.updated_at)).toISOString() : undefined,
   };
@@ -2243,11 +2264,24 @@ async function runLearnSeed(): Promise<void> {
       read_time_minutes INT NOT NULL DEFAULT 5,
       key_takeaways JSONB NOT NULL DEFAULT '[]'::jsonb,
       quiz JSONB NOT NULL DEFAULT '[]'::jsonb,
+      bn_content JSONB DEFAULT NULL,
       status TEXT NOT NULL DEFAULT 'published',
       sort_order INT NOT NULL DEFAULT 10,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       UNIQUE (module_id, slug)
+    );
+    ALTER TABLE learning_chapters
+      ADD COLUMN IF NOT EXISTS bn_content JSONB DEFAULT NULL;
+    CREATE TABLE IF NOT EXISTS learning_visuals (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      caption TEXT NOT NULL DEFAULT '',
+      svg_markup TEXT NOT NULL,
+      width INT NOT NULL DEFAULT 640,
+      height INT NOT NULL DEFAULT 360,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
   `);
   const countRes = await pool.query<{ cnt: number }>(
@@ -2396,13 +2430,53 @@ export async function getLearningChapters(options?: {
   }
   const where = conds.length > 0 ? `WHERE ${conds.join(" AND ")}` : "";
   const res = await pool.query(
-    `SELECT id, module_id, slug, chapter_number, title, summary, content_html, read_time_minutes, key_takeaways, quiz, status, sort_order, created_at, updated_at
+    `SELECT id, module_id, slug, chapter_number, title, summary, content_html, read_time_minutes, key_takeaways, quiz, bn_content, status, sort_order, created_at, updated_at
      FROM learning_chapters
      ${where}
      ORDER BY sort_order ASC, chapter_number ASC`,
     params
   );
   return res.rows.map(mapLearnChapterRow);
+}
+
+export async function getLearningVisuals(): Promise<LearningVisual[]> {
+  await ensureLearnSeeded();
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `SELECT id, title, caption, svg_markup, width, height, created_at, updated_at
+     FROM learning_visuals
+     ORDER BY id ASC`
+  );
+  return res.rows.map(mapLearnVisualRow);
+}
+
+export async function upsertLearningVisual(
+  v: Omit<LearningVisual, "createdAt" | "updatedAt">
+): Promise<LearningVisual> {
+  await ensureLearnSeeded();
+  const pool = await ensureDatabase();
+  const res = await pool.query(
+    `INSERT INTO learning_visuals (id, title, caption, svg_markup, width, height)
+     VALUES ($1,$2,$3,$4,$5,$6)
+     ON CONFLICT (id) DO UPDATE SET
+       title = EXCLUDED.title,
+       caption = EXCLUDED.caption,
+       svg_markup = EXCLUDED.svg_markup,
+       width = EXCLUDED.width,
+       height = EXCLUDED.height,
+       updated_at = NOW()
+     RETURNING *`,
+    [v.id, v.title, v.caption ?? "", v.svgMarkup, v.width, v.height]
+  );
+  invalidateLearnCache();
+  return mapLearnVisualRow(res.rows[0]);
+}
+
+export async function deleteLearningVisual(id: string): Promise<boolean> {
+  const pool = await ensureDatabase();
+  const res = await pool.query(`DELETE FROM learning_visuals WHERE id = $1`, [id]);
+  invalidateLearnCache();
+  return (res.rowCount ?? 0) > 0;
 }
 
 export async function createLearningModule(
@@ -2483,8 +2557,8 @@ export async function createLearningChapter(
   const pool = await ensureDatabase();
   const res = await pool.query(
     `INSERT INTO learning_chapters
-       (id, module_id, slug, chapter_number, title, summary, content_html, read_time_minutes, key_takeaways, quiz, status, sort_order)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb,$11,$12)
+       (id, module_id, slug, chapter_number, title, summary, content_html, read_time_minutes, key_takeaways, quiz, bn_content, status, sort_order)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb,$11::jsonb,$12,$13)
      RETURNING *`,
     [
       c.id,
@@ -2497,6 +2571,7 @@ export async function createLearningChapter(
       c.readTimeMinutes,
       JSON.stringify(c.keyTakeaways),
       JSON.stringify(c.quiz),
+      c.bnContent ? JSON.stringify(c.bnContent) : null,
       c.status,
       c.sortOrder,
     ]
@@ -2522,6 +2597,7 @@ export async function patchLearningChapter(
        read_time_minutes = COALESCE($8, read_time_minutes),
        key_takeaways = COALESCE($9::jsonb, key_takeaways),
        quiz = COALESCE($10::jsonb, quiz),
+       bn_content = CASE WHEN $13::boolean THEN $14::jsonb ELSE bn_content END,
        status = COALESCE($11, status),
        sort_order = COALESCE($12, sort_order),
        updated_at = NOW()
@@ -2540,6 +2616,8 @@ export async function patchLearningChapter(
       patch.quiz ? JSON.stringify(patch.quiz) : null,
       patch.status ?? null,
       patch.sortOrder ?? null,
+      patch.bnContent !== undefined,
+      patch.bnContent ? JSON.stringify(patch.bnContent) : null,
     ]
   );
   invalidateLearnCache();

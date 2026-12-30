@@ -7,7 +7,9 @@ import { sanitizeRichHtml } from "@/lib/html-sanitize";
 import {
   getCachedLearningChapters,
   getCachedLearningModules,
+  getCachedLearningVisuals,
 } from "@/lib/public-cache";
+import type { LearningVisual } from "@/lib/types";
 import { getSiteUrl } from "@/lib/site-url";
 import { formatShortDate } from "@/lib/utils";
 
@@ -71,9 +73,10 @@ async function ChapterContent({
   moduleSlug: string;
   chapterSlug: string;
 }) {
-  const [modules, chapters] = await Promise.all([
+  const [modules, chapters, allVisuals] = await Promise.all([
     getCachedLearningModules(),
     getCachedLearningChapters(),
+    getCachedLearningVisuals(),
   ]);
 
   const mod = modules.find((m) => m.slug === moduleSlug);
@@ -89,6 +92,26 @@ async function ChapterContent({
   const prevChapter = chIndex > 0 ? modChapters[chIndex - 1] : null;
   const nextChapter =
     chIndex < modChapters.length - 1 ? modChapters[chIndex + 1] : null;
+
+  // Collect only DB visuals referenced by any chapter in this module
+  const usedVisualIds = new Set<string>();
+  const visualTokenRe = /\[\[visual:([a-z0-9-]+)\]\]/gi;
+  for (const mc of modChapters) {
+    for (const m of mc.contentHtml.matchAll(visualTokenRe)) {
+      usedVisualIds.add(m[1].toLowerCase());
+    }
+    if (mc.bnContent?.contentHtml) {
+      for (const m of mc.bnContent.contentHtml.matchAll(visualTokenRe)) {
+        usedVisualIds.add(m[1].toLowerCase());
+      }
+    }
+  }
+  const visuals: Record<string, LearningVisual> = {};
+  for (const v of allVisuals) {
+    if (usedVisualIds.has(v.id.toLowerCase())) {
+      visuals[v.id.toLowerCase()] = v;
+    }
+  }
 
   const safeHtml = sanitizeRichHtml(chapter.contentHtml);
   const { htmlWithIds, headings } = extractChapterHeadings(safeHtml);
@@ -116,7 +139,9 @@ async function ChapterContent({
         readTimeMinutes: chapter.readTimeMinutes,
         keyTakeaways: chapter.keyTakeaways,
         quiz: chapter.quiz,
+        bnContent: chapter.bnContent ?? null,
       }}
+      visuals={visuals}
       englishHtmlWithIds={htmlWithIds}
       englishHeadings={headings}
       updatedLabel={updatedLabel}
@@ -127,6 +152,7 @@ async function ChapterContent({
               slug: prevChapter.slug,
               chapterNumber: prevChapter.chapterNumber,
               title: prevChapter.title,
+              bnTitle: prevChapter.bnContent?.title,
             }
           : null
       }
@@ -136,6 +162,7 @@ async function ChapterContent({
               slug: nextChapter.slug,
               chapterNumber: nextChapter.chapterNumber,
               title: nextChapter.title,
+              bnTitle: nextChapter.bnContent?.title,
             }
           : null
       }
@@ -157,6 +184,7 @@ async function ChapterContent({
           chapterNumber: c.chapterNumber,
           slug: c.slug,
           title: c.title,
+          bnTitle: c.bnContent?.title,
         }))}
     />
   );

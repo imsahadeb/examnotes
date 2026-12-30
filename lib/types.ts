@@ -416,6 +416,25 @@ export interface LearningModule {
   updatedAt?: string;
 }
 
+export interface LearningChapterBnContent {
+  title: string;
+  summary: string;
+  contentHtml: string;
+  keyTakeaways: string[];
+  quiz: LearnQuizItem[];
+}
+
+export interface LearningVisual {
+  id: string;
+  title: string;
+  caption?: string;
+  svgMarkup: string;
+  width: number;
+  height: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface LearningChapter {
   id: string;
   moduleId: string;
@@ -427,6 +446,7 @@ export interface LearningChapter {
   readTimeMinutes: number;
   keyTakeaways: string[];
   quiz: LearnQuizItem[];
+  bnContent?: LearningChapterBnContent | null;
   status: PageStatus;
   sortOrder: number;
   createdAt?: string;

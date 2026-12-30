@@ -1,3 +1,5 @@
+import type { LearningVisual } from "./types";
+
 export interface BookSectionChunk {
   label: string;
   html: string;
@@ -296,10 +298,16 @@ export function compileBlocksToPageHtml(blocks: BookFlowBlock[]): string {
 export function estimateTokenHeight(
   tokenType: "visual" | "calc",
   tokenId: string,
-  innerWidth: number
+  innerWidth: number,
+  visuals?: Record<string, LearningVisual>
 ): number {
   if (tokenType === "calc") {
     return 470;
+  }
+  const dbVis = visuals?.[tokenId];
+  if (dbVis && dbVis.width > 0 && dbVis.height > 0) {
+    const renderedW = Math.min(innerWidth, Math.max(320, Math.min(dbVis.width, 760)));
+    return Math.round(renderedW * (dbVis.height / dbVis.width)) + 115;
   }
   if (tokenId === "img-ch1-saving" || tokenId === "img-ch3-intermediaries") {
     // 16:9 image + caption + margins

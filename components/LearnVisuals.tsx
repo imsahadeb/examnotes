@@ -1,5 +1,14 @@
 import { renderPolityVisual } from "@/components/LearnPolityVisuals";
 import { renderHistoryVisual } from "@/components/LearnHistoryVisuals";
+import type { LearningVisual } from "@/lib/types";
+
+function sanitizeSvgMarkup(raw: string): string {
+  return raw
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/\s(?:href|xlink:href)\s*=\s*["']\s*javascript:[^"']*["']/gi, "");
+}
 
 function FigureFrame({
   title,
@@ -1393,7 +1402,24 @@ function TerpRightsIssueDiagram() {
   );
 }
 
-export function LearnVisualBlock({ id }: { id: string }) {
+export function LearnVisualBlock({
+  id,
+  dbVisual,
+}: {
+  id: string;
+  dbVisual?: LearningVisual;
+}) {
+  if (dbVisual && dbVisual.svgMarkup.trim()) {
+    return (
+      <FigureFrame title={dbVisual.title} caption={dbVisual.caption}>
+        <div
+          className="mx-auto w-full [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full"
+          style={{ maxWidth: `${Math.max(320, Math.min(dbVisual.width || 640, 760))}px` }}
+          dangerouslySetInnerHTML={{ __html: sanitizeSvgMarkup(dbVisual.svgMarkup) }}
+        />
+      </FigureFrame>
+    );
+  }
   switch (id) {
     case "img-ch1-saving":
       return (

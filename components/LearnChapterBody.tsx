@@ -1,5 +1,6 @@
 import { LearnSipCalculator } from "@/components/LearnCalculators";
 import { LearnVisualBlock } from "@/components/LearnVisuals";
+import type { LearningVisual } from "@/lib/types";
 
 const TOKEN_RE = /\[\[(visual|calc):([a-z0-9-]+)\]\]/gi;
 
@@ -51,7 +52,13 @@ export function extractChapterHeadings(html: string): {
   return { htmlWithIds, headings };
 }
 
-export function LearnChapterBody({ html }: { html: string }) {
+export function LearnChapterBody({
+  html,
+  visuals,
+}: {
+  html: string;
+  visuals?: Record<string, LearningVisual>;
+}) {
   const parts: Array<
     | { kind: "html"; content: string }
     | { kind: "token"; tokenType: string; tokenId: string }
@@ -79,7 +86,13 @@ export function LearnChapterBody({ html }: { html: string }) {
       {parts.map((part, idx) => {
         if (part.kind === "token") {
           if (part.tokenType === "visual") {
-            return <LearnVisualBlock key={idx} id={part.tokenId} />;
+            return (
+              <LearnVisualBlock
+                key={idx}
+                id={part.tokenId}
+                dbVisual={visuals?.[part.tokenId]}
+              />
+            );
           }
           if (part.tokenType === "calc" && part.tokenId === "sip") {
             return <LearnSipCalculator key={idx} />;

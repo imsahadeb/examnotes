@@ -4,6 +4,7 @@ import {
   getAuthors,
   getLearningChapters,
   getLearningModules,
+  getLearningVisuals,
   getNavItems,
   getPublishedArticleCards,
   getPublishedArticleNeighbors,
@@ -33,6 +34,7 @@ import type {
   AutomationSettings,
   LearningChapter,
   LearningModule,
+  LearningVisual,
   NavItem,
 } from "./types";
 
@@ -100,6 +102,13 @@ export async function getCachedLearningChapters(
   return withDbRetry(() =>
     getLearningChapters({ moduleId, includeDrafts: false })
   ).catch(() => []);
+}
+
+export async function getCachedLearningVisuals(): Promise<LearningVisual[]> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
+  cacheTag("learn");
+  return withDbRetry(() => getLearningVisuals()).catch(() => []);
 }
 
 export async function getCachedPublishedArticleCards(
