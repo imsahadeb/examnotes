@@ -1,0 +1,308 @@
+export const HISTORY_CH_21_TO_24 = [
+  {
+    chapterNumber: 21,
+    slug: "cabinet-mission-interim-govt-and-independence-1946-1947",
+    title: "Cabinet Mission, Interim Govt & Independence (1946–1947)",
+    summary:
+      "The final sprint to freedom: RIN Mutiny (Feb 1946), Cabinet Mission Plan (Mar 1946), Direct Action Day (16 Aug 1946), Interim Government, Attlee's Declaration, Mountbatten Plan (3 June 1947), and Indian Independence Act (1947).",
+    readTimeMinutes: 8,
+    keyTakeaways: [
+      "The RIN Mutiny broke out on 18 Feb 1946 aboard HMIS Talwar (Bombay), hastening the dispatch of the Cabinet Mission (March 1946).",
+      "Cabinet Mission (Lord Pethick-Lawrence, Sir Stafford Cripps, A. V. Alexander) rejected a separate Pakistan and proposed a 3-tier loose federation (Sections A, B, C) + Constituent Assembly.",
+      "Muslim League observed Direct Action Day on 16 August 1946 (Great Calcutta Killings); Nehru headed the Interim Govt (2 Sep 1946).",
+      "Mountbatten Plan (3 June 1947) framed Partition into India & Pakistan (Radcliffe Line), enacted via the Indian Independence Act, 1947 (effective 15 August 1947).",
+    ],
+    contentHtml: `<div class="hand-sheet">
+  [[visual:history-timeline-1927-1947]]
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">1. RIN Mutiny &amp; Cabinet Mission (Feb–May 1946)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>RIN Mutiny (18 Feb 1946):</strong> Ratings on <em>HMIS Talwar</em> (Bombay) struck against racial discrimination &amp; poor food; surrendered on persuasion of <em>Sardar Patel &amp; Jinnah</em></li>
+        <li><strong>Cabinet Mission (Mar 1946):</strong> 3 members — <mark>Lord Pethick-Lawrence</mark> (Chairman), <strong>Sir Stafford Cripps</strong> &amp; <strong>A. V. Alexander</strong></li>
+        <li><strong>Proposals:</strong> <strong>Rejected Pakistan</strong>; proposed loose 3-tier Union (Defence, Foreign Affairs, Communications) + Provincial Groups (<strong>A, B, C</strong>) + Constituent Assembly (<strong>389 seats</strong>)</li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">Memory Trick: P – C – A</span>
+      <b>P:</b> Pethick-Lawrence<br />
+      <b>C:</b> Cripps<br />
+      <b>A:</b> A. V. Alexander
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">2. Direct Action Day &amp; Interim Government (1946)</h2>
+      <ul class="hand-list">
+        <li><strong>Direct Action Day (16 Aug 1946):</strong> Launched by Muslim League &rarr; brutal <mark class="hand-pink">Great Calcutta Killings</mark> (spread to Noakhali, Bihar, Punjab)</li>
+        <li><strong>Interim Govt (2 Sep 1946):</strong> Vice-President <strong>J. L. Nehru</strong> (External Affairs), <strong>Sardar Patel</strong> (Home), <em>Liaquat Ali Khan</em> (Finance — joined Oct 1946), <em>Rajendra Prasad</em> (Food &amp; Agriculture)</li>
+        <li><strong>Constituent Assembly First Sitting:</strong> <strong>9 December 1946</strong> (temporary Pres: <em>Dr. Sachchidanand Sinha</em>; permanent: <em>Dr. Rajendra Prasad</em>)</li>
+      </ul>
+    </div>
+    <div class="hand-oval">
+      <strong>Attlee's Statement</strong>
+      <em>20 February 1947</em><br />
+      PM Clement Attlee declared Britain would quit India <strong>by June 1948</strong>.
+    </div>
+  </div>
+
+  <h2 class="hand-sec">3. Mountbatten Plan &amp; Indian Independence Act (1947)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Milestone</th>
+        <th>Date &amp; Key Provisions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Mountbatten Plan</strong> (<em>June 3 Plan</em>)</td><td><strong>3 June 1947:</strong> Partition into two dominions (India &amp; Pakistan); Punjab/Bengal assemblies voted on partition; referendums in <strong>NWFP &amp; Sylhet</strong>; princely states free to join either dominion</td></tr>
+      <tr><td><strong>Radcliffe Commission</strong></td><td><strong>Sir Cyril Radcliffe</strong> chaired the Boundary Commissions drawing the <strong>Radcliffe Line</strong> (Punjab &amp; Bengal)</td></tr>
+      <tr><td><strong>Indian Independence Act</strong></td><td>Royal Assent: <strong>18 July 1947</strong> &rarr; effective <mark class="hand-green">15 August 1947</mark>. Abolished Secretary of State; lapsed British paramountcy; empowered both Constituent Assemblies</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-qrb">
+    <div class="hand-qrb-title">Quick Revision Box</div>
+    <div class="hand-qrb-grid">
+      <div>&#x2713; <strong>Feb 1946:</strong> RIN Mutiny (HMIS Talwar)</div>
+      <div>&#x2713; <strong>Mar 1946:</strong> Cabinet Mission (3-tier)</div>
+      <div>&#x2713; <strong>16 Aug 1946:</strong> Direct Action Day</div>
+      <div>&#x2713; <strong>3 Jun 1947:</strong> Mountbatten Plan &rarr; 15 Aug</div>
+    </div>
+  </div>
+</div>`,
+  },
+  {
+    chapterNumber: 22,
+    slug: "governor-generals-and-viceroys-master-guide",
+    title: "Governor-Generals & Viceroys Master Guide (1773–1947)",
+    summary:
+      "One-stop rapid-revision guide to every high-yield Governor-General of Bengal, Governor-General of India, and Viceroy — from Warren Hastings and Cornwallis to Bentinck, Dalhousie, Ripon, Curzon, and Mountbatten.",
+    readTimeMinutes: 10,
+    keyTakeaways: [
+      "Title ladder: Warren Hastings (1st GG of Bengal, 1773) → Lord William Bentinck (1st GG of India, 1833) → Lord Canning (1st Viceroy, 1858) → Mountbatten (last British GG) → C. Rajagopalachari (1st & only Indian GG).",
+      "Lord Cornwallis = 'Father of Civil Services in India' & Permanent Settlement (1793); Lord Dalhousie = Doctrine of Lapse, Railways (1853), Telegraph & Postal Act (1854).",
+      "Lord Lytton = Vernacular Press Act (1878) & Arms Act (1878); Lord Ripon = VPA repeal (1882), Local Self-Govt (1882), 1st Factory Act (1881) & Ilbert Bill (1883).",
+      "Date accuracy alert: Lord Elgin II served 1894–1899 (not 1905); Durand Line was signed in 1893 (Lord Lansdowne).",
+    ],
+    contentHtml: `<div class="hand-sheet">
+  [[visual:history-title-evolution-ladder]]
+
+  <h2 class="hand-sec">1. Key Governor-Generals (1773–1858)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Name &amp; Tenure</th>
+        <th>Must-Know Reforms / Events</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Warren Hastings</strong> (1773–85)</td><td>1st GG of Bengal; ended Dual System; Calcutta Madrasa (1781); SC Calcutta (1774); Pitt's India Act (1784)</td></tr>
+      <tr><td><strong>Lord Cornwallis</strong> (1786–93)</td><td><mark>Father of Civil Services</mark>; <strong>Permanent Settlement (1793)</strong>; Cornwallis Code; 3rd Mysore War</td></tr>
+      <tr><td><strong>Lord Wellesley</strong> (1798–1805)</td><td><strong>Subsidiary Alliance</strong> (Hyderabad 1st, 1798); Fort William College (1800); 4th Mysore War</td></tr>
+      <tr><td><strong>Lord William Bentinck</strong> (1828–35)</td><td><mark class="hand-green">1st GG of India (1833)</mark>; abolished <strong>Sati (1829)</strong>; suppressed Thuggee; Macaulay's Minute (1835)</td></tr>
+      <tr><td><strong>Charles Metcalfe</strong> (1835–36)</td><td><strong>&ldquo;Liberator of the Indian Press&rdquo;</strong> (repealed 1823 Licensing Regs)</td></tr>
+      <tr><td><strong>Lord Dalhousie</strong> (1848–56)</td><td><strong>Doctrine of Lapse</strong> (Satara 1st); 1st Railway (1853, Bombay–Thane); Telegraph &amp; Postal Act (1854); Wood's Despatch (1854); Widow Remarriage Act (1856)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">2. High-Yield Viceroys (1858–1947)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Viceroy &amp; Tenure</th>
+        <th>Must-Know Reforms / Events</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Lord Canning</strong> (1856–62)</td><td>1857 Revolt; <strong>1st Viceroy (1858)</strong>; Indian Councils Act 1861; Portfolio System; High Courts Act 1861</td></tr>
+      <tr><td><strong>Lord Mayo</strong> (1869–72)</td><td>1st Census (1872); Financial decentralisation; <em>only Viceroy assassinated in office</em> (Andaman)</td></tr>
+      <tr><td><strong>Lord Lytton</strong> (1876–80)</td><td>Delhi Durbar (1877); <mark class="hand-pink">Vernacular Press Act (1878)</mark>; Arms Act (1878); ICS age cut 21 &rarr; 19</td></tr>
+      <tr><td><strong>Lord Ripon</strong> (1880–84)</td><td><strong>&ldquo;Father of Local Self-Govt&rdquo; (1882)</strong>; 1st Factory Act (1881); VPA repealed (<strong>1882</strong>); Hunter Comm.; <strong>Ilbert Bill (1883)</strong></td></tr>
+      <tr><td><strong>Lord Dufferin</strong> (1884–88)</td><td><strong>INC founded (1885)</strong>; 3rd Anglo-Burmese War</td></tr>
+      <tr><td><strong>Lord Lansdowne</strong> (1888–94)</td><td>2nd Factory Act (1891); Indian Councils Act 1892; <strong>Durand Line (1893)</strong></td></tr>
+      <tr><td><strong>Lord Elgin II</strong> (<strong>1894–99</strong>)</td><td>Chapekar Brothers (1897); Lyall Famine Comm.</td></tr>
+      <tr><td><strong>Lord Curzon</strong> (1899–1905)</td><td>Universities &amp; Official Secrets Act (1904); <strong>Partition of Bengal (1905)</strong>; ASI revitalised</td></tr>
+      <tr><td><strong>Lord Minto II</strong> (1905–10)</td><td>Muslim League (1906); Surat Split (1907); <strong>Morley–Minto (1909)</strong></td></tr>
+      <tr><td><strong>Lord Hardinge II</strong> (1910–16)</td><td><strong>Delhi Durbar (1911)</strong>; Bengal reunited; Capital &rarr; Delhi; Bomb attack (1912)</td></tr>
+      <tr><td><strong>Lord Chelmsford</strong> (1916–21)</td><td>Lucknow Pact (1916); C–A–K; Rowlatt &amp; Jallianwala (1919); GoI Act 1919</td></tr>
+      <tr><td><strong>Lord Reading</strong> (1921–26)</td><td>Chauri Chaura (1922); Swaraj Party (1923); Kakori (1925)</td></tr>
+      <tr><td><strong>Lord Irwin</strong> (1926–31)</td><td>Simon Comm. (1927); Lahore (1929); Dandi March (1930); <strong>Gandhi–Irwin Pact (1931)</strong></td></tr>
+      <tr><td><strong>Lord Willingdon</strong> (1931–36)</td><td>2nd &amp; 3rd RTC; Communal Award &amp; Poona Pact (1932); GoI Act 1935</td></tr>
+      <tr><td><strong>Lord Linlithgow</strong> (1936–43)</td><td>Longest Viceroy; 1937 Polls; August Offer (1940); Cripps &amp; Quit India (1942)</td></tr>
+      <tr><td><strong>Lord Wavell</strong> (1943–47)</td><td>Simla Conf. (1945); INA Trials; RIN Mutiny &amp; Cabinet Mission (1946)</td></tr>
+      <tr><td><strong>Lord Mountbatten</strong> (1947–48)</td><td>June 3 Plan; Partition &amp; Independence; <strong>last British GG</strong> (&rarr; <em>C. Rajagopalachari</em>)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-qrb">
+    <div class="hand-qrb-title">Quick Revision Box</div>
+    <div class="hand-qrb-grid">
+      <div>&#x2713; <strong>Hastings &rarr; Bentinck &rarr; Canning</strong></div>
+      <div>&#x2713; <strong>Cornwallis:</strong> Civil Services &amp; 1793 Sett.</div>
+      <div>&#x2713; <strong>Lytton (1878) vs Ripon (1882):</strong> VPA</div>
+      <div>&#x2713; <strong>Elgin II:</strong> 1894–99 &middot; <strong>Durand:</strong> 1893</div>
+    </div>
+  </div>
+</div>`,
+  },
+  {
+    chapterNumber: 23,
+    slug: "master-chronology-modern-indian-history-1707-1947",
+    title: "Master Chronology: Modern Indian History (1707–1947)",
+    summary:
+      "A single rapid-scan chronological ladder spanning 240 years of Modern Indian History — ideal for sequence/arrangement questions in UPSC, CDS, SSC, RRB, and State PSC exams.",
+    readTimeMinutes: 7,
+    keyTakeaways: [
+      "18th Century sequence: Death of Aurangzeb (1707) → Plassey (1757) → Panipat III (1761) → Buxar (1764) → Regulating Act (1773) → Permanent Settlement (1793).",
+      "19th Century sequence: Brahmo Samaj (1828) → Sati ban (1829) → 1st Railway (1853) → Revolt (1857) → INC (1885) → Durand Line (1893).",
+      "Early 20th Century: Bengal Partition (1905) → Surat Split (1907) → Morley–Minto (1909) → Delhi Durbar (1911) → Ghadar (1913) → Lucknow Pact (1916) → Jallianwala (1919).",
+      "Final Sprint: Chauri Chaura (1922) → Lahore (1929) → Dandi (1930) → Poona Pact (1932) → GoI Act (1935) → Quit India (1942) → Cabinet Mission (1946) → Freedom (1947).",
+    ],
+    contentHtml: `<div class="hand-sheet">
+  <h2 class="hand-sec">1. Eighteenth Century (1707–1800)</h2>
+  <table class="hand-table">
+    <thead><tr><th>Year</th><th>Milestone Event</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1707</strong></td><td>Death of <strong>Aurangzeb</strong> — decline of Mughals begins</td></tr>
+      <tr><td><strong>1739</strong></td><td><strong>Nadir Shah</strong> invades Delhi (Battle of Karnal; takes Peacock Throne &amp; Koh-i-Noor)</td></tr>
+      <tr><td><strong>1740–63</strong></td><td>Three <strong>Carnatic Wars</strong> (Aix-la-Chapelle 1748, Pondicherry 1754, Paris 1763; Wandiwash 1760)</td></tr>
+      <tr><td><strong>1757 / 1764</strong></td><td><mark>Battle of Plassey (1757)</mark> &middot; <strong>Battle of Buxar (1764)</strong> &rarr; Treaty of Allahabad (1765)</td></tr>
+      <tr><td><strong>1761</strong></td><td><strong>Third Battle of Panipat</strong> (Ahmad Shah Abdali defeats Marathas)</td></tr>
+      <tr><td><strong>1773 / 1784</strong></td><td>Regulating Act (1773) &middot; Pitt's India Act (1784)</td></tr>
+      <tr><td><strong>1793 / 1799</strong></td><td>Permanent Settlement (1793) &middot; Fall of <strong>Tipu Sultan</strong> (Seringapatam, 1799)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">2. Nineteenth Century (1801–1900)</h2>
+  <table class="hand-table">
+    <thead><tr><th>Year</th><th>Milestone Event</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1818</strong></td><td>End of 3rd Anglo-Maratha War (Peshwaship abolished)</td></tr>
+      <tr><td><strong>1828 / 1829</strong></td><td><strong>Brahmo Samaj (1828)</strong> &middot; Abolition of <strong>Sati (1829)</strong></td></tr>
+      <tr><td><strong>1833 / 1835</strong></td><td>Charter Act 1833 (Bentinck) &middot; Macaulay's Minute (1835)</td></tr>
+      <tr><td><strong>1853 / 1854</strong></td><td>1st Railway (Bombay–Thane) &middot; Wood's Despatch (1854)</td></tr>
+      <tr><td><strong>1857 / 1858</strong></td><td><mark class="hand-pink">Revolt of 1857</mark> &middot; GoI Act 1858 (Crown Rule, Lord Canning)</td></tr>
+      <tr><td><strong>1875 / 1878</strong></td><td>Arya Samaj (1875) &middot; Vernacular Press Act (1878, repealed 1882)</td></tr>
+      <tr><td><strong>1883 / 1885</strong></td><td>Ilbert Bill (1883) &middot; <strong>INC founded (1885, Bombay)</strong></td></tr>
+      <tr><td><strong>1893 / 1897</strong></td><td><strong>Durand Line (1893)</strong> &middot; Ramakrishna Mission (1897)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">3. Twentieth Century (1901–1947)</h2>
+  <table class="hand-table">
+    <thead><tr><th>Year</th><th>Milestone Event</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1905 / 1906</strong></td><td>Partition of Bengal &amp; Swadeshi (1905) &middot; Muslim League (1906)</td></tr>
+      <tr><td><strong>1907 / 1909</strong></td><td>Surat Split (1907) &middot; Morley–Minto Reforms (1909)</td></tr>
+      <tr><td><strong>1911 / 1913</strong></td><td>Delhi Durbar (1911) &middot; Ghadar Party (1913)</td></tr>
+      <tr><td><strong>1916 / 1917</strong></td><td>Home Rule &amp; Lucknow Pact (1916) &middot; Champaran (1917)</td></tr>
+      <tr><td><strong>1919 / 1920</strong></td><td>Rowlatt, Jallianwala &amp; GoI Act 1919 &middot; NCM &amp; Khilafat (1920)</td></tr>
+      <tr><td><strong>1922 / 1923</strong></td><td>Chauri Chaura (Feb 1922) &middot; Swaraj Party (Jan 1923)</td></tr>
+      <tr><td><strong>1927 / 1928</strong></td><td>Simon Comm. (1927) &middot; Nehru Report &amp; HSRA (1928)</td></tr>
+      <tr><td><strong>1929 / 1930</strong></td><td>Lahore Purna Swaraj (1929) &middot; <mark class="hand-green">Dandi March (1930)</mark></td></tr>
+      <tr><td><strong>1931 / 1932</strong></td><td>Gandhi–Irwin Pact (1931) &middot; Communal Award &amp; Poona Pact (1932)</td></tr>
+      <tr><td><strong>1935 / 1939</strong></td><td>GoI Act 1935 &middot; Forward Bloc &amp; WWII (1939)</td></tr>
+      <tr><td><strong>1940 / 1942</strong></td><td>August Offer &amp; Lahore Res. (1940) &middot; Cripps &amp; Quit India (1942)</td></tr>
+      <tr><td><strong>1943 / 1945</strong></td><td>Azad Hind Govt (1943) &middot; Wavell Plan &amp; INA Trials (1945)</td></tr>
+      <tr><td><strong>1946 / 1947</strong></td><td>RIN Mutiny, Cabinet Mission, DAD (1946) &middot; <mark>Independence (15 Aug 1947)</mark></td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-qrb">
+    <div class="hand-qrb-title">Quick Revision Box</div>
+    <div class="hand-qrb-grid">
+      <div>&#x2713; <strong>1757 &rarr; 1761 &rarr; 1764:</strong> Plassey, Panipat III, Buxar</div>
+      <div>&#x2713; <strong>1905 &rarr; 1907 &rarr; 1911:</strong> Bengal, Surat, Durbar</div>
+      <div>&#x2713; <strong>1927 &rarr; 1928 &rarr; 1929:</strong> Simon, Nehru, Lahore</div>
+      <div>&#x2713; <strong>1942 &rarr; 1946 &rarr; 1947:</strong> QIM, Cabinet, Freedom</div>
+    </div>
+  </div>
+</div>`,
+  },
+  {
+    chapterNumber: 24,
+    slug: "master-revision-inc-sessions-books-newspapers-slogans",
+    title: "Master Revision: INC Sessions, Books, Newspapers & Slogans",
+    summary:
+      "Ultimate last-day exam checklist: must-know INC Sessions (1885–1946), classic freedom-struggle books & authors, revolutionary newspapers & editors, and iconic slogans.",
+    readTimeMinutes: 8,
+    keyTakeaways: [
+      "Key INC 'Firsts': W. C. Bonnerjee (1885 Bombay, 1st Pres), Badruddin Tyabji (1887 Madras, 1st Muslim), George Yule (1888 Allahabad, 1st British/European), Annie Besant (1917 Calcutta, 1st Woman), Sarojini Naidu (1925 Kanpur, 1st Indian Woman).",
+      "Landmark INC sessions: Belgaum 1924 (Gandhi — only session), Lahore 1929 (Nehru — Purna Swaraj), Karachi 1931 (Patel — Fund. Rights), Haripura 1938 (Bose), Meerut 1946 (J. B. Kripalani — at Independence).",
+      "Must-know books: Poverty & Un-British Rule (Dadabhai Naoroji), Discovery of India (Nehru), Hind Swaraj (Gandhi), India Wins Freedom (Azad), Unhappy India (Lajpat Rai), Annihilation of Caste (Ambedkar).",
+      "Key slogans: 'Swaraj is my birthright' (Tilak), 'Do or Die' (Gandhi), 'Give me blood...' / 'Jai Hind' (Bose), 'Inquilab Zindabad' (popularised by Bhagat Singh; coined by Hasrat Mohani).",
+    ],
+    contentHtml: `<div class="hand-sheet">
+  <h2 class="hand-sec">1. Landmark INC Sessions (1885–1946)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Year &amp; Place</th>
+        <th>President</th>
+        <th>Exam Highlight</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1885 · Bombay</strong></td><td>W. C. Bonnerjee</td><td>1st session (72 delegates)</td></tr>
+      <tr><td><strong>1887 · Madras</strong></td><td>Badruddin Tyabji</td><td><mark>1st Muslim President</mark></td></tr>
+      <tr><td><strong>1888 · Allahabad</strong></td><td><strong>George Yule</strong></td><td>1st British / European President</td></tr>
+      <tr><td><strong>1896 · Calcutta</strong></td><td>Rahimtulla Sayani</td><td><em>Vande Mataram</em> sung 1st time</td></tr>
+      <tr><td><strong>1907 · Surat</strong></td><td>Rash Behari Ghosh</td><td>Surat Split (Moderates vs Extremists)</td></tr>
+      <tr><td><strong>1911 · Calcutta</strong></td><td>Bishan Narayan Dhar</td><td><em>Jana Gana Mana</em> sung 1st time</td></tr>
+      <tr><td><strong>1916 · Lucknow</strong></td><td>A. C. Mazumdar</td><td>Reunion + Lucknow Pact (INC–League)</td></tr>
+      <tr><td><strong>1917 · Calcutta</strong></td><td><strong>Annie Besant</strong></td><td><mark class="hand-pink">1st Woman President</mark></td></tr>
+      <tr><td><strong>1924 · Belgaum</strong></td><td><strong>Mahatma Gandhi</strong></td><td>Only session chaired by Gandhi</td></tr>
+      <tr><td><strong>1925 · Kanpur</strong></td><td><strong>Sarojini Naidu</strong></td><td>1st Indian Woman President</td></tr>
+      <tr><td><strong>1929 · Lahore</strong></td><td>Jawaharlal Nehru</td><td><strong>Purna Swaraj</strong> declaration</td></tr>
+      <tr><td><strong>1931 · Karachi</strong></td><td>Sardar Patel</td><td>Fundamental Rights &amp; Economic Prog.</td></tr>
+      <tr><td><strong>1938 · Haripura</strong></td><td>Subhas Chandra Bose</td><td>National Planning Committee</td></tr>
+      <tr><td><strong>1946 · Meerut</strong></td><td>J. B. Kripalani</td><td>INC President at Independence (1947)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">2. Must-Know Books &amp; Newspapers</h2>
+  <div class="hand-row">
+    <table class="hand-table">
+      <thead><tr><th>Book</th><th>Author</th></tr></thead>
+      <tbody>
+        <tr><td><em>Poverty &amp; Un-British Rule</em></td><td>Dadabhai Naoroji</td></tr>
+        <tr><td><em>Hind Swaraj / My Experiments</em></td><td>Mahatma Gandhi</td></tr>
+        <tr><td><em>Discovery of India</em></td><td>Jawaharlal Nehru</td></tr>
+        <tr><td><em>The Indian Struggle</em></td><td>Subhas Chandra Bose</td></tr>
+        <tr><td><em>India Wins Freedom</em></td><td>Maulana Abul Kalam Azad</td></tr>
+        <tr><td><em>Annihilation of Caste</em></td><td>Dr. B. R. Ambedkar</td></tr>
+        <tr><td><em>Unhappy India</em></td><td>Lala Lajpat Rai</td></tr>
+        <tr><td><em>Gita Rahasya</em></td><td>Bal Gangadhar Tilak</td></tr>
+      </tbody>
+    </table>
+    <table class="hand-table">
+      <thead><tr><th>Newspaper</th><th>Founder / Editor</th></tr></thead>
+      <tbody>
+        <tr><td><em>Bengal Gazette (1780)</em></td><td>J. A. Hicky (1st in India)</td></tr>
+        <tr><td><em>Sambad Kaumudi / Mirat-ul</em></td><td>Raja Ram Mohan Roy</td></tr>
+        <tr><td><em>Kesari &amp; Maratha</em></td><td>B. G. Tilak</td></tr>
+        <tr><td><em>New India &amp; Commonweal</em></td><td>Annie Besant</td></tr>
+        <tr><td><em>Young India &amp; Harijan</em></td><td>Mahatma Gandhi</td></tr>
+        <tr><td><em>Al-Hilal</em></td><td>Maulana Azad</td></tr>
+        <tr><td><em>Amrita Bazar Patrika</em></td><td>Sisir Kumar Ghosh</td></tr>
+        <tr><td><em>Rast Goftar</em></td><td>Dadabhai Naoroji</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="hand-sec">3. Iconic Slogans of the Freedom Struggle</h2>
+  <div class="hand-qrb">
+    <div class="hand-qrb-title">Quick Revision Box — Slogans</div>
+    <div class="hand-qrb-grid">
+      <div>&#x2713; <strong>&ldquo;Swaraj is my birthright&rdquo;</strong> — Tilak</div>
+      <div>&#x2713; <strong>&ldquo;Do or Die&rdquo; / &ldquo;Quit India&rdquo;</strong> — Gandhi</div>
+      <div>&#x2713; <strong>&ldquo;Inquilab Zindabad&rdquo;</strong> — Hasrat Mohani / Bhagat Singh</div>
+      <div>&#x2713; <strong>&ldquo;Give me blood...&rdquo; / &ldquo;Jai Hind&rdquo;</strong> — S. C. Bose</div>
+    </div>
+  </div>
+</div>`,
+  },
+];

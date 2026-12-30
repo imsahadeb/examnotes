@@ -2,6 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { HISTORY_CH_1_TO_5 } from "./history-sheets-1-to-5.mjs";
 import { HISTORY_CH_6_TO_10 } from "./history-sheets-6-to-10.mjs";
+import { HISTORY_CH_11_TO_15 } from "./history-sheets-11-to-15.mjs";
+import { HISTORY_CH_16_TO_20 } from "./history-sheets-16-to-20.mjs";
+import { HISTORY_CH_21_TO_24 } from "./history-sheets-21-to-24.mjs";
 
 const quizzes = {
   ...JSON.parse(
@@ -10,9 +13,24 @@ const quizzes = {
   ...JSON.parse(
     fs.readFileSync(path.join(process.cwd(), "scripts", "history-quizzes-6-10.json"), "utf8")
   ),
+  ...JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "scripts", "history-quizzes-11-15.json"), "utf8")
+  ),
+  ...JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "scripts", "history-quizzes-16-20.json"), "utf8")
+  ),
+  ...JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "scripts", "history-quizzes-21-24.json"), "utf8")
+  ),
 };
 
-const allSource = [...HISTORY_CH_1_TO_5, ...HISTORY_CH_6_TO_10];
+const allSource = [
+  ...HISTORY_CH_1_TO_5,
+  ...HISTORY_CH_6_TO_10,
+  ...HISTORY_CH_11_TO_15,
+  ...HISTORY_CH_16_TO_20,
+  ...HISTORY_CH_21_TO_24,
+];
 
 const FORBIDDEN = /\b(PDF|handwritten|DTL|cheat-sheet|revision sheet|notebook-style|pp\.)\b/i;
 

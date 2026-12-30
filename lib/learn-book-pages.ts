@@ -312,8 +312,26 @@ export function estimateTokenHeight(
   if (tokenId.startsWith("history-map-")) {
     return Math.round(Math.min(innerWidth, 620) * (400 / 640)) + 110;
   }
-  if (tokenId === "history-timeline-1740-1856" || tokenId === "history-timeline-1857-1909") {
+  if (tokenId === "history-timeline-1740-1856" || tokenId === "history-timeline-1857-1909" || tokenId === "history-timeline-1909-1927") {
     return Math.round(Math.min(innerWidth, 590) * (452 / 600)) + 115;
+  }
+  if (tokenId === "history-map-revolutionary-centres") {
+    return Math.round(Math.min(innerWidth, 620) * (280 / 640)) + 110;
+  }
+  if (tokenId === "history-gandhi-early-satyagrahas") {
+    return Math.round(Math.min(innerWidth, 620) * (205 / 640)) + 110;
+  }
+  if (tokenId === "history-rtc-and-pacts-matrix") {
+    return Math.round(Math.min(innerWidth, 620) * (160 / 640)) + 110;
+  }
+  if (tokenId === "history-ina-campaign-map") {
+    return Math.round(Math.min(innerWidth, 620) * (120 / 640)) + 110;
+  }
+  if (tokenId === "history-title-evolution-ladder") {
+    return Math.round(Math.min(innerWidth, 590) * (220 / 600)) + 110;
+  }
+  if (tokenId === "history-timeline-1927-1947") {
+    return Math.round(Math.min(innerWidth, 590) * (404 / 600)) + 115;
   }
   if (tokenId === "history-reforms-matrix") {
     return Math.round(Math.min(innerWidth, 620) * (288 / 640)) + 110;

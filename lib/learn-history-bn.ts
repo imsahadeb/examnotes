@@ -1,5 +1,8 @@
 import type { BengaliChapterOverlay } from "./learn-polity-bn";
 import { HISTORY_BN_6_10 } from "./learn-history-bn-6-10";
+import { HISTORY_BN_11_15 } from "./learn-history-bn-11-15";
+import { HISTORY_BN_16_20 } from "./learn-history-bn-16-20";
+import { HISTORY_BN_21_24 } from "./learn-history-bn-21-24";
 
 export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   "carnatic-wars-anglo-french-rivalry": {
@@ -796,4 +799,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     ],
   },
   ...HISTORY_BN_6_10,
+  ...HISTORY_BN_11_15,
+  ...HISTORY_BN_16_20,
+  ...HISTORY_BN_21_24,
 };

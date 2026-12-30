@@ -1807,5 +1807,2500 @@ export const HISTORY_CHAPTERS: SeedChapter[] = [
         "isPyq": false
       }
     ]
+  },
+  {
+    "id": "ch-history-11",
+    "moduleId": "mod-modern-history",
+    "slug": "morley-minto-and-delhi-durbar-1909-1911",
+    "chapterNumber": 11,
+    "title": "Morley–Minto Reforms (1909) & Delhi Durbar (1911)",
+    "summary": "Separate electorates under the Indian Councils Act 1909, Satyendra Prasad Sinha's entry into the Viceroy's Council, the Coronation Durbar of King George V (1911), annulment of Bengal Partition, and capital shift to Delhi.",
+    "readTimeMinutes": 7,
+    "sortOrder": 110,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">1. Morley–Minto Reforms (Indian Councils Act, 1909)</h2>\n      <ul class=\"hand-list hand-arrow\">\n        <li>Named after <strong>Lord Morley</strong> (Secretary of State) &amp; <strong>Lord Minto</strong> (Viceroy)</li>\n        <li><strong>Context:</strong> Followed the 1906 <em>Shimla Deputation</em> led by Aga Khan and formation of the Muslim League</li>\n        <li>Central Legislative Council enlarged from <mark>16 to 60 members</mark> (official majority retained at Centre)</li>\n        <li>Provincial Councils got a <strong>non-official majority</strong> (still dominated by nominated members)</li>\n        <li>Allowed members to ask <strong>supplementary questions</strong> &amp; move resolutions on the budget</li>\n      </ul>\n    </div>\n    <div class=\"hand-sticky\">\n      <span class=\"hand-sticky-title\">Exam Trap!</span>\n      <strong>1909 vs 1919:</strong><br />\n      <b>1909:</b> Separate electorate for <em>Muslims only</em><br />\n      <b>1919:</b> Extended to <em>Sikhs, Indian Christians, Anglo-Indians &amp; Europeans</em>\n    </div>\n  </div>\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">2. Communal Electorate &amp; Indian Inclusion</h2>\n      <ul class=\"hand-list\">\n        <li><mark class=\"hand-pink\">Separate Electorates for Muslims:</mark> Muslim voters could vote only for Muslim candidates &rarr; legalised communalism</li>\n        <li>Lord Minto hailed as <strong>&ldquo;Father of the Communal Electorate&rdquo;</strong></li>\n        <li><strong>First Indian in Viceroy's Executive Council:</strong> <mark class=\"hand-green\">Satyendra Prasad Sinha</mark> (Law Member)</li>\n        <li>Two Indians added to the Secretary of State's India Council in London (<em>K. G. Gupta &amp; Syed Husain Bilgrami</em>)</li>\n      </ul>\n    </div>\n    <div class=\"hand-oval\">\n      <strong>Memory Quote</strong>\n      Morley wrote to Minto: <em>&ldquo;We are sowing dragon's teeth and the harvest will be bitter.&rdquo;</em>\n    </div>\n  </div>\n\n  <h2 class=\"hand-sec\">3. Delhi Durbar (12 December 1911)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Aspect</th>\n        <th>Key Fact for Exams</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Occasion</strong></td><td>Coronation of <strong>King George V &amp; Queen Mary</strong> (3rd &amp; final Delhi Durbar; earlier: 1877 Lytton, 1903 Curzon)</td></tr>\n      <tr><td><strong>Unique Feature</strong></td><td><mark>Only Durbar attended personally</mark> by a reigning British monarch</td></tr>\n      <tr><td><strong>Viceroy</strong></td><td><strong>Lord Hardinge II</strong> (1910–1916)</td></tr>\n      <tr><td><strong>Annulment</strong></td><td><strong>Partition of Bengal (1905) annulled</strong> &rarr; Bihar &amp; Orissa carved out as a separate province; Assam became Chief Commissioner's province</td></tr>\n      <tr><td><strong>Capital Shift</strong></td><td>British Indian capital shifted from <mark class=\"hand-blue\">Calcutta &rarr; Delhi</mark> (foundation stone laid Dec 1911; effective 1912)</td></tr>\n    </tbody>\n  </table>\n\n  <h2 class=\"hand-sec\">4. Quick Comparison Table (1892 vs 1909 vs 1911)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Year</th>\n        <th>Act / Event</th>\n        <th>Core Reform / Outcome</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>1892</strong></td><td>Indian Councils Act</td><td>Budget discussion (no voting); indirect nomination</td></tr>\n      <tr><td><strong>1909</strong></td><td>Morley–Minto Reforms</td><td>Separate electorates (Muslims); S. P. Sinha; supplementary questions</td></tr>\n      <tr><td><strong>1911</strong></td><td>Delhi Durbar (Hardinge II)</td><td>Bengal reunited; Capital shifted Calcutta &rarr; Delhi</td></tr>\n    </tbody>\n  </table>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>1909:</strong> Minto = Father of Communal Electorate</div>\n      <div>&#x2713; <strong>S. P. Sinha:</strong> 1st Indian Law Member</div>\n      <div>&#x2713; <strong>1911 Durbar:</strong> King George V (only monarch visit)</div>\n      <div>&#x2713; <strong>1912:</strong> New Delhi inaugurated as capital</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "The Indian Councils Act 1909 (Morley–Minto Reforms) introduced separate electorates for Muslims — earning Lord Minto the label 'Father of Communal Electorate'.",
+      "Satyendra Prasad Sinha became the first Indian Law Member in the Viceroy's Executive Council (1909).",
+      "The Delhi Durbar of December 1911 celebrated King George V and Queen Mary — the only Durbar personally attended by a reigning British monarch.",
+      "Two historic announcements in 1911: (1) annulment of Partition of Bengal (Bihar & Orissa separated), and (2) capital transfer from Calcutta to Delhi (effective 1912)."
+    ],
+    "quiz": [
+      {
+        "question": "The Indian Councils Act of 1909 (Morley–Minto Reforms) is chiefly known for introducing which constitutional provision?",
+        "options": [
+          "Separate electorates for Muslims",
+          "Provincial autonomy",
+          "Universal adult franchise",
+          "Dyarchy in the provinces"
+        ],
+        "correctIndex": 0,
+        "explanation": "The 1909 Act introduced separate electorates for Muslims, institutionalising communal representation.",
+        "examTag": "DSSSB ASO 2026",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/the-indian-councils-act-of-1909-morley-minto-refo--6adc52bef099213322814dc1"
+      },
+      {
+        "question": "The Delhi Durbar of 1911 was held to celebrate the coronation of which British monarch?",
+        "options": [
+          "Queen Victoria",
+          "King George V",
+          "Queen Elizabeth",
+          "King Edward VII"
+        ],
+        "correctIndex": 1,
+        "explanation": "The 1911 Delhi Durbar commemorated King George V and Queen Mary — the only Durbar attended personally by a reigning British monarch.",
+        "examTag": "DSSSB Patwari 2022",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/the-delhi-durbar-of-1911-was-held-to-celebrate-the--69f602353f07de0d9f6c268d"
+      },
+      {
+        "question": "Who became the first Indian member of the Viceroy's Executive Council under the Morley–Minto Reforms (1909)?",
+        "options": [
+          "Dadabhai Naoroji",
+          "Satyendra Prasad Sinha",
+          "Gopal Krishna Gokhale",
+          "M. A. Jinnah"
+        ],
+        "correctIndex": 1,
+        "explanation": "Satyendra Prasad Sinha joined as Law Member — the first Indian appointed to the Viceroy's Executive Council.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who was the Viceroy of India during the Delhi Durbar of 1911?",
+        "options": [
+          "Lord Minto II",
+          "Lord Curzon",
+          "Lord Hardinge II",
+          "Lord Chelmsford"
+        ],
+        "correctIndex": 2,
+        "explanation": "Lord Hardinge II (1910–1916) oversaw the 1911 Delhi Durbar, Bengal annulment, and capital transfer.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who is called the 'Father of the Communal Electorate' in India?",
+        "options": [
+          "Lord Morley",
+          "Lord Minto II",
+          "Lord Curzon",
+          "Lord Chelmsford"
+        ],
+        "correctIndex": 1,
+        "explanation": "Viceroy Lord Minto II championed separate electorates for Muslims in 1909.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "The strength of the Central Legislative Council was enlarged under the 1909 Act from 16 to:",
+        "options": [
+          "40 members",
+          "50 members",
+          "60 members",
+          "100 members"
+        ],
+        "correctIndex": 2,
+        "explanation": "The Central Legislative Council expanded from 16 to 60 members while keeping an official majority.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which two historic announcements were made at the Delhi Durbar of December 1911?",
+        "options": [
+          "Partition of Bengal and Rowlatt Act",
+          "Annulment of Bengal Partition and capital shift Calcutta → Delhi",
+          "Home Rule and Dominion Status",
+          "Dyarchy and Federal Court"
+        ],
+        "correctIndex": 1,
+        "explanation": "Both the annulment of Curzon's 1905 Partition of Bengal and transfer of the capital from Calcutta to Delhi were declared in Dec 1911.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which new province was carved out of Bengal after the annulment announced at the 1911 Durbar?",
+        "options": [
+          "Punjab & Sindh",
+          "Bihar & Orissa",
+          "Burma",
+          "United Provinces"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bihar and Orissa were formed into a separate province, while Assam returned to Chief Commissioner status.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which earlier Delhi Durbars preceded the 1911 Coronation Durbar?",
+        "options": [
+          "1858 and 1885",
+          "1877 (Lytton) and 1903 (Curzon)",
+          "1885 and 1905",
+          "1892 and 1909"
+        ],
+        "correctIndex": 1,
+        "explanation": "Three Delhi Durbars occurred: 1877 (Queen Victoria proclaimed Empress), 1903 (Edward VII), and 1911 (George V).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "In which year did Delhi officially become the functioning capital of British India?",
+        "options": [
+          "1910",
+          "1911",
+          "1912",
+          "1914"
+        ],
+        "correctIndex": 2,
+        "explanation": "Announced in December 1911, the capital transfer took effect in 1912.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which right regarding the Budget was granted to legislators for the first time in 1909?",
+        "options": [
+          "Right to vote on entire Budget",
+          "Right to ask supplementary questions and move resolutions",
+          "Right to veto taxation",
+          "Separate provincial budgets"
+        ],
+        "correctIndex": 1,
+        "explanation": "1892 allowed general discussion; 1909 added supplementary questions and moving resolutions on the Budget.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which 1906 event directly preceded the Muslim League's demand for separate electorates?",
+        "options": [
+          "Surat Split",
+          "Shimla Deputation led by Aga Khan",
+          "Partition of Bengal annulment",
+          "Lucknow Pact"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Shimla Deputation (October 1906) met Lord Minto seeking separate electorates for Muslims.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-12",
+    "moduleId": "mod-modern-history",
+    "slug": "revolutionary-movements-phase-1-and-ghadar",
+    "chapterNumber": 12,
+    "title": "Revolutionary Movements — Phase I & Ghadar (1897–1918)",
+    "summary": "Secret societies across Maharashtra, Bengal, and Punjab alongside overseas networks — Abhinav Bharat, Anushilan Samiti, Alipore Conspiracy, India House, Ghadar Party (1913), Komagata Maru (1914), and the Berlin Committee.",
+    "readTimeMinutes": 9,
+    "sortOrder": 120,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  [[visual:history-map-revolutionary-centres]]\n\n  <h2 class=\"hand-sec\">1. Domestic Secret Societies (1897–1912)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Region &amp; Year</th>\n        <th>Organisation / Event</th>\n        <th>Key Leaders &amp; Facts</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Maharashtra (1897)</strong></td><td>Plague Comm. Assassination</td><td><strong>Chapekar Brothers</strong> killed W. C. Rand &amp; Lt. Ayerst at Poona</td></tr>\n      <tr><td><strong>Maharashtra (1899/1904)</strong></td><td><em>Mitra Mela</em> &rarr; <strong>Abhinav Bharat</strong></td><td><mark>V. D. Savarkar</mark> &amp; Ganesh Savarkar (inspired by Mazzini)</td></tr>\n      <tr><td><strong>Maharashtra (1909)</strong></td><td>Nasik Conspiracy</td><td><strong>Anant Kanhere</strong> shot Collector A. M. T. Jackson</td></tr>\n      <tr><td><strong>Bengal (1902)</strong></td><td><strong>Anushilan Samiti</strong></td><td><em>Pramathanath Mitra</em>, Aurobindo &amp; Barindra Ghosh, Jatindranath Banerjee</td></tr>\n      <tr><td><strong>Bengal (1908)</strong></td><td><strong>Muzaffarpur / Alipore Case</strong></td><td><strong>Khudiram Bose &amp; Prafulla Chaki</strong> targeted Kingsford; Aurobindo defended by <em>C. R. Das</em></td></tr>\n      <tr><td><strong>Delhi (1912)</strong></td><td><strong>Delhi Conspiracy (Hardinge)</strong></td><td>Bomb on Viceroy Lord Hardinge II; planned by <strong>Rash Behari Bose</strong> &amp; Sachin Sanyal</td></tr>\n    </tbody>\n  </table>\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">2. Overseas Hubs &amp; Ghadar Party (1913)</h2>\n      <ul class=\"hand-list hand-arrow\">\n        <li><strong>India House, London (1905):</strong> <em>Shyamji Krishna Varma</em> (journal: <em>Indian Sociologist</em>); <strong>Madan Lal Dhingra</strong> shot Curzon Wyllie (1909)</li>\n        <li><strong>Paris / Stuttgart (1907):</strong> <mark class=\"hand-pink\">Madame Bhikaji Cama</mark> unfurled early Indian tricolour at Stuttgart Socialist Congress</li>\n        <li><strong>Ghadar Party (1913):</strong> Headquarters at <em>Yugantar Ashram</em>, <mark>San Francisco (USA)</mark></li>\n        <li><strong>President:</strong> <strong>Sohan Singh Bhakna</strong> &middot; <strong>General Secretary:</strong> <strong>Lala Har Dayal</strong> (paper: <em>The Ghadar</em>)</li>\n        <li><strong>Komagata Maru (1914):</strong> Japanese steamship (376 passengers, mostly Punjabi Sikhs) turned back from Vancouver &rarr; firing at <strong>Budge Budge, Calcutta</strong></li>\n      </ul>\n    </div>\n    <div class=\"hand-sticky\">\n      <span class=\"hand-sticky-title\">Memory Trick: M – A – A – G</span>\n      <b>1899:</b> Mitra Mela<br />\n      <b>1902:</b> Anushilan Samiti<br />\n      <b>1904:</b> Abhinav Bharat<br />\n      <b>1913:</b> Ghadar Party\n    </div>\n  </div>\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">3. WWI Conspiracies &amp; British Repression</h2>\n      <ul class=\"hand-list\">\n        <li><strong>Berlin Committee (1915):</strong> <em>Virendranath Chattopadhyay</em> (Indo-German <strong>Zimmerman Plan</strong>)</li>\n        <li><strong>Kabul Provisional Govt (1915):</strong> President <strong>Raja Mahendra Pratap</strong>, PM <em>Barkatullah</em></li>\n        <li><strong>British Response:</strong> <em>Defence of India Act (1915)</em> &amp; Lahore Conspiracy Trials</li>\n      </ul>\n    </div>\n    <div class=\"hand-oval-green\">\n      <strong>Paper Pairing!</strong>\n      <em>Sandhya</em> &rarr; Brahmabandhab Upadhyay<br />\n      <em>Yugantar</em> &rarr; Barindra Ghosh<br />\n      <em>Kal</em> &rarr; Shivram Mahadev Paranjape\n    </div>\n  </div>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>1902:</strong> Anushilan Samiti (Bengal)</div>\n      <div>&#x2713; <strong>1904:</strong> Abhinav Bharat (V. D. Savarkar)</div>\n      <div>&#x2713; <strong>1913:</strong> Ghadar Party (San Francisco, USA)</div>\n      <div>&#x2713; <strong>1914:</strong> Komagata Maru (Vancouver &rarr; Budge Budge)</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "Chronology of key societies: Mitra Mela (1899) → Anushilan Samiti (1902) → Abhinav Bharat (1904) → India House London (1905) → Ghadar Party San Francisco (1913).",
+      "Ghadar Party (Pacific Coast Hindustan Association) was founded in 1913 at Yugantar Ashram, San Francisco by Lala Har Dayal (General Secretary) and Sohan Singh Bhakna (President).",
+      "The Komagata Maru incident (1914) — a Japanese steamship denied entry in Vancouver and fired upon at Budge Budge (Calcutta) — ignited the Ghadar uprising.",
+      "Madame Bhikaji Cama ('Mother of Indian Revolution') unfurled the first version of the Indian flag at Stuttgart (Germany) in 1907."
+    ],
+    "quiz": [
+      {
+        "question": "The Ghadar Party (1913), aimed at liberating India from British rule, was founded with its headquarters in which country?",
+        "options": [
+          "Japan",
+          "France",
+          "Germany",
+          "United States"
+        ],
+        "correctIndex": 3,
+        "explanation": "The Ghadar Party (Pacific Coast Hindustan Association) was headquartered at Yugantar Ashram, San Francisco, USA.",
+        "examTag": "DSSSB ASO 2026",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/the-ghadar-party-an-early-20th-century-revolution--6adc5146cafcb770d9142cd1"
+      },
+      {
+        "question": "In 1913, who formed the Ghadar Party in San Francisco to organise a rebellion against British rule in India?",
+        "options": [
+          "Lala Lajpat Rai",
+          "Lala Har Dayal",
+          "Bhagat Singh",
+          "Ajit Singh"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lala Har Dayal served as General Secretary and Sohan Singh Bhakna as founding President of the Ghadar Party.",
+        "examTag": "DSSSB ASO 2025",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/in-1913-who-among-the-following-formed-the-ghadr--69a950769fec8044e4812219"
+      },
+      {
+        "question": "Arrange the following revolutionary organisations in chronological order:\n(I) Anushilan Samiti  (II) Ghadar Party  (III) HSRA  (IV) Abhinav Bharat",
+        "options": [
+          "IV, I, II, III",
+          "IV, II, I, III",
+          "I, II, IV, III",
+          "I, IV, II, III"
+        ],
+        "correctIndex": 3,
+        "explanation": "Anushilan Samiti (1902) → Abhinav Bharat (1904) → Ghadar Party (1913) → HSRA (1928).",
+        "examTag": "UPHESC Asst. Prof. 2026",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/arrange-the-following-revolutionary-organizations--6a103155461696fe4db6099f"
+      },
+      {
+        "question": "Who founded 'Abhinav Bharat' (1904), evolving out of 'Mitra Mela' (1899)?",
+        "options": [
+          "Bal Gangadhar Tilak",
+          "V. D. Savarkar",
+          "Aurobindo Ghosh",
+          "Chapekar Brothers"
+        ],
+        "correctIndex": 1,
+        "explanation": "Vinayak Damodar Savarkar and his brother Ganesh transformed Mitra Mela into Abhinav Bharat in 1904.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who was the founding President of the Ghadar Party in 1913?",
+        "options": [
+          "Lala Har Dayal",
+          "Sohan Singh Bhakna",
+          "Kartar Singh Sarabha",
+          "Rash Behari Bose"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sohan Singh Bhakna was President; Lala Har Dayal was General Secretary.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "The Komagata Maru (1914) was a Japanese steamship denied entry at which city?",
+        "options": [
+          "San Francisco",
+          "Vancouver",
+          "London",
+          "Tokyo"
+        ],
+        "correctIndex": 1,
+        "explanation": "Denied entry at Vancouver (Canada), it returned to Budge Budge (Calcutta), where a fatal police firing radicalised Ghadarites.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who established 'India House' in London in 1905 and published 'The Indian Sociologist'?",
+        "options": [
+          "Madame Cama",
+          "Shyamji Krishna Varma",
+          "V. D. Savarkar",
+          "Madan Lal Dhingra"
+        ],
+        "correctIndex": 1,
+        "explanation": "Shyamji Krishna Varma founded India House (1905) as a hub for Indian revolutionary students in London.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who unfurled an early version of the Indian flag at Stuttgart (Germany) in 1907?",
+        "options": [
+          "Sarojini Naidu",
+          "Annie Besant",
+          "Madame Bhikaji Cama",
+          "Usha Mehta"
+        ],
+        "correctIndex": 2,
+        "explanation": "Madame Bhikaji Cama ('Mother of Indian Revolution') unfurled the flag at the International Socialist Congress in Stuttgart (1907).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who assassinated Plague Commissioner W. C. Rand in Poona in 1897?",
+        "options": [
+          "Anant Kanhere",
+          "Chapekar Brothers (Damodar & Balkrishna)",
+          "Khudiram Bose",
+          "Madan Lal Dhingra"
+        ],
+        "correctIndex": 1,
+        "explanation": "Damodar and Balkrishna Chapekar killed W. C. Rand and Lt. Ayerst during the 1897 Poona plague operations.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which lawyer successfully defended Aurobindo Ghosh in the Alipore Bomb Conspiracy Case (1908)?",
+        "options": [
+          "Motilal Nehru",
+          "Chittaranjan Das (C. R. Das)",
+          "M. A. Jinnah",
+          "Tej Bahadur Sapru"
+        ],
+        "correctIndex": 1,
+        "explanation": "C. R. Das secured Aurobindo Ghosh's acquittal in the landmark Alipore trial.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who led the 1912 bomb attack on Viceroy Lord Hardinge II in Chandni Chowk, Delhi?",
+        "options": [
+          "Khudiram Bose",
+          "Rash Behari Bose & Sachin Sanyal",
+          "Bhagat Singh",
+          "Prafulla Chaki"
+        ],
+        "correctIndex": 1,
+        "explanation": "Rash Behari Bose engineered the Delhi Conspiracy (1912) and later escaped to Japan, playing a key role in the INA.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who served as President of the Provisional Government of India formed at Kabul in 1915?",
+        "options": [
+          "Lala Har Dayal",
+          "Raja Mahendra Pratap",
+          "Barkatullah",
+          "Subhas Chandra Bose"
+        ],
+        "correctIndex": 1,
+        "explanation": "Raja Mahendra Pratap became President and Barkatullah Prime Minister of the 1915 Provisional Govt in Kabul.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-13",
+    "moduleId": "mod-modern-history",
+    "slug": "wwi-home-rule-lucknow-pact-and-rise-of-gandhi",
+    "chapterNumber": 13,
+    "title": "WWI, Home Rule, Lucknow Pact & Rise of Gandhi (1914–1918)",
+    "summary": "The two Home Rule Leagues (Tilak & Annie Besant, 1916), the historic Lucknow Pact (1916), Gandhi's return (9 Jan 1915), and his first three Indian satyagrahas — Champaran (1917), Ahmedabad Mill Strike (1918), and Kheda (1918).",
+    "readTimeMinutes": 9,
+    "sortOrder": 130,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  <h2 class=\"hand-sec\">1. Home Rule League Movement (1916)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Feature</th>\n        <th>Tilak's League (April 1916)</th>\n        <th>Annie Besant's League (Sept 1916)</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>HQ / Launch</strong></td><td>Poona (launched at Belgaum)</td><td>Adyar, Madras (<em>George Arundale</em> = Secy)</td></tr>\n      <tr><td><strong>Area</strong></td><td>Maharashtra (excl. Bombay), Karnataka, CP &amp; Berar</td><td>Rest of India (incl. Bombay city)</td></tr>\n      <tr><td><strong>Papers</strong></td><td><em>Maratha</em> (Eng) &amp; <em>Kesari</em> (Marathi)</td><td><em>New India</em> &amp; <em>Commonweal</em></td></tr>\n      <tr><td><strong>Slogan / Fact</strong></td><td><mark>&ldquo;Swaraj is my birthright!&rdquo;</mark> (6 branches)</td><td>200 branches; 1917 Calcutta INC President (1st woman)</td></tr>\n    </tbody>\n  </table>\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">2. Lucknow Pact (December 1916)</h2>\n      <ul class=\"hand-list hand-arrow\">\n        <li><strong>INC President:</strong> <mark>Ambica Charan Mazumdar</mark></li>\n        <li><strong>Two Historic Reunions:</strong> (1) <em>Moderates + Extremists</em> reunited (ending 1907 Surat split) &middot; (2) <em>INC + Muslim League</em> pact</li>\n        <li><strong>Key Terms:</strong> INC accepted <strong>separate electorates</strong> for Muslims + fixed minority weightage; joint demand for self-govt</li>\n        <li>Sarojini Naidu hailed <strong>M. A. Jinnah</strong> as <em>&ldquo;Ambassador of Hindu–Muslim Unity&rdquo;</em></li>\n      </ul>\n    </div>\n    <div class=\"hand-sticky\">\n      <span class=\"hand-sticky-title\">Exam Date!</span>\n      <strong>9 January 1915:</strong><br />\n      Gandhi returned from South Africa &rarr; celebrated as <em>Pravasi Bharatiya Divas</em>.<br />\n      <strong>Political Guru:</strong> Gopal Krishna Gokhale\n    </div>\n  </div>\n\n  <h2 class=\"hand-sec\">3. Early Gandhian Satyagrahas (1917–1918)</h2>\n  [[visual:history-gandhi-early-satyagrahas]]\n\n  <ul class=\"hand-list hand-check\">\n    <li><strong>Champaran (1917, Bihar):</strong> Invited by <mark>Rajkumar Shukla</mark>; against forced indigo cultivation (<em>Tinkathia</em>: 3/20th of land). Allies: Rajendra Prasad, J. B. Kripalani, Mahadev Desai &rarr; <strong>25% refund</strong> to ryots</li>\n    <li><strong>Ahmedabad Mill Strike (1918, Gujarat):</strong> Plague bonus dispute (workers wanted <strong>35%</strong>, owners offered 20%). Gandhi's <mark class=\"hand-pink\">1st Hunger Strike</mark>; allied with <em>Anasuya Sarabhai</em> &rarr; 35% awarded</li>\n    <li><strong>Kheda (1918, Gujarat):</strong> Crop failure (&lt;25% normal yield) yet full revenue demanded. <mark class=\"hand-green\">1st Non-Cooperation</mark>; <strong>Sardar Vallabhbhai Patel</strong> emerged as key lieutenant</li>\n  </ul>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>1916 Home Rule:</strong> Tilak (Apr) + Besant (Sept)</div>\n      <div>&#x2713; <strong>1916 Lucknow:</strong> A. C. Mazumdar (INC–League)</div>\n      <div>&#x2713; <strong>1917 Champaran:</strong> Indigo (<em>Tinkathia</em>)</div>\n      <div>&#x2713; <strong>1918:</strong> Ahmedabad (Hunger) + Kheda (Tax)</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "Two Home Rule Leagues in 1916: B. G. Tilak (April 1916, Belgaum; 6 branches) and Annie Besant (September 1916, Madras; 200 branches).",
+      "Lucknow Pact (Dec 1916; INC President: A. C. Mazumdar) achieved both the Moderate–Extremist reunion and the INC–Muslim League pact (accepting separate electorates).",
+      "Gandhi returned from South Africa on 9 January 1915 (observed as Pravasi Bharatiya Divas); his political guru was Gopal Krishna Gokhale.",
+      "C–A–K Trick: Champaran 1917 (1st Civil Disobedience, Tinkathia indigo), Ahmedabad 1918 (1st Hunger Strike), Kheda 1918 (1st Non-Cooperation, Sardar Patel emerged)."
+    ],
+    "quiz": [
+      {
+        "question": "Who founded the first Home Rule League in India in April 1916?",
+        "options": [
+          "C. Rajagopalachari",
+          "Subhas Chandra Bose",
+          "Mahatma Gandhi",
+          "Bal Gangadhar Tilak"
+        ],
+        "correctIndex": 3,
+        "explanation": "B. G. Tilak launched his Home Rule League in April 1916 at Belgaum; Annie Besant launched hers in September 1916 at Madras.",
+        "examTag": "DSSSB Court Attendant 2026",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/who-founded-the-home-rule-league-in-1916-in-india--6a5f9239e1d9c032fdff30ed"
+      },
+      {
+        "question": "The Lucknow Pact of 1916 was a landmark political agreement between which two organisations?",
+        "options": [
+          "All-India Muslim League and British Government",
+          "INC and Hindu Mahasabha",
+          "INC and Home Rule League",
+          "Indian National Congress and All-India Muslim League"
+        ],
+        "correctIndex": 3,
+        "explanation": "At Lucknow (Dec 1916), INC accepted separate electorates while uniting with the Muslim League to demand self-government.",
+        "examTag": "UPSSSC PET 2026",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/the-lucknow-pact-of-1916-was-a-landmark-political--6addf09e11ba344e1a3997fd"
+      },
+      {
+        "question": "What did the Champaran movement (1917) protest against?",
+        "options": [
+          "Financial atrocities by British govt",
+          "Forced cultivation of indigo",
+          "Rowlatt Act, 1919",
+          "Extra taxation by landlords"
+        ],
+        "correctIndex": 1,
+        "explanation": "Champaran protested the oppressive Tinkathia system forcing farmers to grow indigo on 3/20th of their land.",
+        "examTag": "RRB NTPC CBT-I 2021",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/what-did-the-champaran-movement-protest-against--6279e1b97d3aebd5af5f7dc2"
+      },
+      {
+        "question": "Under the leadership of which leaders was the Kheda Peasant Movement (1918) headed?",
+        "options": [
+          "Gandhiji and Vallabhbhai Patel",
+          "Vallabhbhai Patel and Vasudev Balwant Phadke",
+          "Gandhiji and Vijay Singh Pathik",
+          "Sitaram Das and Vijay Singh Pathik"
+        ],
+        "correctIndex": 0,
+        "explanation": "Kheda Satyagraha (1918, Gujarat) was led by Mahatma Gandhi with Sardar Vallabhbhai Patel emerging as his key lieutenant.",
+        "examTag": "Rajasthan CET 2023",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/under-the-leadership-of-which-leaders-was-the-khed--63bbe706f1431ede53b1ebe0"
+      },
+      {
+        "question": "Who presided over the historic 1916 Lucknow Session of the Indian National Congress?",
+        "options": [
+          "Annie Besant",
+          "Ambica Charan Mazumdar",
+          "Bal Gangadhar Tilak",
+          "Dadabhai Naoroji"
+        ],
+        "correctIndex": 1,
+        "explanation": "A. C. Mazumdar presided over the 1916 Lucknow Session witnessing Moderate–Extremist reunion and the Lucknow Pact.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who persuaded Mahatma Gandhi to visit Champaran (Bihar) in 1917?",
+        "options": [
+          "Dr. Rajendra Prasad",
+          "Rajkumar Shukla",
+          "J. B. Kripalani",
+          "Anugrah Narayan Sinha"
+        ],
+        "correctIndex": 1,
+        "explanation": "Local indigo peasant Rajkumar Shukla invited Gandhi during the 1916 Lucknow Congress session.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which struggle marked Mahatma Gandhi's FIRST Hunger Strike in India?",
+        "options": [
+          "Champaran (1917)",
+          "Ahmedabad Mill Strike (1918)",
+          "Kheda Satyagraha (1918)",
+          "Rowlatt Satyagraha (1919)"
+        ],
+        "correctIndex": 1,
+        "explanation": "Champaran = 1st Civil Disobedience; Ahmedabad = 1st Hunger Strike; Kheda = 1st Non-Cooperation.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which two newspapers were launched by Annie Besant to promote the Home Rule movement?",
+        "options": [
+          "Kesari & Maratha",
+          "New India & Commonweal",
+          "Young India & Harijan",
+          "Al-Hilal & Comrade"
+        ],
+        "correctIndex": 1,
+        "explanation": "Annie Besant edited 'New India' and 'Commonweal'; Tilak published 'Kesari' and 'Maratha'.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "On which date did Mahatma Gandhi return to India from South Africa (observed as Pravasi Bharatiya Divas)?",
+        "options": [
+          "2 October 1914",
+          "9 January 1915",
+          "13 April 1915",
+          "15 August 1916"
+        ],
+        "correctIndex": 1,
+        "explanation": "Gandhi arrived at Apollo Bunder, Bombay on 9 January 1915.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who was the political guru of Mahatma Gandhi who advised him to travel India for a year first?",
+        "options": [
+          "Dadabhai Naoroji",
+          "Bal Gangadhar Tilak",
+          "Gopal Krishna Gokhale",
+          "M. G. Ranade"
+        ],
+        "correctIndex": 2,
+        "explanation": "Moderate leader Gopal Krishna Gokhale was Gandhi's political mentor.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who hailed Muhammad Ali Jinnah as the 'Ambassador of Hindu–Muslim Unity' after the 1916 Lucknow Pact?",
+        "options": [
+          "Annie Besant",
+          "Sarojini Naidu",
+          "Mahatma Gandhi",
+          "Motilal Nehru"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sarojini Naidu coined that title praising Jinnah's role in forging the Lucknow Pact.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which slogan did Bal Gangadhar Tilak popularise during the Home Rule League movement?",
+        "options": [
+          "Do or Die",
+          "Swaraj is my birthright and I shall have it",
+          "Inquilab Zindabad",
+          "Delhi Chalo"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tilak declared 'Swaraj is my birthright and I shall have it' during the Home Rule agitation.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-14",
+    "moduleId": "mod-modern-history",
+    "slug": "montagu-chelmsford-reforms-rowlatt-and-jallianwala-1919",
+    "chapterNumber": 14,
+    "title": "Montagu–Chelmsford Reforms, Rowlatt & Jallianwala (1919)",
+    "summary": "The turbulent year 1919: Montagu Declaration (1917), the Black Rowlatt Act (no vakil, no daleel, no appeal), Jallianwala Bagh massacre (13 April 1919), Hunter Committee, and Dyarchy under the Government of India Act 1919.",
+    "readTimeMinutes": 8,
+    "sortOrder": 140,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">1. Rowlatt Act (March 1919)</h2>\n      <ul class=\"hand-list hand-arrow\">\n        <li>Official name: <em>Anarchical and Revolutionary Crimes Act, 1919</em> (based on <strong>Sedition Committee</strong> chaired by Sir Sidney Rowlatt)</li>\n        <li>Empowered govt to <mark class=\"hand-pink\">detain political suspects without trial</mark> for up to 2 years (suspended <em>habeas corpus</em>)</li>\n        <li>Indians called it the <strong>&ldquo;Black Act&rdquo;</strong> &mdash; <em>&ldquo;Na Vakil, Na Daleel, Na Appeal&rdquo;</em></li>\n        <li>Passed despite <strong>unanimous opposition</strong> by every elected Indian member (M. A. Jinnah, Malaviya &amp; Mazharul Haque resigned)</li>\n        <li>Gandhi launched nationwide <strong>Rowlatt Satyagraha</strong> (6 April 1919)</li>\n      </ul>\n    </div>\n    <div class=\"hand-sticky\">\n      <span class=\"hand-sticky-title\">Key Protest Resignations</span>\n      <b>Knighthood:</b> Rabindranath Tagore<br />\n      <b>Viceroy's Council:</b> C. Sankaran Nair<br />\n      <b>Kaiser-i-Hind:</b> Mahatma Gandhi (later, 1920)\n    </div>\n  </div>\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">2. Jallianwala Bagh Massacre (13 April 1919)</h2>\n      <ul class=\"hand-list\">\n        <li><strong>Venue &amp; Day:</strong> Amritsar, Punjab on <strong>Baisakhi day</strong> (13 April 1919)</li>\n        <li><strong>Trigger:</strong> Peaceful assembly protesting Rowlatt Act &amp; arrests of <mark>Dr. Saifuddin Kitchlew &amp; Dr. Satya Pal</mark></li>\n        <li><strong>Perpetrator:</strong> <strong>Brigadier-General Reginald Dyer</strong> blocked the lone narrow exit &amp; ordered firing without warning</li>\n        <li><strong>Official Inquiry:</strong> <mark class=\"hand-blue\">Hunter Committee</mark> (Disorders Inquiry Committee) — censored Dyer lightly; Congress held its own inquiry (<em>Madan Mohan Malaviya</em>, Gandhi, Motilal Nehru)</li>\n        <li><strong>Avenger (1940):</strong> <strong>Udham Singh</strong> assassinated <em>Sir Michael O'Dwyer</em> (former Punjab Lt. Gov) in London</li>\n      </ul>\n    </div>\n    <div class=\"hand-oval\">\n      <strong>Montagu Declaration</strong>\n      <em>20 August 1917</em><br />\n      First promise of gradual development of <strong>&ldquo;responsible government&rdquo;</strong> in India.\n    </div>\n  </div>\n\n  <h2 class=\"hand-sec\">3. Montagu–Chelmsford Reforms (GoI Act, 1919)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Feature</th>\n        <th>Provisions under GoI Act, 1919</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Provincial Dyarchy</strong></td><td><mark>Transferred</mark> (education, health — responsible Ministers) vs <mark class=\"hand-pink\">Reserved</mark> (police, finance, law — Governor &amp; Exec. Council)</td></tr>\n      <tr><td><strong>Central Bicameralism</strong></td><td>1st time: <strong>Council of State</strong> (Upper) + <strong>Central Legislative Assembly</strong> (Lower) &amp; direct elections</td></tr>\n      <tr><td><strong>Communal Electorates</strong></td><td>Extended beyond Muslims to <strong>Sikhs, Indian Christians, Anglo-Indians &amp; Europeans</strong></td></tr>\n      <tr><td><strong>Budget &amp; PSC</strong></td><td>Separated provincial budgets from central budget; provided for <strong>Central PSC (set up 1926)</strong> &amp; High Commissioner in London</td></tr>\n    </tbody>\n  </table>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>Rowlatt Act:</strong> Arrest without trial (2 yrs)</div>\n      <div>&#x2713; <strong>13 Apr 1919:</strong> Jallianwala Bagh (Baisakhi)</div>\n      <div>&#x2713; <strong>Hunter Comm.:</strong> Investigated 1919 massacre</div>\n      <div>&#x2713; <strong>GoI Act 1919:</strong> Provincial Dyarchy + Bicameralism</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "The Rowlatt Act (March 1919 — 'Black Act') enabled arrest and detention without trial for up to 2 years, suspending habeas corpus.",
+      "Jallianwala Bagh Massacre occurred on 13 April 1919 (Baisakhi) in Amritsar; General Dyer fired on crowds protesting arrests of Dr. Saifuddin Kitchlew & Dr. Satya Pal.",
+      "Rabindranath Tagore renounced his Knighthood; Gandhi returned Kaiser-i-Hind; the British formed the Hunter Committee to inquire.",
+      "GoI Act 1919 (Montagu–Chelmsford) introduced provincial Dyarchy (Transferred vs Reserved), central bicameralism, direct elections, and separate provincial budgets."
+    ],
+    "quiz": [
+      {
+        "question": "The Rowlatt Act (1919) aimed at:",
+        "options": [
+          "Compulsory economic support to war efforts",
+          "Imprisonment without trial and summary procedures for trial",
+          "Suppression of the Khilafat Movement",
+          "Imposition of restrictions on press freedom only"
+        ],
+        "correctIndex": 1,
+        "explanation": "Known as the 'Black Act', it permitted detention without trial for up to 2 years and suspended habeas corpus.",
+        "examTag": "UPSC CSE Prelims 2012",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/the-rowlatt-act-aimed-at--601d580be0fd8a30b67fbc08"
+      },
+      {
+        "question": "When did the Jallianwala Bagh massacre take place in Amritsar?",
+        "options": [
+          "April 13, 1919",
+          "May 13, 1919",
+          "May 15, 1919",
+          "June 20, 1919"
+        ],
+        "correctIndex": 0,
+        "explanation": "On Baisakhi day (13 April 1919), Brigadier-General Reginald Dyer ordered firing on the unarmed gathering.",
+        "examTag": "Bihar STET 2025",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/when-did-the-jallianwala-bagh-massacre-take-place--6ab10e08c4138a2097fdec28"
+      },
+      {
+        "question": "Which committee was formed by the British Government to investigate the Jallianwala Bagh massacre?",
+        "options": [
+          "Hunter Committee",
+          "Montagu Committee",
+          "Dyer Committee",
+          "Chelmsford Committee"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Hunter Committee (Disorders Inquiry Committee) was set up in October 1919 to inquire into the Punjab disturbances.",
+        "examTag": "Bihar STET 2025",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/which-committee-was-formed-by-the-government-to-in--6ab10de9d5728a0a4d8970d1"
+      },
+      {
+        "question": "On learning about the Jallianwala Bagh massacre, ______ renounced his Knighthood in protest.",
+        "options": [
+          "Dadabhai Naoroji",
+          "Badruddin Tyabji",
+          "Rabindranath Tagore",
+          "Surendranath Banerjea"
+        ],
+        "correctIndex": 2,
+        "explanation": "Rabindranath Tagore returned his Knighthood in May 1919 in protest against the massacre.",
+        "examTag": "SSC CHSL Tier-I 2023",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/on-learning-about-the-jallianwala-bagh-massacre-_--642d2dc7e50cb84c9f3c148b"
+      },
+      {
+        "question": "Which two local leaders' arrests triggered the peaceful protest gathering at Jallianwala Bagh?",
+        "options": [
+          "Lala Lajpat Rai & Ajit Singh",
+          "Dr. Saifuddin Kitchlew & Dr. Satya Pal",
+          "Bhagat Singh & Sukhdev",
+          "Motilal Nehru & C. R. Das"
+        ],
+        "correctIndex": 1,
+        "explanation": "The arrest and deportation of Dr. Saifuddin Kitchlew and Dr. Satya Pal triggered widespread protests in Amritsar.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who resigned from the Viceroy's Executive Council in protest against the Jallianwala Bagh massacre?",
+        "options": [
+          "S. P. Sinha",
+          "Sir C. Sankaran Nair",
+          "Tej Bahadur Sapru",
+          "Madan Mohan Malaviya"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sir C. Sankaran Nair resigned from the Viceroy's Executive Council in July 1919.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who assassinated Sir Michael O'Dwyer (former Lt. Governor of Punjab) in London in 1940?",
+        "options": [
+          "Bhagat Singh",
+          "Udham Singh",
+          "Madan Lal Dhingra",
+          "Chandra Shekhar Azad"
+        ],
+        "correctIndex": 1,
+        "explanation": "Udham Singh avenged the Jallianwala Bagh massacre by shooting Michael O'Dwyer at Caxton Hall, London (1940).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "What was the official name of the Rowlatt Act of 1919?",
+        "options": [
+          "Public Safety Act",
+          "Anarchical and Revolutionary Crimes Act",
+          "Defence of India Act",
+          "Criminal Law Amendment Act"
+        ],
+        "correctIndex": 1,
+        "explanation": "Passed in March 1919 on the recommendation of the Sedition Committee chaired by Sir Sidney Rowlatt.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which system of dual governance was introduced in the provinces by the GoI Act of 1919?",
+        "options": [
+          "Provincial Autonomy",
+          "Dyarchy (Transferred vs Reserved)",
+          "Subsidiary Alliance",
+          "Federal Court"
+        ],
+        "correctIndex": 1,
+        "explanation": "Under Dyarchy, Transferred subjects went to accountable Ministers while Reserved subjects stayed with the Governor & Executive Council.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which communities were newly granted separate electorates under the GoI Act, 1919?",
+        "options": [
+          "Muslims only",
+          "Sikhs, Indian Christians, Anglo-Indians, and Europeans",
+          "Women and Depressed Classes",
+          "Parsis and Jains"
+        ],
+        "correctIndex": 1,
+        "explanation": "1909 covered Muslims; 1919 expanded communal representation to Sikhs, Indian Christians, Anglo-Indians, and Europeans.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "What did the Montagu Declaration of 20 August 1917 promise for the first time?",
+        "options": [
+          "Immediate Purna Swaraj",
+          "Gradual development of responsible government in India",
+          "Separate nation for Muslims",
+          "Abolition of Zamindari"
+        ],
+        "correctIndex": 1,
+        "explanation": "The August Declaration (1917) committed Britain to progressive realisation of responsible government.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who chaired the Indian National Congress's own non-official inquiry committee into Jallianwala Bagh?",
+        "options": [
+          "Motilal Nehru",
+          "Madan Mohan Malaviya",
+          "C. R. Das",
+          "Lala Lajpat Rai"
+        ],
+        "correctIndex": 1,
+        "explanation": "Madan Mohan Malaviya chaired the Congress inquiry committee (with Motilal Nehru, Gandhi, C. R. Das, and Jayakar).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-15",
+    "moduleId": "mod-modern-history",
+    "slug": "non-cooperation-khilafat-and-swaraj-party-1920-1927",
+    "chapterNumber": 15,
+    "title": "Non-Cooperation, Khilafat & Swaraj Party (1920–1927)",
+    "summary": "The Khilafat–NCM alliance (1920–22), Nagpur Session reorganisation, Chauri Chaura incident (Feb 1922) and Bardoli withdrawal, Pro-Changers vs No-Changers, Swaraj Party (1923), and early HRA revolutionaries (1924–25).",
+    "readTimeMinutes": 9,
+    "sortOrder": 150,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  [[visual:history-timeline-1909-1927]]\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">1. Khilafat &amp; Non-Cooperation Movement (1920–1922)</h2>\n      <ul class=\"hand-list hand-arrow\">\n        <li><strong>Khilafat Issue (1919–20):</strong> Led by <strong>Ali Brothers</strong> (<em>Shaukat &amp; Muhammad Ali</em>), Maulana Azad, Hakim Ajmal Khan to protect the Turkish Caliph</li>\n        <li><strong>Launch:</strong> <strong>1 August 1920</strong> (same day <em>B. G. Tilak</em> passed away)</li>\n        <li><strong>Special Calcutta (Sept 1920) &rarr; Nagpur (Dec 1920):</strong> Goal changed to <em>&ldquo;Swaraj by peaceful &amp; legitimate means&rdquo;</em>; Congress Working Committee (15) &amp; Tilak Swaraj Fund created</li>\n        <li><strong>Programme:</strong> Boycott of titles, law courts, govt schools, foreign cloth &amp; councils + constructive work (<em>khadi</em>, charkha, national colleges like Jamia Millia, Kashi Vidyapeeth)</li>\n      </ul>\n    </div>\n    <div class=\"hand-sticky\">\n      <span class=\"hand-sticky-title\">Gandhi's Only INC Session</span>\n      <strong>Belgaum, 1924!</strong><br />\n      The sole Congress annual session presided over by Mahatma Gandhi.\n    </div>\n  </div>\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">2. Chauri Chaura &amp; Withdrawal (February 1922)</h2>\n      <ul class=\"hand-list\">\n        <li><strong>Date &amp; Place:</strong> <mark class=\"hand-pink\">4 February 1922</mark>, Chauri Chaura, <strong>Gorakhpur district (United Provinces / UP)</strong></li>\n        <li><strong>Trigger:</strong> Police fired on a peaceful procession &rarr; angry crowd torched the police station (22 policemen killed)</li>\n        <li><strong>Result:</strong> <strong>Bardoli Resolution (12 Feb 1922)</strong> — Gandhi abruptly suspended NCM, insisting <em>Satyagraha requires strict non-violence</em></li>\n        <li>Gandhi arrested (March 1922) &amp; sentenced to <strong>6 years</strong> (released 1924 on health grounds)</li>\n      </ul>\n    </div>\n    <div class=\"hand-oval\">\n      <strong>Leaders Who Quit NCM</strong>\n      M. A. Jinnah, Annie Besant, B. C. Pal &amp; G. S. Khaparde disagreed with boycott tactics &amp; left Congress.\n    </div>\n  </div>\n\n  <h2 class=\"hand-sec\">3. Pro-Changers vs No-Changers &amp; Swaraj Party (1923)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Camp</th>\n        <th>Leaders</th>\n        <th>Strategy after 1922</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Pro-Changers (Swarajists)</strong></td><td><mark>C. R. Das</mark> (President), <strong>Motilal Nehru</strong> (Secy), Vithalbhai Patel</td><td><strong>&ldquo;End or mend&rdquo;</strong> councils from within &rarr; founded <strong>Swaraj Party (Jan 1923)</strong> after Gaya Session</td></tr>\n      <tr><td><strong>No-Changers</strong></td><td>Sardar Patel, Rajendra Prasad, C. Rajagopalachari</td><td>Boycott councils; focus on Gandhian constructive work (<em>khadi</em>, anti-untouchability)</td></tr>\n    </tbody>\n  </table>\n\n  <ul class=\"hand-list hand-check\">\n    <li><strong>Major Swarajist Win:</strong> <strong>Vithalbhai Patel</strong> elected 1st Indian Speaker of Central Legislative Assembly (1925); blocked repressive Public Safety Bill (1928)</li>\n    <li><strong>Early Revolutionary Phase II:</strong> <strong>HRA (1924, Kanpur)</strong> by Ram Prasad Bismil, Sachin Sanyal &amp; Jogesh Chatterjee &rarr; <strong>Kakori Train Action (9 Aug 1925)</strong></li>\n  </ul>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>1 Aug 1920:</strong> NCM launch (Tilak died)</div>\n      <div>&#x2713; <strong>Feb 1922:</strong> Chauri Chaura (UP) &rarr; Bardoli halt</div>\n      <div>&#x2713; <strong>Jan 1923:</strong> Swaraj Party (Das &amp; M. Nehru)</div>\n      <div>&#x2713; <strong>1924–25:</strong> Belgaum INC &amp; Kakori Action</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "The Non-Cooperation Movement (1920) united with the Khilafat Movement (Ali Brothers: Shaukat Ali & Muhammad Ali) and was ratified at the Nagpur Session (Dec 1920).",
+      "On 4 February 1922, protestors burnt the Chauri Chaura police station (Gorakhpur, UP) after police fired on a peaceful march — Gandhi suspended NCM via the Bardoli Resolution (12 Feb 1922).",
+      "Following the Gaya INC Session (Dec 1922), C. R. Das (President) and Motilal Nehru (Secretary) founded the Swaraj Party (Jan 1923) for council entry ('Pro-Changers').",
+      "Gandhi chaired his only INC session at Belgaum (1924); HRA (1924) carried out the Kakori Train Action (1925)."
+    ],
+    "quiz": [
+      {
+        "question": "What immediate event at Chauri Chaura (1922) led protestors to take violent action against the police?",
+        "options": [
+          "Food shortages",
+          "Local leaders withdrew support",
+          "Police fired on a peaceful procession",
+          "British imposed heavy taxes"
+        ],
+        "correctIndex": 2,
+        "explanation": "Police opened fire on a peaceful NCM demonstration at Chauri Chaura (4 Feb 1922), prompting retaliatory arson of the police station.",
+        "examTag": "DSSSB MTS 2026",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/during-the-non-cooperation-movement-what-immediat--6aa8f91f63ffe564f4db2b6d"
+      },
+      {
+        "question": "The Chauri Chaura incident of 1922 led to which of the following?",
+        "options": [
+          "Gandhi arrested immediately before suspension",
+          "Motilal Nehru arrested",
+          "Mahatma Gandhi called off the Non-Cooperation Movement",
+          "Mahatma Gandhi started Khilafat Movement"
+        ],
+        "correctIndex": 2,
+        "explanation": "Shocked by the violence, Gandhi called off NCM via the Bardoli Resolution (12 February 1922).",
+        "examTag": "KSRP Police SI 2022",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/chauri-chaura-incident-of-1922-has-led-to-which--63a2cf8e49d4ae1f4bf7c313"
+      },
+      {
+        "question": "Chauri Chaura, where Gandhi suspended the Non-Cooperation Movement in Feb 1922, is located in:",
+        "options": [
+          "Maharashtra",
+          "Chhattisgarh",
+          "Uttar Pradesh",
+          "West Bengal"
+        ],
+        "correctIndex": 2,
+        "explanation": "Chauri Chaura is located in Gorakhpur district of Uttar Pradesh (then United Provinces).",
+        "examTag": "Maha Police Constable 2023",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/disturbed-by-the-incident-at-chauri-chaura-mahatm--65f575c422d7bb7b3f8ea31e"
+      },
+      {
+        "question": "The Swaraj Party (January 1923) was founded by C. R. Das and:",
+        "options": [
+          "Sardar Patel",
+          "Motilal Nehru",
+          "Rajendra Prasad",
+          "Subhas Chandra Bose"
+        ],
+        "correctIndex": 1,
+        "explanation": "C. R. Das (President) and Motilal Nehru (Secretary) formed the Congress-Khilafat Swarajya Party after the Gaya session.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who were the prominent 'Ali Brothers' leading the Khilafat Movement (1919–20)?",
+        "options": [
+          "Shaukat Ali and Muhammad Ali",
+          "Liaquat Ali and Rahmat Ali",
+          "Syed Ahmad Khan and Azad",
+          "Hakim Ajmal and Ansari"
+        ],
+        "correctIndex": 0,
+        "explanation": "Maulana Shaukat Ali and Muhammad Ali spearheaded the Khilafat agitation defending the Turkish Caliph.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "On which date was the Non-Cooperation Movement formally launched (also the day Tilak passed away)?",
+        "options": [
+          "13 April 1919",
+          "1 August 1920",
+          "4 February 1922",
+          "1 January 1923"
+        ],
+        "correctIndex": 1,
+        "explanation": "1 August 1920 marked both the launch of NCM and the passing of Bal Gangadhar Tilak.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which INC session (1924) was the ONLY annual session presided over by Mahatma Gandhi?",
+        "options": [
+          "Nagpur (1920)",
+          "Gaya (1922)",
+          "Belgaum (1924)",
+          "Lahore (1929)"
+        ],
+        "correctIndex": 2,
+        "explanation": "Gandhi presided over the Belgaum (Karnataka) Congress session only once — in December 1924.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which Swarajist leader became the first Indian elected Speaker of the Central Legislative Assembly in 1925?",
+        "options": [
+          "Motilal Nehru",
+          "C. R. Das",
+          "Vithalbhai Patel",
+          "Madan Mohan Malaviya"
+        ],
+        "correctIndex": 2,
+        "explanation": "Vithalbhai Patel (elder brother of Sardar Patel) won election as Speaker in 1925.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "At which December 1920 INC session was the Non-Cooperation programme formally ratified and the Congress Working Committee created?",
+        "options": [
+          "Calcutta",
+          "Nagpur",
+          "Ahmedabad",
+          "Gaya"
+        ],
+        "correctIndex": 1,
+        "explanation": "Nagpur Session (Dec 1920) ratified NCM, created the 15-member CWC, and reorganised Congress on linguistic lines.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which group opposed council entry and advocated Gandhian constructive work after 1922?",
+        "options": [
+          "Pro-Changers (Swarajists)",
+          "No-Changers (Patel, Rajendra Prasad, Rajaji)",
+          "Liberals",
+          "Home Rulers"
+        ],
+        "correctIndex": 1,
+        "explanation": "The No-Changers focused on khadi, national education, and social reform outside legislative councils.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which revolutionary organisation founded at Kanpur (1924) carried out the Kakori Train Action (9 August 1925)?",
+        "options": [
+          "Anushilan Samiti",
+          "Hindustan Republican Association (HRA)",
+          "Ghadar Party",
+          "Abhinav Bharat"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ram Prasad Bismil, Ashfaqulla Khan, Sachin Sanyal, and Rajendra Lahiri led the HRA's Kakori action (1925).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "By which resolution did Gandhi officially suspend the Non-Cooperation Movement in February 1922?",
+        "options": [
+          "Nagpur Resolution",
+          "Bardoli Resolution",
+          "Lahore Resolution",
+          "Wardha Resolution"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Congress Working Committee passed the Bardoli Resolution on 12 February 1922 withdrawing NCM.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-16",
+    "moduleId": "mod-modern-history",
+    "slug": "simon-commission-nehru-report-and-lahore-session-1927-1929",
+    "chapterNumber": 16,
+    "title": "Simon Commission, Nehru Report & Lahore Session (1927–1929)",
+    "summary": "The all-white Simon Commission (1927) and Lala Lajpat Rai's martyrdom, the Nehru Report (1928) vs Jinnah's 14 Points (1929), HSRA (1928), and the historic Lahore INC Session (Dec 1929) declaring Purna Swaraj.",
+    "readTimeMinutes": 8,
+    "sortOrder": 160,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">1. Simon Commission (1927–1928)</h2>\n      <ul class=\"hand-list hand-arrow\">\n        <li>Officially: <em>Indian Statutory Commission</em> (appointed Nov 1927 — 2 years ahead of the 1919 Act's 10-year review)</li>\n        <li><strong>Reason for Boycott:</strong> <mark class=\"hand-pink\">7 British MPs, ZERO Indian members</mark> (&ldquo;All-White Commission&rdquo;)</li>\n        <li><strong>Arrived in India:</strong> <strong>3 February 1928</strong> &rarr; nationwide hartals &amp; <em>&ldquo;Simon Go Back!&rdquo;</em></li>\n        <li><strong>Lahore Tragedy (Oct 1928):</strong> Police lathi charge ordered by Scott/Saunders injured <strong>Lala Lajpat Rai</strong> (<em>Punjab Kesari</em>), who died 17 Nov 1928</li>\n        <li><strong>Supported By:</strong> Justice Party (Madras), Unionist Party (Punjab), Muslim League (Shafi faction)</li>\n      </ul>\n    </div>\n    <div class=\"hand-sticky\">\n      <span class=\"hand-sticky-title\">Lord Birkenhead's Challenge</span>\n      Secretary of State dared Indians to draft a Constitution agreed upon by all parties &rarr; produced the <strong>Nehru Report (1928)</strong>!\n    </div>\n  </div>\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">2. Nehru Report (1928) vs Jinnah's 14 Points (1929)</h2>\n      <ul class=\"hand-list\">\n        <li><strong>Nehru Committee (Aug 1928):</strong> Chairman <strong>Motilal Nehru</strong>; Secretary <em>Jawaharlal Nehru</em> (incl. Subhas Bose, Tej Bahadur Sapru)</li>\n        <li><strong>Core Demands:</strong> <mark>Dominion Status</mark>, <strong>Joint Electorates</strong> (reserved seats), 19 Fundamental Rights, linguistic provinces, responsible govt, secular state</li>\n        <li><strong>Delhi Proposals / Jinnah's 14 Points (Mar 1929):</strong> Rejected joint electorates; demanded <strong>separate electorates</strong>, federal govt with residuary powers to provinces, &amp; 1/3rd Muslim seats at Centre</li>\n      </ul>\n    </div>\n    <div class=\"hand-oval\">\n      <strong>Young Radicals!</strong>\n      J. L. Nehru &amp; S. C. Bose formed the <em>Independence for India League (1928)</em> rejecting Dominion Status.\n    </div>\n  </div>\n\n  <h2 class=\"hand-sec\">3. Revolutionary Phase II: HSRA (1928–1931)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Date</th>\n        <th>Event / Organisation</th>\n        <th>Key Figures &amp; Details</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Sept 1928</strong></td><td><strong>HSRA Founded</strong> (Delhi)</td><td>Feroz Shah Kotla; <em>Chandra Shekhar Azad, Bhagat Singh, Sukhdev, Rajguru</em> (socialist goal)</td></tr>\n      <tr><td><strong>Dec 1928</strong></td><td><strong>Saunders Assassination</strong></td><td>Avenged Lala Lajpat Rai's death at Lahore</td></tr>\n      <tr><td><strong>Apr 1929</strong></td><td><strong>Central Assembly Bomb</strong></td><td><strong>Bhagat Singh &amp; B. K. Dutt</strong> (&ldquo;to make the deaf hear&rdquo;) against Public Safety &amp; Trade Disputes Bills</td></tr>\n      <tr><td><strong>1930 / 1931</strong></td><td><strong>Martyrdoms</strong></td><td>Chittagong Armoury Raid (<em>Surya Sen</em>, Apr 1930); <strong>23 Mar 1931</strong> execution of Bhagat Singh, Sukhdev &amp; Rajguru</td></tr>\n    </tbody>\n  </table>\n\n  <h2 class=\"hand-sec\">4. Lahore INC Session (December 1929)</h2>\n  <ul class=\"hand-list hand-check\">\n    <li><strong>President:</strong> <mark class=\"hand-green\">Jawaharlal Nehru</mark> (river bank of <strong>Ravi</strong>)</li>\n    <li><strong>Historic Resolution:</strong> Declared <strong>Purna Swaraj (Complete Independence)</strong> — ending the Dominion Status demand</li>\n    <li><strong>31 Dec 1929 Midnight:</strong> Tricolour hoisted; <strong>26 January 1930</strong> celebrated as the 1st Independence Day (later chosen for the Constitution in 1950!)</li>\n  </ul>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>1927–28:</strong> Simon Comm. (0 Indians)</div>\n      <div>&#x2713; <strong>Aug 1928:</strong> Nehru Report (Dominion + Joint)</div>\n      <div>&#x2713; <strong>Mar 1929:</strong> Jinnah's 14 Points</div>\n      <div>&#x2713; <strong>Dec 1929:</strong> Lahore — Purna Swaraj</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "The Simon Commission (7 British MPs, ZERO Indians) was appointed in Nov 1927 to review the GoI Act 1919; Lala Lajpat Rai died after a lathi charge at Lahore (1928).",
+      "The Nehru Report (Aug 1928, chaired by Motilal Nehru) demanded Dominion Status, joint electorates, linguistic provinces, and fundamental rights; Jinnah replied with his 14 Points (1929).",
+      "HSRA (1928, Feroz Shah Kotla) — Bhagat Singh, Chandra Shekhar Azad, Rajguru & Sukhdev — assassinated Saunders (Dec 1928) and threw harmless bombs in the Central Assembly (April 1929).",
+      "At the Lahore Session (Dec 1929, President: Jawaharlal Nehru), INC declared Purna Swaraj (Complete Independence) and fixed 26 January 1930 as Independence Day."
+    ],
+    "quiz": [
+      {
+        "question": "In which session of the Indian National Congress was the demand for 'Purna Swaraj' (Complete Independence) formally declared in 1929?",
+        "options": [
+          "Lahore Session",
+          "Karachi Session",
+          "Madras Session",
+          "Calcutta Session"
+        ],
+        "correctIndex": 0,
+        "explanation": "Presided over by Jawaharlal Nehru, the December 1929 Lahore Session declared Purna Swaraj and fixed 26 January 1930 as Independence Day.",
+        "examTag": "DSSSB MTS 2026",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/in-which-session-of-the-indian-national-congress-w--6a1684d259fd9cb766d27c52"
+      },
+      {
+        "question": "What was the key recommendation of the Nehru Report (1928)?",
+        "options": [
+          "Purna Swaraj and joint electorates",
+          "Purna Swaraj and separate electorates",
+          "Dominion Status and joint electorates",
+          "Dominion Status and separate electorates"
+        ],
+        "correctIndex": 2,
+        "explanation": "Chaired by Motilal Nehru, the 1928 report demanded Dominion Status, joint electorates (with minority reservations), and fundamental rights.",
+        "examTag": "Delhi Police Constable 2026",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/what-was-the-recommendation-of-the-nehru-report-1--696888e9af903723a4a80020"
+      },
+      {
+        "question": "Why was the Simon Commission (1927) met with widespread protests across India?",
+        "options": [
+          "It recommended immediate complete independence",
+          "It proposed dismantling legislative councils",
+          "It included no Indian members in its composition",
+          "It advocated strengthening separate electorates"
+        ],
+        "correctIndex": 2,
+        "explanation": "All seven members of the Simon Commission were British MPs — zero Indians — sparking the 'Simon Go Back!' boycott.",
+        "examTag": "SSC CPO 2025",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/the-simon-commission-of-1927-was-inten--696d36d3672897b674bfcc73"
+      },
+      {
+        "question": "Which nationalist leader succumbed to injuries from a lathi charge while protesting the Simon Commission in Lahore (1928)?",
+        "options": [
+          "Bipin Chandra Pal",
+          "Lala Lajpat Rai",
+          "Bal Gangadhar Tilak",
+          "Madan Mohan Malaviya"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lala Lajpat Rai ('Punjab Kesari') died on 17 November 1928 after the police lathi charge in Lahore.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who chaired the committee that drafted the Nehru Report (August 1928)?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Motilal Nehru",
+          "Tej Bahadur Sapru",
+          "C. R. Das"
+        ],
+        "correctIndex": 1,
+        "explanation": "Motilal Nehru chaired the All-Parties Committee; his son Jawaharlal Nehru served as Secretary.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who put forward the 'Fourteen Points' (March 1929) rejecting the Nehru Report's joint electorate proposal?",
+        "options": [
+          "Aga Khan",
+          "Muhammad Ali Jinnah",
+          "Shaukat Ali",
+          "Muhammad Iqbal"
+        ],
+        "correctIndex": 1,
+        "explanation": "Jinnah issued his 14 Points defending separate electorates, strong provinces, and 1/3rd Muslim seats at the Centre.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which organisation was founded at Feroz Shah Kotla, Delhi in September 1928 with socialist ideals?",
+        "options": [
+          "HRA",
+          "HSRA (Hindustan Socialist Republican Association)",
+          "Abhinav Bharat",
+          "Ghadar Party"
+        ],
+        "correctIndex": 1,
+        "explanation": "Chandra Shekhar Azad, Bhagat Singh, Sukhdev, and others transformed HRA into HSRA in September 1928.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who accompanied Bhagat Singh in throwing harmless bombs into the Central Legislative Assembly (8 April 1929)?",
+        "options": [
+          "Rajguru",
+          "Sukhdev",
+          "Batukeshwar Dutt",
+          "Chandra Shekhar Azad"
+        ],
+        "correctIndex": 2,
+        "explanation": "Bhagat Singh and B. K. Dutt threw bombs 'to make the deaf hear' against the Public Safety & Trade Disputes Bills.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "On which date were Bhagat Singh, Sukhdev, and Rajguru executed in Lahore Conspiracy Case?",
+        "options": [
+          "23 March 1931",
+          "15 August 1930",
+          "27 February 1931",
+          "13 April 1931"
+        ],
+        "correctIndex": 0,
+        "explanation": "23 March 1931 is observed as Shaheed Diwas in memory of their execution.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who led the Chittagong Armoury Raid in April 1930?",
+        "options": [
+          "Sachin Sanyal",
+          "Surya Sen (Masterda)",
+          "Pritilata Waddedar",
+          "Rash Behari Bose"
+        ],
+        "correctIndex": 1,
+        "explanation": "Surya Sen led the daring Chittagong Armoury Raid under the Indian Republican Army banner.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "On which riverbank was the Indian tricolour hoisted at midnight on 31 December 1929 during the Lahore Session?",
+        "options": [
+          "Ganga",
+          "Yamuna",
+          "Ravi",
+          "Sutlej"
+        ],
+        "correctIndex": 2,
+        "explanation": "Jawaharlal Nehru unfurled the tricolour on the banks of the River Ravi.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which British Secretary of State challenged Indians to draft a universally agreed Constitution (sparking the Nehru Report)?",
+        "options": [
+          "Lord Morley",
+          "Edwin Montagu",
+          "Lord Birkenhead",
+          "Lord Pethick-Lawrence"
+        ],
+        "correctIndex": 2,
+        "explanation": "Lord Birkenhead mocked Indian leaders as incapable of agreeing on a constitutional framework.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-17",
+    "moduleId": "mod-modern-history",
+    "slug": "civil-disobedience-round-table-and-poona-pact-1930-1934",
+    "chapterNumber": 17,
+    "title": "Civil Disobedience, Round Table & Poona Pact (1930–1934)",
+    "summary": "Gandhi's 11 Demands, the 240-mile Dandi March (1930), regional salt marches, Gandhi–Irwin Pact (1931), Karachi Session, the three Round Table Conferences, Communal Award, and the Poona Pact (1932).",
+    "readTimeMinutes": 9,
+    "sortOrder": 170,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">1. Dandi March &amp; Civil Disobedience (1930)</h2>\n      <ul class=\"hand-list hand-arrow\">\n        <li><strong>Precursor:</strong> Viceroy Lord Irwin rejected Gandhi's <strong>11 Demands</strong> (incl. abolition of salt tax)</li>\n        <li><strong>Dandi March:</strong> <mark>12 March – 6 April 1930</mark> (24 days, <strong>240 miles</strong>, <strong>78 chosen followers</strong>) from <strong>Sabarmati Ashram &rarr; Dandi</strong> (Gujarat)</li>\n        <li><strong>Primary Aim:</strong> Break the unjust British <strong>salt tax monopoly</strong> &rarr; sparked mass CDM across India</li>\n        <li><strong>Dharasana Salt Raid (May 1930):</strong> Led by <em>Sarojini Naidu, Imam Sahib &amp; Manilal Gandhi</em> (reported globally by <em>Webb Miller</em>)</li>\n      </ul>\n    </div>\n    <div class=\"hand-sticky\">\n      <span class=\"hand-sticky-title\">Regional CDM Heroes</span>\n      <b>TN (Vedaranyam):</b> C. Rajagopalachari<br />\n      <b>Kerala (Payyanur):</b> K. Kelappan<br />\n      <b>NWFP:</b> Frontier Gandhi (<em>Red Shirts</em>)<br />\n      <b>NE (Nagaland):</b> Rani Gaidinliu\n    </div>\n  </div>\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">2. Gandhi–Irwin Pact &amp; Karachi Session (1931)</h2>\n      <ul class=\"hand-list\">\n        <li><strong>Gandhi–Irwin Pact (5 March 1931):</strong> Also called <em>Delhi Pact</em>. Gandhi agreed to suspend CDM &amp; attend 2nd RTC; Irwin agreed to release non-violent political prisoners &amp; permit coastal salt-making</li>\n        <li><strong>Karachi INC Session (March 1931):</strong> President <strong>Sardar Vallabhbhai Patel</strong>. Adopted landmark resolutions on <mark class=\"hand-green\">Fundamental Rights &amp; National Economic Programme</mark></li>\n      </ul>\n    </div>\n    <div class=\"hand-oval\">\n      <strong>Classic Exam Fact!</strong>\n      Only <strong>2nd RTC (1931)</strong> had Gandhi (sole INC delegate). <strong>Dr. B. R. Ambedkar</strong> attended all 3!\n    </div>\n  </div>\n\n  <h2 class=\"hand-sec\">3. Round Table Conferences &amp; Poona Pact (1930–1932)</h2>\n  [[visual:history-rtc-and-pacts-matrix]]\n\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Event &amp; Date</th>\n        <th>Key Provision / Outcome</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Communal Award (Aug 1932)</strong></td><td>Announced by British PM <strong>Ramsay MacDonald</strong> after 2nd RTC deadlock &mdash; granted separate electorates to <em>Depressed Classes</em></td></tr>\n      <tr><td><strong>Poona Pact (24 Sep 1932)</strong></td><td>Signed at <strong>Yerwada Central Jail, Poona</strong> between <strong>Dr. B. R. Ambedkar</strong> &amp; Gandhi (M. M. Malaviya signed for Gandhi). Replaced separate electorates with <mark class=\"hand-blue\">joint electorates</mark> &amp; raised provincial reserved seats (71 &rarr; <strong>148</strong>; Central 18%)</td></tr>\n      <tr><td><strong>Harijan Campaign (1932)</strong></td><td>Gandhi founded <em>All India Anti-Untouchability League</em> (Harijan Sevak Sangh) &amp; paper <em>Harijan</em> (1933)</td></tr>\n    </tbody>\n  </table>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>12 Mar–6 Apr 1930:</strong> Dandi March (Salt)</div>\n      <div>&#x2713; <strong>5 Mar 1931:</strong> Gandhi–Irwin Pact</div>\n      <div>&#x2713; <strong>1931 Karachi:</strong> Patel (Fund. Rights)</div>\n      <div>&#x2713; <strong>Sep 1932:</strong> Poona Pact (148 seats)</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "The Dandi March (12 March – 6 April 1930; 240 miles, 78 followers) from Sabarmati Ashram to Dandi broke the salt tax law and launched the Civil Disobedience Movement.",
+      "Regional Salt Satyagraha leaders: C. Rajagopalachari (Vedaranyam, TN), K. Kelappan (Payyanur, Kerala), Khan Abdul Ghaffar Khan (Khudai Khidmatgar, NWFP), Sarojini Naidu (Dharasana).",
+      "Gandhi–Irwin Pact (5 March 1931) suspended CDM so Gandhi could attend the 2nd Round Table Conference (the only RTC attended by INC); Dr. Ambedkar attended all three.",
+      "Ramsay MacDonald's Communal Award (Aug 1932) triggered Gandhi's fast unto death at Yerwada Jail, resolved by the Poona Pact (24 Sep 1932) granting joint electorates and 148 reserved seats."
+    ],
+    "quiz": [
+      {
+        "question": "What was the primary aim of the Dandi March (1930) initiated by Mahatma Gandhi?",
+        "options": [
+          "Demand for separate electorates",
+          "Promotion of village handicrafts",
+          "Protest against the salt tax imposed by the British",
+          "Establishment of new political parties"
+        ],
+        "correctIndex": 2,
+        "explanation": "The 240-mile march from Sabarmati to Dandi (12 Mar – 6 Apr 1930) broke the British salt monopoly and launched the Civil Disobedience Movement.",
+        "examTag": "DSSSB MTS 2026",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/what-of-the-following-was-the-primary-aim-of-the-d--6aa406110918fd48be966a32"
+      },
+      {
+        "question": "The Poona Pact of September 1932 was signed between Mahatma Gandhi (represented by Malaviya) and whom?",
+        "options": [
+          "C. Rajagopalachari",
+          "Muhammad Ali Jinnah",
+          "Dr. B. R. Ambedkar",
+          "Jawaharlal Nehru"
+        ],
+        "correctIndex": 2,
+        "explanation": "Signed on 24 Sep 1932 at Yerwada Jail, Poona, it replaced separate electorates for Depressed Classes with joint electorates and 148 reserved seats.",
+        "examTag": "DSSSB ASO 2026",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/the-historic-poona-pact-of-september-1932-which-r--6adc53dd511cf23addd6797a"
+      },
+      {
+        "question": "The Communal Award announced by British PM Ramsay MacDonald (1932) was the result of which conference?",
+        "options": [
+          "2nd Round Table Conference",
+          "1st Round Table Conference",
+          "GoI Act 1919",
+          "Poona Pact 1932"
+        ],
+        "correctIndex": 0,
+        "explanation": "Following the deadlock over minority representation at the 2nd RTC (1931), Ramsay MacDonald issued the Communal Award (August 1932).",
+        "examTag": "UPSSSC PET 2023",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/the-communal-award-coined-by-the-british-prime-min--654071b922211d71cc84e487"
+      },
+      {
+        "question": "Who led the Salt Satyagraha march from Tiruchirappalli to Vedaranyam in Tamil Nadu (1930)?",
+        "options": [
+          "K. Kelappan",
+          "C. Rajagopalachari",
+          "Sardar Patel",
+          "Sarojini Naidu"
+        ],
+        "correctIndex": 1,
+        "explanation": "Rajaji led the Vedaranyam March in TN; K. Kelappan led the Payyanur march in Kerala.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who led the 'Khudai Khidmatgar' (Red Shirts) movement in the North-West Frontier Province?",
+        "options": [
+          "Maulana Azad",
+          "Khan Abdul Ghaffar Khan",
+          "Shaukat Ali",
+          "Muhammad Iqbal"
+        ],
+        "correctIndex": 1,
+        "explanation": "'Frontier Gandhi' Khan Abdul Ghaffar Khan organised the peaceful Pashtun Red Shirts supporting CDM.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which Indian leader attended ALL THREE Round Table Conferences in London (1930–1932)?",
+        "options": [
+          "Mahatma Gandhi",
+          "Dr. B. R. Ambedkar",
+          "Jawaharlal Nehru",
+          "Sardar Patel"
+        ],
+        "correctIndex": 1,
+        "explanation": "Dr. B. R. Ambedkar and Tej Bahadur Sapru attended all three RTCs; Gandhi attended only the 2nd RTC.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who presided over the historic Karachi INC Session (March 1931) that adopted Fundamental Rights resolutions?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Sardar Vallabhbhai Patel",
+          "Motilal Nehru",
+          "Subhas Chandra Bose"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sardar Patel chaired Karachi (1931), which endorsed the Gandhi–Irwin Pact and passed Fundamental Rights & Economic Programme.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "On which date was the Gandhi–Irwin Pact signed?",
+        "options": [
+          "6 April 1930",
+          "5 March 1931",
+          "24 September 1932",
+          "16 August 1932"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Gandhi–Irwin (Delhi) Pact was signed on 5 March 1931, clearing the way for Gandhi's participation in the 2nd RTC.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "How many chosen followers accompanied Mahatma Gandhi from Sabarmati Ashram on the Dandi March?",
+        "options": [
+          "52",
+          "78",
+          "100",
+          "120"
+        ],
+        "correctIndex": 1,
+        "explanation": "Gandhi began the 240-mile march on 12 March 1930 with 78 trusted Ashram followers.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who led the famous non-violent raid on the Dharasana Salt Works (May 1930) after Gandhi's arrest?",
+        "options": [
+          "Annie Besant",
+          "Sarojini Naidu",
+          "Aruna Asaf Ali",
+          "Sucheta Kripalani"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sarojini Naidu led the Dharasana raid, famously documented by American journalist Webb Miller.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Under the Poona Pact (1932), reserved seats for Depressed Classes in provincial legislatures were raised from 71 to:",
+        "options": [
+          "100",
+          "124",
+          "148",
+          "175"
+        ],
+        "correctIndex": 2,
+        "explanation": "Provincial reserved seats rose from 71 (Communal Award) to 148 under joint electorates (and 18% in Central Assembly).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who fought the British in Manipur/Nagaland during CDM and was given the title 'Rani' by Jawaharlal Nehru?",
+        "options": [
+          "Rani Lakshmibai",
+          "Rani Gaidinliu",
+          "Begum Hazrat Mahal",
+          "Rani Velu Nachiyar"
+        ],
+        "correctIndex": 1,
+        "explanation": "13-year-old Naga spiritual leader Gaidinliu joined the Heraka movement against British rule and was jailed from 1932 to 1947.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-18",
+    "moduleId": "mod-modern-history",
+    "slug": "government-of-india-act-1935-and-1937-elections",
+    "chapterNumber": 18,
+    "title": "Government of India Act 1935 & Provincial Elections (1937)",
+    "summary": "Blueprint of the 1950 Constitution: All-India Federation, Provincial Autonomy, three legislative lists, RBI & Federal Court, plus the 1937 provincial elections and 28-month Congress ministries.",
+    "readTimeMinutes": 7,
+    "sortOrder": 180,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">1. Government of India Act, 1935 — Core Features</h2>\n      <ul class=\"hand-list hand-arrow\">\n        <li>Emerged from the 3 Round Table Conferences, White Paper (1933) &amp; Linlithgow Joint Committee</li>\n        <li><strong>Proposed All-India Federation:</strong> British provinces + princely states (<em>never came into force</em> as princes stayed out)</li>\n        <li><strong>Provincial Autonomy:</strong> <mark class=\"hand-green\">Abolished provincial Dyarchy</mark>; responsible ministries in <strong>11 provinces</strong> (came into force 1937)</li>\n        <li><strong>Central Dyarchy:</strong> Proposed (Reserved vs Transferred) — <em>never implemented</em></li>\n        <li><strong>Three Lists:</strong> <mark>Federal (59)</mark>, <mark class=\"hand-blue\">Provincial (54)</mark>, <mark class=\"hand-green\">Concurrent (36)</mark>; residuary powers with <strong>Viceroy</strong></li>\n      </ul>\n    </div>\n    <div class=\"hand-sticky\">\n      <span class=\"hand-sticky-title\">Famous Quotes on 1935 Act</span>\n      <b>J. L. Nehru:</b> <em>&ldquo;A machine with strong brakes but no engine&rdquo;</em><br />\n      <b>Jinnah:</b> <em>&ldquo;Thoroughly rotten, fundamentally bad&rdquo;</em>\n    </div>\n  </div>\n\n  <h2 class=\"hand-sec\">2. New Institutions &amp; Territorial Changes</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Institution / Change</th>\n        <th>Exam Fact</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Reserve Bank of India</strong></td><td>Established (RBI Act 1934 / started <strong>1 April 1935</strong>) to control currency &amp; credit</td></tr>\n      <tr><td><strong>Federal Court (1937)</strong></td><td>Apex court in Delhi (predecessor to Supreme Court)</td></tr>\n      <tr><td><strong>PSC System</strong></td><td>Federal PSC, Provincial PSC &amp; Joint PSC for 2+ provinces</td></tr>\n      <tr><td><strong>Bicameral Provinces (6/11)</strong></td><td>Bengal, Bombay, Madras, Bihar, Assam &amp; United Provinces</td></tr>\n      <tr><td><strong>Burma &amp; New Provinces</strong></td><td><strong>Burma separated (1937)</strong>; Sindh (from Bombay) &amp; Orissa (from Bihar) created</td></tr>\n      <tr><td><strong>Separate Electorates</strong></td><td>Extended to <strong>Depressed Classes (SCs), Women &amp; Workers</strong>; franchise ~10% of population</td></tr>\n    </tbody>\n  </table>\n\n  <h2 class=\"hand-sec\">3. Provincial Elections of 1937 &amp; 28-Month Rule</h2>\n  <ul class=\"hand-list hand-check\">\n    <li><strong>INC Performance:</strong> Swept elections across <strong>11 provinces</strong>; formed governments in <strong>8 provinces</strong> (incl. UP, Bihar, Madras, Bombay, CP, Orissa, NWFP, Assam coalition)</li>\n    <li><strong>Non-INC Govts:</strong> Bengal (<em>Krishak Praja Party + Muslim League</em>, Fazlul Huq) &middot; Punjab (<em>Unionist Party</em>, Sikandar Hayat Khan) &middot; Sindh</li>\n    <li><strong>Key Work:</strong> Released political prisoners, passed tenancy/debt-relief laws, lifted press bans, initiated Wardha education scheme</li>\n    <li><strong>Resignation (Oct–Nov 1939):</strong> Congress ministries resigned after Viceroy Linlithgow declared India at war (WWII) without consulting Indians &rarr; Jinnah observed <mark class=\"hand-pink\">&ldquo;Day of Deliverance&rdquo; (22 Dec 1939)</mark></li>\n  </ul>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>3 Lists:</strong> 59 / 54 / 36 (Residuary: Viceroy)</div>\n      <div>&#x2713; <strong>1935/1937:</strong> RBI &amp; Federal Court</div>\n      <div>&#x2713; <strong>1937 Polls:</strong> INC ruled 8 of 11 provinces</div>\n      <div>&#x2713; <strong>22 Dec 1939:</strong> Day of Deliverance</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "The GoI Act 1935 abolished provincial Dyarchy and introduced Provincial Autonomy; it proposed an All-India Federation and central Dyarchy (neither implemented).",
+      "Divided legislative powers into three lists: Federal (59), Provincial (54), and Concurrent (36); residuary powers stayed with the Viceroy.",
+      "Set up the Reserve Bank of India (1935), Federal Court (1937), Federal/Provincial/Joint PSCs, and separated Burma (1937) from India.",
+      "In the 1937 provincial elections (11 provinces), Congress formed ministries in 8 provinces (initially 7, soon 8) and resigned in October 1939 over India's forced entry into WWII."
+    ],
+    "quiz": [
+      {
+        "question": "Which Act abolished Dyarchy in the provinces and introduced Provincial Autonomy?",
+        "options": [
+          "Indian Councils Act 1909",
+          "GoI Act 1919",
+          "GoI Act 1935",
+          "Indian Independence Act 1947"
+        ],
+        "correctIndex": 2,
+        "explanation": "The GoI Act 1935 ended provincial Dyarchy and introduced Provincial Autonomy across 11 provinces from 1937.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Under the GoI Act 1935, how were subjects divided among the three legislative lists?",
+        "options": [
+          "Federal 59, Provincial 54, Concurrent 36",
+          "Federal 97, Provincial 66, Concurrent 47",
+          "Federal 45, Provincial 45, Concurrent 45",
+          "Federal 50, Provincial 50, Concurrent 20"
+        ],
+        "correctIndex": 0,
+        "explanation": "The 1935 Act created Federal (59), Provincial (54), and Concurrent (36) lists; residuary powers remained with the Viceroy.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Under the GoI Act 1935, in whom were residuary legislative powers vested?",
+        "options": [
+          "Central Legislature",
+          "Provincial Legislatures",
+          "Viceroy (Governor-General)",
+          "Federal Court"
+        ],
+        "correctIndex": 2,
+        "explanation": "Unlike the 1950 Constitution (Parliament), the 1935 Act gave residuary powers directly to the Viceroy.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who famously criticised the GoI Act 1935 as 'a machine with strong brakes but no engine'?",
+        "options": [
+          "Mahatma Gandhi",
+          "Jawaharlal Nehru",
+          "M. A. Jinnah",
+          "Dr. B. R. Ambedkar"
+        ],
+        "correctIndex": 1,
+        "explanation": "Nehru criticised the Act's extensive Viceroy/Governor safeguards; Jinnah called it 'thoroughly rotten, fundamentally bad'.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which country was separated from British India in 1937 under the GoI Act 1935?",
+        "options": [
+          "Ceylon (Sri Lanka)",
+          "Burma (Myanmar)",
+          "Nepal",
+          "Afghanistan"
+        ],
+        "correctIndex": 1,
+        "explanation": "Burma was separated from India in 1937; Sindh and Orissa became new provinces.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "In how many of the 11 provinces did the Congress form ministries following the 1937 provincial elections?",
+        "options": [
+          "4 provinces",
+          "6 provinces",
+          "8 provinces",
+          "All 11 provinces"
+        ],
+        "correctIndex": 2,
+        "explanation": "INC initially formed ministries in 7 provinces and soon reached 8 of 11 provinces.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which party formed the provincial ministry in Punjab after the 1937 elections?",
+        "options": [
+          "Indian National Congress",
+          "Unionist Party (Sikandar Hayat Khan)",
+          "Muslim League alone",
+          "Akali Dal"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Unionist Party won Punjab; Fazlul Huq's Krishak Praja Party + League coalition governed Bengal.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Why did Congress provincial ministries resign en masse in October–November 1939?",
+        "options": [
+          "Loss of majority",
+          "Viceroy Linlithgow declared India at war (WWII) without consulting Indians",
+          "Communal Award",
+          "Economic depression"
+        ],
+        "correctIndex": 1,
+        "explanation": "Britain dragged India into WWII unilaterally, prompting the 28-month Congress ministries to resign.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which day did M. A. Jinnah and the Muslim League observe on 22 December 1939 after Congress resigned?",
+        "options": [
+          "Direct Action Day",
+          "Day of Deliverance",
+          "Pakistan Day",
+          "Khilafat Day"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Muslim League celebrated 22 December 1939 as 'Day of Deliverance' from Congress rule.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which key central bank was established in 1935 to control currency and credit in India?",
+        "options": [
+          "State Bank of India",
+          "Reserve Bank of India (RBI)",
+          "Imperial Bank",
+          "Federal Bank"
+        ],
+        "correctIndex": 1,
+        "explanation": "RBI commenced operations on 1 April 1935 under the RBI Act 1934 / GoI Act 1935 framework.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "When did the Federal Court of India (predecessor to the Supreme Court) start functioning?",
+        "options": [
+          "1935",
+          "1937",
+          "1947",
+          "1950"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Federal Court of India opened in Delhi in October 1937.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Roughly what percentage of the total British Indian population received voting rights under the GoI Act 1935?",
+        "options": [
+          "About 2%",
+          "About 10%",
+          "About 50%",
+          "100% universal franchise"
+        ],
+        "correctIndex": 1,
+        "explanation": "Franchise widened modestly to roughly 10% of the total population (based on property/tax/education).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-19",
+    "moduleId": "mod-modern-history",
+    "slug": "wwii-august-offer-cripps-and-quit-india-1939-1944",
+    "chapterNumber": 19,
+    "title": "WWII, August Offer, Cripps & Quit India (1939–1944)",
+    "summary": "India in WWII: August Offer (1940), Individual Satyagraha (Vinoba Bhave), Cripps Mission (1942 — 'post-dated cheque'), Quit India Movement (8 Aug 1942, 'Do or Die'), underground radio, parallel governments, and C. R. Formula (1944).",
+    "readTimeMinutes": 9,
+    "sortOrder": 190,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  <h2 class=\"hand-sec\">1. August Offer (1940) &amp; Individual Satyagraha</h2>\n  <div class=\"hand-row\">\n    <div>\n      <ul class=\"hand-list hand-arrow\">\n        <li><strong>August Offer (8 Aug 1940, Linlithgow):</strong> Promised Dominion Status, expansion of Viceroy's Council, War Advisory Council &amp; <mark>1st official recognition</mark> of Indians' right to frame a Constitution (with minority veto)</li>\n        <li><strong>Lahore League Session (Mar 1940):</strong> Muslim League passed the <strong>Pakistan Resolution</strong> (moved by Fazlul Huq)</li>\n        <li><strong>Individual Satyagraha (Oct 1940):</strong> Also <em>Delhi Chalo Movement</em> &mdash; 1st: <mark class=\"hand-green\">Vinoba Bhave</mark>, 2nd: <strong>Jawaharlal Nehru</strong>, 3rd: <em>Brahma Dutt</em></li>\n      </ul>\n    </div>\n    <div class=\"hand-sticky\">\n      <span class=\"hand-sticky-title\">Gandhi on Cripps (1942)</span>\n      <em>&ldquo;A post-dated cheque drawn on a crashing bank.&rdquo;</em><br />\n      No immediate transfer of power &amp; provinces allowed to opt out!\n    </div>\n  </div>\n\n  <h2 class=\"hand-sec\">2. Cripps Mission (March 1942)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Feature</th>\n        <th>Proposal &amp; Why It Failed</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Head</strong></td><td><strong>Sir Stafford Cripps</strong> (to secure Indian WWII cooperation after Japan captured Singapore &amp; Rangoon)</td></tr>\n      <tr><td><strong>Offers</strong></td><td><strong>Indian Union with Dominion Status</strong> + Constituent Assembly <em>after WWII</em> (indirectly elected + princes)</td></tr>\n      <tr><td><strong>Opt-out Clause</strong></td><td>Any province unwilling to join could frame a separate constitution &rarr; <em>seed of Partition</em></td></tr>\n      <tr><td><strong>Result</strong></td><td>Rejected by BOTH Congress &amp; Muslim League &rarr; directly triggered <strong>Quit India Movement</strong></td></tr>\n    </tbody>\n  </table>\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">3. Quit India Movement (August 1942)</h2>\n      <ul class=\"hand-list\">\n        <li><strong>Date &amp; Venue:</strong> <mark class=\"hand-pink\">8 August 1942</mark>, <strong>Gowalia Tank Maidan</strong> (August Kranti Maidan), Bombay</li>\n        <li><strong>Slogan:</strong> <strong>&ldquo;Do or Die&rdquo; (<em>Karo Ya Maro</em>)</strong> &mdash; drafted resolution moved by J. L. Nehru (after Wardha CWC)</li>\n        <li><strong>9 Aug Arrests:</strong> <em>Operation Zero Hour</em> jailed top leaders overnight &rarr; leaderless mass uprising</li>\n        <li><strong>Underground Network:</strong> <strong>Aruna Asaf Ali</strong> (hoisted flag at Gowalia Tank), <strong>Usha Mehta</strong> (Secret Congress Radio), Jayaprakash Narayan, Ram Manohar Lohia</li>\n      </ul>\n    </div>\n    <div class=\"hand-oval-green\">\n      <strong>Did NOT Join Quit India</strong>\n      Muslim League, Communist Party of India (CPI), Hindu Mahasabha &amp; Princely States.\n    </div>\n  </div>\n\n  <h2 class=\"hand-sec\">4. Parallel Governments (1942–1944)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Place</th>\n        <th>Name / Leader</th>\n        <th>Highlight</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Ballia (UP, Aug 1942)</strong></td><td><strong>Chittu Pandey</strong></td><td>First parallel govt (lasted 1 week)</td></tr>\n      <tr><td><strong>Tamluk (Midnapore, WB)</strong></td><td><strong>Jatiya Sarkar</strong> (Satish Samanta)</td><td>Relief during 1943 famine; <em>Vidyut Vahini</em></td></tr>\n      <tr><td><strong>Satara (Maharashtra)</strong></td><td><strong>Prati Sarkar</strong> (Y. B. Chavan, Nana Patil)</td><td>Longest-lasting (1943–45); <em>Nyayadan Mandals</em></td></tr>\n    </tbody>\n  </table>\n\n  <p><em>Note:</em> In <strong>1944</strong>, C. Rajagopalachari proposed the <strong>C. R. Formula</strong> (plebiscite in Muslim-majority areas) to resolve the INC–League deadlock, but <em>Gandhi–Jinnah talks (Sep 1944)</em> failed.</p>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>1940:</strong> Aug Offer + Vinoba Bhave (1st Sat.)</div>\n      <div>&#x2713; <strong>Mar 1942:</strong> Cripps Mission (failed)</div>\n      <div>&#x2713; <strong>8 Aug 1942:</strong> Quit India (&ldquo;Do or Die&rdquo;)</div>\n      <div>&#x2713; <strong>Parallel Govts:</strong> Ballia, Tamluk, Satara</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "August Offer (8 Aug 1940, Lord Linlithgow) recognised for the first time Indians' right to frame their own Constitution; rejected by Congress → launched Individual Satyagraha (1st: Vinoba Bhave, 2nd: J. L. Nehru).",
+      "Cripps Mission (March 1942, Sir Stafford Cripps) offered post-war Dominion Status and a Constituent Assembly; Gandhi called it 'a post-dated cheque on a crashing bank'.",
+      "The Quit India Resolution was adopted on 8 August 1942 at Gowalia Tank Maidan (August Kranti Maidan), Bombay; Gandhi gave the slogan 'Do or Die' ('Karo Ya Maro').",
+      "Parallel governments (Prati Sarkar) sprang up at Ballia (Chittu Pandey), Tamluk (Jatiya Sarkar), and Satara (Y. B. Chavan & Nana Patil); Usha Mehta ran Underground Congress Radio."
+    ],
+    "quiz": [
+      {
+        "question": "The Quit India Movement (1942) was launched in immediate response to the failure of:",
+        "options": [
+          "Cabinet Mission Plan",
+          "Cripps Proposals",
+          "Simon Commission Report",
+          "Wavell Plan"
+        ],
+        "correctIndex": 1,
+        "explanation": "After the Cripps Mission (March 1942) failed to offer immediate self-rule, Congress launched the Quit India Movement in August 1942.",
+        "examTag": "UPSC CSE Prelims 2013",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/quit-india-movement-was-launched-in-response-to--602660083fa6c47431aa51ec"
+      },
+      {
+        "question": "With reference to 8th August 1942 in Indian history, which statement is correct?",
+        "options": [
+          "The Quit India Resolution was adopted by the AICC",
+          "Viceroy's Executive Council was expanded",
+          "Congress ministries resigned in seven provinces",
+          "Cripps proposed Dominion Status after WWII"
+        ],
+        "correctIndex": 0,
+        "explanation": "On 8 August 1942, the AICC adopted the Quit India Resolution at Gowalia Tank Maidan, Bombay, with Gandhi's 'Do or Die' call.",
+        "examTag": "UPSC CSE Prelims 2021",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/with-reference-to-8th-august-1942-in-indian-histo--6162a38c0ca0ce6bb7418257"
+      },
+      {
+        "question": "Who famously termed the Cripps Mission (1942) 'a post-dated cheque drawn on a crashing bank'?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Mahatma Gandhi",
+          "Subhas Chandra Bose",
+          "Sardar Patel"
+        ],
+        "correctIndex": 1,
+        "explanation": "Gandhi dismissed post-war Dominion Status from a beleaguered wartime Britain as a post-dated cheque.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who was the FIRST Individual Satyagrahi chosen by Mahatma Gandhi in October 1940?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Acharya Vinoba Bhave",
+          "Brahma Dutt",
+          "Sardar Patel"
+        ],
+        "correctIndex": 1,
+        "explanation": "1st: Vinoba Bhave; 2nd: Jawaharlal Nehru; 3rd: Brahma Dutt.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who operated the secret Underground Congress Radio during the Quit India Movement (1942)?",
+        "options": [
+          "Sarojini Naidu",
+          "Usha Mehta",
+          "Annie Besant",
+          "Sucheta Kripalani"
+        ],
+        "correctIndex": 1,
+        "explanation": "Usha Mehta ran the clandestine Congress Radio broadcasting Quit India news from Bombay.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who hoisted the Indian National Flag at Gowalia Tank Maidan on 9 August 1942 after top leaders were arrested?",
+        "options": [
+          "Aruna Asaf Ali",
+          "Matangini Hazra",
+          "Kanaklata Barua",
+          "Vijaya Lakshmi Pandit"
+        ],
+        "correctIndex": 0,
+        "explanation": "Aruna Asaf Ali ('Grand Old Lady of Independence') hoisted the tricolour under tear-gas shells.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which Viceroy announced the 'August Offer' on 8 August 1940?",
+        "options": [
+          "Lord Irwin",
+          "Lord Willingdon",
+          "Lord Linlithgow",
+          "Lord Wavell"
+        ],
+        "correctIndex": 2,
+        "explanation": "Lord Linlithgow made the August Offer acknowledging for the first time Indians' right to frame their Constitution.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which parallel government formed during Quit India (1943–45) was the longest-lasting?",
+        "options": [
+          "Ballia (Chittu Pandey)",
+          "Tamluk (Jatiya Sarkar)",
+          "Satara (Prati Sarkar)",
+          "Talcher"
+        ],
+        "correctIndex": 2,
+        "explanation": "Satara's Prati Sarkar led by Y. B. Chavan and Nana Patil functioned until 1945.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which political group did NOT support the Quit India Movement of 1942?",
+        "options": [
+          "Congress Socialist Party",
+          "Students & Peasants",
+          "Muslim League & CPI",
+          "Underground workers"
+        ],
+        "correctIndex": 2,
+        "explanation": "Both the Muslim League and Communist Party of India (CPI) stayed out of Quit India.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "At which March 1940 session did the Muslim League pass the Pakistan Resolution?",
+        "options": [
+          "Calcutta",
+          "Lahore",
+          "Karachi",
+          "Lucknow"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Lahore Resolution (23 March 1940) demanded independent states for Muslim-majority zones.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "What was the codename of the British police sweep that arrested top Congress leaders on 9 August 1942?",
+        "options": [
+          "Operation Polo",
+          "Operation Zero Hour",
+          "Operation Vijay",
+          "Operation Blue Star"
+        ],
+        "correctIndex": 1,
+        "explanation": "Operation Zero Hour detained Gandhi, Nehru, Patel, and Azad before dawn on 9 August 1942.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who proposed the 1944 'Formula' offering a post-war plebiscite in Muslim-majority areas to bridge the INC–League deadlock?",
+        "options": [
+          "Tej Bahadur Sapru",
+          "C. Rajagopalachari",
+          "Bhulabhai Desai",
+          "Sardar Patel"
+        ],
+        "correctIndex": 1,
+        "explanation": "The C. R. Formula (1944) formed the basis for the unsuccessful Gandhi–Jinnah talks (Sept 1944).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-20",
+    "moduleId": "mod-modern-history",
+    "slug": "subhas-chandra-bose-ina-and-wavell-plan-1941-1945",
+    "chapterNumber": 20,
+    "title": "Subhas Chandra Bose, INA & Wavell Plan (1941–1945)",
+    "summary": "Haripura (1938) & Tripuri (1939) sessions, Forward Bloc (1939), Netaji's escape, formation & reorganisation of INA (Azad Hind Fauj), Provisional Govt of Free India, Red Fort Trials (1945), and the Wavell Plan / Simla Conference.",
+    "readTimeMinutes": 8,
+    "sortOrder": 200,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  [[visual:history-ina-campaign-map]]\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">1. Haripura, Tripuri &amp; Forward Bloc (1938–1939)</h2>\n      <ul class=\"hand-list hand-arrow\">\n        <li><strong>Haripura INC (1938):</strong> President <strong>S. C. Bose</strong>; set up <em>National Planning Committee</em> (chaired by J. L. Nehru)</li>\n        <li><strong>Tripuri Crisis (1939):</strong> Bose defeated Gandhi's candidate <strong>Pattabhi Sitaramayya</strong> (&ldquo;Pattabhi's defeat is my defeat&rdquo;). Bose resigned &rarr; <em>Rajendra Prasad</em> became President</li>\n        <li><strong>Forward Bloc (May 1939):</strong> Founded by <mark>Subhas Chandra Bose</mark> as a left-wing bloc within Congress</li>\n        <li><strong>Great Escape (Jan 1941):</strong> Escaped Calcutta house arrest via Peshawar &rarr; Kabul &rarr; Moscow &rarr; <strong>Berlin</strong> (<em>Free India Legion</em>; greeted as <strong>Netaji</strong>)</li>\n      </ul>\n    </div>\n    <div class=\"hand-sticky\">\n      <span class=\"hand-sticky-title\">Exam Distinction!</span>\n      <b>INA Founder (1942):</b> Capt. Mohan Singh<br />\n      <b>Political Architect:</b> Rash Behari Bose (Indian Independence League)<br />\n      <b>Supreme Reorganiser (1943):</b> Subhas Chandra Bose\n    </div>\n  </div>\n\n  <h2 class=\"hand-sec\">2. Azad Hind Fauj &amp; Provisional Government (1943–1944)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Milestone</th>\n        <th>Date &amp; Details</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Singapore Takeover</strong></td><td><strong>July–Oct 1943:</strong> Bose took command from Rash Behari Bose; founded <strong>Provisional Govt of Free India (21 Oct 1943)</strong></td></tr>\n      <tr><td><strong>Women's Regiment</strong></td><td><mark class=\"hand-pink\">Rani Jhansi Regiment</mark> led by <strong>Capt. Lakshmi Sahgal</strong></td></tr>\n      <tr><td><strong>Andaman &amp; Nicobar</strong></td><td>Handed over by Japan; renamed <strong>Shaheed &amp; Swaraj Islands</strong> (Dec 1943)</td></tr>\n      <tr><td><strong>1944 Campaign</strong></td><td>Advanced through Burma to <strong>Moirang (Manipur)</strong>, Imphal &amp; Kohima; Japan's retreat halted offensive</td></tr>\n      <tr><td><strong>Famous Slogans</strong></td><td><em>&ldquo;Dilli Chalo&rdquo;</em>, <em>&ldquo;Jai Hind&rdquo;</em>, <em>&ldquo;Give me blood, and I shall give you freedom&rdquo;</em>; first called Gandhi <strong>&ldquo;Father of the Nation&rdquo;</strong> (July 1944 radio)</td></tr>\n    </tbody>\n  </table>\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">3. Wavell Plan (June 1945) &amp; INA Red Fort Trials</h2>\n      <ul class=\"hand-list\">\n        <li><strong>Wavell Plan / Simla Conference (June 1945):</strong> Proposed fully Indian Executive Council (except Viceroy &amp; C-in-C) with equal Hindu–Muslim seats. <strong>Failed:</strong> Jinnah demanded <em>only</em> Muslim League nominate Muslim members</li>\n        <li><strong>Red Fort INA Trials (Nov 1945):</strong> Trio tried together — <mark class=\"hand-blue\">P. K. Sehgal, G. S. Dhillon &amp; Shah Nawaz Khan</mark></li>\n        <li><strong>INA Defence Committee:</strong> <em>Bhulabhai Desai</em> (chief counsel), Tej Bahadur Sapru, K. N. Katju, J. L. Nehru &amp; Asaf Ali</li>\n      </ul>\n    </div>\n    <div class=\"hand-oval\">\n      <strong>Historical Impact</strong>\n      INA trials unified the entire nation across communal lines and shook British confidence in the loyalty of Indian armed forces.\n    </div>\n  </div>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>May 1939:</strong> Forward Bloc (S. C. Bose)</div>\n      <div>&#x2713; <strong>1942 / 1943:</strong> Mohan Singh &rarr; Bose INA</div>\n      <div>&#x2713; <strong>21 Oct 1943:</strong> Azad Hind Govt (Singapore)</div>\n      <div>&#x2713; <strong>Nov 1945:</strong> Red Fort Trials (3 officers)</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "Subhas Chandra Bose presided over Haripura (1938, National Planning Committee) and Tripuri (1939, defeating Pattabhi Sitaramayya), then resigned to found the All India Forward Bloc (May 1939).",
+      "The INA (Azad Hind Fauj) was originally raised by Capt. Mohan Singh (1942, Singapore) and reorganised by Netaji in 1943 alongside the Provisional Government of Azad Hind.",
+      "Famous brigades: Gandhi, Azad, Nehru, Subhas, and the all-women Rani Jhansi Regiment (Capt. Lakshmi Sahgal). Slogans: 'Dilli Chalo', 'Jai Hind', 'Give me blood...'.",
+      "Wavell Plan & Simla Conference (June 1945) failed over Jinnah's demand that only the League nominate Muslims; the 1945 Red Fort INA Trials (Sehgal, Dhillon, Shah Nawaz) sparked mass unrest."
+    ],
+    "quiz": [
+      {
+        "question": "Who among the following national leaders founded the Forward Bloc in 1939?",
+        "options": [
+          "Subhas Chandra Bose",
+          "Abul Kalam Azad",
+          "Govind Ballabh Pant",
+          "Jawaharlal Nehru"
+        ],
+        "correctIndex": 0,
+        "explanation": "After resigning following the Tripuri Congress crisis, Subhas Chandra Bose launched the All India Forward Bloc in May 1939.",
+        "examTag": "RPF SI CBT-I 2024",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/who-among-the-following-national-leaders-founded-t--676986df67835608f1e4f9c8"
+      },
+      {
+        "question": "Who formed the 'Forward Bloc' in 1939?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Subhas Chandra Bose",
+          "Vallabhbhai Patel",
+          "Pattabhi Sitaramayya"
+        ],
+        "correctIndex": 1,
+        "explanation": "Subhas Chandra Bose founded the Forward Bloc as a left-wing faction inside the Congress in May 1939.",
+        "examTag": "AP Police Constable 2017",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/who-formed-the-forward-block-in-1939--6381d690dcc379eeae43bde6"
+      },
+      {
+        "question": "Who originally conceived and raised the first Indian National Army (INA) in Singapore in 1942?",
+        "options": [
+          "Subhas Chandra Bose",
+          "Captain Mohan Singh",
+          "Rash Behari Bose",
+          "Shah Nawaz Khan"
+        ],
+        "correctIndex": 1,
+        "explanation": "Capt. Mohan Singh raised the 1st INA (1942); Netaji reorganised it in 1943 after Rash Behari Bose handed over leadership.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who commanded the all-women 'Rani Jhansi Regiment' of the Indian National Army?",
+        "options": [
+          "Aruna Asaf Ali",
+          "Capt. Lakshmi Sahgal",
+          "Sarojini Naidu",
+          "Kalpana Datta"
+        ],
+        "correctIndex": 1,
+        "explanation": "Capt. Lakshmi Sahgal led the Rani Jhansi Regiment under the Azad Hind Government.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Whom did Subhas Chandra Bose defeat in the 1939 Tripuri INC Presidential election?",
+        "options": [
+          "Rajendra Prasad",
+          "Pattabhi Sitaramayya",
+          "Jawaharlal Nehru",
+          "Abul Kalam Azad"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bose defeated Gandhi's nominee Pattabhi Sitaramayya; after Bose resigned, Rajendra Prasad took over.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Where did Subhas Chandra Bose establish the Provisional Government of Free India (Azad Hind) on 21 October 1943?",
+        "options": [
+          "Tokyo",
+          "Berlin",
+          "Singapore",
+          "Rangoon"
+        ],
+        "correctIndex": 2,
+        "explanation": "Proclaimed at Singapore on 21 October 1943, later shifted headquarters to Rangoon.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "What names did Subhas Chandra Bose give to the Andaman and Nicobar Islands in December 1943?",
+        "options": [
+          "Swaraj & Bharat",
+          "Shaheed & Swaraj",
+          "Azad & Hind",
+          "Netaji & Gandhi"
+        ],
+        "correctIndex": 1,
+        "explanation": "Andaman was renamed 'Shaheed' and Nicobar 'Swaraj'.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who first addressed Mahatma Gandhi as 'Father of the Nation' in a 1944 radio broadcast?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Rabindranath Tagore",
+          "Subhas Chandra Bose",
+          "Sardar Patel"
+        ],
+        "correctIndex": 2,
+        "explanation": "Bose addressed Gandhi as 'Father of the Nation' via Azad Hind Radio (July 1944).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which three INA officers were famously tried together at the Red Fort Trials (November 1945)?",
+        "options": [
+          "Bhagat Singh, Sukhdev, Rajguru",
+          "P. K. Sehgal, G. S. Dhillon, Shah Nawaz Khan",
+          "Mohan Singh, Rash Behari, Bose",
+          "Bismil, Ashfaqulla, Roshan Singh"
+        ],
+        "correctIndex": 1,
+        "explanation": "A Hindu (Sehgal), Sikh (Dhillon), and Muslim (Shah Nawaz Khan) tried together sparked nationwide unity.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who led the INA Defence Committee lawyers during the Red Fort Trials (1945)?",
+        "options": [
+          "Bhulabhai Desai",
+          "M. A. Jinnah",
+          "C. Rajagopalachari",
+          "B. R. Ambedkar"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bhulabhai Desai led the defence panel alongside Tej Bahadur Sapru, K. N. Katju, and J. L. Nehru.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Why did the Simla Conference / Wavell Plan fail in June 1945?",
+        "options": [
+          "Gandhi refused to attend",
+          "Jinnah insisted ONLY the Muslim League could nominate Muslim members to the Executive Council",
+          "Japan bombed Simla",
+          "Princely states vetoed it"
+        ],
+        "correctIndex": 1,
+        "explanation": "Congress rejected Jinnah's claim to be the sole spokesman of Indian Muslims.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which committee was set up during the 1938 Haripura INC Session under Bose's presidency?",
+        "options": [
+          "Nehru Committee",
+          "National Planning Committee (chaired by J. L. Nehru)",
+          "Hunter Committee",
+          "Swaran Singh Committee"
+        ],
+        "correctIndex": 1,
+        "explanation": "Haripura (1938) launched the National Planning Committee — pioneer of India's Five-Year Plans.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-21",
+    "moduleId": "mod-modern-history",
+    "slug": "cabinet-mission-interim-govt-and-independence-1946-1947",
+    "chapterNumber": 21,
+    "title": "Cabinet Mission, Interim Govt & Independence (1946–1947)",
+    "summary": "The final sprint to freedom: RIN Mutiny (Feb 1946), Cabinet Mission Plan (Mar 1946), Direct Action Day (16 Aug 1946), Interim Government, Attlee's Declaration, Mountbatten Plan (3 June 1947), and Indian Independence Act (1947).",
+    "readTimeMinutes": 8,
+    "sortOrder": 210,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  [[visual:history-timeline-1927-1947]]\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">1. RIN Mutiny &amp; Cabinet Mission (Feb–May 1946)</h2>\n      <ul class=\"hand-list hand-arrow\">\n        <li><strong>RIN Mutiny (18 Feb 1946):</strong> Ratings on <em>HMIS Talwar</em> (Bombay) struck against racial discrimination &amp; poor food; surrendered on persuasion of <em>Sardar Patel &amp; Jinnah</em></li>\n        <li><strong>Cabinet Mission (Mar 1946):</strong> 3 members — <mark>Lord Pethick-Lawrence</mark> (Chairman), <strong>Sir Stafford Cripps</strong> &amp; <strong>A. V. Alexander</strong></li>\n        <li><strong>Proposals:</strong> <strong>Rejected Pakistan</strong>; proposed loose 3-tier Union (Defence, Foreign Affairs, Communications) + Provincial Groups (<strong>A, B, C</strong>) + Constituent Assembly (<strong>389 seats</strong>)</li>\n      </ul>\n    </div>\n    <div class=\"hand-sticky\">\n      <span class=\"hand-sticky-title\">Memory Trick: P – C – A</span>\n      <b>P:</b> Pethick-Lawrence<br />\n      <b>C:</b> Cripps<br />\n      <b>A:</b> A. V. Alexander\n    </div>\n  </div>\n\n  <div class=\"hand-row\">\n    <div>\n      <h2 class=\"hand-sec\">2. Direct Action Day &amp; Interim Government (1946)</h2>\n      <ul class=\"hand-list\">\n        <li><strong>Direct Action Day (16 Aug 1946):</strong> Launched by Muslim League &rarr; brutal <mark class=\"hand-pink\">Great Calcutta Killings</mark> (spread to Noakhali, Bihar, Punjab)</li>\n        <li><strong>Interim Govt (2 Sep 1946):</strong> Vice-President <strong>J. L. Nehru</strong> (External Affairs), <strong>Sardar Patel</strong> (Home), <em>Liaquat Ali Khan</em> (Finance — joined Oct 1946), <em>Rajendra Prasad</em> (Food &amp; Agriculture)</li>\n        <li><strong>Constituent Assembly First Sitting:</strong> <strong>9 December 1946</strong> (temporary Pres: <em>Dr. Sachchidanand Sinha</em>; permanent: <em>Dr. Rajendra Prasad</em>)</li>\n      </ul>\n    </div>\n    <div class=\"hand-oval\">\n      <strong>Attlee's Statement</strong>\n      <em>20 February 1947</em><br />\n      PM Clement Attlee declared Britain would quit India <strong>by June 1948</strong>.\n    </div>\n  </div>\n\n  <h2 class=\"hand-sec\">3. Mountbatten Plan &amp; Indian Independence Act (1947)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Milestone</th>\n        <th>Date &amp; Key Provisions</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Mountbatten Plan</strong> (<em>June 3 Plan</em>)</td><td><strong>3 June 1947:</strong> Partition into two dominions (India &amp; Pakistan); Punjab/Bengal assemblies voted on partition; referendums in <strong>NWFP &amp; Sylhet</strong>; princely states free to join either dominion</td></tr>\n      <tr><td><strong>Radcliffe Commission</strong></td><td><strong>Sir Cyril Radcliffe</strong> chaired the Boundary Commissions drawing the <strong>Radcliffe Line</strong> (Punjab &amp; Bengal)</td></tr>\n      <tr><td><strong>Indian Independence Act</strong></td><td>Royal Assent: <strong>18 July 1947</strong> &rarr; effective <mark class=\"hand-green\">15 August 1947</mark>. Abolished Secretary of State; lapsed British paramountcy; empowered both Constituent Assemblies</td></tr>\n    </tbody>\n  </table>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>Feb 1946:</strong> RIN Mutiny (HMIS Talwar)</div>\n      <div>&#x2713; <strong>Mar 1946:</strong> Cabinet Mission (3-tier)</div>\n      <div>&#x2713; <strong>16 Aug 1946:</strong> Direct Action Day</div>\n      <div>&#x2713; <strong>3 Jun 1947:</strong> Mountbatten Plan &rarr; 15 Aug</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "The RIN Mutiny broke out on 18 Feb 1946 aboard HMIS Talwar (Bombay), hastening the dispatch of the Cabinet Mission (March 1946).",
+      "Cabinet Mission (Lord Pethick-Lawrence, Sir Stafford Cripps, A. V. Alexander) rejected a separate Pakistan and proposed a 3-tier loose federation (Sections A, B, C) + Constituent Assembly.",
+      "Muslim League observed Direct Action Day on 16 August 1946 (Great Calcutta Killings); Nehru headed the Interim Govt (2 Sep 1946).",
+      "Mountbatten Plan (3 June 1947) framed Partition into India & Pakistan (Radcliffe Line), enacted via the Indian Independence Act, 1947 (effective 15 August 1947)."
+    ],
+    "quiz": [
+      {
+        "question": "Which date was observed as 'Direct Action Day' by the Muslim League in 1946?",
+        "options": [
+          "14 August",
+          "15 August",
+          "16 August",
+          "18 August"
+        ],
+        "correctIndex": 2,
+        "explanation": "16 August 1946 triggered the Great Calcutta Killings after the League withdrew from the Cabinet Mission Plan.",
+        "examTag": "BPSC AEDO 2026",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/which-date-is-observed-direct-action-day-by-the--69f647df8a7198ceaad34d57"
+      },
+      {
+        "question": "Who chaired the three-member Cabinet Mission Plan sent to India in March 1946?",
+        "options": [
+          "Sir Stafford Cripps",
+          "Lord Pethick-Lawrence",
+          "A. V. Alexander",
+          "Lord Wavell"
+        ],
+        "correctIndex": 1,
+        "explanation": "Secretary of State Lord Pethick-Lawrence chaired the mission alongside Cripps and A. V. Alexander.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which proposal of the Muslim League was explicitly REJECTED by the Cabinet Mission Plan (1946)?",
+        "options": [
+          "Provincial grouping",
+          "Demand for a sovereign separate Pakistan",
+          "Constituent Assembly",
+          "Interim Government"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Cabinet Mission rejected a separate Pakistan and proposed a loose 3-tier Indian Union.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "On which ship did the Royal Indian Navy (RIN) Mutiny begin on 18 February 1946?",
+        "options": [
+          "HMIS Hindustan",
+          "HMIS Talwar",
+          "INS Vikrant",
+          "HMIS Lawrence"
+        ],
+        "correctIndex": 1,
+        "explanation": "Non-commissioned ratings aboard HMIS Talwar in Bombay sparked the RIN Mutiny.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who served as Vice-President (de facto PM) of the Interim Government formed on 2 September 1946?",
+        "options": [
+          "Sardar Patel",
+          "Jawaharlal Nehru",
+          "Dr. Rajendra Prasad",
+          "Liaquat Ali Khan"
+        ],
+        "correctIndex": 1,
+        "explanation": "Jawaharlal Nehru headed External Affairs & Commonwealth Relations; Liaquat Ali Khan held Finance after joining in Oct 1946.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which Prime Minister announced on 20 February 1947 that Britain would transfer power in India by June 1948?",
+        "options": [
+          "Winston Churchill",
+          "Clement Attlee",
+          "Ramsay MacDonald",
+          "Neville Chamberlain"
+        ],
+        "correctIndex": 1,
+        "explanation": "Labour PM Clement Attlee announced the June 1948 deadline and sent Lord Mountbatten as final Viceroy.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "By what other name is the Mountbatten Plan of 1947 widely known?",
+        "options": [
+          "August Plan",
+          "June 3 Plan",
+          "Simla Plan",
+          "May Plan"
+        ],
+        "correctIndex": 1,
+        "explanation": "Announced on 3 June 1947, it laid down the blueprint for Partition and two dominions.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who chaired the Boundary Commissions demarcating India and Pakistan in Punjab and Bengal (1947)?",
+        "options": [
+          "Sir Stafford Cripps",
+          "Sir Cyril Radcliffe",
+          "Lord Pethick-Lawrence",
+          "Sir John Simon"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sir Cyril Radcliffe drew the Radcliffe Line separating India and Pakistan.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "On which date did the Indian Independence Act, 1947 receive Royal Assent?",
+        "options": [
+          "3 June 1947",
+          "18 July 1947",
+          "14 August 1947",
+          "15 August 1947"
+        ],
+        "correctIndex": 1,
+        "explanation": "Passed by British Parliament and assented on 18 July 1947; came into effect on 15 August 1947.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which portfolio was held by Liaquat Ali Khan (Muslim League) in the 1946 Interim Government?",
+        "options": [
+          "Home",
+          "Defence",
+          "Finance",
+          "Food & Agriculture"
+        ],
+        "correctIndex": 2,
+        "explanation": "Liaquat Ali Khan held Finance; Sardar Patel held Home & Information; Dr. Rajendra Prasad held Food & Agriculture.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "In which two regions did the Mountbatten Plan provide for referendums to decide joining India or Pakistan?",
+        "options": [
+          "Kashmir & Hyderabad",
+          "NWFP & Sylhet",
+          "Sindh & Balochistan",
+          "Goa & Junagadh"
+        ],
+        "correctIndex": 1,
+        "explanation": "Referendums were held in NWFP (North-West Frontier Province) and Sylhet district of Assam.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who persuaded the striking RIN ratings in Bombay (February 1946) to surrender?",
+        "options": [
+          "Mahatma Gandhi & Bose",
+          "Sardar Patel & M. A. Jinnah",
+          "Lord Wavell & Nehru",
+          "C. Rajagopalachari & Azad"
+        ],
+        "correctIndex": 1,
+        "explanation": "Both Sardar Patel and Jinnah urged the naval ratings to lay down arms on 23 February 1946.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-22",
+    "moduleId": "mod-modern-history",
+    "slug": "governor-generals-and-viceroys-master-guide",
+    "chapterNumber": 22,
+    "title": "Governor-Generals & Viceroys Master Guide (1773–1947)",
+    "summary": "One-stop rapid-revision guide to every high-yield Governor-General of Bengal, Governor-General of India, and Viceroy — from Warren Hastings and Cornwallis to Bentinck, Dalhousie, Ripon, Curzon, and Mountbatten.",
+    "readTimeMinutes": 10,
+    "sortOrder": 220,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  [[visual:history-title-evolution-ladder]]\n\n  <h2 class=\"hand-sec\">1. Key Governor-Generals (1773–1858)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Name &amp; Tenure</th>\n        <th>Must-Know Reforms / Events</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Warren Hastings</strong> (1773–85)</td><td>1st GG of Bengal; ended Dual System; Calcutta Madrasa (1781); SC Calcutta (1774); Pitt's India Act (1784)</td></tr>\n      <tr><td><strong>Lord Cornwallis</strong> (1786–93)</td><td><mark>Father of Civil Services</mark>; <strong>Permanent Settlement (1793)</strong>; Cornwallis Code; 3rd Mysore War</td></tr>\n      <tr><td><strong>Lord Wellesley</strong> (1798–1805)</td><td><strong>Subsidiary Alliance</strong> (Hyderabad 1st, 1798); Fort William College (1800); 4th Mysore War</td></tr>\n      <tr><td><strong>Lord William Bentinck</strong> (1828–35)</td><td><mark class=\"hand-green\">1st GG of India (1833)</mark>; abolished <strong>Sati (1829)</strong>; suppressed Thuggee; Macaulay's Minute (1835)</td></tr>\n      <tr><td><strong>Charles Metcalfe</strong> (1835–36)</td><td><strong>&ldquo;Liberator of the Indian Press&rdquo;</strong> (repealed 1823 Licensing Regs)</td></tr>\n      <tr><td><strong>Lord Dalhousie</strong> (1848–56)</td><td><strong>Doctrine of Lapse</strong> (Satara 1st); 1st Railway (1853, Bombay–Thane); Telegraph &amp; Postal Act (1854); Wood's Despatch (1854); Widow Remarriage Act (1856)</td></tr>\n    </tbody>\n  </table>\n\n  <h2 class=\"hand-sec\">2. High-Yield Viceroys (1858–1947)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Viceroy &amp; Tenure</th>\n        <th>Must-Know Reforms / Events</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Lord Canning</strong> (1856–62)</td><td>1857 Revolt; <strong>1st Viceroy (1858)</strong>; Indian Councils Act 1861; Portfolio System; High Courts Act 1861</td></tr>\n      <tr><td><strong>Lord Mayo</strong> (1869–72)</td><td>1st Census (1872); Financial decentralisation; <em>only Viceroy assassinated in office</em> (Andaman)</td></tr>\n      <tr><td><strong>Lord Lytton</strong> (1876–80)</td><td>Delhi Durbar (1877); <mark class=\"hand-pink\">Vernacular Press Act (1878)</mark>; Arms Act (1878); ICS age cut 21 &rarr; 19</td></tr>\n      <tr><td><strong>Lord Ripon</strong> (1880–84)</td><td><strong>&ldquo;Father of Local Self-Govt&rdquo; (1882)</strong>; 1st Factory Act (1881); VPA repealed (<strong>1882</strong>); Hunter Comm.; <strong>Ilbert Bill (1883)</strong></td></tr>\n      <tr><td><strong>Lord Dufferin</strong> (1884–88)</td><td><strong>INC founded (1885)</strong>; 3rd Anglo-Burmese War</td></tr>\n      <tr><td><strong>Lord Lansdowne</strong> (1888–94)</td><td>2nd Factory Act (1891); Indian Councils Act 1892; <strong>Durand Line (1893)</strong></td></tr>\n      <tr><td><strong>Lord Elgin II</strong> (<strong>1894–99</strong>)</td><td>Chapekar Brothers (1897); Lyall Famine Comm.</td></tr>\n      <tr><td><strong>Lord Curzon</strong> (1899–1905)</td><td>Universities &amp; Official Secrets Act (1904); <strong>Partition of Bengal (1905)</strong>; ASI revitalised</td></tr>\n      <tr><td><strong>Lord Minto II</strong> (1905–10)</td><td>Muslim League (1906); Surat Split (1907); <strong>Morley–Minto (1909)</strong></td></tr>\n      <tr><td><strong>Lord Hardinge II</strong> (1910–16)</td><td><strong>Delhi Durbar (1911)</strong>; Bengal reunited; Capital &rarr; Delhi; Bomb attack (1912)</td></tr>\n      <tr><td><strong>Lord Chelmsford</strong> (1916–21)</td><td>Lucknow Pact (1916); C–A–K; Rowlatt &amp; Jallianwala (1919); GoI Act 1919</td></tr>\n      <tr><td><strong>Lord Reading</strong> (1921–26)</td><td>Chauri Chaura (1922); Swaraj Party (1923); Kakori (1925)</td></tr>\n      <tr><td><strong>Lord Irwin</strong> (1926–31)</td><td>Simon Comm. (1927); Lahore (1929); Dandi March (1930); <strong>Gandhi–Irwin Pact (1931)</strong></td></tr>\n      <tr><td><strong>Lord Willingdon</strong> (1931–36)</td><td>2nd &amp; 3rd RTC; Communal Award &amp; Poona Pact (1932); GoI Act 1935</td></tr>\n      <tr><td><strong>Lord Linlithgow</strong> (1936–43)</td><td>Longest Viceroy; 1937 Polls; August Offer (1940); Cripps &amp; Quit India (1942)</td></tr>\n      <tr><td><strong>Lord Wavell</strong> (1943–47)</td><td>Simla Conf. (1945); INA Trials; RIN Mutiny &amp; Cabinet Mission (1946)</td></tr>\n      <tr><td><strong>Lord Mountbatten</strong> (1947–48)</td><td>June 3 Plan; Partition &amp; Independence; <strong>last British GG</strong> (&rarr; <em>C. Rajagopalachari</em>)</td></tr>\n    </tbody>\n  </table>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>Hastings &rarr; Bentinck &rarr; Canning</strong></div>\n      <div>&#x2713; <strong>Cornwallis:</strong> Civil Services &amp; 1793 Sett.</div>\n      <div>&#x2713; <strong>Lytton (1878) vs Ripon (1882):</strong> VPA</div>\n      <div>&#x2713; <strong>Elgin II:</strong> 1894–99 &middot; <strong>Durand:</strong> 1893</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "Title ladder: Warren Hastings (1st GG of Bengal, 1773) → Lord William Bentinck (1st GG of India, 1833) → Lord Canning (1st Viceroy, 1858) → Mountbatten (last British GG) → C. Rajagopalachari (1st & only Indian GG).",
+      "Lord Cornwallis = 'Father of Civil Services in India' & Permanent Settlement (1793); Lord Dalhousie = Doctrine of Lapse, Railways (1853), Telegraph & Postal Act (1854).",
+      "Lord Lytton = Vernacular Press Act (1878) & Arms Act (1878); Lord Ripon = VPA repeal (1882), Local Self-Govt (1882), 1st Factory Act (1881) & Ilbert Bill (1883).",
+      "Date accuracy alert: Lord Elgin II served 1894–1899 (not 1905); Durand Line was signed in 1893 (Lord Lansdowne)."
+    ],
+    "quiz": [
+      {
+        "question": "Who was the first Governor-General of India?",
+        "options": [
+          "Lord William Bentinck",
+          "Lord Dalhousie",
+          "Lord Cornwallis",
+          "Warren Hastings"
+        ],
+        "correctIndex": 0,
+        "explanation": "Under the Charter Act 1833, Lord William Bentinck became the first Governor-General of India (Warren Hastings was 1st GG of Bengal).",
+        "examTag": "SSC CGL 2017",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/who-was-the-first-governor-general-of-india--5a38e0c2c897830f38b53d3c"
+      },
+      {
+        "question": "Which Viceroy introduced the Vernacular Press Act in 1878?",
+        "options": [
+          "Viceroy Lord Ripon",
+          "Lord Wellesley",
+          "Viceroy Lord Lytton",
+          "Viceroy Lord Curzon"
+        ],
+        "correctIndex": 2,
+        "explanation": "Lord Lytton enacted the Vernacular Press Act ('Gagging Act') in 1878; Lord Ripon repealed it in 1882.",
+        "examTag": "Delhi Police HC 2022",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/which-viceroy-introduced-a-vernacular-press-act-in--636513fe88de9c031d0bdfee"
+      },
+      {
+        "question": "The Ilbert Bill (1883), a controversial measure allowing senior Indian judges to try Europeans, was introduced under:",
+        "options": [
+          "Lord Curzon",
+          "Lord Ripon",
+          "Lord Dalhousie",
+          "Lord Hastings"
+        ],
+        "correctIndex": 1,
+        "explanation": "Proposed under Lord Ripon's liberal viceroyalty (1880–1884), it triggered fierce European opposition.",
+        "examTag": "SSC CPO 2019",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/ilbert-bill-which-was-introduced-by-______-is-a--5db1bc5ff60d5d18232d9153"
+      },
+      {
+        "question": "Who is known as the 'Father of Civil Services in India'?",
+        "options": [
+          "Warren Hastings",
+          "Lord Cornwallis",
+          "Lord Wellesley",
+          "Lord Dalhousie"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lord Cornwallis reformed and professionalised the civil services and introduced the Permanent Settlement (1793).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who introduced the Doctrine of Lapse, Railways (1853), and Telegraph (1854)?",
+        "options": [
+          "Lord Canning",
+          "Lord Dalhousie",
+          "Lord Bentinck",
+          "Lord Wellesley"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lord Dalhousie (1848–56) oversaw major infrastructure and annexations (Satara first, 1848).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who was the ONLY Viceroy of India assassinated while in office (in the Andaman Islands, 1872)?",
+        "options": [
+          "Lord Mayo",
+          "Lord Lytton",
+          "Lord Elgin II",
+          "Lord Ripon"
+        ],
+        "correctIndex": 0,
+        "explanation": "Lord Mayo (who also initiated the first census in 1872) was assassinated at Port Blair in 1872.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who was the Viceroy when the Indian National Congress was founded in 1885?",
+        "options": [
+          "Lord Ripon",
+          "Lord Dufferin",
+          "Lord Lansdowne",
+          "Lord Curzon"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lord Dufferin (1884–88) famously dismissed INC as representing a 'microscopic minority'.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "During whose viceroyalty was the Durand Line drawn (1893)?",
+        "options": [
+          "Lord Dufferin",
+          "Lord Lansdowne",
+          "Lord Elgin II",
+          "Lord Curzon"
+        ],
+        "correctIndex": 1,
+        "explanation": "Signed in 1893 under Lord Lansdowne (1888–94).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who was the first and only Indian Governor-General of independent India?",
+        "options": [
+          "Dr. Rajendra Prasad",
+          "C. Rajagopalachari",
+          "Sardar Patel",
+          "Jawaharlal Nehru"
+        ],
+        "correctIndex": 1,
+        "explanation": "C. Rajagopalachari succeeded Lord Mountbatten in June 1948 and served until 26 January 1950.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who is remembered as the 'Father of Local Self-Government in India'?",
+        "options": [
+          "Lord Lytton",
+          "Lord Ripon",
+          "Lord Mayo",
+          "Lord Curzon"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lord Ripon passed the Local Self-Government Resolution in 1882.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who served the longest continuous tenure as Viceroy of India (1936–1943)?",
+        "options": [
+          "Lord Irwin",
+          "Lord Willingdon",
+          "Lord Linlithgow",
+          "Lord Wavell"
+        ],
+        "correctIndex": 2,
+        "explanation": "Lord Linlithgow presided over the 1937 elections, WWII entry, August Offer, Cripps, and Quit India.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "What was the actual tenure of Viceroy Lord Elgin II?",
+        "options": [
+          "1888–1894",
+          "1894–1899",
+          "1899–1905",
+          "1905–1910"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lord Elgin II served 1894–1899 (succeeded by Lord Curzon in 1899).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-23",
+    "moduleId": "mod-modern-history",
+    "slug": "master-chronology-modern-indian-history-1707-1947",
+    "chapterNumber": 23,
+    "title": "Master Chronology: Modern Indian History (1707–1947)",
+    "summary": "A single rapid-scan chronological ladder spanning 240 years of Modern Indian History — ideal for sequence/arrangement questions in UPSC, CDS, SSC, RRB, and State PSC exams.",
+    "readTimeMinutes": 7,
+    "sortOrder": 230,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  <h2 class=\"hand-sec\">1. Eighteenth Century (1707–1800)</h2>\n  <table class=\"hand-table\">\n    <thead><tr><th>Year</th><th>Milestone Event</th></tr></thead>\n    <tbody>\n      <tr><td><strong>1707</strong></td><td>Death of <strong>Aurangzeb</strong> — decline of Mughals begins</td></tr>\n      <tr><td><strong>1739</strong></td><td><strong>Nadir Shah</strong> invades Delhi (Battle of Karnal; takes Peacock Throne &amp; Koh-i-Noor)</td></tr>\n      <tr><td><strong>1740–63</strong></td><td>Three <strong>Carnatic Wars</strong> (Aix-la-Chapelle 1748, Pondicherry 1754, Paris 1763; Wandiwash 1760)</td></tr>\n      <tr><td><strong>1757 / 1764</strong></td><td><mark>Battle of Plassey (1757)</mark> &middot; <strong>Battle of Buxar (1764)</strong> &rarr; Treaty of Allahabad (1765)</td></tr>\n      <tr><td><strong>1761</strong></td><td><strong>Third Battle of Panipat</strong> (Ahmad Shah Abdali defeats Marathas)</td></tr>\n      <tr><td><strong>1773 / 1784</strong></td><td>Regulating Act (1773) &middot; Pitt's India Act (1784)</td></tr>\n      <tr><td><strong>1793 / 1799</strong></td><td>Permanent Settlement (1793) &middot; Fall of <strong>Tipu Sultan</strong> (Seringapatam, 1799)</td></tr>\n    </tbody>\n  </table>\n\n  <h2 class=\"hand-sec\">2. Nineteenth Century (1801–1900)</h2>\n  <table class=\"hand-table\">\n    <thead><tr><th>Year</th><th>Milestone Event</th></tr></thead>\n    <tbody>\n      <tr><td><strong>1818</strong></td><td>End of 3rd Anglo-Maratha War (Peshwaship abolished)</td></tr>\n      <tr><td><strong>1828 / 1829</strong></td><td><strong>Brahmo Samaj (1828)</strong> &middot; Abolition of <strong>Sati (1829)</strong></td></tr>\n      <tr><td><strong>1833 / 1835</strong></td><td>Charter Act 1833 (Bentinck) &middot; Macaulay's Minute (1835)</td></tr>\n      <tr><td><strong>1853 / 1854</strong></td><td>1st Railway (Bombay–Thane) &middot; Wood's Despatch (1854)</td></tr>\n      <tr><td><strong>1857 / 1858</strong></td><td><mark class=\"hand-pink\">Revolt of 1857</mark> &middot; GoI Act 1858 (Crown Rule, Lord Canning)</td></tr>\n      <tr><td><strong>1875 / 1878</strong></td><td>Arya Samaj (1875) &middot; Vernacular Press Act (1878, repealed 1882)</td></tr>\n      <tr><td><strong>1883 / 1885</strong></td><td>Ilbert Bill (1883) &middot; <strong>INC founded (1885, Bombay)</strong></td></tr>\n      <tr><td><strong>1893 / 1897</strong></td><td><strong>Durand Line (1893)</strong> &middot; Ramakrishna Mission (1897)</td></tr>\n    </tbody>\n  </table>\n\n  <h2 class=\"hand-sec\">3. Twentieth Century (1901–1947)</h2>\n  <table class=\"hand-table\">\n    <thead><tr><th>Year</th><th>Milestone Event</th></tr></thead>\n    <tbody>\n      <tr><td><strong>1905 / 1906</strong></td><td>Partition of Bengal &amp; Swadeshi (1905) &middot; Muslim League (1906)</td></tr>\n      <tr><td><strong>1907 / 1909</strong></td><td>Surat Split (1907) &middot; Morley–Minto Reforms (1909)</td></tr>\n      <tr><td><strong>1911 / 1913</strong></td><td>Delhi Durbar (1911) &middot; Ghadar Party (1913)</td></tr>\n      <tr><td><strong>1916 / 1917</strong></td><td>Home Rule &amp; Lucknow Pact (1916) &middot; Champaran (1917)</td></tr>\n      <tr><td><strong>1919 / 1920</strong></td><td>Rowlatt, Jallianwala &amp; GoI Act 1919 &middot; NCM &amp; Khilafat (1920)</td></tr>\n      <tr><td><strong>1922 / 1923</strong></td><td>Chauri Chaura (Feb 1922) &middot; Swaraj Party (Jan 1923)</td></tr>\n      <tr><td><strong>1927 / 1928</strong></td><td>Simon Comm. (1927) &middot; Nehru Report &amp; HSRA (1928)</td></tr>\n      <tr><td><strong>1929 / 1930</strong></td><td>Lahore Purna Swaraj (1929) &middot; <mark class=\"hand-green\">Dandi March (1930)</mark></td></tr>\n      <tr><td><strong>1931 / 1932</strong></td><td>Gandhi–Irwin Pact (1931) &middot; Communal Award &amp; Poona Pact (1932)</td></tr>\n      <tr><td><strong>1935 / 1939</strong></td><td>GoI Act 1935 &middot; Forward Bloc &amp; WWII (1939)</td></tr>\n      <tr><td><strong>1940 / 1942</strong></td><td>August Offer &amp; Lahore Res. (1940) &middot; Cripps &amp; Quit India (1942)</td></tr>\n      <tr><td><strong>1943 / 1945</strong></td><td>Azad Hind Govt (1943) &middot; Wavell Plan &amp; INA Trials (1945)</td></tr>\n      <tr><td><strong>1946 / 1947</strong></td><td>RIN Mutiny, Cabinet Mission, DAD (1946) &middot; <mark>Independence (15 Aug 1947)</mark></td></tr>\n    </tbody>\n  </table>\n\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>1757 &rarr; 1761 &rarr; 1764:</strong> Plassey, Panipat III, Buxar</div>\n      <div>&#x2713; <strong>1905 &rarr; 1907 &rarr; 1911:</strong> Bengal, Surat, Durbar</div>\n      <div>&#x2713; <strong>1927 &rarr; 1928 &rarr; 1929:</strong> Simon, Nehru, Lahore</div>\n      <div>&#x2713; <strong>1942 &rarr; 1946 &rarr; 1947:</strong> QIM, Cabinet, Freedom</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "18th Century sequence: Death of Aurangzeb (1707) → Plassey (1757) → Panipat III (1761) → Buxar (1764) → Regulating Act (1773) → Permanent Settlement (1793).",
+      "19th Century sequence: Brahmo Samaj (1828) → Sati ban (1829) → 1st Railway (1853) → Revolt (1857) → INC (1885) → Durand Line (1893).",
+      "Early 20th Century: Bengal Partition (1905) → Surat Split (1907) → Morley–Minto (1909) → Delhi Durbar (1911) → Ghadar (1913) → Lucknow Pact (1916) → Jallianwala (1919).",
+      "Final Sprint: Chauri Chaura (1922) → Lahore (1929) → Dandi (1930) → Poona Pact (1932) → GoI Act (1935) → Quit India (1942) → Cabinet Mission (1946) → Freedom (1947)."
+    ],
+    "quiz": [
+      {
+        "question": "Which is the correct chronological order?\n1. Battle of Buxar  2. Battle of Plassey  3. Third Battle of Panipat",
+        "options": [
+          "2 – 3 – 1",
+          "1 – 2 – 3",
+          "2 – 1 – 3",
+          "3 – 2 – 1"
+        ],
+        "correctIndex": 0,
+        "explanation": "Plassey (1757) → Third Battle of Panipat (1761) → Buxar (1764).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Arrange in chronological order:\n1. Partition of Bengal  2. Surat Split  3. Delhi Durbar  4. Morley–Minto Reforms",
+        "options": [
+          "1 – 2 – 4 – 3",
+          "1 – 4 – 2 – 3",
+          "2 – 1 – 3 – 4",
+          "4 – 1 – 2 – 3"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bengal Partition (1905) → Surat Split (1907) → Morley–Minto (1909) → Delhi Durbar (1911).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Arrange in order:\n1. Chauri Chaura  2. Lucknow Pact  3. Jallianwala Bagh  4. Swaraj Party",
+        "options": [
+          "2 – 3 – 1 – 4",
+          "3 – 2 – 1 – 4",
+          "2 – 1 – 3 – 4",
+          "1 – 2 – 3 – 4"
+        ],
+        "correctIndex": 0,
+        "explanation": "Lucknow Pact (1916) → Jallianwala (1919) → Chauri Chaura (1922) → Swaraj Party (1923).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which event occurred immediately BEFORE the Indian Independence Act (1947)?",
+        "options": [
+          "Cabinet Mission",
+          "Mountbatten Plan (3 June 1947)",
+          "Wavell Plan",
+          "Cripps Mission"
+        ],
+        "correctIndex": 1,
+        "explanation": "The June 3 Mountbatten Plan directly formed the basis of the Independence Act (18 July 1947).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Arrange in sequence:\n1. Brahmo Samaj  2. Revolt of 1857  3. Arya Samaj  4. Formation of INC",
+        "options": [
+          "1 – 2 – 3 – 4",
+          "2 – 1 – 3 – 4",
+          "1 – 3 – 2 – 4",
+          "1 – 2 – 4 – 3"
+        ],
+        "correctIndex": 0,
+        "explanation": "Brahmo Samaj (1828) → Revolt (1857) → Arya Samaj (1875) → INC (1885).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "In which year did Nadir Shah invade India and defeat Mughal Emperor Muhammad Shah at Karnal?",
+        "options": [
+          "1707",
+          "1739",
+          "1757",
+          "1761"
+        ],
+        "correctIndex": 1,
+        "explanation": "Nadir Shah invaded in 1739, carrying away the Peacock Throne and Koh-i-Noor.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Arrange:\n1. Cripps Mission  2. August Offer  3. Quit India  4. Wavell Plan",
+        "options": [
+          "2 – 1 – 3 – 4",
+          "1 – 2 – 3 – 4",
+          "2 – 3 – 1 – 4",
+          "3 – 2 – 1 – 4"
+        ],
+        "correctIndex": 0,
+        "explanation": "August Offer (1940) → Cripps (Mar 1942) → Quit India (Aug 1942) → Wavell Plan (1945).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Which happened FIRST in 1946?",
+        "options": [
+          "Direct Action Day",
+          "Cabinet Mission arrival",
+          "RIN Mutiny",
+          "Interim Govt formation"
+        ],
+        "correctIndex": 2,
+        "explanation": "RIN Mutiny (Feb 1946) → Cabinet Mission (Mar 1946) → Direct Action Day (Aug 1946) → Interim Govt (Sep 1946).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Match the exact year of the Treaty of Allahabad (Diwani of Bengal, Bihar & Orissa):",
+        "options": [
+          "1757",
+          "1764",
+          "1765",
+          "1773"
+        ],
+        "correctIndex": 2,
+        "explanation": "Signed in 1765 by Robert Clive after the Battle of Buxar (1764).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Arrange:\n1. Poona Pact  2. Dandi March  3. Gandhi–Irwin Pact  4. Lahore Purna Swaraj",
+        "options": [
+          "4 – 2 – 3 – 1",
+          "2 – 4 – 3 – 1",
+          "4 – 3 – 2 – 1",
+          "3 – 4 – 2 – 1"
+        ],
+        "correctIndex": 0,
+        "explanation": "Lahore (Dec 1929) → Dandi (Mar 1930) → Gandhi–Irwin (Mar 1931) → Poona Pact (Sep 1932).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "In which year did the First Passenger Railway run from Bombay to Thane?",
+        "options": [
+          "1835",
+          "1853",
+          "1857",
+          "1861"
+        ],
+        "correctIndex": 1,
+        "explanation": "16 April 1853 under Lord Dalhousie.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Arrange:\n1. Permanent Settlement  2. Abolition of Sati  3. Fall of Tipu Sultan  4. Regulating Act",
+        "options": [
+          "4 – 1 – 3 – 2",
+          "1 – 4 – 3 – 2",
+          "4 – 3 – 1 – 2",
+          "3 – 4 – 1 – 2"
+        ],
+        "correctIndex": 0,
+        "explanation": "Regulating Act (1773) → Permanent Settlement (1793) → Tipu's fall (1799) → Sati ban (1829).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
+  },
+  {
+    "id": "ch-history-24",
+    "moduleId": "mod-modern-history",
+    "slug": "master-revision-inc-sessions-books-newspapers-slogans",
+    "chapterNumber": 24,
+    "title": "Master Revision: INC Sessions, Books, Newspapers & Slogans",
+    "summary": "Ultimate last-day exam checklist: must-know INC Sessions (1885–1946), classic freedom-struggle books & authors, revolutionary newspapers & editors, and iconic slogans.",
+    "readTimeMinutes": 8,
+    "sortOrder": 240,
+    "status": "published",
+    "contentHtml": "<div class=\"hand-sheet\">\n  <h2 class=\"hand-sec\">1. Landmark INC Sessions (1885–1946)</h2>\n  <table class=\"hand-table\">\n    <thead>\n      <tr>\n        <th>Year &amp; Place</th>\n        <th>President</th>\n        <th>Exam Highlight</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>1885 · Bombay</strong></td><td>W. C. Bonnerjee</td><td>1st session (72 delegates)</td></tr>\n      <tr><td><strong>1887 · Madras</strong></td><td>Badruddin Tyabji</td><td><mark>1st Muslim President</mark></td></tr>\n      <tr><td><strong>1888 · Allahabad</strong></td><td><strong>George Yule</strong></td><td>1st British / European President</td></tr>\n      <tr><td><strong>1896 · Calcutta</strong></td><td>Rahimtulla Sayani</td><td><em>Vande Mataram</em> sung 1st time</td></tr>\n      <tr><td><strong>1907 · Surat</strong></td><td>Rash Behari Ghosh</td><td>Surat Split (Moderates vs Extremists)</td></tr>\n      <tr><td><strong>1911 · Calcutta</strong></td><td>Bishan Narayan Dhar</td><td><em>Jana Gana Mana</em> sung 1st time</td></tr>\n      <tr><td><strong>1916 · Lucknow</strong></td><td>A. C. Mazumdar</td><td>Reunion + Lucknow Pact (INC–League)</td></tr>\n      <tr><td><strong>1917 · Calcutta</strong></td><td><strong>Annie Besant</strong></td><td><mark class=\"hand-pink\">1st Woman President</mark></td></tr>\n      <tr><td><strong>1924 · Belgaum</strong></td><td><strong>Mahatma Gandhi</strong></td><td>Only session chaired by Gandhi</td></tr>\n      <tr><td><strong>1925 · Kanpur</strong></td><td><strong>Sarojini Naidu</strong></td><td>1st Indian Woman President</td></tr>\n      <tr><td><strong>1929 · Lahore</strong></td><td>Jawaharlal Nehru</td><td><strong>Purna Swaraj</strong> declaration</td></tr>\n      <tr><td><strong>1931 · Karachi</strong></td><td>Sardar Patel</td><td>Fundamental Rights &amp; Economic Prog.</td></tr>\n      <tr><td><strong>1938 · Haripura</strong></td><td>Subhas Chandra Bose</td><td>National Planning Committee</td></tr>\n      <tr><td><strong>1946 · Meerut</strong></td><td>J. B. Kripalani</td><td>INC President at Independence (1947)</td></tr>\n    </tbody>\n  </table>\n\n  <h2 class=\"hand-sec\">2. Must-Know Books &amp; Newspapers</h2>\n  <div class=\"hand-row\">\n    <table class=\"hand-table\">\n      <thead><tr><th>Book</th><th>Author</th></tr></thead>\n      <tbody>\n        <tr><td><em>Poverty &amp; Un-British Rule</em></td><td>Dadabhai Naoroji</td></tr>\n        <tr><td><em>Hind Swaraj / My Experiments</em></td><td>Mahatma Gandhi</td></tr>\n        <tr><td><em>Discovery of India</em></td><td>Jawaharlal Nehru</td></tr>\n        <tr><td><em>The Indian Struggle</em></td><td>Subhas Chandra Bose</td></tr>\n        <tr><td><em>India Wins Freedom</em></td><td>Maulana Abul Kalam Azad</td></tr>\n        <tr><td><em>Annihilation of Caste</em></td><td>Dr. B. R. Ambedkar</td></tr>\n        <tr><td><em>Unhappy India</em></td><td>Lala Lajpat Rai</td></tr>\n        <tr><td><em>Gita Rahasya</em></td><td>Bal Gangadhar Tilak</td></tr>\n      </tbody>\n    </table>\n    <table class=\"hand-table\">\n      <thead><tr><th>Newspaper</th><th>Founder / Editor</th></tr></thead>\n      <tbody>\n        <tr><td><em>Bengal Gazette (1780)</em></td><td>J. A. Hicky (1st in India)</td></tr>\n        <tr><td><em>Sambad Kaumudi / Mirat-ul</em></td><td>Raja Ram Mohan Roy</td></tr>\n        <tr><td><em>Kesari &amp; Maratha</em></td><td>B. G. Tilak</td></tr>\n        <tr><td><em>New India &amp; Commonweal</em></td><td>Annie Besant</td></tr>\n        <tr><td><em>Young India &amp; Harijan</em></td><td>Mahatma Gandhi</td></tr>\n        <tr><td><em>Al-Hilal</em></td><td>Maulana Azad</td></tr>\n        <tr><td><em>Amrita Bazar Patrika</em></td><td>Sisir Kumar Ghosh</td></tr>\n        <tr><td><em>Rast Goftar</em></td><td>Dadabhai Naoroji</td></tr>\n      </tbody>\n    </table>\n  </div>\n\n  <h2 class=\"hand-sec\">3. Iconic Slogans of the Freedom Struggle</h2>\n  <div class=\"hand-qrb\">\n    <div class=\"hand-qrb-title\">Quick Revision Box — Slogans</div>\n    <div class=\"hand-qrb-grid\">\n      <div>&#x2713; <strong>&ldquo;Swaraj is my birthright&rdquo;</strong> — Tilak</div>\n      <div>&#x2713; <strong>&ldquo;Do or Die&rdquo; / &ldquo;Quit India&rdquo;</strong> — Gandhi</div>\n      <div>&#x2713; <strong>&ldquo;Inquilab Zindabad&rdquo;</strong> — Hasrat Mohani / Bhagat Singh</div>\n      <div>&#x2713; <strong>&ldquo;Give me blood...&rdquo; / &ldquo;Jai Hind&rdquo;</strong> — S. C. Bose</div>\n    </div>\n  </div>\n</div>",
+    "keyTakeaways": [
+      "Key INC 'Firsts': W. C. Bonnerjee (1885 Bombay, 1st Pres), Badruddin Tyabji (1887 Madras, 1st Muslim), George Yule (1888 Allahabad, 1st British/European), Annie Besant (1917 Calcutta, 1st Woman), Sarojini Naidu (1925 Kanpur, 1st Indian Woman).",
+      "Landmark INC sessions: Belgaum 1924 (Gandhi — only session), Lahore 1929 (Nehru — Purna Swaraj), Karachi 1931 (Patel — Fund. Rights), Haripura 1938 (Bose), Meerut 1946 (J. B. Kripalani — at Independence).",
+      "Must-know books: Poverty & Un-British Rule (Dadabhai Naoroji), Discovery of India (Nehru), Hind Swaraj (Gandhi), India Wins Freedom (Azad), Unhappy India (Lajpat Rai), Annihilation of Caste (Ambedkar).",
+      "Key slogans: 'Swaraj is my birthright' (Tilak), 'Do or Die' (Gandhi), 'Give me blood...' / 'Jai Hind' (Bose), 'Inquilab Zindabad' (popularised by Bhagat Singh; coined by Hasrat Mohani)."
+    ],
+    "quiz": [
+      {
+        "question": "In which session of the Indian National Congress did George Yule become the first British/European President (1888)?",
+        "options": [
+          "Calcutta",
+          "Allahabad",
+          "Madras",
+          "Bombay"
+        ],
+        "correctIndex": 1,
+        "explanation": "George Yule presided over the 4th INC Session at Allahabad in 1888.",
+        "examTag": "SSC CGL Tier-I 2022",
+        "isPyq": true,
+        "refUrl": "https://testbook.com/question-answer/in-which-of-the-following-sessions-of-the-indian-n--6274acc86e08d3aa09f40aed"
+      },
+      {
+        "question": "Who was the first WOMAN President of the Indian National Congress?",
+        "options": [
+          "Sarojini Naidu",
+          "Annie Besant",
+          "Nellie Sengupta",
+          "Indira Gandhi"
+        ],
+        "correctIndex": 1,
+        "explanation": "Annie Besant (1917 Calcutta) was 1st Woman President; Sarojini Naidu (1925 Kanpur) was 1st INDIAN Woman President.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who was the first MUSLIM President of the Indian National Congress (1887 Madras)?",
+        "options": [
+          "Maulana Azad",
+          "Badruddin Tyabji",
+          "Rahimtulla Sayani",
+          "M. A. Ansari"
+        ],
+        "correctIndex": 1,
+        "explanation": "Badruddin Tyabji presided over the 3rd INC Session at Madras in 1887.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who was the President of the Indian National Congress at the time of Indian Independence (August 1947)?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Dr. Rajendra Prasad",
+          "J. B. Kripalani",
+          "Maulana Azad"
+        ],
+        "correctIndex": 2,
+        "explanation": "Acharya J. B. Kripalani (elected at Meerut, 1946) was INC President on 15 August 1947.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "At which INC Session was the national anthem 'Jana Gana Mana' first sung (1911)?",
+        "options": [
+          "1896 Calcutta",
+          "1907 Surat",
+          "1911 Calcutta",
+          "1916 Lucknow"
+        ],
+        "correctIndex": 2,
+        "explanation": "1896 Calcutta = Vande Mataram; 1911 Calcutta (B. N. Dhar) = Jana Gana Mana.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who wrote the classic book 'India Wins Freedom'?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Maulana Abul Kalam Azad",
+          "Subhas Chandra Bose",
+          "Dr. Rajendra Prasad"
+        ],
+        "correctIndex": 1,
+        "explanation": "Maulana Azad (also editor of Al-Hilal) authored 'India Wins Freedom'.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who authored 'Poverty and Un-British Rule in India', explaining the Drain of Wealth theory?",
+        "options": [
+          "R. C. Dutt",
+          "Dadabhai Naoroji",
+          "M. G. Ranade",
+          "G. K. Gokhale"
+        ],
+        "correctIndex": 1,
+        "explanation": "'Grand Old Man of India' Dadabhai Naoroji authored this foundational economic critique.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who originally coined the slogan 'Inquilab Zindabad' (later immortalised by Bhagat Singh)?",
+        "options": [
+          "Bhagat Singh",
+          "Hasrat Mohani",
+          "Muhammad Iqbal",
+          "Chandra Shekhar Azad"
+        ],
+        "correctIndex": 1,
+        "explanation": "Urdu poet Maulana Hasrat Mohani coined 'Inquilab Zindabad' in 1921; Bhagat Singh popularised it nationwide.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who founded the famous Bengali newspaper 'Amrita Bazar Patrika'?",
+        "options": [
+          "Raja Ram Mohan Roy",
+          "Sisir Kumar Ghosh",
+          "Surendranath Banerjea",
+          "Dadabhai Naoroji"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sisir Kumar Ghosh founded Amrita Bazar Patrika, which switched overnight to English to bypass the 1878 VPA.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who wrote 'Gita Rahasya' while imprisoned in Mandalay Jail?",
+        "options": [
+          "Mahatma Gandhi",
+          "Bal Gangadhar Tilak",
+          "Aurobindo Ghosh",
+          "Lala Lajpat Rai"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tilak authored 'Gita Rahasya' during his six-year sentence in Mandalay, Burma.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who wrote 'The Indian Struggle'?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Subhas Chandra Bose",
+          "Dr. B. R. Ambedkar",
+          "C. R. Das"
+        ],
+        "correctIndex": 1,
+        "explanation": "Subhas Chandra Bose authored 'The Indian Struggle' (1920–1942).",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      },
+      {
+        "question": "Who authored the influential work 'Annihilation of Caste' (1936)?",
+        "options": [
+          "Jyotirao Phule",
+          "Dr. B. R. Ambedkar",
+          "Periyar",
+          "Sri Narayana Guru"
+        ],
+        "correctIndex": 1,
+        "explanation": "Dr. B. R. Ambedkar published 'Annihilation of Caste' in 1936.",
+        "examTag": "Practice MCQ",
+        "isPyq": false
+      }
+    ]
   }
 ];

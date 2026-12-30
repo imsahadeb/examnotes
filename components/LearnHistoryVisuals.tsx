@@ -672,6 +672,332 @@ function Timeline1857To1909() {
   );
 }
 
+function RevolutionaryCentresMap() {
+  return (
+    <HistoryFigureFrame
+      title="Map 5 · Revolutionary Centres — Phase I & Ghadar Network (1897–1918)"
+      caption="Domestic secret societies across Maharashtra, Bengal, and Punjab paired with diaspora hubs in London, Paris, San Francisco, and Berlin."
+    >
+      <svg viewBox="0 0 640 280" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Revolutionary centres map and diaspora network">
+        <rect x="0" y="0" width="640" height="280" rx="8" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+        {/* India hubs */}
+        <rect x="16" y="18" width="320" height="244" rx="6" fill="#eff6ff" stroke="#93c5fd" strokeWidth="1.2" />
+        <text x="176" y="38" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#1e3a8a">DOMESTIC CENTRES (INDIA)</text>
+
+        <rect x="34" y="54" width="284" height="58" rx="5" fill="#ffffff" stroke="#b91c1c" strokeWidth="1.3" />
+        <text x="46" y="72" fontSize="11" fontWeight="700" fill="#b91c1c">Bengal — Anushilan &amp; Jugantar</text>
+        <text x="46" y="88" fontSize="9.8" fill="#334155">1902: P. Mitra, Aurobindo &amp; Barindra Ghosh</text>
+        <text x="46" y="102" fontSize="9.8" fill="#334155">1908: Alipore Bomb Case · Khudiram Bose &amp; Prafulla Chaki</text>
+
+        <rect x="34" y="122" width="284" height="58" rx="5" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.3" />
+        <text x="46" y="140" fontSize="11" fontWeight="700" fill="#1e3a8a">Maharashtra — Abhinav Bharat</text>
+        <text x="46" y="156" fontSize="9.8" fill="#334155">1897: Chapekar Bros (Rand) · 1899: Mitra Mela</text>
+        <text x="46" y="170" fontSize="9.8" fill="#334155">1904: V. D. Savarkar · 1909: Nasik (Jackson)</text>
+
+        <rect x="34" y="190" width="284" height="58" rx="5" fill="#ffffff" stroke="#047857" strokeWidth="1.3" />
+        <text x="46" y="208" fontSize="11" fontWeight="700" fill="#047857">Punjab &amp; Delhi — Pagri Sambhal Jatta</text>
+        <text x="46" y="224" fontSize="9.8" fill="#334155">Ajit Singh (Bharat Mata Society) · Lala Lajpat Rai</text>
+        <text x="46" y="238" fontSize="9.8" fill="#334155">1912: Delhi Bomb (Hardinge) — Rash Behari Bose</text>
+
+        {/* Abroad hubs */}
+        <rect x="352" y="18" width="272" height="244" rx="6" fill="#fef2f2" stroke="#fca5a5" strokeWidth="1.2" />
+        <text x="488" y="38" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#991b1b">OVERSEAS HUBS (ABROAD)</text>
+
+        <rect x="368" y="54" width="240" height="44" rx="5" fill="#ffffff" stroke="#b91c1c" strokeWidth="1.2" />
+        <text x="380" y="72" fontSize="10.8" fontWeight="700" fill="#172e6e">London (1905) — India House</text>
+        <text x="380" y="88" fontSize="9.6" fill="#475569">Shyamji Krishna Varma · Madan Lal Dhingra</text>
+
+        <rect x="368" y="106" width="240" height="44" rx="5" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.2" />
+        <text x="380" y="124" fontSize="10.8" fontWeight="700" fill="#172e6e">Paris &amp; Geneva — Madame Cama</text>
+        <text x="380" y="140" fontSize="9.6" fill="#475569">Stuttgart 1907 Flag · Bande Mataram paper</text>
+
+        <rect x="368" y="158" width="240" height="44" rx="5" fill="#ffffff" stroke="#047857" strokeWidth="1.2" />
+        <text x="380" y="176" fontSize="10.8" fontWeight="700" fill="#172e6e">San Francisco (1913) — Ghadar</text>
+        <text x="380" y="192" fontSize="9.6" fill="#475569">Yugantar Ashram · Lala Har Dayal · Sohan S. Bhakna</text>
+
+        <rect x="368" y="210" width="240" height="40" rx="5" fill="#ffffff" stroke="#ca8a04" strokeWidth="1.2" />
+        <text x="380" y="227" fontSize="10.8" fontWeight="700" fill="#172e6e">Berlin &amp; Kabul (1915)</text>
+        <text x="380" y="241" fontSize="9.6" fill="#475569">Zimmerman Plan · Raja Mahendra Pratap Govt</text>
+
+        {/* Link arrow */}
+        <line x1="336" y1="140" x2="352" y2="140" stroke="#b91c1c" strokeWidth="2.5" />
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
+function GandhiEarlySatyagrahasMatrix() {
+  const cols = [
+    {
+      badge: "C · 1917",
+      title: "Champaran (Bihar)",
+      type: "1st Civil Disobedience",
+      issue: "Tinkathia (3/20 land indigo)",
+      leader: "Rajkumar Shukla invited Gandhi",
+      result: "25% refund; Tinkathia ended",
+      color: "#1e3a8a",
+    },
+    {
+      badge: "A · 1918",
+      title: "Ahmedabad Mill Strike",
+      type: "1st Hunger Strike",
+      issue: "Plague bonus dispute (35% vs 20%)",
+      leader: "Anasuya Sarabhai",
+      result: "35% wage hike granted",
+      color: "#b91c1c",
+    },
+    {
+      badge: "K · 1918",
+      title: "Kheda (Gujarat)",
+      type: "1st Non-Cooperation",
+      issue: "Crop failure (<25% yield), full tax",
+      leader: "Sardar Patel & Indulal Yagnik",
+      result: "Tax suspended for needy peasants",
+      color: "#047857",
+    },
+  ];
+  return (
+    <HistoryFigureFrame
+      title="Figure 13.1 · Early Gandhian Satyagrahas: C – A – K Trick"
+      caption="Sequence of Gandhi's first three landmark struggles in India — remember 'CAKE': Champaran (1917), Ahmedabad (1918), Kheda (1918)."
+    >
+      <svg viewBox="0 0 640 205" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Champaran Ahmedabad Kheda comparison matrix">
+        {cols.map((c, i) => {
+          const x = 14 + i * 208;
+          return (
+            <g key={c.badge}>
+              <rect x={x} y="14" width="196" height="176" rx="7" fill="#ffffff" stroke={c.color} strokeWidth="1.6" />
+              <rect x={x} y="14" width="196" height="32" rx="7" fill={c.color} />
+              <rect x={x} y="34" width="196" height="12" fill={c.color} />
+              <text x={x + 98} y="34" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#ffffff">
+                {c.badge} · {c.title.split(" ")[0]}
+              </text>
+              <text x={x + 12} y="66" fontSize="10.2" fontWeight="700" fill="#172e6e">{c.title}</text>
+              <rect x={x + 12} y="74" width="172" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b" strokeWidth="0.9" />
+              <text x={x + 98} y="89" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#92400e">{c.type}</text>
+              <text x={x + 12} y="116" fontSize="9.4" fontWeight="700" fill="#475569">Issue:</text>
+              <text x={x + 12} y="130" fontSize="9.4" fill="#1e293b">{c.issue}</text>
+              <text x={x + 12} y="149" fontSize="9.4" fontWeight="700" fill="#475569">Key Ally:</text>
+              <text x={x + 12} y="162" fontSize="9.4" fill="#1e293b">{c.leader}</text>
+              <text x={x + 12} y="179" fontSize="9.4" fontWeight="700" fill={c.color}>✓ {c.result}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
+function Timeline1909To1927() {
+  const events = [
+    { year: "1909", label: "Morley–Minto Reforms", sub: "Separate electorates for Muslims; S. P. Sinha", color: "#1e3a8a" },
+    { year: "1911", label: "Delhi Durbar", sub: "Bengal annulled; capital → Delhi (George V)", color: "#b91c1c" },
+    { year: "1913–14", label: "Ghadar & Komagata Maru", sub: "Har Dayal (SF); Budge Budge tragedy", color: "#047857" },
+    { year: "1916", label: "Home Rule & Lucknow Pact", sub: "Tilak + Besant; INC–League + reunion", color: "#1e3a8a" },
+    { year: "1917–18", label: "C – A – K Satyagrahas", sub: "Champaran, Ahmedabad, Kheda", color: "#047857" },
+    { year: "1919", label: "Rowlatt, Jallianwala & Act", sub: "13 Apr tragedy; Hunter Comm.; Dyarchy", color: "#b91c1c" },
+    { year: "1920–22", label: "NCM & Khilafat", sub: "Ali Bros + Gandhi; boycott & constructive work", color: "#ca8a04" },
+    { year: "Feb 1922", label: "Chauri Chaura", sub: "Gorakhpur violence → Bardoli suspension", color: "#b91c1c" },
+    { year: "1923–25", label: "Swaraj Party & Kakori", sub: "C. R. Das & Motilal Nehru; HRA (1924)", color: "#1e3a8a" },
+  ];
+  const rowH = 38;
+  const startY = 28;
+  const H = startY + events.length * rowH + 20;
+
+  return (
+    <HistoryFigureFrame
+      title="Chronology 15.1 · Morley–Minto to Swarajists (1909–1927)"
+      caption="Vertical revision timeline connecting separate electorates, revolutionary hubs, Gandhian mass politics, and council entry."
+    >
+      <svg viewBox={`0 0 600 ${H}`} className="mx-auto block w-full max-w-[590px]" role="img" aria-label="Vertical timeline 1909 to 1927">
+        <line x1="128" y1="20" x2="128" y2={H - 18} stroke="#1e3a8a" strokeWidth="2.5" strokeDasharray="4 2" />
+        {events.map((e, i) => {
+          const y = startY + i * rowH;
+          return (
+            <g key={e.year}>
+              <rect x="14" y={y - 11} width="96" height="23" rx="4" fill={e.color} />
+              <text x="62" y={y + 4} textAnchor="middle" fontSize="10.8" fontWeight="700" fill="#ffffff">
+                {e.year}
+              </text>
+              <circle cx="128" cy={y + 1} r="5.5" fill="#ffffff" stroke={e.color} strokeWidth="2.5" />
+              <line x1="134" y1={y + 1} x2="154" y2={y + 1} stroke={e.color} strokeWidth="1.6" />
+              <rect x="154" y={y - 13} width="430" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+              <text x="166" y={y + 5} fontSize="11" fontWeight="700" fill="#172e6e">
+                {e.label}
+              </text>
+              <text x="342" y={y + 5} fontSize="9.8" fill="#475569">
+                {e.sub}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
+function RtcAndPactsMatrix() {
+  const cols = [
+    {
+      title: "1st RTC (Nov 1930–Jan 1931)",
+      inc: "INC Boycotted",
+      note: "Dr. B. R. Ambedkar, Jinnah & Princely States attended",
+      color: "#b91c1c",
+    },
+    {
+      title: "2nd RTC (Sep–Dec 1931)",
+      inc: "Gandhi Attended (Sole INC)",
+      note: "After Gandhi–Irwin Pact (5 Mar 1931); deadlocked on minorities",
+      color: "#1e3a8a",
+    },
+    {
+      title: "3rd RTC (Nov–Dec 1932)",
+      inc: "INC Boycotted",
+      note: "Led to White Paper (1933) → GoI Act, 1935",
+      color: "#047857",
+    },
+  ];
+  return (
+    <HistoryFigureFrame
+      title="Figure 17.1 · Three Round Table Conferences (London, 1930–1932)"
+      caption="Dr. B. R. Ambedkar & Tej Bahadur Sapru attended ALL THREE conferences; Mahatma Gandhi attended ONLY the Second RTC (1931)."
+    >
+      <svg viewBox="0 0 640 160" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Three Round Table Conferences comparison">
+        {cols.map((c, i) => {
+          const x = 14 + i * 208;
+          return (
+            <g key={c.title}>
+              <rect x={x} y="14" width="196" height="104" rx="7" fill="#ffffff" stroke={c.color} strokeWidth="1.5" />
+              <rect x={x} y="14" width="196" height="28" rx="7" fill={c.color} />
+              <rect x={x} y="30" width="196" height="12" fill={c.color} />
+              <text x={x + 98} y="32" textAnchor="middle" fontSize="10" fontWeight="700" fill="#ffffff">{c.title}</text>
+              <rect x={x + 12} y="52" width="172" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b" strokeWidth="0.9" />
+              <text x={x + 98} y="67" textAnchor="middle" fontSize="9.6" fontWeight="700" fill="#92400e">{c.inc}</text>
+              <text x={x + 12} y="92" fontSize="9.3" fill="#334155">{c.note.slice(0, 34)}</text>
+              <text x={x + 12} y="106" fontSize="9.3" fill="#334155">{c.note.slice(34)}</text>
+            </g>
+          );
+        })}
+        <rect x="14" y="126" width="612" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" strokeWidth="1" />
+        <text x="320" y="142" textAnchor="middle" fontSize="9.9" fontWeight="700" fill="#172e6e">
+          Aug 1932: Communal Award (Ramsay MacDonald)  →  24 Sep 1932: Poona Pact (Joint Electorate + 148 Reserved Seats)
+        </text>
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
+function InaCampaignFlow() {
+  const steps = [
+    { top: "1941", label: "Great Escape", sub: "Calcutta → Berlin", color: "#1e3a8a" },
+    { top: "1942–43", label: "Singapore", sub: "INA Reorg (Bose)", color: "#b91c1c" },
+    { top: "Oct 1943", label: "Azad Hind Govt", sub: "Rani Jhansi Regt", color: "#047857" },
+    { top: "1944", label: "Imphal & Kohima", sub: "Andaman: Shaheed", color: "#ca8a04" },
+    { top: "1945", label: "Red Fort Trials", sub: "Sehgal, Dhillon, Shah Nawaz", color: "#b91c1c" },
+  ];
+  return (
+    <HistoryFigureFrame
+      title="Figure 20.1 · Subhas Chandra Bose & INA Campaign Arc (1941–1945)"
+      caption="Originally raised by Capt. Mohan Singh (1942), revitalised by Netaji in Singapore (1943), culminating in the Red Fort Trials (1945)."
+    >
+      <svg viewBox="0 0 640 120" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="INA campaign flow">
+        {steps.map((s, i) => {
+          const x = 10 + i * 126;
+          return (
+            <g key={s.top}>
+              <rect x={x} y="16" width="114" height="84" rx="7" fill="#ffffff" stroke={s.color} strokeWidth="1.5" />
+              <rect x={x} y="16" width="114" height="24" rx="7" fill={s.color} />
+              <rect x={x} y="30" width="114" height="10" fill={s.color} />
+              <text x={x + 57} y="32" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#ffffff">{s.top}</text>
+              <text x={x + 57} y="62" textAnchor="middle" fontSize="10.2" fontWeight="700" fill="#172e6e">{s.label}</text>
+              <text x={x + 57} y="80" textAnchor="middle" fontSize="8.8" fill="#475569">{s.sub}</text>
+              {i < steps.length - 1 && (
+                <text x={x + 120} y="60" textAnchor="middle" fontSize="14" fontWeight="700" fill="#b91c1c">→</text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
+function TitleEvolutionLadder() {
+  const tiers = [
+    { act: "Before 1773", title: "Governor of Bengal", holder: "1st: Robert Clive", color: "#475569" },
+    { act: "Regulating Act 1773", title: "Governor-General of Bengal", holder: "1st: Warren Hastings", color: "#1e3a8a" },
+    { act: "Charter Act 1833", title: "Governor-General of India", holder: "1st: Lord William Bentinck", color: "#047857" },
+    { act: "GoI Act 1858", title: "Viceroy of India", holder: "1st: Lord Canning", color: "#b91c1c" },
+    { act: "Independence 1947", title: "Free India's GG", holder: "Mountbatten → C. Rajagopalachari (1st Indian)", color: "#ca8a04" },
+  ];
+  return (
+    <HistoryFigureFrame
+      title="Figure 22.1 · Evolution of the Top Executive Title (1757–1950)"
+      caption="The single most tested Governor-General / Viceroy sequence across SSC, RRB, UPSC, and State PSC exams."
+    >
+      <svg viewBox="0 0 600 220" className="mx-auto block w-full max-w-[590px]" role="img" aria-label="Evolution of Governor General and Viceroy titles">
+        <line x1="142" y1="20" x2="142" y2="198" stroke="#1e3a8a" strokeWidth="2.5" />
+        {tiers.map((t, i) => {
+          const y = 26 + i * 40;
+          return (
+            <g key={t.act}>
+              <rect x="12" y={y - 11} width="118" height="24" rx="4" fill={t.color} />
+              <text x="71" y={y + 5} textAnchor="middle" fontSize="9.4" fontWeight="700" fill="#ffffff">{t.act}</text>
+              <circle cx="142" cy={y + 1} r="5" fill="#ffffff" stroke={t.color} strokeWidth="2.5" />
+              <rect x="160" y={y - 13} width="426" height="29" rx="5" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+              <text x="172" y={y + 5} fontSize="10.8" fontWeight="700" fill="#172e6e">{t.title}</text>
+              <text x="350" y={y + 5} fontSize="9.8" fill="#475569">{t.holder}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
+function Timeline1927To1947() {
+  const events = [
+    { year: "1927–28", label: "Simon & Nehru Report", sub: "All-white comm.; Dominion Status draft", color: "#1e3a8a" },
+    { year: "Dec 1929", label: "Lahore INC Session", sub: "Purna Swaraj; 26 Jan 1930 pledge", color: "#b91c1c" },
+    { year: "1930–31", label: "Dandi March & G–I Pact", sub: "Salt Satyagraha; 2nd RTC (Gandhi)", color: "#047857" },
+    { year: "1932", label: "Communal Award & Poona", sub: "Joint electorate; 148 reserved seats", color: "#ca8a04" },
+    { year: "1935–37", label: "GoI Act & Elections", sub: "Provincial Autonomy; INC in 8 provs", color: "#1e3a8a" },
+    { year: "1939–40", label: "Forward Bloc & Aug Offer", sub: "Tripuri split; Individual Satyagraha", color: "#b91c1c" },
+    { year: "1942", label: "Cripps & Quit India", sub: "8 Aug Gowalia Tank; 'Do or Die'", color: "#b91c1c" },
+    { year: "1943–45", label: "INA & Wavell Plan", sub: "Azad Hind Govt; Simla Conf.; INA trials", color: "#047857" },
+    { year: "1946", label: "RIN, Cabinet Miss. & DAD", sub: "Interim Govt; Direct Action Day", color: "#ca8a04" },
+    { year: "1947", label: "Mountbatten & Freedom", sub: "June 3 Plan → 15 Aug 1947 Act", color: "#1e3a8a" },
+  ];
+  const rowH = 36;
+  const startY = 26;
+  const H = startY + events.length * rowH + 18;
+
+  return (
+    <HistoryFigureFrame
+      title="Chronology 21.1 · Road to Independence (1927–1947)"
+      caption="Complete high-yield vertical timeline spanning Simon Commission to Indian Independence."
+    >
+      <svg viewBox={`0 0 600 ${H}`} className="mx-auto block w-full max-w-[590px]" role="img" aria-label="Vertical timeline 1927 to 1947">
+        <line x1="128" y1="18" x2="128" y2={H - 16} stroke="#b91c1c" strokeWidth="2.5" strokeDasharray="4 2" />
+        {events.map((e, i) => {
+          const y = startY + i * rowH;
+          return (
+            <g key={e.year}>
+              <rect x="14" y={y - 11} width="96" height="22" rx="4" fill={e.color} />
+              <text x="62" y={y + 4} textAnchor="middle" fontSize="10.2" fontWeight="700" fill="#ffffff">{e.year}</text>
+              <circle cx="128" cy={y + 1} r="5" fill="#ffffff" stroke={e.color} strokeWidth="2.5" />
+              <line x1="133" y1={y + 1} x2="152" y2={y + 1} stroke={e.color} strokeWidth="1.5" />
+              <rect x="152" y={y - 12} width="432" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+              <text x="164" y={y + 5} fontSize="10.6" fontWeight="700" fill="#172e6e">{e.label}</text>
+              <text x="342" y={y + 5} fontSize="9.6" fill="#475569">{e.sub}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
 export function renderHistoryVisual(id: string): ReactNode | null {
   switch (id) {
     case "history-map-carnatic-bengal":
@@ -694,6 +1020,20 @@ export function renderHistoryVisual(id: string): ReactNode | null {
       return <ReformsMindMap />;
     case "history-timeline-1857-1909":
       return <Timeline1857To1909 />;
+    case "history-map-revolutionary-centres":
+      return <RevolutionaryCentresMap />;
+    case "history-gandhi-early-satyagrahas":
+      return <GandhiEarlySatyagrahasMatrix />;
+    case "history-timeline-1909-1927":
+      return <Timeline1909To1927 />;
+    case "history-rtc-and-pacts-matrix":
+      return <RtcAndPactsMatrix />;
+    case "history-ina-campaign-map":
+      return <InaCampaignFlow />;
+    case "history-title-evolution-ladder":
+      return <TitleEvolutionLadder />;
+    case "history-timeline-1927-1947":
+      return <Timeline1927To1947 />;
     default:
       return null;
   }
