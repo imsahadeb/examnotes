@@ -20,8 +20,8 @@ const PatchChapterSchema = z.object({
   summary: z.string().trim().max(500).optional(),
   contentHtml: z.string().optional(),
   readTimeMinutes: z.number().int().min(1).max(60).optional(),
-  keyTakeaways: z.array(z.string().min(1).max(300)).max(10).optional(),
-  quiz: z.array(QuizItemSchema).max(10).optional(),
+  keyTakeaways: z.array(z.string().min(1).max(300)).optional(),
+  quiz: z.array(QuizItemSchema).optional(),
   status: z.enum(["published", "draft"]).optional(),
   sortOrder: z.number().int().min(0).max(9999).optional(),
 });

@@ -25,8 +25,7 @@ export default function GlobalRouteError({
           This page didn&apos;t load properly
         </h1>
         <p className="mt-2 text-[14px] leading-relaxed text-gray-600">
-          The connection was briefly interrupted while loading live market data.
-          Please try again.
+          We couldn&apos;t load these study notes right now. Please try again.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <button

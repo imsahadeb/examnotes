@@ -1,8 +1,42 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
+function ExamNotesMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    >
+      <rect width="64" height="64" rx="12" fill="#b91c1c" />
+      {/* Open notebook pages */}
+      <path
+        d="M11 19.5C11 17.6 12.6 16 14.5 16H27.5C29.9 16 32 17.4 32 19.5V48C32 46.2 29.9 45 27.5 45H14.5C12.6 45 11 43.4 11 41.5V19.5Z"
+        fill="#ffffff"
+      />
+      <path
+        d="M53 19.5C53 17.6 51.4 16 49.5 16H36.5C34.1 16 32 17.4 32 19.5V48C32 46.2 34.1 45 36.5 45H49.5C51.4 45 53 43.4 53 41.5V19.5Z"
+        fill="#f8fafc"
+      />
+      {/* Navy spine crease */}
+      <line x1="32" y1="19" x2="32" y2="48" stroke="#1e3a8a" strokeWidth="2.4" />
+      {/* Clean ruled lines (left page) */}
+      <line x1="16" y1="24" x2="27" y2="24" stroke="#1e3a8a" strokeWidth="2" strokeLinecap="round" />
+      <line x1="16" y1="30.5" x2="27" y2="30.5" stroke="#93c5fd" strokeWidth="1.9" strokeLinecap="round" />
+      <line x1="16" y1="37" x2="24.5" y2="37" stroke="#93c5fd" strokeWidth="1.9" strokeLinecap="round" />
+      {/* Marker highlight & ruled lines (right page) */}
+      <rect x="36.8" y="22.1" width="11.2" height="4" rx="1" fill="#fef08a" />
+      <line x1="37" y1="30.5" x2="48" y2="30.5" stroke="#93c5fd" strokeWidth="1.9" strokeLinecap="round" />
+      <line x1="37" y1="37" x2="45.5" y2="37" stroke="#93c5fd" strokeWidth="1.9" strokeLinecap="round" />
+      {/* Crimson bookmark ribbon */}
+      <path d="M44 16V26L46.5 23.6L49 26V16H44Z" fill="#b91c1c" />
+    </svg>
+  );
+}
+
 export function BrandLogo({
-  siteName = "InvestingRadar",
+  siteName = "ExamNotes",
   size = "md",
   variant = "light",
   surfaceBorder,
@@ -14,60 +48,59 @@ export function BrandLogo({
   surfaceBorder?: "light" | "dark";
   responsiveCompact?: boolean;
 }) {
+  const displayName =
+    !siteName ||
+    /investing\s*radar|markets\s*daily|market\s*desk|share\s*markets/i.test(
+      siteName
+    )
+      ? "ExamNotes"
+      : siteName;
   const isDark = variant === "dark";
   const borderOnLight = surfaceBorder === "light";
-  const lower = siteName.toLowerCase();
-  const isBrandLogo =
-    lower === "investingradar" ||
-    lower === "investing radar" ||
-    lower === "investingradar.in" ||
-    lower === "sharemarkets" ||
-    lower === "share markets" ||
-    lower === "sharemarkets.live" ||
-    lower === "marketdesk" ||
-    lower === "marketsdaily" ||
-    lower === "markets daily";
-  const heightClass = responsiveCompact
-    ? "h-[20px] sm:h-[26px] md:h-[30px]"
-    : size === "sm"
-      ? "h-[30px]"
-      : "h-[36px]";
-  const src =
-    isDark && !borderOnLight
-      ? "/logo-investingradar-dark.svg"
-      : "/logo-investingradar.svg";
+  const isDefaultName = /^exam\s*notes$/i.test(displayName.trim());
 
   return (
     <Link
       href="/"
-      className="group inline-flex shrink-0 items-center"
-      aria-label={isBrandLogo ? "InvestingRadar" : siteName}
+      className="group inline-flex shrink-0 items-center gap-2 sm:gap-2.5"
+      aria-label={displayName}
     >
-      {isBrandLogo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt="InvestingRadar"
-          width={408}
-          height={64}
-          decoding="async"
-          className={cn(heightClass, "w-auto select-none")}
-        />
-      ) : (
-        <span
-          className={cn(
-            "font-display inline-flex items-center justify-center rounded-[3px] border font-bold uppercase tracking-[0.03em]",
-            size === "sm"
-              ? "px-2.5 py-[6px] text-[19px]"
-              : "px-3 py-[7px] text-[23px]",
-            isDark
-              ? "border-white/25 bg-[#be1f24] text-white"
-              : "border-[#171725] bg-[#171725] text-white"
-          )}
-        >
-          <span className="brand-cap-center">{siteName}</span>
-        </span>
-      )}
+      <ExamNotesMark
+        className={cn(
+          "transition-transform duration-150 group-hover:scale-[1.03]",
+          responsiveCompact
+            ? "h-8 w-8 sm:h-9 sm:w-9"
+            : size === "sm"
+              ? "h-8 w-8"
+              : "h-9 w-9",
+          isDark && !borderOnLight && "ring-1 ring-white/25 rounded-[7px]"
+        )}
+      />
+      <span
+        className={cn(
+          "font-display font-bold uppercase tracking-[0.03em] leading-none",
+          responsiveCompact
+            ? "text-[20px] sm:text-[23px]"
+            : size === "sm"
+              ? "text-[20px]"
+              : "text-[24px]"
+        )}
+      >
+        {isDefaultName ? (
+          <>
+            <span className={isDark && !borderOnLight ? "text-white" : "text-[#1e3a8a]"}>
+              Exam
+            </span>
+            <span className={isDark && !borderOnLight ? "text-[#fca5a5]" : "text-[#b91c1c]"}>
+              Notes
+            </span>
+          </>
+        ) : (
+          <span className={isDark && !borderOnLight ? "text-white" : "text-[#1e3a8a]"}>
+            {displayName}
+          </span>
+        )}
+      </span>
     </Link>
   );
 }

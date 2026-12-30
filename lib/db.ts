@@ -2212,9 +2212,9 @@ function mapLearnChapterRow(row: Record<string, unknown>): LearningChapter {
 }
 
 let learnSeededInProcess = false;
+let learnSeedPromise: Promise<void> | null = null;
 
-export async function ensureLearnSeeded(): Promise<void> {
-  if (learnSeededInProcess) return;
+async function runLearnSeed(): Promise<void> {
   const pool = await ensureDatabase();
   // Ensure tables exist even if an already-running dev server cached an older ensureDatabase() init promise
   await pool.query(`
@@ -2275,17 +2275,44 @@ export async function ensureLearnSeeded(): Promise<void> {
       );
     }
   }
-  // Always ensure all seeded chapters exist (safely skips existing IDs without overwriting admin edits)
-  const chCountRes = await pool.query<{ cnt: number }>(
-    `SELECT count(*)::int AS cnt FROM learning_chapters`
+  // Ensure Module 1 reflects the complete 30-chapter Indian Polity curriculum
+  await pool.query(
+    `UPDATE learning_modules
+     SET planned_chapter_count = 30,
+         description = 'Complete, exam-ready Indian Polity & Constitution textbook across 30 chapters — from historical evolution and Fundamental Rights to Parliament, Judiciary, Constitutional Bodies, and State Governments.',
+         updated_at = NOW()
+     WHERE id = 'mod-indian-polity'`
   );
-  if ((chCountRes.rows[0]?.cnt ?? 0) < DEFAULT_LEARNING_CHAPTERS.length) {
+  // Keep seeded chapters synced whenever content or chapter count changes
+  const pdfCheck = await pool.query<{ cnt: number; quiz_cnt: number }>(
+    `SELECT count(*)::int AS cnt,
+            count(*) FILTER (WHERE jsonb_array_length(quiz) > 0)::int AS quiz_cnt
+     FROM learning_chapters
+     WHERE id LIKE 'ch-polity-pdf-%'`
+  );
+  if (
+    (pdfCheck.rows[0]?.cnt ?? 0) < DEFAULT_LEARNING_CHAPTERS.length ||
+    (pdfCheck.rows[0]?.quiz_cnt ?? 0) < DEFAULT_LEARNING_CHAPTERS.length
+  ) {
+    await pool.query(
+      `DELETE FROM learning_chapters WHERE module_id = 'mod-indian-polity' AND id NOT LIKE 'ch-polity-pdf-%'`
+    );
     for (const c of DEFAULT_LEARNING_CHAPTERS) {
       await pool.query(
         `INSERT INTO learning_chapters
            (id, module_id, slug, chapter_number, title, summary, content_html, read_time_minutes, key_takeaways, quiz, status, sort_order)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb,$11,$12)
-         ON CONFLICT (id) DO NOTHING`,
+         ON CONFLICT (id) DO UPDATE SET
+           slug = EXCLUDED.slug,
+           chapter_number = EXCLUDED.chapter_number,
+           title = EXCLUDED.title,
+           summary = EXCLUDED.summary,
+           content_html = EXCLUDED.content_html,
+           read_time_minutes = EXCLUDED.read_time_minutes,
+           key_takeaways = EXCLUDED.key_takeaways,
+           quiz = EXCLUDED.quiz,
+           sort_order = EXCLUDED.sort_order,
+           updated_at = NOW()`,
         [
           c.id,
           c.moduleId,
@@ -2303,19 +2330,17 @@ export async function ensureLearnSeeded(): Promise<void> {
       );
     }
   }
-  // Also make sure "Learn" exists in live nav_items if nav_items was seeded earlier
-  try {
-    await ensureNavItemsSeeded();
-    await pool.query(
-      `INSERT INTO nav_items (id, label, href, location, parent_id, sort_order, enabled, open_in_new_tab)
-       VALUES ('nav-main-learn', 'Learn', '/learn', 'main', NULL, 55, TRUE, FALSE)
-       ON CONFLICT (id) DO NOTHING`
-    );
-  } catch {
-    // Non-fatal: nav_items falls back to DEFAULT_NAV_ITEMS
-  }
   learnSeededInProcess = true;
-  safeRevalidateTag("learn");
+}
+
+export async function ensureLearnSeeded(): Promise<void> {
+  if (learnSeededInProcess) return;
+  if (!learnSeedPromise) {
+    learnSeedPromise = runLearnSeed().finally(() => {
+      learnSeedPromise = null;
+    });
+  }
+  await learnSeedPromise;
 }
 
 export function invalidateLearnCache(): void {

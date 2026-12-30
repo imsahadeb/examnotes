@@ -17,7 +17,7 @@ export async function buildCmsPageMetadata(slug: string): Promise<Metadata> {
   }
 
   const rawTitle =
-    page?.seoTitle || page?.title || fallback?.seoTitle || fallback?.title || "InvestingRadar";
+    page?.seoTitle || page?.title || fallback?.seoTitle || fallback?.title || "ExamNotes";
   const description =
     page?.seoDescription ||
     page?.subtitle ||
@@ -25,7 +25,7 @@ export async function buildCmsPageMetadata(slug: string): Promise<Metadata> {
     fallback?.subtitle;
   const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}${getPublicPagePath(slug)}`;
-  const hasBrand = /investingradar/i.test(rawTitle);
+  const hasBrand = /examnotes/i.test(rawTitle);
 
   return {
     title: hasBrand ? { absolute: rawTitle } : rawTitle,
@@ -34,13 +34,13 @@ export async function buildCmsPageMetadata(slug: string): Promise<Metadata> {
     openGraph: {
       type: "website",
       url: canonicalUrl,
-      title: hasBrand ? rawTitle : `${rawTitle} | InvestingRadar`,
+      title: hasBrand ? rawTitle : `${rawTitle} | ExamNotes`,
       description,
-      siteName: "InvestingRadar",
+      siteName: "ExamNotes",
     },
     twitter: {
       card: "summary_large_image",
-      title: hasBrand ? rawTitle : `${rawTitle} | InvestingRadar`,
+      title: hasBrand ? rawTitle : `${rawTitle} | ExamNotes`,
       description,
     },
   };
@@ -87,11 +87,10 @@ export function DynamicCmsPage({
     <Suspense
       fallback={
         <div className="min-h-screen bg-white">
-          <div className="h-24 w-full border-b border-gray-200 bg-white" />
-          <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
-            <div className="h-10 w-1/2 animate-pulse bg-gray-100" />
-            <div className="mt-4 h-5 w-3/4 animate-pulse bg-gray-100" />
-            <div className="mt-8 h-64 animate-pulse bg-gray-100" />
+          <div className="h-24 w-full border-b border-gray-200" />
+          <div className="mx-auto max-w-4xl px-4 py-12">
+            <div className="h-9 w-2/3 animate-pulse bg-gray-100" />
+            <div className="mt-4 h-4 w-full animate-pulse bg-gray-100" />
           </div>
         </div>
       }

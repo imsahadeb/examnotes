@@ -1,11 +1,7 @@
-import fs from "node:fs/promises";
-import path from "node:path";
 import { Pool } from "pg";
-import { EDITORIAL_AUTHORS } from "./authors";
 import { DEFAULT_SITE_PAGES } from "./default-pages";
 import { LLM_PROVIDER_LIST } from "./llm-presets";
-import { createInitialDatabase } from "./seed";
-import type { DatabaseSchema } from "./types";
+import { DEFAULT_SETTINGS } from "./seed";
 
 const globalForPg = globalThis as unknown as {
   __marketdeskPool?: Pool;
@@ -86,28 +82,6 @@ export async function withDbRetry<T>(
   }
 }
 
-async function loadInitialSeed(): Promise<DatabaseSchema> {
-  const legacyPath = path.join(process.cwd(), "data", "store.json");
-  try {
-    const content = await fs.readFile(legacyPath, "utf8");
-    const parsed = JSON.parse(content) as DatabaseSchema;
-    if (parsed && parsed.settings && Array.isArray(parsed.articles)) {
-      const defaults = createInitialDatabase();
-      return {
-        version: parsed.version ?? 1,
-        settings: { ...defaults.settings, ...parsed.settings },
-        sources: Array.isArray(parsed.sources) ? parsed.sources : defaults.sources,
-        rawItems: Array.isArray(parsed.rawItems) ? parsed.rawItems : [],
-        articles: parsed.articles.length > 0 ? parsed.articles : defaults.articles,
-        logs: Array.isArray(parsed.logs) ? parsed.logs : defaults.logs,
-      };
-    }
-  } catch {
-    // No legacy JSON store — use clean default seed
-  }
-  return createInitialDatabase();
-}
-
 async function bootstrapDatabase(): Promise<void> {
   const pool = getPool();
 
@@ -123,9 +97,10 @@ async function bootstrapDatabase(): Promise<void> {
           to_regclass('public.site_stats') IS NOT NULL AND
           to_regclass('public.visitor_sessions') IS NOT NULL AND
           to_regclass('public.visitor_events') IS NOT NULL AND
-          to_regclass('public.stock_fundamentals') IS NOT NULL AND
-          to_regclass('public.authors') IS NOT NULL AND
           to_regclass('public.site_pages') IS NOT NULL AND
+          to_regclass('public.nav_items') IS NOT NULL AND
+          to_regclass('public.learning_modules') IS NOT NULL AND
+          to_regclass('public.learning_chapters') IS NOT NULL AND
           EXISTS (SELECT 1 FROM app_settings LIMIT 1)
         ) AS ready
       `)
@@ -464,26 +439,6 @@ async function bootstrapDatabase(): Promise<void> {
     );
   }
 
-  // Seed category-wise editorial author personas once
-  for (const a of EDITORIAL_AUTHORS) {
-    await pool.query(
-      `INSERT INTO authors (slug, name, role, bio, location, categories, keywords, avatar_initials, avatar_color)
-       VALUES ($1,$2,$3,$4,$5,$6::jsonb,$7::jsonb,$8,$9)
-       ON CONFLICT (slug) DO NOTHING`,
-      [
-        a.slug,
-        a.name,
-        a.role,
-        a.bio,
-        a.location,
-        JSON.stringify(a.categories),
-        JSON.stringify(a.keywords),
-        a.avatarInitials,
-        a.avatarColor,
-      ]
-    );
-  }
-
   // Ensure centralized llm_models table always contains all built-in provider models
   for (const preset of LLM_PROVIDER_LIST) {
     for (const modelId of preset.suggestedModels) {
@@ -524,92 +479,21 @@ async function bootstrapDatabase(): Promise<void> {
     ON CONFLICT (provider, model_id) DO NOTHING;
   `);
 
-  // One-time initial seed if settings table is empty
+  // One-time clean settings seed for a brand-new Government Exam Notes database
   const existing = await pool.query(
     `SELECT id FROM app_settings WHERE id = 'default' LIMIT 1`
   );
   if (existing.rowCount === 0) {
-    const seed = await loadInitialSeed();
-    const client = await pool.connect();
-    try {
-      await client.query("BEGIN");
-
-      await client.query(
-        `INSERT INTO app_settings (id, data, updated_at)
-         VALUES ('default', $1::jsonb, NOW())
-         ON CONFLICT (id) DO NOTHING`,
-        [JSON.stringify(seed.settings)]
-      );
-
-      for (let i = 0; i < seed.sources.length; i++) {
-        const s = seed.sources[i];
-        await client.query(
-          `INSERT INTO news_sources
-            (id, name, type, url, default_category, is_primary_source, enabled, trust_level, max_items_per_run, last_fetched_at, last_error, articles_ingested, sort_order)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
-           ON CONFLICT (id) DO NOTHING`,
-          [
-            s.id,
-            s.name,
-            s.type,
-            s.url,
-            s.defaultCategory,
-            s.isPrimarySource,
-            s.enabled,
-            s.trustLevel,
-            s.maxItemsPerRun,
-            s.lastFetchedAt,
-            s.lastError,
-            s.articlesIngested,
-            i,
-          ]
-        );
-      }
-
-      for (const a of seed.articles) {
-        await client.query(
-          `INSERT INTO articles (id, slug, status, category, featured, published_at, created_at, updated_at, data)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb)
-           ON CONFLICT (id) DO NOTHING`,
-          [
-            a.id,
-            a.slug,
-            a.status,
-            a.category,
-            a.featured,
-            a.publishedAt,
-            a.createdAt,
-            a.updatedAt,
-            JSON.stringify(a),
-          ]
-        );
-      }
-
-      for (const r of seed.rawItems.slice(0, 500)) {
-        await client.query(
-          `INSERT INTO raw_items (id, data, fetched_at)
-           VALUES ($1,$2::jsonb,$3)
-           ON CONFLICT (id) DO NOTHING`,
-          [r.id, JSON.stringify(r), r.fetchedAt]
-        );
-      }
-
-      for (const log of seed.logs.slice(0, 60)) {
-        await client.query(
-          `INSERT INTO pipeline_logs (id, started_at, data)
-           VALUES ($1,$2,$3::jsonb)
-           ON CONFLICT (id) DO NOTHING`,
-          [log.id, log.startedAt, JSON.stringify(log)]
-        );
-      }
-
-      await client.query("COMMIT");
-    } catch (err) {
-      await client.query("ROLLBACK");
-      throw err;
-    } finally {
-      client.release();
-    }
+    const cleanSettings = {
+      ...DEFAULT_SETTINGS,
+      siteName: "ExamNotes",
+    };
+    await pool.query(
+      `INSERT INTO app_settings (id, data, updated_at)
+       VALUES ('default', $1::jsonb, NOW())
+       ON CONFLICT (id) DO NOTHING`,
+      [JSON.stringify(cleanSettings)]
+    );
   }
 }
 

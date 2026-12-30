@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -8,11 +8,9 @@ import {
   ChevronDown,
   ChevronRight,
   List,
-  Lock,
   X,
 } from "lucide-react";
 import { useLearnCompleted } from "@/components/LearnHubClient";
-import { MODULE_1_PLANNED_SYLLABUS } from "@/lib/learn-seed";
 import type { LearningChapter, LearningModule } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -31,20 +29,27 @@ function SidebarInner({
   completed: string[];
   onNavigate?: () => void;
 }) {
-  const [openModuleId, setOpenModuleId] = useState<string>(() => {
-    const active = modules.find((m) => m.slug === activeModuleSlug);
-    return active?.id ?? modules[0]?.id ?? "";
-  });
+  const activeModule = modules.find((m) => m.slug === activeModuleSlug);
+  const [openModuleId, setOpenModuleId] = useState<string>(
+    () => activeModule?.id ?? modules[0]?.id ?? ""
+  );
+
+  // Auto-expand the active subject whenever the user navigates between subjects
+  useEffect(() => {
+    if (activeModule?.id) {
+      setOpenModuleId(activeModule.id);
+    }
+  }, [activeModule?.id]);
 
   return (
     <div className="flex h-full flex-col bg-[#f8f9fa]">
       <div className="border-b border-[#e5e7eb] px-4 py-3">
         <Link
-          href="/learn"
+          href="/"
           onClick={onNavigate}
           className="text-[12px] font-semibold text-[#1e3a8a] hover:text-[#b91c1c] hover:underline"
         >
-          ← All Modules
+          ← All Subjects
         </Link>
       </div>
 
@@ -55,13 +60,6 @@ function SidebarInner({
           const modChapters = chapters
             .filter((c) => c.moduleId === mod.id)
             .sort((a, b) => a.sortOrder - b.sortOrder || a.chapterNumber - b.chapterNumber);
-          const publishedNums = new Set(modChapters.map((c) => c.chapterNumber));
-          const upcoming =
-            mod.slug === "introduction-to-stock-markets"
-              ? MODULE_1_PLANNED_SYLLABUS.filter(
-                  (s) => !publishedNums.has(s.chapterNumber)
-                )
-              : [];
 
           return (
             <div key={mod.id}>
@@ -71,10 +69,10 @@ function SidebarInner({
                   setOpenModuleId((cur) => (cur === mod.id ? "" : mod.id))
                 }
                 className={cn(
-                  "flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-[13px] transition",
+                  "flex w-full items-center justify-between gap-2 border-l-2 px-4 py-2.5 text-left text-[13px] transition",
                   isActiveMod
-                    ? "bg-white font-semibold text-[#111827]"
-                    : "font-medium text-[#374151] hover:bg-[#f1f3f5]"
+                    ? "border-l-[#b91c1c] bg-white font-semibold text-[#b91c1c]"
+                    : "border-l-transparent font-medium text-[#374151] hover:bg-[#f1f3f5]"
                 )}
               >
                 <span className="truncate">
@@ -122,22 +120,9 @@ function SidebarInner({
                     );
                   })}
 
-                  {upcoming.map((s) => (
-                    <div
-                      key={s.chapterNumber}
-                      className="flex items-start gap-2 py-1.5 pl-5 pr-3 text-[12px] leading-snug text-[#9ca3af]"
-                      title="Planned chapter — coming soon"
-                    >
-                      <Lock className="mt-0.5 h-3 w-3 shrink-0 opacity-60" />
-                      <span>
-                        {s.chapterNumber}. {s.title}
-                      </span>
-                    </div>
-                  ))}
-
-                  {modChapters.length === 0 && upcoming.length === 0 && (
+                  {modChapters.length === 0 && (
                     <div className="py-2 pl-5 pr-3 text-[12px] text-[#9ca3af]">
-                      {mod.plannedChapterCount} chapters coming soon
+                      Notes coming soon
                     </div>
                   )}
                 </div>
@@ -173,7 +158,6 @@ export function LearnSidebar({
 
   return (
     <>
-      {/* Mobile index trigger */}
       <div className="mb-4 lg:hidden">
         <button
           type="button"
@@ -181,11 +165,10 @@ export function LearnSidebar({
           className="inline-flex items-center gap-2 rounded-md border border-[#d1d5db] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#1e3a8a] shadow-sm"
         >
           <List className="h-4 w-4" />
-          <span>Browse Chapters &amp; Modules</span>
+          <span>Browse Subjects &amp; Chapters</span>
         </button>
       </div>
 
-      {/* Desktop flat hairline left rail (GeeksforGeeks-style) */}
       <aside className="hidden lg:block lg:w-[264px] lg:shrink-0">
         <div className="sticky top-[108px] h-[calc(100vh-124px)] overflow-hidden border-r border-[#e5e7eb] bg-[#f8f9fa]">
           <SidebarInner
@@ -198,7 +181,6 @@ export function LearnSidebar({
         </div>
       </aside>
 
-      {/* Mobile slide-over drawer */}
       {mobileOpen && (
         <div
           className="fixed inset-0 z-50 flex bg-black/45 lg:hidden"
@@ -210,7 +192,7 @@ export function LearnSidebar({
           >
             <div className="flex items-center justify-between border-b border-[#e5e7eb] px-4 py-3">
               <span className="text-[13px] font-bold text-[#111827]">
-                Course Index
+                Subject Index
               </span>
               <button
                 type="button"

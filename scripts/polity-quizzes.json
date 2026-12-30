@@ -1,0 +1,602 @@
+{
+  "1": [
+    {
+      "question": "Which Act first created the office of Governor-General of India?",
+      "options": ["Regulating Act, 1773", "Pitt's India Act, 1784", "Charter Act, 1833", "Charter Act, 1853"],
+      "correctIndex": 2,
+      "explanation": "The Charter Act of 1833 redesignated the Governor-General of Bengal as the Governor-General of India, with Lord William Bentinck as the first holder."
+    },
+    {
+      "question": "The system of Double Government (Court of Directors and Board of Control) was introduced by which statute?",
+      "options": ["Regulating Act, 1773", "Pitt's India Act, 1784", "Charter Act, 1833", "GoI Act, 1858"],
+      "correctIndex": 1,
+      "explanation": "Pitt's India Act, 1784 separated commercial (Court of Directors) and political (Board of Control) affairs, establishing Double Government."
+    },
+    {
+      "question": "Which Act first separated the legislative and executive functions of the Governor-General's Council?",
+      "options": ["Charter Act, 1853", "Charter Act, 1833", "Amending Act, 1781", "Regulating Act, 1773"],
+      "correctIndex": 0,
+      "explanation": "The Charter Act of 1853 added six Legislative Councillors, introduced local representation, and enabled open competition via the Macaulay Committee (1854)."
+    }
+  ],
+  "2": [
+    {
+      "question": "Who became the first Viceroy of India under the Government of India Act, 1858?",
+      "options": ["Lord Warren Hastings", "Lord William Bentinck", "Lord Canning", "Lord Mountbatten"],
+      "correctIndex": 2,
+      "explanation": "Lord Canning became the first Viceroy of India when the British Crown assumed direct rule in 1858."
+    },
+    {
+      "question": "Which Act introduced Dyarchy in the provinces and bicameralism at the Centre?",
+      "options": ["Indian Councils Act, 1909", "Government of India Act, 1919", "Government of India Act, 1935", "Indian Councils Act, 1861"],
+      "correctIndex": 1,
+      "explanation": "The Montagu-Chelmsford Reforms (GoI Act, 1919) introduced provincial dyarchy, bicameralism, direct elections, and separate provincial budgets."
+    },
+    {
+      "question": "The Federal Court of India (1937) and Provincial Autonomy were provided by which Act?",
+      "options": ["GoI Act, 1919", "GoI Act, 1935", "Indian Councils Act, 1909", "Indian Independence Act, 1947"],
+      "correctIndex": 1,
+      "explanation": "The Government of India Act, 1935 abolished provincial dyarchy, established Provincial Autonomy, divided subjects into three lists, and created the Federal Court (1937)."
+    }
+  ],
+  "3": [
+    {
+      "question": "Who first put forward the idea of a Constituent Assembly for India in 1934?",
+      "options": ["Dr. B. R. Ambedkar", "Jawaharlal Nehru", "M. N. Roy", "Dr. Rajendra Prasad"],
+      "correctIndex": 2,
+      "explanation": "M. N. Roy first proposed the idea of a Constituent Assembly in 1934; the INC officially demanded it in 1935."
+    },
+    {
+      "question": "Who served as the Constitutional (Legal) Advisor to the Constituent Assembly?",
+      "options": ["H. C. Mukherjee", "Sir B. N. Rau", "Dr. Sachchidanand Sinha", "Alladi Krishnaswami Ayyar"],
+      "correctIndex": 1,
+      "explanation": "Sir B. N. Rau served as Constitutional Advisor, Dr. Sachchidanand Sinha as temporary President, and Dr. Rajendra Prasad as permanent President."
+    },
+    {
+      "question": "How many members signed the adopted Constitution on 26 November 1949?",
+      "options": ["284 out of 299", "299 out of 389", "207 out of 389", "296 out of 389"],
+      "correctIndex": 0,
+      "explanation": "284 out of 299 members present on 26 November 1949 signed the Constitution, which contained a Preamble, 395 Articles, and 8 Schedules."
+    }
+  ],
+  "4": [
+    {
+      "question": "Which Constitutional Amendment Act is widely known as the 'Mini-Constitution'?",
+      "options": ["44th Amendment, 1978", "42nd Amendment, 1976", "73rd Amendment, 1992", "7th Amendment, 1956"],
+      "correctIndex": 1,
+      "explanation": "The 42nd Constitutional Amendment Act of 1976 made sweeping changes across the Preamble, Fundamental Duties, DPSPs, and Parliament."
+    },
+    {
+      "question": "Which amendment lowered the voting age for Lok Sabha and Assembly elections from 21 to 18?",
+      "options": ["42nd Amendment", "52nd Amendment", "61st Amendment", "86th Amendment"],
+      "correctIndex": 2,
+      "explanation": "The 61st Constitutional Amendment Act (1988) reduced the voting age from 21 to 18 years."
+    },
+    {
+      "question": "The three-tier government structure in India was completed by which pair of amendments?",
+      "options": ["42nd and 44th", "73rd and 74th", "69th and 70th", "91st and 97th"],
+      "correctIndex": 1,
+      "explanation": "The 73rd (Panchayats) and 74th (Municipalities) Amendment Acts of 1992 gave constitutional status to local self-government."
+    }
+  ],
+  "5": [
+    {
+      "question": "Parliamentary privileges of MPs and MLAs in India are borrowed from which country?",
+      "options": ["Canada", "USA", "United Kingdom", "Australia"],
+      "correctIndex": 2,
+      "explanation": "Parliamentary privileges, prerogative writs, cabinet government, and single citizenship come from the UK Constitution."
+    },
+    {
+      "question": "Which Constitution inspired the Directive Principles of State Policy (DPSP)?",
+      "options": ["Irish Constitution", "US Constitution", "Canadian Constitution", "South African Constitution"],
+      "correctIndex": 0,
+      "explanation": "India borrowed DPSP, nomination of Rajya Sabha members, and the method of Presidential election from Ireland."
+    },
+    {
+      "question": "The Concurrent List and Joint Sitting of Parliament are borrowed from:",
+      "options": ["Germany", "USSR", "Australia", "South Africa"],
+      "correctIndex": 2,
+      "explanation": "Australia contributed the Concurrent List, Joint Sitting (Art. 108), and freedom of trade and commerce."
+    }
+  ],
+  "6": [
+    {
+      "question": "Which three words were added to the Preamble by the 42nd Amendment Act, 1976?",
+      "options": ["Sovereign, Democratic, Republic", "Socialist, Secular, Integrity", "Justice, Liberty, Fraternity", "Unity, Equality, Secular"],
+      "correctIndex": 1,
+      "explanation": "The Preamble has been amended only once — by the 42nd Amendment (1976) — adding Socialist, Secular, and Integrity."
+    },
+    {
+      "question": "In which case did the Supreme Court hold that the Preamble IS a part of the Constitution?",
+      "options": ["Berubari Union Case (1960)", "A. K. Gopalan Case (1950)", "Kesavananda Bharati Case (1973)", "Golaknath Case (1967)"],
+      "correctIndex": 2,
+      "explanation": "Kesavananda Bharati (1973) overruled Berubari Union (1960) and affirmed that the Preamble is part of the Constitution and amendable subject to Basic Structure."
+    },
+    {
+      "question": "Which term signifies that the Head of State in India is elected and not hereditary?",
+      "options": ["Sovereign", "Democratic", "Republic", "Secular"],
+      "correctIndex": 2,
+      "explanation": "A Republic has an elected Head of State (the President) for a fixed term, unlike a hereditary monarchy."
+    }
+  ],
+  "7": [
+    {
+      "question": "Which expression is wider in scope according to Article 1 of the Constitution?",
+      "options": ["Union of India", "Territory of India", "States of India", "Federal Republic of India"],
+      "correctIndex": 1,
+      "explanation": "Territory of India covers States, Union Territories, and acquired territories, whereas Union of India includes only States."
+    },
+    {
+      "question": "Bills under Article 3 to alter state boundaries or names require:",
+      "options": ["Consent of concerned State Assembly", "Special majority in Parliament", "Prior recommendation of President & simple majority", "Ratification by half the states"],
+      "correctIndex": 2,
+      "explanation": "Article 3 bills require prior presidential recommendation and referral to the State Legislature, but Parliament is not bound by its view and passes them by simple majority."
+    },
+    {
+      "question": "In 1953, which became the first linguistic state formed in independent India?",
+      "options": ["Maharashtra", "Gujarat", "Andhra", "Kerala"],
+      "correctIndex": 2,
+      "explanation": "Andhra was created in 1953 as the first linguistic state following Potti Sriramulu's fast."
+    }
+  ],
+  "8": [
+    {
+      "question": "Which Article empowers Parliament to regulate citizenship by law?",
+      "options": ["Article 5", "Article 8", "Article 9", "Article 11"],
+      "correctIndex": 3,
+      "explanation": "Article 11 confers plenary authority on Parliament to legislate on acquisition, termination, and other citizenship matters."
+    },
+    {
+      "question": "Which of the following is NOT one of the three ways to lose citizenship under the Citizenship Act, 1955?",
+      "options": ["Renunciation", "Termination", "Deprivation", "Migration"],
+      "correctIndex": 3,
+      "explanation": "The Citizenship Act 1955 specifies three modes of loss: Renunciation, Termination, and Deprivation."
+    },
+    {
+      "question": "Which right is NOT available to an Overseas Citizen of India (OCI) cardholder?",
+      "options": ["Multiple-entry visa", "Educational parity with NRIs", "Right to vote and hold constitutional office", "Residing in India without registering with police"],
+      "correctIndex": 2,
+      "explanation": "OCI cardholders do not possess political rights — they cannot vote, contest elections, or hold constitutional offices."
+    }
+  ],
+  "9": [
+    {
+      "question": "Which group of Fundamental Rights is available EXCLUSIVELY to Indian citizens?",
+      "options": ["Articles 14, 15, 16, 20, 21", "Articles 15, 16, 19, 29, 30", "Articles 14, 19, 21, 25, 32", "Articles 16, 17, 23, 24, 29"],
+      "correctIndex": 1,
+      "explanation": "Articles 15, 16, 19, 29, and 30 belong exclusively to citizens; all other FRs extend to foreigners as well (with limited enemy-alien exclusions)."
+    },
+    {
+      "question": "Which writ can be issued against BOTH public authorities and private individuals?",
+      "options": ["Mandamus", "Certiorari", "Habeas Corpus", "Quo-Warranto"],
+      "correctIndex": 2,
+      "explanation": "Habeas Corpus tests the legality of any detention and can be issued against both State authorities and private individuals."
+    },
+    {
+      "question": "The 44th Constitutional Amendment Act, 1978 shifted the Right to Property to which Article?",
+      "options": ["Article 265", "Article 300A", "Article 301", "Article 31C"],
+      "correctIndex": 1,
+      "explanation": "Right to Property was removed from Part III (Art. 19(1)(f) and 31) and placed as a constitutional legal right in Article 300A (Part XII)."
+    }
+  ],
+  "10": [
+    {
+      "question": "Which Amendment Act inserted Article 43B on co-operative societies into DPSP?",
+      "options": ["42nd Amendment, 1976", "44th Amendment, 1978", "86th Amendment, 2002", "97th Amendment, 2011"],
+      "correctIndex": 3,
+      "explanation": "The 97th Constitutional Amendment Act (2011) added Article 43B, while the 42nd Amendment (1976) added Articles 39A, 43A, and 48A."
+    },
+    {
+      "question": "Which Article directs the State to separate the Judiciary from the Executive?",
+      "options": ["Article 48", "Article 49", "Article 50", "Article 51"],
+      "correctIndex": 2,
+      "explanation": "Article 50 directs the separation of Judiciary from Executive in public services of the State."
+    },
+    {
+      "question": "In which case did the Supreme Court hold that balance between Fundamental Rights and DPSP is a Basic Feature?",
+      "options": ["Champakam Dorairajan (1951)", "Minerva Mills (1980)", "Maneka Gandhi (1978)", "Berubari Union (1960)"],
+      "correctIndex": 1,
+      "explanation": "In Minerva Mills (1980), the Court held that the Constitution rests on the harmony and balance between Part III and Part IV."
+    }
+  ],
+  "11": [
+    {
+      "question": "Fundamental Duties were added to the Constitution on the recommendation of which committee?",
+      "options": ["Sarkaria Commission", "Swaran Singh Committee", "Verma Committee", "Fazl Ali Commission"],
+      "correctIndex": 1,
+      "explanation": "The Sardar Swaran Singh Committee (1976) recommended adding Fundamental Duties, enacted by the 42nd Amendment Act."
+    },
+    {
+      "question": "Which Amendment added the 11th Fundamental Duty under Article 51A(k)?",
+      "options": ["42nd Amendment, 1976", "44th Amendment, 1978", "86th Amendment, 2002", "91st Amendment, 2003"],
+      "correctIndex": 2,
+      "explanation": "The 86th Amendment Act (2002) added Article 51A(k) requiring parents/guardians to provide education opportunities for ages 6–14."
+    },
+    {
+      "question": "Which of the following is NOT listed as a Fundamental Duty in Article 51A?",
+      "options": ["Safeguard public property and abjure violence", "Develop scientific temper and humanism", "Pay taxes honestly and vote in elections", "Protect and improve the natural environment"],
+      "correctIndex": 2,
+      "explanation": "Paying taxes and voting are NOT included in Article 51A."
+    }
+  ],
+  "12": [
+    {
+      "question": "Under the 24th Constitutional Amendment Act, 1971, when presented with a Constitutional Amendment Bill, the President:",
+      "options": ["May return it once", "May exercise pocket veto", "Must give his assent", "May refer it to the Supreme Court"],
+      "correctIndex": 2,
+      "explanation": "The 24th Amendment made Presidential assent mandatory on Article 368 Constitutional Amendment Bills."
+    },
+    {
+      "question": "What majority is required when State Legislatures ratify a federal Constitutional Amendment Bill?",
+      "options": ["Special majority", "Simple majority", "Two-thirds of total strength", "Unanimous vote"],
+      "correctIndex": 1,
+      "explanation": "At least half of the State Legislatures must ratify federal amendments by a simple majority (present and voting)."
+    },
+    {
+      "question": "Can a Joint Sitting (Article 108) be convened for a Constitutional Amendment Bill?",
+      "options": ["Yes, always", "Yes, only for federal provisions", "No, never", "Only if President recommends"],
+      "correctIndex": 2,
+      "explanation": "There is no Joint Sitting for Article 368 bills; each House must pass the bill separately by a special majority."
+    }
+  ],
+  "13": [
+    {
+      "question": "What is the bedrock principle of the Indian Parliamentary System under Article 75(3)?",
+      "options": ["Separation of powers", "Collective responsibility to the Lok Sabha", "Judicial supremacy", "Fixed executive term"],
+      "correctIndex": 1,
+      "explanation": "Under Article 75(3), the Council of Ministers is collectively responsible to the Lok Sabha."
+    },
+    {
+      "question": "Which Articles provide for the parliamentary system at the State level?",
+      "options": ["Articles 74 & 75", "Articles 124 & 125", "Articles 163 & 164", "Articles 352 & 356"],
+      "correctIndex": 2,
+      "explanation": "Articles 74–75 establish parliamentary government at the Centre, while Articles 163–164 do so in the States."
+    },
+    {
+      "question": "Which feature distinguishes the Indian parliamentary model from the British model?",
+      "options": ["Cabinet government", "Collective responsibility", "Elected Head of State (Republic) & Judicial Review", "Bicameral legislature"],
+      "correctIndex": 2,
+      "explanation": "India is a Republic with a written Constitution and Judicial Review, whereas the UK has a hereditary Crown and parliamentary sovereignty."
+    }
+  ],
+  "14": [
+    {
+      "question": "Which of the following is a UNITARY feature of the Indian Constitution?",
+      "options": ["Dual government", "Division of powers", "Single citizenship and integrated judiciary", "Bicameralism"],
+      "correctIndex": 2,
+      "explanation": "Single citizenship, single constitution, integrated judiciary, strong Centre, and Emergency powers tilt India toward a unitary bias."
+    },
+    {
+      "question": "Which Amendment moved Education and Forests from the State List to the Concurrent List?",
+      "options": ["7th Amendment", "42nd Amendment", "44th Amendment", "73rd Amendment"],
+      "correctIndex": 1,
+      "explanation": "The 42nd Amendment Act (1976) moved five subjects — including education and forests — from the State List to the Concurrent List."
+    },
+    {
+      "question": "In which case did the Supreme Court declare Federalism a Basic Feature of the Constitution?",
+      "options": ["S. R. Bommai v. Union of India (1994)", "Shankari Prasad (1951)", "A. K. Gopalan (1950)", "ADM Jabalpur (1976)"],
+      "correctIndex": 0,
+      "explanation": "In S. R. Bommai (1994), a nine-judge bench reaffirmed that federalism forms part of the Basic Structure."
+    }
+  ],
+  "15": [
+    {
+      "question": "Which Fundamental Rights can NEVER be suspended under Article 359 during a National Emergency?",
+      "options": ["Articles 14 and 19", "Articles 19 and 21", "Articles 20 and 21", "Articles 21 and 32"],
+      "correctIndex": 2,
+      "explanation": "Under the 44th Amendment Act (1978), Articles 20 and 21 can never be suspended even during a National Emergency."
+    },
+    {
+      "question": "Within what period must a proclamation of National Emergency (Article 352) be approved by Parliament?",
+      "options": ["14 days", "1 month", "2 months", "6 months"],
+      "correctIndex": 1,
+      "explanation": "Approval deadlines follow 1–2–2: 1 month for Art. 352 (special majority), 2 months for Art. 356 and Art. 360 (simple majority)."
+    },
+    {
+      "question": "How many times has Financial Emergency (Article 360) been proclaimed in India?",
+      "options": ["Never (0 times)", "Once", "Twice", "Three times"],
+      "correctIndex": 0,
+      "explanation": "India has proclaimed National Emergency three times (1962, 1971, 1975), President's Rule frequently, and Financial Emergency zero times."
+    }
+  ],
+  "16": [
+    {
+      "question": "Who participates in the IMPEACHMENT of the President, even though they do NOT vote in his election?",
+      "options": ["Elected State MLAs", "Nominated MPs of both Houses", "Members of State Legislative Councils", "Elected MLAs of Delhi & Puducherry"],
+      "correctIndex": 1,
+      "explanation": "Nominated MPs participate in impeachment but not election; State/UT MLAs vote in election but do not participate in impeachment."
+    },
+    {
+      "question": "An Ordinance issued by the President under Article 123 ceases to operate how long after Parliament reassembles?",
+      "options": ["14 days", "1 month", "6 weeks", "6 months"],
+      "correctIndex": 2,
+      "explanation": "Unless approved earlier by Parliament, an ordinance expires 6 weeks from the date of reassembly."
+    },
+    {
+      "question": "Which Parliamentary Forum is presided over by the Chairman of the Rajya Sabha instead of the LS Speaker?",
+      "options": ["Youth", "Disaster Management", "Population & Public Health", "Global Warming & Climate Change"],
+      "correctIndex": 2,
+      "explanation": "The LS Speaker heads all Parliamentary Forums except Population & Public Health, which is headed by the Chairman of Rajya Sabha."
+    }
+  ],
+  "17": [
+    {
+      "question": "Who votes in the election of the Vice-President of India?",
+      "options": ["Elected MPs and elected MLAs", "All members (elected and nominated) of both Houses of Parliament", "Elected members of Rajya Sabha only", "All MPs and all MLCs"],
+      "correctIndex": 1,
+      "explanation": "Both elected and nominated MPs vote for the Vice-President; State Legislatures do not participate."
+    },
+    {
+      "question": "A resolution to remove the Vice-President must be initiated in:",
+      "options": ["Either House of Parliament", "Lok Sabha only", "Rajya Sabha only", "Joint Sitting"],
+      "correctIndex": 2,
+      "explanation": "Under Article 67(b), removal begins ONLY in the Rajya Sabha with 14 days' notice, effective majority in RS, and simple majority agreement in LS."
+    },
+    {
+      "question": "What is the maximum period the Vice-President can act as President during a vacancy?",
+      "options": ["3 months", "6 months", "1 year", "Remainder of the 5-year term"],
+      "correctIndex": 1,
+      "explanation": "A new Presidential election must be held within 6 months, during which the Vice-President acts as President."
+    }
+  ],
+  "18": [
+    {
+      "question": "Within what period must a non-member appointed as Prime Minister become a member of either House?",
+      "options": ["1 month", "3 months", "6 months", "1 year"],
+      "correctIndex": 2,
+      "explanation": "A non-member may hold office as PM (or minister) for up to 6 consecutive months before winning a seat in LS or RS."
+    },
+    {
+      "question": "Which Article lays down the constitutional duties of the Prime Minister to communicate decisions to the President?",
+      "options": ["Article 74", "Article 75", "Article 77", "Article 78"],
+      "correctIndex": 3,
+      "explanation": "Article 78 lists the PM's duties to communicate CoM decisions, furnish requested info, and submit un-discussed decisions to the Council."
+    },
+    {
+      "question": "What happens to the Central Council of Ministers if the Prime Minister resigns or dies?",
+      "options": ["Senior-most minister automatically becomes PM", "Council continues until next election", "Entire Council of Ministers dissolves automatically", "President runs the Cabinet directly"],
+      "correctIndex": 2,
+      "explanation": "Because the PM is the keystone of the Cabinet, his resignation or death automatically dissolves the entire Council of Ministers."
+    }
+  ],
+  "19": [
+    {
+      "question": "The 91st Constitutional Amendment Act (2003) capped the Central Council of Ministers (including PM) at:",
+      "options": ["10% of total LS strength", "12% of total Parliament strength", "15% of total LS strength", "15% of total RS + LS strength"],
+      "correctIndex": 2,
+      "explanation": "Under Article 75, total ministers including the PM cannot exceed 15% of the total strength of the Lok Sabha."
+    },
+    {
+      "question": "Which Cabinet Committee is traditionally chaired by the Home Minister rather than the Prime Minister?",
+      "options": ["Political Affairs Committee", "Economic Affairs Committee", "Appointments Committee", "Parliamentary Affairs Committee"],
+      "correctIndex": 3,
+      "explanation": "Political Affairs, Economic Affairs, and Appointments Committees are chaired by the PM; Parliamentary Affairs is traditionally chaired by the Home Minister."
+    },
+    {
+      "question": "Cabinet Committees in India are:",
+      "options": ["Constitutional bodies under Article 74", "Statutory bodies created by Parliament", "Extra-constitutional bodies set up by the PM", "Judicial oversight committees"],
+      "correctIndex": 2,
+      "explanation": "Cabinet Committees are not mentioned in the Constitution; they are extra-constitutional bodies formed by the PM under Rules of Business."
+    }
+  ],
+  "20": [
+    {
+      "question": "What is the current sanctioned strength of the Supreme Court of India (including the CJI)?",
+      "options": ["26", "31", "34", "37"],
+      "correctIndex": 2,
+      "explanation": "Under the Supreme Court (Number of Judges) Amendment Act, 2019, sanctioned strength increased from 31 to 34 (1 CJI + 33 judges)."
+    },
+    {
+      "question": "Under Article 143, when the President refers a pre-constitutional treaty dispute, the Supreme Court:",
+      "options": ["May refuse to give an opinion", "Must tender its opinion (non-binding)", "Issues a binding judgment", "Transfers it to a High Court"],
+      "correctIndex": 1,
+      "explanation": "SC may refuse on public-importance questions, but MUST tender an opinion on pre-constitutional treaty disputes — both remain advisory and non-binding."
+    },
+    {
+      "question": "Which category of advocates is solely entitled to file documents or matters directly before the Supreme Court?",
+      "options": ["Senior Advocates", "Advocates-on-Record (AoR)", "Other Advocates", "Attorney General only"],
+      "correctIndex": 1,
+      "explanation": "Only an Advocate-on-Record (AoR) can file petitions, documents, or appearances before the Supreme Court."
+    }
+  ],
+  "21": [
+    {
+      "question": "Which officer NEVER presides over a Joint Sitting of Parliament under Article 108?",
+      "options": ["Speaker of Lok Sabha", "Deputy Speaker of Lok Sabha", "Chairman of Rajya Sabha", "Deputy Chairman of Rajya Sabha"],
+      "correctIndex": 2,
+      "explanation": "Order of precedence is LS Speaker → LS Deputy Speaker → RS Deputy Chairman. The Chairman of RS (Vice-President) never presides."
+    },
+    {
+      "question": "Which bill does NOT lapse upon the dissolution of the Lok Sabha?",
+      "options": ["Pending in Lok Sabha", "Passed by LS, pending in RS", "Pending in RS and NOT passed by LS", "Introduced by a minister in LS"],
+      "correctIndex": 2,
+      "explanation": "A bill originating and pending in Rajya Sabha that has not yet been passed by Lok Sabha survives dissolution."
+    },
+    {
+      "question": "A Token Cut Motion moves to reduce a Demand for Grant by what amount?",
+      "options": ["₹1", "₹100", "₹1,000", "10% of the demand"],
+      "correctIndex": 1,
+      "explanation": "Policy Cut reduces demand to ₹1; Economy Cut reduces by a specified amount; Token Cut reduces by ₹100 to raise a specific grievance."
+    }
+  ],
+  "22": [
+    {
+      "question": "Which is the largest Parliamentary Committee, drawn exclusively from the Lok Sabha?",
+      "options": ["Public Accounts Committee", "Estimates Committee", "Committee on Public Undertakings", "Business Advisory Committee"],
+      "correctIndex": 1,
+      "explanation": "The Estimates Committee has 30 members — all elected solely from the Lok Sabha."
+    },
+    {
+      "question": "What is the composition of the Public Accounts Committee (PAC)?",
+      "options": ["30 LS only", "15 LS + 7 RS", "20 LS + 10 RS", "10 LS + 10 RS"],
+      "correctIndex": 1,
+      "explanation": "Both PAC and COPU consist of 22 members: 15 from Lok Sabha and 7 from Rajya Sabha."
+    },
+    {
+      "question": "Since 1967, by convention the Chairman of the Public Accounts Committee is chosen from:",
+      "options": ["The ruling party", "The Opposition party", "The Rajya Sabha", "The Union Cabinet"],
+      "correctIndex": 1,
+      "explanation": "Since 1967, the Speaker appoints the PAC Chairman from among Opposition members in the Lok Sabha."
+    }
+  ],
+  "23": [
+    {
+      "question": "Members of a State Public Service Commission (SPSC) are appointed by the Governor, but removed by:",
+      "options": ["The Governor", "The Chief Justice of the High Court", "The President", "The State Legislative Assembly"],
+      "correctIndex": 2,
+      "explanation": "Just like SHRC members, SPSC Chairmen and members are appointed by the Governor but can be removed ONLY by the President."
+    },
+    {
+      "question": "Which Constitutional Amendment granted constitutional status to the National Commission for Backward Classes (Article 338B)?",
+      "options": ["89th Amendment, 2003", "97th Amendment, 2011", "101st Amendment, 2016", "102nd Amendment, 2018"],
+      "correctIndex": 3,
+      "explanation": "The 89th Amendment (2003) separated NCSC and NCST; the 102nd Amendment (2018) added NCBC under Article 338B."
+    },
+    {
+      "question": "Which officer acts as 'guide, friend, and philosopher' of the Public Accounts Committee?",
+      "options": ["Attorney General of India", "Comptroller & Auditor General (CAG)", "Finance Commission Chairman", "Cabinet Secretary"],
+      "correctIndex": 1,
+      "explanation": "The CAG submits three audit reports to the President, which are laid before Parliament and examined by the PAC."
+    }
+  ],
+  "24": [
+    {
+      "question": "Which body replaced the Planning Commission on 1 January 2015?",
+      "options": ["National Development Council", "NITI Aayog", "Finance Commission", "Inter-State Council"],
+      "correctIndex": 1,
+      "explanation": "NITI Aayog replaced the Planning Commission via a Union Cabinet resolution on 1 January 2015."
+    },
+    {
+      "question": "Under the Protection of Human Rights (Amendment) Act, 2019, what is the revised tenure of NHRC members?",
+      "options": ["3 years or age 70", "4 years or age 65", "5 years or age 70", "6 years or age 65"],
+      "correctIndex": 0,
+      "explanation": "The 2019 Amendment reduced NHRC and SHRC tenure from 5 years to 3 years (or 70 years of age) and allowed reappointment."
+    },
+    {
+      "question": "From which statute does the CBI derive its investigative powers?",
+      "options": ["CVC Act, 2003", "Delhi Special Police Establishment (DSPE) Act, 1946", "RTI Act, 2005", "Constitution Article 312"],
+      "correctIndex": 1,
+      "explanation": "The CBI is not a statutory body created directly by its own Act; it derives legal authority from the DSPE Act, 1946."
+    }
+  ],
+  "25": [
+    {
+      "question": "Who administers the Oath of Office to a State Governor?",
+      "options": ["President of India", "Chief Justice of India", "Chief Justice of the concerned State High Court", "Speaker of the State Assembly"],
+      "correctIndex": 2,
+      "explanation": "Under Article 159, the oath is administered by the Chief Justice of the concerned State High Court (or the senior-most HC judge)."
+    },
+    {
+      "question": "Which pardoning power does the Governor NOT possess under Article 161?",
+      "options": ["Granting remission for a State law offence", "Commuting a sentence under State law", "Pardoning a death sentence or court-martial sentence", "Granting reprieve"],
+      "correctIndex": 2,
+      "explanation": "A Governor cannot pardon a death sentence (even under State law) and has no power over court-martial punishments."
+    },
+    {
+      "question": "Which Amendment permitted the same person to be appointed Governor of two or more states?",
+      "options": ["1st Amendment, 1951", "7th Amendment, 1956", "42nd Amendment, 1976", "91st Amendment, 2003"],
+      "correctIndex": 1,
+      "explanation": "The 7th Constitutional Amendment Act, 1956 enabled common Governors and common High Courts for multiple states."
+    }
+  ],
+  "26": [
+    {
+      "question": "Under which Article is the Chief Minister obligated to communicate State Cabinet decisions to the Governor?",
+      "options": ["Article 163", "Article 164", "Article 166", "Article 167"],
+      "correctIndex": 3,
+      "explanation": "Article 167 specifies the Chief Minister's duties toward the Governor, paralleling Article 78 at the Centre."
+    },
+    {
+      "question": "In a bicameral state, the Chief Minister must be a member of:",
+      "options": ["Legislative Assembly only", "Legislative Council only", "Either House (or elected within 6 months)", "Lok Sabha"],
+      "correctIndex": 2,
+      "explanation": "Like the PM, a Chief Minister may belong to either House of the State Legislature, and a non-member gets 6 months to enter either House."
+    },
+    {
+      "question": "In Zonal Councils, a Chief Minister serves by annual rotation as:",
+      "options": ["Chairman", "Vice-Chairman", "Secretary", "Auditor"],
+      "correctIndex": 1,
+      "explanation": "The Union Home Minister chairs each Zonal Council, while the Chief Ministers of member states rotate annually as Vice-Chairman."
+    }
+  ],
+  "27": [
+    {
+      "question": "How many High Courts currently function across India?",
+      "options": ["21", "24", "25", "28"],
+      "correctIndex": 2,
+      "explanation": "There are 25 High Courts in India following the separate Andhra Pradesh High Court established in January 2019."
+    },
+    {
+      "question": "At what age does a High Court judge retire?",
+      "options": ["60 years", "62 years", "65 years", "70 years"],
+      "correctIndex": 1,
+      "explanation": "High Court judges retire at 62 years of age (Supreme Court judges retire at 65)."
+    },
+    {
+      "question": "Under Article 227, High Court supervisory jurisdiction excludes:",
+      "options": ["Subordinate civil courts", "Criminal magistrate courts", "Administrative tribunals", "Military courts / tribunals"],
+      "correctIndex": 3,
+      "explanation": "Article 227 extends superintendence over all courts and tribunals within the territory EXCEPT military courts or tribunals."
+    }
+  ],
+  "28": [
+    {
+      "question": "Direct appointment as a District Judge requires how many years of practice as an advocate or pleader?",
+      "options": ["3 years", "5 years", "7 years", "10 years"],
+      "correctIndex": 2,
+      "explanation": "Under Article 233, a direct appointee must not be in govt service, must have 7 years as advocate/pleader, and be recommended by the High Court."
+    },
+    {
+      "question": "Judges below the rank of District Judge are appointed by the Governor in consultation with:",
+      "options": ["Chief Minister and High Court", "SPSC and High Court", "President and SPSC", "Union Law Ministry"],
+      "correctIndex": 1,
+      "explanation": "Under Article 234, the Governor consults both the State Public Service Commission (SPSC) and the State High Court."
+    },
+    {
+      "question": "A death sentence awarded by a Sessions Judge:",
+      "options": ["Is executed immediately", "Requires confirmation by the High Court", "Requires Governor's approval first", "Can be appealed only to the President"],
+      "correctIndex": 1,
+      "explanation": "Although a Sessions Judge may impose the death penalty, it cannot be executed without confirmation by the High Court."
+    }
+  ],
+  "29": [
+    {
+      "question": "Under the 91st Amendment Act (2003), what are the maximum AND minimum sizes of a State Council of Ministers (incl. CM)?",
+      "options": ["Max 15% of LA, Min 12", "Max 10% of LA, Min 10", "Max 15% of LA, no minimum", "Max 20% of LA, Min 12"],
+      "correctIndex": 0,
+      "explanation": "Article 164 sets a maximum of 15% of Legislative Assembly strength AND a minimum of 12 ministers (including the CM)."
+    },
+    {
+      "question": "The State Council of Ministers is collectively responsible to:",
+      "options": ["The Governor", "The Legislative Council", "The State Legislative Assembly", "The High Court"],
+      "correctIndex": 2,
+      "explanation": "Just as Central ministers answer to Lok Sabha, State ministers are collectively responsible to the Legislative Assembly."
+    },
+    {
+      "question": "Can a court inquire into the advice tendered by State ministers to the Governor?",
+      "options": ["Yes, always", "Yes, via High Court writ", "No — expressly barred by Article 163", "Only during President's Rule"],
+      "correctIndex": 2,
+      "explanation": "Article 163(3) explicitly bars any court from inquiring into the advice tendered by ministers to the Governor."
+    }
+  ],
+  "30": [
+    {
+      "question": "Under Article 169, who has the final power to create or abolish a State Legislative Council?",
+      "options": ["The Governor", "The State Legislative Assembly alone", "Parliament (on special-majority Assembly resolution)", "The President by ordinance"],
+      "correctIndex": 2,
+      "explanation": "Parliament creates or abolishes a Legislative Council by simple majority after the concerned Assembly passes a special-majority resolution."
+    },
+    {
+      "question": "Which field is included in the Governor's nominations to a Legislative Council but NOT in the President's Rajya Sabha nominations?",
+      "options": ["Literature", "Science", "Cooperative movement", "Social service"],
+      "correctIndex": 2,
+      "explanation": "The Governor nominates 1/6th of MLCs from five fields: literature, science, art, cooperative movement, and social service."
+    },
+    {
+      "question": "What is the quorum required to hold a sitting of a State Legislature under Article 189(3)?",
+      "options": ["1/20th of total strength", "10 members or 1/10th of total strength, whichever is greater", "25 members fixed", "50 members fixed"],
+      "correctIndex": 1,
+      "explanation": "Under Article 189(3), quorum is 10 members or 1/10th of total House strength (including the presiding officer), whichever is greater."
+    }
+  ]
+}

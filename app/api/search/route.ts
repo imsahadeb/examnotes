@@ -1,8 +1,5 @@
 import { NextResponse } from "next/server";
-import { getPublishedArticles } from "@/lib/db";
-import { getMarketQuotes } from "@/lib/markets";
-import { searchAllIndianStocks } from "@/lib/stock-search";
-import { INSTRUMENTS, symbolToSlug } from "@/lib/tradingview";
+import { getLearningChapters, getLearningModules } from "@/lib/db";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -12,74 +9,62 @@ export async function GET(request: Request) {
   if (q.length < 2) {
     return NextResponse.json({
       query: raw,
-      instruments: [],
-      articles: [],
-      tags: [],
+      modules: [],
+      chapters: [],
     });
   }
 
-  const [articles, marketData, nseStockHits] = await Promise.all([
-    getPublishedArticles({ query: raw, limit: 6 }),
-    getMarketQuotes(),
-    searchAllIndianStocks(raw, 6),
+  const [allModules, allChapters] = await Promise.all([
+    getLearningModules({ includeDrafts: false }).catch(() => []),
+    getLearningChapters({ includeDrafts: false }).catch(() => []),
   ]);
 
-  // Curated non-stock instruments (Indices, Commodities, Currencies, Crypto)
-  const nonStockMatches = INSTRUMENTS.filter(
-    (inst) =>
-      inst.assetClass !== "Stocks" &&
-      (inst.symbol.toLowerCase().includes(q) ||
-        inst.name.toLowerCase().includes(q) ||
-        (inst.exchange ?? "").toLowerCase() === q)
-  )
-    .slice(0, 3)
-    .map((inst) => {
-      const live = marketData.quotes.find(
-        (m) => m.symbol.toUpperCase() === inst.symbol.toUpperCase()
+  const modById = new Map(allModules.map((m) => [m.id, m]));
+
+  const modules = allModules
+    .filter(
+      (m) =>
+        m.title.toLowerCase().includes(q) ||
+        m.description.toLowerCase().includes(q) ||
+        m.level.toLowerCase().includes(q)
+    )
+    .slice(0, 5)
+    .map((m) => ({
+      id: m.id,
+      slug: m.slug,
+      moduleNumber: m.moduleNumber,
+      title: m.title,
+      level: m.level,
+      plannedChapterCount: m.plannedChapterCount,
+    }));
+
+  const chapters = allChapters
+    .filter((c) => {
+      if (!modById.has(c.moduleId)) return false;
+      return (
+        c.title.toLowerCase().includes(q) ||
+        c.summary.toLowerCase().includes(q)
       );
+    })
+    .slice(0, 8)
+    .map((c) => {
+      const mod = modById.get(c.moduleId)!;
       return {
-        symbol: inst.symbol,
-        slug: symbolToSlug(inst.symbol),
-        name: inst.name,
-        assetClass: inst.assetClass,
-        currency: inst.currency,
-        price: live?.price ?? null,
-        changePercent: live?.changePercent ?? null,
+        id: c.id,
+        slug: c.slug,
+        chapterNumber: c.chapterNumber,
+        title: c.title,
+        summary: c.summary,
+        readTimeMinutes: c.readTimeMinutes,
+        moduleSlug: mod.slug,
+        moduleNumber: mod.moduleNumber,
+        moduleTitle: mod.title,
       };
     });
 
-  // Deduplicate and show up to 6 instruments (prioritizing live NSE stock matches)
-  const seen = new Set<string>();
-  const instruments = [...nonStockMatches, ...nseStockHits]
-    .filter((item) => {
-      const key = item.symbol.toUpperCase();
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
-    .slice(0, 6);
-
-  const tagSet = new Set<string>();
-  for (const art of articles) {
-    for (const tag of art.tags ?? []) {
-      if (tag.toLowerCase().includes(q) && tagSet.size < 5) {
-        tagSet.add(tag);
-      }
-    }
-  }
-
   return NextResponse.json({
     query: raw,
-    instruments,
-    articles: articles.map((a) => ({
-      id: a.id,
-      slug: a.slug,
-      title: a.title,
-      category: a.category,
-      imageUrl: a.imageUrl,
-      imageAlt: a.imageAlt,
-      readTimeMinutes: a.readTimeMinutes,
-    })),
-    tags: Array.from(tagSet),
+    modules,
+    chapters,
   });
 }

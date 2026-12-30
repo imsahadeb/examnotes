@@ -1,3 +1,5 @@
+import { renderPolityVisual } from "@/components/LearnPolityVisuals";
+
 function FigureFrame({
   title,
   caption,
@@ -782,7 +784,7 @@ export function LearnChapterCoverGraphic({
   chapterSlug: string;
   title: string;
 }) {
-  const src = `/api/learn/og?v=2&module=${encodeURIComponent(moduleSlug)}&chapter=${encodeURIComponent(chapterSlug)}`;
+  const src = `/api/learn/og?v=6&module=${encodeURIComponent(moduleSlug)}&chapter=${encodeURIComponent(chapterSlug)}`;
   return (
     <figure className="mt-6 overflow-hidden rounded-[3px] border border-[#d6c8be] bg-[#fffefb] shadow-sm">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1550,6 +1552,6 @@ export function LearnVisualBlock({ id }: { id: string }) {
     case "ch14-terp-example":
       return <TerpRightsIssueDiagram />;
     default:
-      return null;
+      return renderPolityVisual(id);
   }
 }

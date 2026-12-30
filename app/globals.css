@@ -543,6 +543,168 @@ body {
   box-shadow: 0 18px 42px rgba(15, 23, 42, 0.26);
 }
 
+/* Base Notebook Design Tokens — real navy pen ink + single font + dynamic size everywhere */
+:root {
+  --nb-font: var(--font-kalam), "Segoe Print", cursive;
+  --nb-ink: #172e6e;
+  --nb-ink-soft: #26418f;
+  --nb-navy: #1e3a8a;
+  --nb-red: #b91c1c;
+  --nb-fs: 17.5px;
+  --nb-rule-h: #e4ecfa;
+  --nb-rule-v: #f3b8b8;
+  --nb-hl-yellow: #fef08a;
+  --nb-hl-blue: #dbeafe;
+  --nb-hl-green: #dcfce7;
+  --nb-hl-pink: #fce7f3;
+}
+
+/* Uniform ruled-notebook surface, real navy pen ink & font scaling on EVERY interior Book Mode page */
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 1.35rem,
+      var(--nb-rule-v) 1.35rem,
+      var(--nb-rule-v) calc(1.35rem + 1.5px),
+      transparent calc(1.35rem + 1.5px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 29px,
+      var(--nb-rule-h) 29px,
+      var(--nb-rule-h) 30px
+    );
+  font-family: var(--nb-font);
+  font-size: var(--nb-fs);
+  color: var(--nb-ink);
+}
+
+.ir-book-theme-sepia .ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) {
+  background-color: #f8f1e1;
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 1.35rem,
+      rgba(185, 28, 28, 0.28) 1.35rem,
+      rgba(185, 28, 28, 0.28) calc(1.35rem + 1.5px),
+      transparent calc(1.35rem + 1.5px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 29px,
+      rgba(148, 118, 72, 0.16) 29px,
+      rgba(148, 118, 72, 0.16) 30px
+    );
+}
+
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .ir-book-inner-pad {
+  padding-left: 2.15rem;
+}
+
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .font-serif,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) h1,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) h2,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) h3,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) h4,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) p,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) li,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) td,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) th,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) button,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) span,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) div,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) svg text {
+  font-family: var(--nb-font) !important;
+}
+
+/* Override harsh black/gray utility colors inside notebook pages with real navy pen ink */
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .ir-book-page-scroll p,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .ir-book-page-scroll li,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .ir-book-page-scroll td,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .ir-book-page-scroll h1,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .ir-book-page-scroll h2:not(.hand-sec),
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .ir-book-page-scroll h3,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .ir-book-page-scroll strong {
+  color: var(--nb-ink);
+}
+
+/* Uniform scaled sizes on Book Mode Key Takeaways & Quiz so A-/A+ works EVERYWHERE */
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) #key-takeaways li,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) #quick-quiz button,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) #quick-quiz p,
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) .ir-nb-takeaways li {
+  font-size: var(--nb-fs) !important;
+  line-height: 1.45 !important;
+  color: var(--nb-ink);
+}
+
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) #quick-quiz .font-semibold {
+  font-size: calc(var(--nb-fs) * 1.03) !important;
+  color: var(--nb-navy) !important;
+}
+
+/* Uniform ruled-notebook styling in normal scrollable chapter web view */
+.ir-nb-article {
+  --nb-fs: 18px;
+  font-family: var(--nb-font);
+  font-size: var(--nb-fs);
+  color: var(--nb-ink);
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 1.75rem,
+      var(--nb-rule-v) 1.75rem,
+      var(--nb-rule-v) calc(1.75rem + 1.5px),
+      transparent calc(1.75rem + 1.5px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 29px,
+      var(--nb-rule-h) 29px,
+      var(--nb-rule-h) 30px
+    );
+  border: 1.5px solid #cbd5e1;
+  border-radius: 3px;
+  padding: 1.5rem 1.5rem 1.75rem 2.65rem;
+}
+
+.ir-nb-article h1,
+.ir-nb-article h2,
+.ir-nb-article h3,
+.ir-nb-article h4,
+.ir-nb-article p,
+.ir-nb-article li,
+.ir-nb-article td,
+.ir-nb-article th,
+.ir-nb-article button,
+.ir-nb-article svg text {
+  font-family: var(--nb-font) !important;
+}
+
+.ir-nb-article p,
+.ir-nb-article li,
+.ir-nb-article td,
+.ir-nb-article strong {
+  color: var(--nb-ink);
+}
+
+/* Never draw nested double ruled boxes or double red margins */
+.ir-nb-article .hand-sheet,
+.ir-book-prose .hand-sheet,
+.ir-book-prose:has(.hand-sec, .hand-row, .hand-sheet-head, .hand-rev, .hand-mcq, .hand-table) {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
 .ir-book-page-scroll::-webkit-scrollbar {
   width: 4px;
 }
@@ -552,9 +714,9 @@ body {
 }
 
 .ir-book-prose h2 {
-  font-family: var(--font-source-serif), Georgia, serif;
+  font-family: var(--nb-font);
   font-size: 1.2em;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ir-ink-strong);
   margin: 0 0 0.55rem 0;
   line-height: 1.28;
@@ -639,4 +801,575 @@ body {
   height: 3px;
   border-radius: 999px;
   background: #e5e7eb;
+}
+
+/* Editorial textbook note blocks (classic broadsheet: white / warm paper + neutral hairlines + crimson/navy markers) */
+.rich-prose .note-story {
+  margin: 1.5rem 0;
+  border-top: 2px solid #1e3a8a;
+  border-bottom: 1px solid #d6d3d1;
+  background: #fafaf8;
+  padding: 1.1rem 1.35rem;
+}
+.rich-prose .note-story .note-kicker {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1e3a8a;
+}
+.rich-prose .note-story p {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: #1f2937;
+}
+
+.rich-prose .note-important {
+  margin: 1.35rem 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  border-left: 3px solid #b91c1c;
+  background: #ffffff;
+  padding: 0.9rem 1.15rem;
+}
+.rich-prose .note-important .note-kicker {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b91c1c;
+}
+.rich-prose .note-important p,
+.rich-prose .note-important ul {
+  margin: 0.3rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.rich-prose .note-topic {
+  margin: 1.35rem 0;
+  border-top: 2px solid #111827;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f8fafc;
+  padding: 0.95rem 1.2rem;
+}
+.rich-prose .note-topic .note-kicker {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111827;
+}
+.rich-prose .note-topic p,
+.rich-prose .note-topic ul {
+  margin: 0.3rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.rich-prose .note-memory {
+  margin: 1.35rem 0;
+  border-top: 1px dashed #cbd5e1;
+  border-bottom: 1px dashed #cbd5e1;
+  background: #ffffff;
+  padding: 0.85rem 1.1rem;
+}
+.rich-prose .note-memory .note-kicker {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1e3a8a;
+}
+.rich-prose .note-memory p {
+  margin: 0.25rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #1f2937;
+}
+
+.rich-prose figure.note-figure {
+  margin: 1.6rem 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.75rem 0;
+}
+.rich-prose figure.note-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #e5e7eb;
+}
+.rich-prose figure.note-figure figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+/* =========================================================================
+   Handwritten Study Cheat-Sheet Mode (.hand-sheet + .hand-* in Book Mode)
+   Ruled notebook paper + Kalam pen font + red section boxes + marker yellow
+   ========================================================================= */
+/* Base ruled notebook styling now comes uniformly from .ir-stf-page / .ir-nb-article */
+.rich-prose .hand-sheet,
+.ir-book-prose:has(.hand-sec, .hand-row, .hand-sheet-head, .hand-rev, .hand-mcq, .hand-table) {
+  position: relative;
+  font-family: var(--nb-font) !important;
+  color: var(--nb-ink);
+}
+
+.rich-prose .hand-sheet-head,
+.ir-book-prose .hand-sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.7rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid #1e3a8a;
+  font-family: var(--font-kalam), "Segoe Print", cursive !important;
+}
+
+.rich-prose .hand-sheet-title,
+.ir-book-prose .hand-sheet-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: #1e3a8a;
+  text-transform: uppercase;
+}
+
+.rich-prose .hand-sheet-meta,
+.ir-book-prose .hand-sheet-meta {
+  font-size: 0.88rem;
+  color: #475569;
+  font-weight: 700;
+}
+
+.rich-prose h2.hand-sec,
+.ir-book-prose h2.hand-sec {
+  display: inline-block;
+  margin: 0.72rem 0 0.36rem !important;
+  padding: 0.1rem 0.62rem;
+  border: 1.6px solid var(--nb-red);
+  border-radius: 4px;
+  background: #fff5f5;
+  font-family: var(--nb-font) !important;
+  font-size: calc(var(--nb-fs) * 1.08) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: var(--nb-red) !important;
+}
+
+.rich-prose h2.hand-sec::after,
+.ir-book-prose h2.hand-sec::after {
+  display: none !important;
+}
+
+.rich-prose .hand-sheet p,
+.ir-book-prose .hand-mcq p,
+.ir-book-prose .hand-sticky p,
+.ir-book-prose .hand-oval p {
+  margin: 0.26rem 0 !important;
+  font-size: var(--nb-fs) !important;
+  line-height: 1.44 !important;
+  color: var(--nb-ink) !important;
+  font-family: var(--nb-font) !important;
+}
+
+.rich-prose mark,
+.ir-book-prose mark {
+  background: var(--nb-hl-yellow);
+  color: var(--nb-ink);
+  padding: 0 0.2rem;
+  border-radius: 2px;
+}
+
+.rich-prose mark.hand-pink,
+.ir-book-prose mark.hand-pink {
+  background: var(--nb-hl-pink);
+  color: #831843;
+}
+
+.rich-prose mark.hand-blue,
+.ir-book-prose mark.hand-blue {
+  background: var(--nb-hl-blue);
+  color: var(--nb-navy);
+}
+
+.rich-prose mark.hand-green,
+.ir-book-prose mark.hand-green {
+  background: var(--nb-hl-green);
+  color: #14532d;
+}
+
+.rich-prose .hand-row,
+.ir-book-prose .hand-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: start;
+  margin: 0.24rem 0 0.58rem;
+}
+
+@media (min-width: 560px) {
+  .rich-prose .hand-row {
+    grid-template-columns: minmax(0, 1.58fr) minmax(168px, 0.96fr);
+  }
+  .rich-prose .hand-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ir-book-prose .hand-row {
+  grid-template-columns: minmax(0, 1.42fr) minmax(145px, 0.96fr);
+  gap: 0.6rem;
+}
+
+.rich-prose .hand-grid-2,
+.ir-book-prose .hand-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  margin: 0.3rem 0 0.5rem;
+}
+
+.rich-prose .hand-list,
+.ir-book-prose .hand-list {
+  list-style: none !important;
+  margin: 0.2rem 0 0.42rem !important;
+  padding-left: 0 !important;
+  font-family: var(--nb-font) !important;
+  font-size: var(--nb-fs) !important;
+}
+
+.rich-prose .hand-list li,
+.ir-book-prose .hand-list li {
+  position: relative;
+  padding-left: 1.2rem;
+  margin: 0.22rem 0 !important;
+  font-size: var(--nb-fs) !important;
+  line-height: 1.42 !important;
+  color: var(--nb-ink) !important;
+}
+
+.rich-prose .hand-list li::before,
+.ir-book-prose .hand-list li::before {
+  content: "\2022";
+  position: absolute;
+  left: 0.15rem;
+  top: 0;
+  color: var(--nb-navy);
+  font-weight: 700;
+}
+
+.rich-prose .hand-list.hand-arrow li::before,
+.ir-book-prose .hand-list.hand-arrow li::before {
+  content: "\2192";
+  left: 0;
+  color: var(--nb-navy);
+}
+
+.rich-prose .hand-list.hand-check li::before,
+.ir-book-prose .hand-list.hand-check li::before {
+  content: "\2713";
+  left: 0;
+  color: #047857;
+}
+
+.rich-prose .hand-sticky,
+.ir-book-prose .hand-sticky {
+  border: 1.5px solid #ca8a04;
+  border-radius: 5px;
+  background: #fef9c3;
+  padding: 0.52rem 0.7rem;
+  font-size: calc(var(--nb-fs) * 0.94);
+  line-height: 1.4;
+  color: var(--nb-ink);
+  font-family: var(--nb-font) !important;
+}
+
+.rich-prose .hand-sticky-title,
+.ir-book-prose .hand-sticky-title {
+  display: block;
+  font-size: calc(var(--nb-fs) * 0.98);
+  font-weight: 700;
+  color: #854d0e;
+  margin-bottom: 0.2rem;
+}
+
+.rich-prose .hand-oval,
+.ir-book-prose .hand-oval {
+  border: 1.7px solid #db2777;
+  border-radius: 14px;
+  background: #fdf2f8;
+  padding: 0.55rem 0.75rem;
+  text-align: center;
+  font-size: calc(var(--nb-fs) * 0.94);
+  line-height: 1.4;
+  color: #831843;
+  font-family: var(--nb-font) !important;
+}
+
+.rich-prose .hand-oval-green,
+.ir-book-prose .hand-oval-green {
+  border: 1.7px solid #047857;
+  border-radius: 8px;
+  background: #f0fdf4;
+  padding: 0.5rem 0.68rem;
+  font-size: calc(var(--nb-fs) * 0.94);
+  line-height: 1.4;
+  color: #14532d;
+  font-family: var(--nb-font) !important;
+}
+
+.rich-prose .hand-oval-blue,
+.ir-book-prose .hand-oval-blue {
+  border: 1.7px solid var(--nb-navy);
+  border-radius: 8px;
+  background: #eff6ff;
+  padding: 0.5rem 0.68rem;
+  font-size: calc(var(--nb-fs) * 0.94);
+  line-height: 1.4;
+  color: var(--nb-navy);
+  font-family: var(--nb-font) !important;
+}
+
+/* ONLY direct card title breaks onto its own line — inline <b>H</b>astings stays inline! */
+.rich-prose .hand-oval > strong,
+.rich-prose .hand-oval-green > strong,
+.rich-prose .hand-oval-blue > strong,
+.ir-book-prose .hand-oval > strong,
+.ir-book-prose .hand-oval-green > strong,
+.ir-book-prose .hand-oval-blue > strong {
+  display: block;
+  margin-bottom: 0.16rem;
+  font-size: calc(var(--nb-fs) * 1.02);
+}
+
+.rich-prose .hand-table,
+.ir-book-prose .hand-table {
+  width: 100% !important;
+  margin: 0.34rem 0 0.58rem !important;
+  border-collapse: collapse !important;
+  border: 1.6px solid var(--nb-navy) !important;
+  background: #ffffff;
+  font-size: calc(var(--nb-fs) * 0.93) !important;
+  font-family: var(--nb-font) !important;
+}
+
+.rich-prose .hand-table thead th,
+.ir-book-prose .hand-table thead th {
+  background: #eff6ff !important;
+  color: var(--nb-navy) !important;
+  border: 1px solid var(--nb-navy) !important;
+  padding: 0.32rem 0.48rem !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-size: calc(var(--nb-fs) * 0.96) !important;
+  font-weight: 700 !important;
+}
+
+.rich-prose .hand-table tbody td,
+.ir-book-prose .hand-table tbody td {
+  border: 1px solid #93c5fd !important;
+  padding: 0.3rem 0.48rem !important;
+  line-height: 1.38 !important;
+  vertical-align: top !important;
+  color: var(--nb-ink) !important;
+}
+
+.rich-prose .hand-table tbody tr:nth-child(even),
+.ir-book-prose .hand-table tbody tr:nth-child(even) {
+  background: #f8fafc !important;
+}
+
+.rich-prose .hand-rev,
+.ir-book-prose .hand-rev {
+  margin-top: 0.65rem;
+  border: 1.7px solid var(--nb-navy);
+  border-radius: 6px;
+  background: #ffffff;
+  overflow: hidden;
+  font-family: var(--nb-font) !important;
+}
+
+.rich-prose .hand-rev-head,
+.ir-book-prose .hand-rev-head {
+  background: var(--nb-hl-yellow);
+  border-bottom: 1.5px solid var(--nb-navy);
+  padding: 0.24rem 0.65rem;
+  text-align: center;
+  font-size: calc(var(--nb-fs) * 1.02);
+  font-weight: 700;
+  color: var(--nb-navy);
+}
+
+.rich-prose .hand-rev-body,
+.ir-book-prose .hand-rev-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.24rem 0.8rem;
+  padding: 0.5rem 0.7rem;
+  font-size: calc(var(--nb-fs) * 0.94);
+  line-height: 1.4;
+  color: var(--nb-ink);
+}
+
+.rich-prose .hand-mcq,
+.ir-book-prose .hand-mcq {
+  margin: 0.34rem 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: calc(var(--nb-fs) * 0.94);
+  line-height: 1.4;
+  color: var(--nb-ink);
+  font-family: var(--nb-font) !important;
+}
+
+.rich-prose .hand-mcq-q,
+.ir-book-prose .hand-mcq-q {
+  font-weight: 700;
+  color: var(--nb-navy);
+}
+
+.rich-prose .hand-mcq-opts,
+.ir-book-prose .hand-mcq-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.08rem 0.5rem;
+  margin: 0.16rem 0;
+  color: var(--nb-ink);
+}
+
+.rich-prose .hand-ans,
+.ir-book-prose .hand-ans {
+  display: inline-block;
+  padding: 0.04rem 0.45rem;
+  border-radius: 3px;
+  background: var(--nb-hl-blue);
+  color: var(--nb-navy);
+  font-weight: 700;
+  font-size: calc(var(--nb-fs) * 0.9);
+}
+
+/* =========================================================================
+   ExamNotes Digital Bookshelf — Hover 3D Book Lift & Scroll Reveal
+   ========================================================================= */
+.en-book-stage {
+  perspective: 900px;
+  width: 148px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .en-book-stage {
+    width: 156px;
+  }
+}
+
+.en-book-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.11));
+}
+
+.en-book-pages-edge {
+  position: absolute;
+  top: 4px;
+  right: -5px;
+  bottom: 4px;
+  width: 6px;
+  border-radius: 0 2px 2px 0;
+  background: repeating-linear-gradient(
+    to right,
+    #ffffff 0px,
+    #ffffff 1px,
+    #e2e8f0 1px,
+    #e2e8f0 2px
+  );
+  border-top: 1px solid #d6d3d1;
+  border-right: 1px solid #cbd5e1;
+  border-bottom: 1px solid #d6d3d1;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.en-shelf-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  background: #ffffff;
+  transition: border-color 240ms ease, box-shadow 260ms ease, transform 260ms ease;
+}
+
+.en-shelf-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  transform: translateY(-3px);
+}
+
+.en-shelf-card:hover .en-book-3d {
+  transform: rotateY(-10deg) translateY(-5px) translateX(2px);
+  filter: drop-shadow(10px 14px 20px rgba(15, 23, 42, 0.18));
+}
+
+.en-shelf-card:hover .en-book-pages-edge {
+  transform: translateX(2px);
+}
+
+.en-shelf-card:hover .en-book-emblem {
+  transform: scale(1.06);
+}
+
+.en-shelf-card:hover .en-cta-arrow {
+  transform: translateX(4px);
+}
+
+.en-cta-arrow {
+  transition: transform 200ms ease;
+}
+
+/* Smooth scroll-reveal entrance */
+.en-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.en-reveal.en-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .en-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .en-book-3d,
+  .en-shelf-card,
+  .en-book-emblem,
+  .en-cta-arrow {
+    transition: none !important;
+    transform: none !important;
+  }
 }

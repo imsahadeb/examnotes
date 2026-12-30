@@ -23,7 +23,7 @@ export function TrustPageLayout({
           className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#b91c1c] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to InvestingRadar
+          Back to All Subjects
         </Link>
         <div className="mt-5 border-b-2 border-[#b91c1c] pb-5">
           <h1 className="font-serif text-[34px] font-medium tracking-tight text-gray-900 sm:text-[40px]">

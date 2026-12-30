@@ -31,127 +31,112 @@ export const DEFAULT_SITE_PAGES: DefaultPageSeed[] = [
   {
     id: "page_about",
     slug: "about",
-    title: "About InvestingRadar",
+    title: "About ExamNotes",
     subtitle:
-      "An independent financial briefing desk focused on clarity, transparency, and verifiable public data.",
-    seoTitle: "About InvestingRadar",
+      "A focused, distraction-free study notes reader built for Indian government exam aspirants.",
+    seoTitle: "About ExamNotes",
     seoDescription:
-      "Learn how InvestingRadar covers Indian and global stock markets, RBI & SEBI filings, IPOs, and economy news with transparent, multi-source reporting.",
+      "Learn about ExamNotes — structured, subject-wise study notes and practice quizzes for UPSC, SSC, Banking, Railways, and State PSC exams.",
     status: "published",
     showInFooter: true,
     isSystem: true,
     sortOrder: 1,
     contentHtml: `<h2>Our Mission</h2>
-<p>InvestingRadar helps retail investors and market observers cut through repetitive headline noise. Our editorial desk tracks verifiable facts from primary public filings (such as RBI releases, SEBI orders, and SEC Form 8-K reports), macroeconomic feeds, and trusted business news sources to publish structured, original briefings.</p>
-<h2>What Makes Our Briefings Different</h2>
+<p>ExamNotes provides clean, well-structured, textbook-style study notes for aspirants preparing for competitive government examinations including UPSC, SSC, Banking, Railways, Defence, and State PSC exams.</p>
+<h2>How Our Notes Are Organized</h2>
 <ul>
-  <li><strong>Multi-source reporting:</strong> Related developments are cross-referenced across independent feeds before publication.</li>
-  <li><strong>Original visuals:</strong> Every cover graphic is produced exclusively for InvestingRadar — zero scraped news photography.</li>
-  <li><strong>Source transparency:</strong> Public filings and reference feeds are cited cleanly at the end of every article.</li>
-  <li><strong>Editorial review:</strong> Content is checked for accuracy, depth, and clarity before going live.</li>
+  <li><strong>Subject-wise modules:</strong> Every core exam subject is grouped into clear, numbered chapters.</li>
+  <li><strong>Distraction-free reader:</strong> Read in standard web mode or full-screen book mode with progress tracking.</li>
+  <li><strong>Quick-check quizzes:</strong> Reinforce key facts immediately at the end of chapters.</li>
+  <li><strong>Structured revision summaries:</strong> High-yield takeaways designed for fast pre-exam revision.</li>
 </ul>`,
   },
   {
     id: "page_editorial_policy",
     slug: "editorial-policy",
-    title: "Editorial Policy",
+    title: "Content Policy",
     subtitle:
-      "Strict standards governing multi-source reporting, copyright respect, and editorial accuracy.",
-    seoTitle: "Editorial Policy",
+      "Standards governing accuracy, syllabus alignment, and corrections across our study notes.",
+    seoTitle: "Content Policy",
     seoDescription:
-      "Read InvestingRadar's editorial standards for independent financial reporting, primary source verification, fair attribution, and prompt corrections.",
+      "Read our standards for accuracy, primary-source verification, and syllabus alignment for government exam study notes.",
     status: "published",
     showInFooter: true,
     isSystem: true,
     sortOrder: 2,
-    contentHtml: `<h2>1. Independent Reporting &amp; Attribution</h2>
-<p>InvestingRadar does not scrape or republish full copyrighted articles from competing publishers. Our newsroom monitors permitted public RSS feeds, official press releases, licensed market data APIs, and regulatory filings (such as RBI, SEBI, and SEC EDGAR).</p>
-<h2>2. Accuracy &amp; Quality Standards</h2>
-<p>Every published briefing is structured to meet strict editorial benchmarks:</p>
-<ul>
-  <li>Clear, substantive context with structured analytical sections.</li>
-  <li>Independent wording and synthesis verified against source facts.</li>
-  <li>Balanced, neutral journalistic tone without hype or guaranteed-return claims.</li>
-  <li>Clear citation of primary filings and official reference feeds.</li>
-</ul>
-<h2>3. Corrections &amp; Takedowns</h2>
-<p>If you spot a factual discrepancy or are a publisher with a question about a referenced feed, please reach out via our Contact page. Corrections and source adjustments are handled promptly.</p>`,
+    contentHtml: `<h2>1. Source Verification</h2>
+<p>Notes are cross-checked against standard public textbooks, constitutional texts, government portals, and official exam syllabi.</p>
+<h2>2. Corrections &amp; Updates</h2>
+<p>If you spot a factual discrepancy, outdated figure, or typo in any chapter, please reach out via our Contact page so we can review and update it promptly.</p>`,
   },
   {
     id: "page_disclaimer",
     slug: "disclaimer",
-    title: "Financial & Risk Disclaimer",
+    title: "Disclaimer",
     subtitle:
-      "Please read carefully before relying on any market data or editorial briefing.",
-    seoTitle: "Financial & Risk Disclaimer",
+      "Please read carefully before relying on study notes for exam preparation.",
+    seoTitle: "Disclaimer",
     seoDescription:
-      "Important financial and investment risk disclaimer explaining that InvestingRadar content, charts, and market data are for educational purposes only.",
+      "Educational disclaimer stating that ExamNotes is an independent study resource not affiliated with any government exam board.",
     status: "published",
     showInFooter: true,
     isSystem: true,
     sortOrder: 3,
-    contentHtml: `<h2>Not Financial Advice</h2>
-<p>All content, charts, market quotes, and briefings on InvestingRadar are provided solely for informational and educational purposes. Nothing published on this website constitutes personalized financial, investment, tax, accounting, or legal advice, nor a solicitation to buy, sell, or hold any security, commodity, currency, or digital asset.</p>
-<h2>Market Data &amp; Accuracy</h2>
-<p>Benchmark prices and quotes may be delayed, reference-only, or supplied by third-party public APIs. Investing involves substantial risk of loss, including loss of principal. Always verify material figures against official exchange releases and regulatory filings, and consult a qualified, licensed financial advisor.</p>`,
+    contentHtml: `<h2>Educational Reference Only</h2>
+<p>All notes, summaries, and practice quizzes on ExamNotes are provided solely for educational and exam-preparation purposes. ExamNotes is an independent platform and is not affiliated with UPSC, SSC, IBPS, RRB, or any government commission.</p>
+<h2>Official Notifications</h2>
+<p>Always verify exam dates, eligibility criteria, syllabus changes, and statutory amendments directly from official government notifications and gazettes.</p>`,
   },
   {
     id: "page_privacy_policy",
     slug: "privacy-policy",
     title: "Privacy Policy",
     subtitle:
-      "Transparency on analytics, cookies, and third-party advertising services.",
+      "Transparency on local reading progress, analytics, and cookies.",
     seoTitle: "Privacy Policy",
     seoDescription:
-      "Understand how InvestingRadar handles analytics, cookies, server logs, external links, and advertising disclosures across our financial news platform.",
+      "Understand how ExamNotes handles reading progress storage, analytics, cookies, and external links.",
     status: "published",
     showInFooter: true,
     isSystem: true,
     sortOrder: 4,
-    contentHtml: `<h2>Information We Collect</h2>
-<p>InvestingRadar does not require visitors to create an account or submit personal financial credentials to read public briefings. Standard server logs (such as IP address, browser type, and requested URLs) may be processed temporarily for security, reliability, and abuse prevention.</p>
-<h2>Cookies &amp; Advertising</h2>
-<p>If advertising services such as Google AdSense are enabled on this site, third-party vendors may use cookies to serve ads based on a visitor's prior visits to this or other websites. Visitors can manage personalized advertising preferences through Google Ads Settings or their browser cookie controls.</p>
-<h2>External Links</h2>
-<p>Our briefings link to public reference sources such as regulatory filings and news organizations. We are not responsible for the privacy practices or content of external websites.</p>`,
+    contentHtml: `<h2>Local Reading Progress</h2>
+<p>Chapter completion status and book-reader preferences (theme and font size) are stored locally in your browser via localStorage so your study progress stays on your device.</p>
+<h2>Analytics &amp; Cookies</h2>
+<p>We may collect aggregated, privacy-respecting usage metrics to understand which subjects and chapters are most helpful to students.</p>`,
   },
   {
     id: "page_terms",
     slug: "terms",
     title: "Terms of Service",
-    subtitle: "Rules and conditions for accessing InvestingRadar.",
+    subtitle: "Conditions for using ExamNotes study materials.",
     seoTitle: "Terms of Service",
     seoDescription:
-      "Review the terms of service governing your access to InvestingRadar news briefings, live market dashboards, stock charts, and educational modules.",
+      "Review the terms of service governing access to ExamNotes study notes and practice quizzes.",
     status: "published",
     showInFooter: true,
     isSystem: true,
     sortOrder: 5,
-    contentHtml: `<h2>Use of Content</h2>
-<p>You may read, share links to, and quote brief excerpts from InvestingRadar briefings with proper attribution. Automated mass scraping or republication of our full editorial library without written permission is prohibited.</p>
-<h2>Limitation of Liability</h2>
-<p>InvestingRadar is provided on an "as is" and "as available" basis without warranties of uninterrupted availability or completeness. Under no circumstances shall InvestingRadar be liable for trading or investment decisions made in reliance on site content.</p>`,
+    contentHtml: `<h2>Use of Materials</h2>
+<p>Study notes are provided for personal, non-commercial exam preparation. Bulk scraping or unauthorized republication without permission is prohibited.</p>
+<h2>Availability</h2>
+<p>This service is provided on an "as is" basis as we continually expand subjects and chapters.</p>`,
   },
   {
     id: "page_contact",
     slug: "contact",
-    title: "Contact Editorial Desk",
+    title: "Contact",
     subtitle:
-      "Corrections, source attribution inquiries, and partnership questions.",
-    seoTitle: "Contact Editorial Desk",
+      "Report corrections, suggest exam topics, or reach out with questions.",
+    seoTitle: "Contact",
     seoDescription:
-      "Contact the InvestingRadar editorial desk for factual corrections, source attribution inquiries, publisher rights questions, and newsroom partnerships.",
+      "Contact ExamNotes to suggest new government exam subjects, report factual corrections, or ask questions.",
     status: "published",
     showInFooter: true,
     isSystem: true,
     sortOrder: 6,
-    contentHtml: `<h2>Editorial &amp; Corrections</h2>
-<p>Please include the briefing URL and supporting primary source documentation when reporting a factual correction or requesting a review.</p>
-<blockquote>
-  <p><strong>Editorial Desk:</strong> editorial@investingradar.in</p>
-  <p><strong>Publisher / Rights Inquiries:</strong> compliance@investingradar.in</p>
-</blockquote>
-<p>Update these contact addresses from Admin &rarr; Pages whenever needed.</p>`,
+    contentHtml: `<h2>Corrections &amp; Topic Suggestions</h2>
+<p>Please include the subject and chapter title when reporting a correction or requesting a new exam topic.</p>`,
   },
 ];
 

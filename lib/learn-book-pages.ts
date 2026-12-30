@@ -182,8 +182,25 @@ export function splitHtmlIntoFlowBlocks(html: string): BookFlowBlock[] {
       return;
     }
 
-    // Unwrap container <div> elements that hold nested blocks or tables
+    // Keep compact handwritten cheat-sheet blocks intact so side-by-side layout & cards stay preserved!
     if (tag === "div") {
+      const cls = el.getAttribute("class") || "";
+      if (
+        /\b(hand-row|hand-grid-2|hand-sticky|hand-oval|hand-oval-green|hand-oval-blue|hand-rev|hand-mcq|hand-sheet-head)\b/.test(
+          cls
+        )
+      ) {
+        const headingEl = el.querySelector("h2.hand-sec");
+        if (headingEl) {
+          currentLabel = cleanHeadingLabel(headingEl.innerHTML, currentLabel);
+        }
+        blocks.push({
+          kind: "html",
+          label: currentLabel,
+          html: el.outerHTML,
+        });
+        return;
+      }
       const hasTableOrHead = el.querySelector("table, h2, h3, ul, ol, p");
       if (hasTableOrHead) {
         for (const child of Array.from(el.children)) {
@@ -278,6 +295,10 @@ export function estimateTokenHeight(
   if (tokenId === "img-ch1-saving" || tokenId === "img-ch3-intermediaries") {
     // 16:9 image + caption + margins
     return Math.round(innerWidth * 0.5625) + 74;
+  }
+  if (tokenId === "polity-timeline-1773-1950") {
+    // Vertical timeline (600x410) + title + caption + margins
+    return Math.round(Math.min(innerWidth, 580) * (410 / 600)) + 115;
   }
   // SVG editorial diagrams + caption + margins
   return Math.max(250, Math.min(360, Math.round(innerWidth * 0.52) + 70));

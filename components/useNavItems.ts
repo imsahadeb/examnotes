@@ -4,26 +4,29 @@ import { useEffect, useState } from "react";
 import { DEFAULT_NAV_ITEMS } from "@/lib/default-nav";
 import type { NavItem } from "@/lib/types";
 
+const REMOVED_PREFIXES = [
+  "/markets",
+  "/mutual-funds",
+  "/personal-finance",
+  "/brokers",
+  "/calculators",
+  "/category/",
+  "/article/",
+  "/articles/",
+  "/authors",
+];
+
+function isValidNotesNavItem(item: NavItem): boolean {
+  const href = (item.href || "").trim();
+  if (!href) return false;
+  if (REMOVED_PREFIXES.some((prefix) => href === prefix || href.startsWith(prefix))) {
+    return false;
+  }
+  return true;
+}
+
 let cachedClientNav: NavItem[] | null = null;
 let inflightNavPromise: Promise<NavItem[]> | null = null;
-
-function mergeCalculatorNavFallback(items: NavItem[]): NavItem[] {
-  const hasCalculatorsOrMore = items.some(
-    (item) =>
-      item.href.startsWith("/calculators") ||
-      item.id === "nav-main-more" ||
-      (item.location === "main" &&
-        !item.parentId &&
-        item.label.trim().toLowerCase() === "more")
-  );
-  if (hasCalculatorsOrMore) return items;
-
-  const defaultMoreItems = DEFAULT_NAV_ITEMS.filter(
-    (item) => item.id === "nav-main-more" || item.parentId === "nav-main-more"
-  );
-  if (defaultMoreItems.length === 0) return items;
-  return [...items, ...defaultMoreItems];
-}
 
 async function fetchPublicNavItems(force = false): Promise<NavItem[]> {
   if (!force && cachedClientNav) return cachedClientNav;
@@ -35,9 +38,9 @@ async function fetchPublicNavItems(force = false): Promise<NavItem[]> {
       const data = (await res.json()) as { items?: NavItem[] };
       const rawList =
         Array.isArray(data.items) && data.items.length > 0
-          ? data.items
-          : DEFAULT_NAV_ITEMS;
-      const list = mergeCalculatorNavFallback(rawList);
+          ? data.items.filter(isValidNotesNavItem)
+          : [];
+      const list = rawList.length > 0 ? rawList : DEFAULT_NAV_ITEMS;
       cachedClientNav = list;
       return list;
     })

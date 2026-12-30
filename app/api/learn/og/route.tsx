@@ -1,24 +1,9 @@
-import fs from "node:fs";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 import {
   getCachedLearningChapters,
   getCachedLearningModules,
 } from "@/lib/public-cache";
-
-let cachedLogoDataUri: string | null = null;
-function getRealLogoDataUri(): string | null {
-  if (cachedLogoDataUri) return cachedLogoDataUri;
-  try {
-    const logoPath = path.join(process.cwd(), "public", "logo-investingradar.png");
-    const buf = fs.readFileSync(logoPath);
-    cachedLogoDataUri = `data:image/png;base64,${buf.toString("base64")}`;
-    return cachedLogoDataUri;
-  } catch {
-    return null;
-  }
-}
 
 type GraphicKind =
   | "growth"
@@ -281,17 +266,16 @@ export async function GET(request: NextRequest) {
     ? `Plate ${moduleNum}.${chapterNum}`
     : `Module ${moduleNum}`;
 
-  const moduleName = mod?.title ?? "Stock Market & Investing";
-  const title = ch?.title ?? mod?.title ?? "InvestingRadar Academy";
+  const moduleName = mod?.title ?? "Government Exam Notes";
+  const title = ch?.title ?? mod?.title ?? "ExamNotes Study Reader";
   const subtitle =
     ch?.summary ??
     mod?.description ??
-    "Clear, visual investing lessons tailored for Indian investors.";
+    "Structured study notes for UPSC, SSC, Banking, Railways, and State PSC exams.";
   const kind = pickGraphicKind(
     ch?.slug ?? mod?.slug ?? "growth",
     ch?.chapterNumber ?? mod?.moduleNumber
   );
-  const logoSrc = getRealLogoDataUri();
 
   const response = new ImageResponse(
     (
@@ -405,7 +389,7 @@ export async function GET(request: NextRequest) {
                 color: "#fee2e2",
               }}
             >
-              InvestingRadar Academy
+              ExamNotes Reader
             </div>
           </div>
 
@@ -447,7 +431,7 @@ export async function GET(request: NextRequest) {
             </svg>
           </div>
 
-          {/* Top header with REAL InvestingRadar horizontal logo */}
+          {/* Top header with ExamNotes editorial masthead */}
           <div
             style={{
               display: "flex",
@@ -457,19 +441,19 @@ export async function GET(request: NextRequest) {
               paddingRight: "60px",
             }}
           >
-            {logoSrc ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={logoSrc}
-                alt="InvestingRadar"
-                width={268}
-                height={42}
-              />
-            ) : (
-              <div style={{ display: "flex", fontSize: "28px", fontWeight: 800, color: "#b91c1c" }}>
-                InvestingRadar
-              </div>
-            )}
+            <div
+              style={{
+                display: "flex",
+                backgroundColor: "#b91c1c",
+                color: "#ffffff",
+                padding: "8px 18px",
+                fontSize: "24px",
+                fontWeight: 800,
+                letterSpacing: "0.06em",
+              }}
+            >
+              EXAMNOTES
+            </div>
           </div>
 
           {/* Center headline + dotted plate illustration */}
@@ -560,7 +544,7 @@ export async function GET(request: NextRequest) {
               {moduleName}
             </div>
             <div style={{ display: "flex", color: "#111827", fontWeight: 700 }}>
-              investingradar.in/learn
+              ExamNotes
             </div>
           </div>
         </div>

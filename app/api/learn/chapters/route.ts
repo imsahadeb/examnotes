@@ -21,8 +21,8 @@ const CreateChapterSchema = z.object({
   summary: z.string().trim().max(500).optional().default(""),
   contentHtml: z.string().optional().default(""),
   readTimeMinutes: z.number().int().min(1).max(60).optional().default(6),
-  keyTakeaways: z.array(z.string().min(1).max(300)).max(10).optional().default([]),
-  quiz: z.array(QuizItemSchema).max(10).optional().default([]),
+  keyTakeaways: z.array(z.string().min(1).max(300)).optional().default([]),
+  quiz: z.array(QuizItemSchema).optional().default([]),
   status: z.enum(["published", "draft"]).optional().default("draft"),
   sortOrder: z.number().int().min(0).max(9999).optional().default(100),
 });

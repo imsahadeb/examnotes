@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Antonio, Geist_Mono, Inter, Source_Serif_4 } from "next/font/google";
+import { Antonio, Geist_Mono, Inter, Kalam, Source_Serif_4 } from "next/font/google";
 import { SnowEffect } from "@/components/SnowEffect";
 import { VisitorTracker } from "@/components/VisitorTracker";
 import { getCachedSettings } from "@/lib/public-cache";
@@ -44,40 +44,35 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const kalam = Kalam({
+  variable: "--font-kalam",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "InvestingRadar — Investing, Stock Market & Personal Finance",
-    template: "%s | InvestingRadar",
+    default: "ExamNotes — Government Exam Study Notes Reader",
+    template: "%s | ExamNotes",
   },
   description:
-    "Track live Indian & global stock markets, Nifty 50, Sensex, mutual funds, IPOs, and personal finance news with clear, data-backed analysis.",
+    "Focused, subject-wise study notes and practice quizzes for Indian government exams including UPSC, SSC, Banking, Railways, and State PSC.",
   openGraph: {
     type: "website",
-    siteName: "InvestingRadar",
+    siteName: "ExamNotes",
     url: siteUrl,
-    title: "InvestingRadar — Investing, Stock Market & Personal Finance",
+    title: "ExamNotes — Government Exam Study Notes Reader",
     description:
-      "Track live Indian & global stock markets, Nifty 50, Sensex, mutual funds, IPOs, and personal finance news with clear, data-backed analysis.",
-    images: [
-      {
-        url: "/og-share.jpg",
-        secureUrl: `${siteUrl}/og-share.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "InvestingRadar — Investing, Stock Market & Personal Finance",
-        type: "image/jpeg",
-      },
-    ],
+      "Focused, subject-wise study notes and practice quizzes for Indian government exams including UPSC, SSC, Banking, Railways, and State PSC.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "InvestingRadar — Investing, Stock Market & Personal Finance",
+    title: "ExamNotes — Government Exam Study Notes Reader",
     description:
-      "Track live Indian & global stock markets, Nifty 50, Sensex, mutual funds, IPOs, and personal finance news with clear, data-backed analysis.",
-    images: ["/og-share.jpg"],
+      "Focused, subject-wise study notes and practice quizzes for Indian government exams including UPSC, SSC, Banking, Railways, and State PSC.",
   },
   robots: {
     index: true,
@@ -100,7 +95,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sourceSerif.variable} ${antonio.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${sourceSerif.variable} ${antonio.variable} ${geistMono.variable} ${kalam.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#1f2937] font-sans">
         <script
@@ -109,21 +104,14 @@ export default function RootLayout({
             __html: JSON.stringify([
               {
                 "@context": "https://schema.org",
-                "@type": "NewsMediaOrganization",
-                name: "InvestingRadar",
+                "@type": "EducationalOrganization",
+                name: "ExamNotes",
                 url: siteUrl,
-                logo: {
-                  "@type": "ImageObject",
-                  url: `${siteUrl}/logo-investingradar.png`,
-                  width: 1224,
-                  height: 192,
-                },
               },
               {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
-                name: "InvestingRadar",
-                alternateName: "investingradar.in",
+                name: "ExamNotes",
                 url: siteUrl,
                 potentialAction: {
                   "@type": "SearchAction",

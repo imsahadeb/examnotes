@@ -12,7 +12,6 @@ import { LearnCompleteButton } from "@/components/LearnCompleteButton";
 import { LearnQuiz } from "@/components/LearnQuiz";
 import { LearnShareButtons } from "@/components/LearnShareButtons";
 import { LearnTocNav, type LearnTocItem } from "@/components/LearnTocNav";
-import { LearnChapterCoverGraphic } from "@/components/LearnVisuals";
 import { sanitizeRichHtml } from "@/lib/html-sanitize";
 import {
   getCachedLearningChapters,
@@ -20,19 +19,6 @@ import {
 } from "@/lib/public-cache";
 import { getSiteUrl } from "@/lib/site-url";
 import { formatShortDate } from "@/lib/utils";
-
-const CHAPTER_OG_IMAGES: Record<string, { path: string; width: number; height: number }> = {
-  "why-you-should-invest": {
-    path: "/learn/ch1-saving-vs-inflation.jpg",
-    width: 1344,
-    height: 756,
-  },
-  "stock-market-intermediaries-explained": {
-    path: "/learn/ch3-market-intermediaries.jpg",
-    width: 1344,
-    height: 756,
-  },
-};
 
 interface Props {
   params: Promise<{ moduleSlug: string; chapterSlug: string }>;
@@ -53,14 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/learn/${mod.slug}/${ch.slug}`;
   const pageTitle = `${ch.title} - ${mod.title}`;
-  const ogTitle = `${ch.title} - ${mod.title} | InvestingRadar`;
-  const customImg = CHAPTER_OG_IMAGES[ch.slug];
-  const imgUrl = customImg
-    ? `${siteUrl}${customImg.path}`
-    : `${siteUrl}/api/learn/og?v=2&module=${encodeURIComponent(mod.slug)}&chapter=${encodeURIComponent(ch.slug)}`;
-  const imgWidth = customImg?.width ?? 1200;
-  const imgHeight = customImg?.height ?? 630;
-  const imgType = customImg ? "image/jpeg" : "image/png";
+  const ogTitle = `${ch.title} - ${mod.title} | ExamNotes`;
+  const imgUrl = `${siteUrl}/api/learn/og?v=6&module=${encodeURIComponent(mod.slug)}&chapter=${encodeURIComponent(ch.slug)}`;
 
   return {
     title: pageTitle,
@@ -68,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: pageUrl },
     openGraph: {
       type: "article",
-      siteName: "InvestingRadar",
+      siteName: "ExamNotes",
       url: pageUrl,
       title: ogTitle,
       description: ch.summary,
@@ -77,10 +57,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         {
           url: imgUrl,
           secureUrl: imgUrl,
-          width: imgWidth,
-          height: imgHeight,
+          width: 1200,
+          height: 630,
           alt: ch.title,
-          type: imgType,
+          type: "image/png",
         },
       ],
     },
@@ -142,16 +122,14 @@ async function ChapterContent({
   ];
 
   return (
-    <div className="flex flex-col gap-8 lg:flex-row">
-      {/* Center Graphical Chapter Reader */}
-      <article className="min-w-0 flex-1 max-w-[780px]">
-        {/* Breadcrumb */}
+    <div className="flex flex-col gap-6 lg:flex-row">
+      <article className="min-w-0 flex-1">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-[12px] font-medium text-[#64748b]"
         >
-          <Link href="/learn" className="hover:text-[#b91c1c]">
-            Learn
+          <Link href="/" className="hover:text-[#b91c1c]">
+            Subjects
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <Link
@@ -166,10 +144,9 @@ async function ChapterContent({
           </span>
         </nav>
 
-        {/* Accent Bar & Heading */}
         <div className="mt-4 flex items-center gap-2.5">
           <span
-            className="inline-block h-1.5 w-10 rounded-full"
+            className="inline-block h-1 w-10"
             style={{ backgroundColor: mod.accentColor }}
           />
           <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b]">
@@ -194,6 +171,7 @@ async function ChapterContent({
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <LearnBookReaderTrigger
+              moduleId={mod.id}
               moduleSlug={mod.slug}
               moduleNumber={mod.moduleNumber}
               moduleTitle={mod.title}
@@ -205,7 +183,6 @@ async function ChapterContent({
               readTimeMinutes={chapter.readTimeMinutes}
               updatedLabel={updatedLabel}
               contentHtml={htmlWithIds}
-              customCoverPath={CHAPTER_OG_IMAGES[chapter.slug]?.path}
               keyTakeaways={chapter.keyTakeaways}
               quiz={chapter.quiz}
               prevChapter={
@@ -251,49 +228,36 @@ async function ChapterContent({
           </div>
         </div>
 
-        {/* Ensure every chapter has a cohesive visual graphic (unless custom ink art exists) */}
-        {!CHAPTER_OG_IMAGES[chapter.slug] && (
-          <LearnChapterCoverGraphic
-            moduleSlug={mod.slug}
-            chapterSlug={chapter.slug}
-            title={chapter.title}
-          />
-        )}
-
-        {/* Graphical HTML + Embedded SVG Diagrams & Interactive Calculator */}
-        <div className="mt-6">
+        <div className="ir-nb-article mt-6">
           <LearnChapterBody html={htmlWithIds} />
+
+          {chapter.keyTakeaways.length > 0 && (
+            <section
+              id="key-takeaways"
+              className="mt-8 scroll-mt-24 border-t-2 border-[#1e3a8a] border-b border-b-[#cbd5e1] bg-[#fef9c3]/60 px-5 py-4"
+            >
+              <h2 className="text-[15px] font-bold uppercase tracking-[0.04em] text-[#b91c1c]">
+                Key Takeaways
+              </h2>
+              <ol className="mt-2.5 divide-y divide-[#e2e8f0]">
+                {chapter.keyTakeaways.map((pt, i) => (
+                  <li
+                    key={i}
+                    className="flex items-baseline gap-3 py-2 first:pt-1 last:pb-0 text-[16px] leading-snug text-[#111827]"
+                  >
+                    <span className="min-w-[22px] shrink-0 font-bold tabular-nums text-[#b91c1c]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          <LearnQuiz items={chapter.quiz} />
         </div>
 
-        {/* Key Takeaways — Broadsheet warm-paper numbered summary */}
-        {chapter.keyTakeaways.length > 0 && (
-          <section
-            id="key-takeaways"
-            className="mt-10 scroll-mt-24 border-t-2 border-[#b91c1c] border-b border-b-[#d6d3d1] bg-[#fafaf8] px-6 py-5 sm:px-7 sm:py-6"
-          >
-            <h2 className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#b91c1c]">
-              Key Takeaways
-            </h2>
-            <ol className="mt-3 divide-y divide-[#e7e5e4]">
-              {chapter.keyTakeaways.map((pt, i) => (
-                <li
-                  key={i}
-                  className="flex items-baseline gap-3.5 py-2.5 first:pt-1 last:pb-0 text-[14.5px] leading-relaxed text-[#1f2937]"
-                >
-                  <span className="min-w-[22px] shrink-0 font-serif text-[13.5px] font-bold tabular-nums text-[#b91c1c]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-
-        {/* Interactive Knowledge Check Quiz */}
-        <LearnQuiz items={chapter.quiz} />
-
-        {/* Equal-Height Previous / Next Footer */}
         <div className="mt-10 border-t border-[#e5e7eb] pt-6">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {prevChapter ? (
@@ -316,7 +280,7 @@ async function ChapterContent({
               >
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
                   <ArrowLeft className="h-3.5 w-3.5" />
-                  Module Overview
+                  Subject Overview
                 </span>
                 <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
                   Back to Module {mod.moduleNumber}
@@ -339,15 +303,15 @@ async function ChapterContent({
               </Link>
             ) : (
               <Link
-                href="/learn"
+                href="/"
                 className="group flex h-full flex-col items-end justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-right transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
               >
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
-                  Completed Module
+                  Completed Subject
                   <ArrowRight className="h-3.5 w-3.5" />
                 </span>
                 <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
-                  Explore All Modules
+                  Explore All Subjects
                 </span>
               </Link>
             )}
@@ -355,41 +319,13 @@ async function ChapterContent({
         </div>
       </article>
 
-      {/* Right Minimal Sticky TOC Rail */}
       <aside className="hidden xl:block xl:w-[228px] xl:shrink-0">
         <div className="sticky top-[116px] space-y-5 pl-2">
           <LearnShareButtons
             url={shareUrl}
             title={`${chapter.title} - ${mod.title}`}
           />
-
           <LearnTocNav items={tocItems} />
-
-          <div className="border-t border-[#e5e7eb] pt-4">
-            <div className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#6b7280]">
-              Tools
-            </div>
-            <div className="mt-2 space-y-1.5 text-[12.5px]">
-              <Link
-                href="/markets/stocks"
-                className="block text-[#1e3a8a] hover:text-[#b91c1c] hover:underline"
-              >
-                Live NSE/BSE Stocks
-              </Link>
-              <Link
-                href="/mutual-funds"
-                className="block text-[#1e3a8a] hover:text-[#b91c1c] hover:underline"
-              >
-                Mutual Funds
-              </Link>
-              <Link
-                href="/brokers"
-                className="block text-[#1e3a8a] hover:text-[#b91c1c] hover:underline"
-              >
-                Compare Brokers
-              </Link>
-            </div>
-          </div>
         </div>
       </aside>
     </div>
@@ -400,7 +336,7 @@ export default function LearnChapterPage({ params }: Props) {
   return (
     <Suspense
       fallback={
-        <div className="max-w-[780px] space-y-4 py-2">
+        <div className="w-full space-y-4 py-2">
           <div className="h-4 w-40 animate-pulse bg-gray-100" />
           <div className="h-10 w-3/4 animate-pulse bg-gray-100" />
           <div className="h-4 w-full animate-pulse bg-gray-50" />

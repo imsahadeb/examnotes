@@ -23,13 +23,13 @@ export function LearnQuiz({ items }: { items: LearnQuizItem[] }) {
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <HelpCircle className="h-4 w-4 text-[#374151]" />
-          <h2 className="text-[13px] font-bold uppercase tracking-[0.05em] text-[#111827]">
+          <HelpCircle className="h-4 w-4 text-[#1e3a8a]" />
+          <h2 className="text-[14px] font-bold uppercase tracking-[0.05em] text-[#1e3a8a]">
             Quick Check ({items.length} Questions)
           </h2>
         </div>
         {answeredCount > 0 && (
-          <span className="text-[12.5px] font-semibold text-[#374151] tabular-nums">
+          <span className="text-[13px] font-semibold text-[#1e3a8a] tabular-nums">
             Score: {score} / {items.length}
           </span>
         )}
@@ -42,7 +42,7 @@ export function LearnQuiz({ items }: { items: LearnQuizItem[] }) {
           const isCorrect = picked === q.correctIndex;
           return (
             <div key={qIdx} className="py-4 first:pt-0 last:pb-0">
-              <div className="text-[14.5px] font-semibold text-[#111827]">
+              <div className="font-semibold text-[#1e3a8a]">
                 {qIdx + 1}. {q.question}
               </div>
               <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
@@ -58,9 +58,9 @@ export function LearnQuiz({ items }: { items: LearnQuizItem[] }) {
                         setAnswers((prev) => ({ ...prev, [qIdx]: oIdx }))
                       }
                       className={cn(
-                        "flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-left text-[13px] transition",
+                        "flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-left transition",
                         !isAnswered &&
-                          "border-[#e5e7eb] bg-white text-[#334155] hover:border-[#1e3a8a] hover:bg-[#f8fafc]",
+                          "border-[#93c5fd] bg-white/90 text-[#172e6e] hover:border-[#1e3a8a] hover:bg-[#eff6ff]",
                         isAnswered && isThisRight &&
                           "border-emerald-300 bg-emerald-50 font-semibold text-[#047857]",
                         isAnswered && isThisPicked && !isThisRight &&

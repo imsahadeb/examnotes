@@ -29,11 +29,11 @@ import {
   type BookFlowBlock,
 } from "@/lib/learn-book-pages";
 import type { LearnQuizItem } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, formatShortDate } from "@/lib/utils";
 
 type ReaderTheme = "paper" | "white" | "sepia";
 
-const PREFS_KEY = "ir_book_reader_prefs_v1";
+const PREFS_KEY = "ir_book_reader_prefs_v2";
 const REOPEN_KEY = "ir_book_reopen_v1";
 const TOC_KEY = "ir_book_toc_open_v1";
 const START_FIRST_KEY = "ir_book_start_first_v1";
@@ -60,6 +60,7 @@ export interface BookCatalogChapter {
 }
 
 export interface LearnBookReaderProps {
+  moduleId?: string;
   moduleSlug: string;
   moduleNumber: number;
   moduleTitle: string;
@@ -80,10 +81,30 @@ export interface LearnBookReaderProps {
   allChapters?: BookCatalogChapter[];
 }
 
+interface LoadedBookChapter {
+  slug: string;
+  chapterNumber: number;
+  title: string;
+  summary: string;
+  readTimeMinutes: number;
+  updatedLabel: string;
+  contentHtml: string;
+  keyTakeaways: string[];
+  quiz: LearnQuizItem[];
+}
+
 interface BookPageModel {
   headLeft: string;
   headRight: string;
   folio: number | null;
+  chapterSlug: string;
+  chapterNumber: number;
+  chapterTitle: string;
+  chapterSummary: string;
+  chapterReadTime: number;
+  chapterUpdatedLabel: string;
+  chapterTakeaways: string[];
+  chapterQuiz: LearnQuizItem[];
   kind:
     | "front-cover"
     | "title"
@@ -253,14 +274,14 @@ function BookReaderOverlay({
         const parsed = JSON.parse(raw) as { fontSize?: number };
         if (
           typeof parsed.fontSize === "number" &&
-          parsed.fontSize >= 12 &&
-          parsed.fontSize <= 19
+          parsed.fontSize >= 14 &&
+          parsed.fontSize <= 24
         ) {
           return parsed.fontSize;
         }
       }
     } catch {}
-    return 14.5;
+    return 17.5;
   });
 
   const [currentPage, setCurrentPage] = useState(0);
@@ -301,13 +322,44 @@ function BookReaderOverlay({
     }
     return calcInitialBookBox(docked);
   });
+  const initialChapter = useMemo<LoadedBookChapter>(
+    () => ({
+      slug: props.chapterSlug,
+      chapterNumber: props.chapterNumber,
+      title: props.chapterTitle,
+      summary: props.summary,
+      readTimeMinutes: props.readTimeMinutes,
+      updatedLabel: props.updatedLabel,
+      contentHtml: props.contentHtml,
+      keyTakeaways: props.keyTakeaways,
+      quiz: props.quiz,
+    }),
+    [
+      props.chapterSlug,
+      props.chapterNumber,
+      props.chapterTitle,
+      props.summary,
+      props.readTimeMinutes,
+      props.updatedLabel,
+      props.contentHtml,
+      props.keyTakeaways,
+      props.quiz,
+    ]
+  );
+
+  const [bookChapters, setBookChapters] = useState<LoadedBookChapter[]>([
+    initialChapter,
+  ]);
   const [flowPages, setFlowPages] = useState<{
     key: string;
-    items: Array<{ label: string; html: string }>;
+    bySlug: Record<string, Array<{ label: string; html: string }>>;
   } | null>(null);
   const currentPageRef = useRef(0);
   const pageCountRef = useRef(0);
   const savedRatioRef = useRef<number | null>(null);
+  const targetChapterSlugRef = useRef<string | null>(props.chapterSlug);
+  const activeChapterSlugRef = useRef<string>(props.chapterSlug);
+  const chapterStartPagesRef = useRef<Record<string, number>>({});
 
   const isDockedSidebar =
     isFullscreen &&
@@ -387,22 +439,70 @@ function BookReaderOverlay({
     );
   }, [props.contentHtml, props.customCoverPath, props.chapterSlug]);
 
-  // Measure atomic HTML blocks in an offscreen clone at exact live page width & font size
-  // and pack strictly to page height so there are ZERO inner vertical scrollbars!
+  // Load ALL published chapters of the current module so Book Mode reads continuously
+  useEffect(() => {
+    if (!props.moduleId) return;
+    let cancelled = false;
+    fetch(`/api/learn/chapters?moduleId=${encodeURIComponent(props.moduleId)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data || !Array.isArray(data.chapters)) return;
+        const loaded: LoadedBookChapter[] = data.chapters
+          .filter((c: { status?: string }) => c.status !== "draft")
+          .sort(
+            (
+              a: { sortOrder?: number; chapterNumber?: number },
+              b: { sortOrder?: number; chapterNumber?: number }
+            ) =>
+              (a.sortOrder ?? 0) - (b.sortOrder ?? 0) ||
+              (a.chapterNumber ?? 0) - (b.chapterNumber ?? 0)
+          )
+          .map(
+            (c: {
+              slug: string;
+              chapterNumber: number;
+              title: string;
+              summary?: string;
+              readTimeMinutes?: number;
+              updatedAt?: string;
+              contentHtml?: string;
+              keyTakeaways?: string[];
+              quiz?: LearnQuizItem[];
+            }) => ({
+              slug: c.slug,
+              chapterNumber: c.chapterNumber,
+              title: c.title,
+              summary: c.summary ?? "",
+              readTimeMinutes: c.readTimeMinutes ?? 6,
+              updatedLabel: c.updatedAt
+                ? formatShortDate(c.updatedAt)
+                : props.updatedLabel,
+              contentHtml: c.contentHtml ?? "",
+              keyTakeaways: Array.isArray(c.keyTakeaways) ? c.keyTakeaways : [],
+              quiz: Array.isArray(c.quiz) ? c.quiz : [],
+            })
+          );
+        if (loaded.length > 0) {
+          targetChapterSlugRef.current = activeChapterSlugRef.current;
+          setBookChapters(loaded);
+        }
+      })
+      .catch(() => {
+        // Keep single-chapter fallback silently
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [props.moduleId, props.updatedLabel]);
+
+  // Measure atomic HTML blocks across ALL loaded chapters in one offscreen pass
   useEffect(() => {
     const runMeasure = () => {
-      const blocks = splitHtmlIntoFlowBlocks(props.contentHtml);
-      if (blocks.length === 0) {
-        setFlowPages({ key: `${props.chapterSlug}-0`, items: [] });
-        return;
-      }
-
       const isSingle = bookBox.w < 780;
       const pageW = isSingle ? bookBox.w : Math.floor(bookBox.w / 2);
-      const horizPad = isSingle ? 32 : 64; // px-4 vs sm:px-8
+      const horizPad = isSingle ? 32 : 64;
       const innerW = Math.max(200, Math.floor(pageW - horizPad - 4));
-      // Vertical chrome: top pad (24) + running header (32) + bottom folio (30) + bottom pad (14) + safety (18)
-      const maxH = Math.max(220, Math.floor(bookBox.h - 118));
+      const maxH = Math.max(220, Math.floor(bookBox.h - 134));
 
       const measurer = document.createElement("div");
       measurer.className = "ir-book-prose rich-prose";
@@ -410,184 +510,251 @@ function BookReaderOverlay({
       measurer.style.left = "-99999px";
       measurer.style.top = "0";
       measurer.style.width = `${innerW}px`;
+      measurer.style.setProperty("--nb-fs", `${fontSize}px`);
       measurer.style.fontSize = `${fontSize}px`;
-      measurer.style.lineHeight = "1.66";
+      measurer.style.fontFamily = 'var(--nb-font)';
+      measurer.style.lineHeight = "1.46";
       measurer.style.visibility = "hidden";
       measurer.style.pointerEvents = "none";
       measurer.style.boxSizing = "border-box";
       document.body.appendChild(measurer);
 
-      const heights: number[] = [];
-      const tableHeadHeights = new Map<number, number>();
+      const bySlug: Record<string, Array<{ label: string; html: string }>> = {};
+      let totalMeasuredPages = 0;
 
       try {
-        for (const b of blocks) {
-          if (b.kind === "token" && b.tokenType && b.tokenId) {
-            heights.push(estimateTokenHeight(b.tokenType, b.tokenId, innerW));
+        for (const ch of bookChapters) {
+          const blocks = splitHtmlIntoFlowBlocks(ch.contentHtml);
+          if (blocks.length === 0) {
+            bySlug[ch.slug] = [];
             continue;
           }
-          if (b.tableGroupId && b.tableHeadHtml && !tableHeadHeights.has(b.tableGroupId)) {
-            measurer.innerHTML = `<table>${b.tableHeadHtml}<tbody></tbody></table>`;
-            tableHeadHeights.set(
-              b.tableGroupId,
-              measurer.getBoundingClientRect().height
-            );
+
+          const heights: number[] = [];
+          const tableHeadHeights = new Map<number, number>();
+
+          for (const b of blocks) {
+            if (b.kind === "token" && b.tokenType && b.tokenId) {
+              heights.push(estimateTokenHeight(b.tokenType, b.tokenId, innerW));
+              continue;
+            }
+            if (b.tableGroupId && b.tableHeadHtml && !tableHeadHeights.has(b.tableGroupId)) {
+              measurer.innerHTML = `<table>${b.tableHeadHtml}<tbody></tbody></table>`;
+              tableHeadHeights.set(
+                b.tableGroupId,
+                measurer.getBoundingClientRect().height
+              );
+            }
+            measurer.innerHTML = b.html || "";
+            heights.push(measurer.getBoundingClientRect().height + 8);
           }
-          measurer.innerHTML = b.html || "";
-          // Include subtle vertical margin cushion for inter-block spacing
-          heights.push(measurer.getBoundingClientRect().height + 8);
+
+          const packed: Array<{ label: string; html: string }> = [];
+          let curBlocks: BookFlowBlock[] = [];
+          let curH = 0;
+          let curLabel = blocks[0].label;
+
+          const flush = () => {
+            if (curBlocks.length === 0) return;
+            packed.push({
+              label: curLabel,
+              html: compileBlocksToPageHtml(curBlocks),
+            });
+            curBlocks = [];
+            curH = 0;
+          };
+
+          const marginalHeight = (
+            idx: number,
+            prevBlock: BookFlowBlock | undefined
+          ): number => {
+            const b = blocks[idx];
+            if (b.tableGroupId && prevBlock?.tableGroupId === b.tableGroupId) {
+              const theadH = tableHeadHeights.get(b.tableGroupId) ?? 34;
+              return Math.max(20, heights[idx] - theadH - 8);
+            }
+            return heights[idx];
+          };
+
+          for (let i = 0; i < blocks.length; i++) {
+            const b = blocks[i];
+            const prev = curBlocks[curBlocks.length - 1];
+            const addH = marginalHeight(i, prev);
+            let requiredH = addH;
+            if (b.keepWithNext && i + 1 < blocks.length) {
+              requiredH += marginalHeight(i + 1, b);
+            }
+
+            if (curBlocks.length > 0 && curH + requiredH > maxH) {
+              flush();
+              curLabel = b.label;
+            }
+            if (curBlocks.length === 0) {
+              curLabel = b.label;
+            }
+            const effectiveAdd = marginalHeight(i, curBlocks[curBlocks.length - 1]);
+            curBlocks.push(b);
+            curH += effectiveAdd;
+          }
+          flush();
+          bySlug[ch.slug] = packed;
+          totalMeasuredPages += packed.length;
         }
       } finally {
         measurer.remove();
       }
 
-      // Greedy exact-height packing with keepWithNext + table row merging
-      const packed: Array<{ label: string; html: string }> = [];
-      let curBlocks: BookFlowBlock[] = [];
-      let curH = 0;
-      let curLabel = blocks[0].label;
-
-      const flush = () => {
-        if (curBlocks.length === 0) return;
-        packed.push({
-          label: curLabel,
-          html: compileBlocksToPageHtml(curBlocks),
-        });
-        curBlocks = [];
-        curH = 0;
-      };
-
-      const marginalHeight = (idx: number, prevBlock: BookFlowBlock | undefined): number => {
-        const b = blocks[idx];
-        if (
-          b.tableGroupId &&
-          prevBlock?.tableGroupId === b.tableGroupId
-        ) {
-          // Same table continuing on the same page: <thead> is already counted!
-          const theadH = tableHeadHeights.get(b.tableGroupId) ?? 34;
-          return Math.max(20, heights[idx] - theadH - 8);
-        }
-        return heights[idx];
-      };
-
-      for (let i = 0; i < blocks.length; i++) {
-        const b = blocks[i];
-        const prev = curBlocks[curBlocks.length - 1];
-        const addH = marginalHeight(i, prev);
-
-        // Keep headings / table captions glued with the very next block
-        let requiredH = addH;
-        if (b.keepWithNext && i + 1 < blocks.length) {
-          requiredH += marginalHeight(i + 1, b);
-        }
-
-        if (curBlocks.length > 0 && curH + requiredH > maxH) {
-          flush();
-          curLabel = b.label;
-        }
-
-        if (curBlocks.length === 0) {
-          curLabel = b.label;
-        }
-        const effectiveAdd = marginalHeight(i, curBlocks[curBlocks.length - 1]);
-        curBlocks.push(b);
-        curH += effectiveAdd;
-      }
-      flush();
-
-      // Remember proportional reading position before re-paginating on resize/font change
-      if (pageCountRef.current > 2 && currentPageRef.current > 1) {
+      if (pageCountRef.current > 2 && currentPageRef.current > 1 && !targetChapterSlugRef.current) {
         savedRatioRef.current =
           currentPageRef.current / (pageCountRef.current - 1);
       }
 
-      const nextKey = `${props.chapterSlug}-${bookBox.w}x${bookBox.h}-f${fontSize}-p${packed.length}`;
-      setFlowPages((prev) => (prev?.key === nextKey ? prev : { key: nextKey, items: packed }));
+      const nextKey = `${props.moduleSlug}-n${bookChapters.length}-${bookBox.w}x${bookBox.h}-f${fontSize}-p${totalMeasuredPages}`;
+      setFlowPages((prev) =>
+        prev?.key === nextKey ? prev : { key: nextKey, bySlug }
+      );
     };
 
-    // Measure synchronously on next frame (0ms delay after chapter opens — no double mount!)
     const raf = window.requestAnimationFrame(runMeasure);
     return () => window.cancelAnimationFrame(raf);
-  }, [props.contentHtml, props.chapterSlug, bookBox.w, bookBox.h, fontSize]);
+  }, [bookChapters, props.moduleSlug, bookBox.w, bookBox.h, fontSize]);
 
-  const pages = useMemo<BookPageModel[]>(() => {
+  const { pages, chapterStartPages } = useMemo<{
+    pages: BookPageModel[];
+    chapterStartPages: Record<string, number>;
+  }>(() => {
     const out: BookPageModel[] = [];
+    const startMap: Record<string, number> = {};
     const modShort = `Module ${props.moduleNumber} · ${props.moduleTitle}`;
+    const firstCh = bookChapters[0] ?? initialChapter;
+    const lastCh = bookChapters[bookChapters.length - 1] ?? initialChapter;
 
-    // Page 0: Hardcover Front Cover (solo right page with showCover: true)
+    const makeMeta = (ch: LoadedBookChapter) => ({
+      chapterSlug: ch.slug,
+      chapterNumber: ch.chapterNumber,
+      chapterTitle: ch.title,
+      chapterSummary: ch.summary,
+      chapterReadTime: ch.readTimeMinutes,
+      chapterUpdatedLabel: ch.updatedLabel,
+      chapterTakeaways: ch.keyTakeaways,
+      chapterQuiz: ch.quiz,
+    });
+
+    // Page 0: Hardcover Front Cover for the complete continuous book
     out.push({
       headLeft: modShort,
-      headRight: `Chapter ${props.chapterNumber}`,
+      headRight: `${bookChapters.length} Chapters`,
       folio: null,
+      ...makeMeta(firstCh),
       kind: "front-cover",
     });
 
-    // Inside Title Page (Page 1 interior)
-    out.push({
-      headLeft: modShort,
-      headRight: `Chapter ${props.chapterNumber}`,
-      folio: 1,
-      kind: "title",
-    });
+    for (const ch of bookChapters) {
+      startMap[ch.slug] = out.length;
 
-    const contentChunks =
-      flowPages?.items ?? splitChapterHtmlIntoBookSections(props.contentHtml);
-    contentChunks.forEach((sec, idx) => {
-      out.push({
-        headLeft: idx % 2 === 0 ? props.chapterTitle : modShort,
-        headRight: sec.label,
-        folio: out.length,
-        kind: "section",
-        sectionHtml: sec.html,
-      });
-    });
-
-    if (props.keyTakeaways.length > 0) {
+      // Chapter opener title page (carry full chapter HTML in sectionHtml solely to build "In This Chapter" outline)
       out.push({
         headLeft: modShort,
-        headRight: "Key Takeaways",
+        headRight: `Chapter ${ch.chapterNumber}`,
         folio: out.length,
-        kind: "takeaways",
+        ...makeMeta(ch),
+        kind: "title",
+        sectionHtml: ch.contentHtml,
       });
+
+      const contentChunks =
+        flowPages?.bySlug[ch.slug] ??
+        splitChapterHtmlIntoBookSections(ch.contentHtml);
+      contentChunks.forEach((sec, idx) => {
+        out.push({
+          headLeft: idx % 2 === 0 ? ch.title : modShort,
+          headRight: sec.label,
+          folio: out.length,
+          ...makeMeta(ch),
+          kind: "section",
+          sectionHtml: sec.html,
+        });
+      });
+
+      if (ch.keyTakeaways.length > 0) {
+        out.push({
+          headLeft: modShort,
+          headRight: `Ch. ${ch.chapterNumber} · Takeaways`,
+          folio: out.length,
+          ...makeMeta(ch),
+          kind: "takeaways",
+        });
+      }
+
+      if (ch.quiz.length > 0) {
+        out.push({
+          headLeft: ch.title,
+          headRight: `Ch. ${ch.chapterNumber} · Quiz`,
+          folio: out.length,
+          ...makeMeta(ch),
+          kind: "quiz",
+        });
+      }
     }
 
-    if (props.quiz.length > 0) {
-      out.push({
-        headLeft: props.chapterTitle,
-        headRight: "Quick Quiz",
-        folio: out.length,
-        kind: "quiz",
-      });
-    }
-
-    // Closing interior page with Next/Prev Chapter actions
+    // Closing page ONLY at the end of the entire module book
     out.push({
       headLeft: modShort,
-      headRight: "End of Chapter",
+      headRight: "End of Book",
       folio: out.length,
+      ...makeMeta(lastCh),
       kind: "end",
     });
 
-    // Ensure total page count including Back Cover is EVEN so every interior spread pairs cleanly
     if (out.length % 2 === 0) {
       out.push({
-        headLeft: props.chapterTitle,
+        headLeft: props.moduleTitle,
         headRight: "Reader Notes",
         folio: out.length,
+        ...makeMeta(lastCh),
         kind: "endleaf",
       });
     }
 
-    // Final page: Hardcover Back Cover (solo left page)
     out.push({
-      headLeft: "InvestingRadar",
+      headLeft: "ExamNotes",
       headRight: `Module ${props.moduleNumber}`,
       folio: null,
+      ...makeMeta(lastCh),
       kind: "back-cover",
     });
 
-    return out;
-  }, [props, flowPages]);
+    return { pages: out, chapterStartPages: startMap };
+  }, [props.moduleNumber, props.moduleTitle, bookChapters, flowPages, initialChapter]);
+
+  useEffect(() => {
+    chapterStartPagesRef.current = chapterStartPages;
+  }, [chapterStartPages]);
+
+  const activePageModel =
+    pages[Math.max(0, Math.min(pages.length - 1, currentPage))] ?? pages[0];
+  const activeChapterNumber =
+    activePageModel?.chapterNumber ?? props.chapterNumber;
+  const activeChapterTitle =
+    activePageModel?.chapterTitle ?? props.chapterTitle;
+  const activeChapterSlug = activePageModel?.chapterSlug ?? props.chapterSlug;
+
+  useEffect(() => {
+    if (activeChapterSlug) {
+      activeChapterSlugRef.current = activeChapterSlug;
+    }
+  }, [activeChapterSlug]);
+
+  const jumpToChapterInBook = useCallback((slug: string) => {
+    const idx = chapterStartPagesRef.current[slug];
+    if (typeof idx === "number" && pfRef.current) {
+      pfRef.current.turnToPage(idx);
+      setCurrentPage(idx);
+      activeChapterSlugRef.current = slug;
+      return true;
+    }
+    return false;
+  }, []);
 
   const pageInstanceKey = flowPages?.key ?? `${props.chapterSlug}-init`;
 
@@ -651,19 +818,23 @@ function BookReaderOverlay({
     const dynamicPageW = isPortraitBox ? bookBox.w : Math.floor(bookBox.w / 2);
     const dynamicPageH = bookBox.h;
 
-    // When switching chapters inside Book Mode, open directly on the 1st readable spread (index 1);
-    // when re-paginating on resize/font change, restore the user's approximate reading position.
+    // Open directly on the chapter the user clicked "Read as Book" from (or preserve position on resize/font change)
     let startPage = 0;
-    try {
-      if (window.sessionStorage.getItem(START_FIRST_KEY) === "1" && pageNodes.length > 1) {
-        startPage = 1;
-      } else if (savedRatioRef.current !== null && pageNodes.length > 2) {
-        const approx = Math.round(savedRatioRef.current * (pageNodes.length - 1));
-        startPage = Math.max(0, Math.min(pageNodes.length - 1, approx));
-        savedRatioRef.current = null;
+    const targetSlug = targetChapterSlugRef.current;
+    if (targetSlug && typeof chapterStartPagesRef.current[targetSlug] === "number") {
+      startPage = chapterStartPagesRef.current[targetSlug];
+    } else if (savedRatioRef.current !== null && pageNodes.length > 2) {
+      const approx = Math.round(savedRatioRef.current * (pageNodes.length - 1));
+      startPage = Math.max(0, Math.min(pageNodes.length - 1, approx));
+      savedRatioRef.current = null;
+    } else {
+      try {
+        if (window.sessionStorage.getItem(START_FIRST_KEY) === "1" && pageNodes.length > 1) {
+          startPage = 1;
+        }
+      } catch {
+        // Ignore storage restrictions
       }
-    } catch {
-      // Ignore storage restrictions
     }
 
     const pf = new PageFlip(root, {
@@ -689,13 +860,11 @@ function BookReaderOverlay({
     pf.on("init", () => {
       setCurrentPage(pf.getCurrentPageIndex());
       setOrientation(pf.getOrientation());
-      // Clear flag only after StPageFlip confirms initialization (Strict-Mode safe)
-      if (startPage === 1) {
-        try {
-          window.sessionStorage.removeItem(START_FIRST_KEY);
-        } catch {
-          // Ignore storage restrictions
-        }
+      targetChapterSlugRef.current = null;
+      try {
+        window.sessionStorage.removeItem(START_FIRST_KEY);
+      } catch {
+        // Ignore storage restrictions
       }
     });
 
@@ -827,7 +996,7 @@ function BookReaderOverlay({
   };
 
   const changeFontSize = (delta: number) => {
-    const next = Math.min(18, Math.max(12, Number((fontSize + delta).toFixed(1))));
+    const next = Math.min(24, Math.max(14, Number((fontSize + delta).toFixed(1))));
     setFontSize(next);
     savePrefs(theme, soundOn, next);
   };
@@ -851,14 +1020,11 @@ function BookReaderOverlay({
           {/* Main Hardcover Face */}
           <div className="flex flex-1 flex-col justify-between p-6 sm:p-10">
             <div className="flex items-center justify-between gap-2 border-b border-[#d6d0c4] pb-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/logo-investingradar.png"
-                alt="InvestingRadar"
-                className="h-5 w-auto sm:h-6"
-              />
+              <span className="font-display rounded-[2px] bg-[#b91c1c] px-2.5 py-1 text-[16px] font-bold uppercase tracking-[0.04em] text-white">
+                ExamNotes
+              </span>
               <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#6b7280]">
-                Learn Edition
+                Study Edition
               </span>
             </div>
 
@@ -867,19 +1033,21 @@ function BookReaderOverlay({
                 Module {props.moduleNumber} &middot; {props.moduleTitle}
               </div>
               <div className="mt-4 font-serif text-[52px] font-semibold leading-none tabular-nums text-[#b91c1c]/90 sm:text-[64px]">
-                {String(props.chapterNumber).padStart(2, "0")}
+                {String(bookChapters.length).padStart(2, "0")}
               </div>
               <div className="my-4 h-[2px] w-14 bg-[#171725]" />
               <h1 className="font-serif text-[28px] font-semibold leading-[1.15] text-[#111827] sm:text-[34px]">
-                {props.chapterTitle}
+                {props.moduleTitle}
               </h1>
               <p className="mt-3 max-w-[380px] text-[13.5px] leading-relaxed text-[#4b5563]">
-                {props.summary}
+                Complete continuous study edition — {bookChapters.length}{" "}
+                {bookChapters.length === 1 ? "chapter" : "chapters"} in sequence,
+                with exam tables, revision notes, and quick-check quizzes.
               </p>
             </div>
 
             <div className="flex items-center justify-between border-t border-[#d6d0c4] pt-3 text-[11px] text-[#6b7280]">
-              <span>investingradar.in</span>
+              <span>Government Exam Notes</span>
               <span className="font-semibold text-[#b91c1c]">
                 Click or drag corner &rarr;
               </span>
@@ -893,12 +1061,9 @@ function BookReaderOverlay({
       return (
         <div className="flex h-full flex-col justify-between p-7 sm:p-10">
           <div className="border-b border-white/20 pb-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo-investingradar-dark.svg"
-              alt="InvestingRadar"
-              className="h-5 w-auto sm:h-6"
-            />
+            <span className="font-display inline-flex rounded-[2px] border border-white/30 bg-[#991b1b] px-2.5 py-1 text-[16px] font-bold uppercase tracking-[0.04em] text-white">
+              ExamNotes
+            </span>
           </div>
 
           <div className="my-auto py-6">
@@ -909,31 +1074,19 @@ function BookReaderOverlay({
               {props.moduleTitle}
             </h3>
             <p className="mt-3 max-w-[340px] text-[13.5px] leading-relaxed text-white/80">
-              Clear, story-driven stock market education built for Indian
-              investors — covering fundamentals, market mechanics, and real
-              illustrations.
+              Structured, high-yield study notes and quick-check quizzes tailored
+              for UPSC, SSC, Banking, Railways, and State PSC preparation.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5">
-              {props.nextChapter ? (
-                <Link
-                  href={`/learn/${props.moduleSlug}/${props.nextChapter.slug}`}
-                  onClick={markReopen}
-                  className="inline-flex items-center gap-1.5 rounded-[3px] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#991b1b] transition hover:bg-[#fef2f2]"
-                >
-                  <span>Next: Ch. {props.nextChapter.chapterNumber}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              ) : (
-                <Link
-                  href={`/learn/${props.moduleSlug}`}
-                  onClick={handleClose}
-                  className="inline-flex items-center gap-1.5 rounded-[3px] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#991b1b] transition hover:bg-[#fef2f2]"
-                >
-                  <span>All Chapters</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              )}
+              <Link
+                href={`/learn/${props.moduleSlug}`}
+                onClick={handleClose}
+                className="inline-flex items-center gap-1.5 rounded-[3px] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#991b1b] transition hover:bg-[#fef2f2]"
+              >
+                <span>All Chapters</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
               <button
                 type="button"
                 onClick={handleClose}
@@ -945,9 +1098,9 @@ function BookReaderOverlay({
           </div>
 
           <div className="border-t border-white/20 pt-3 text-[10.5px] leading-relaxed text-white/65">
-            Educational content only — not personalized investment advice.
+            For educational and exam-preparation reference only.
             <div className="mt-1 font-semibold text-white/85">
-              investingradar.in/learn
+              ExamNotes Study Reader
             </div>
           </div>
         </div>
@@ -966,53 +1119,86 @@ function BookReaderOverlay({
               className="text-[10.5px] font-bold uppercase tracking-[0.12em]"
               style={{ color: "var(--ir-muted)" }}
             >
-              Chapter {props.chapterNumber} &middot; {props.moduleLevel}
+              Chapter {page.chapterNumber} &middot; {props.moduleLevel}
             </div>
             <h2
               className="mt-2 font-serif text-[27px] font-semibold leading-[1.18] sm:text-[31px]"
-              style={{ color: "var(--ir-ink-strong)" }}
+              style={{ color: "var(--nb-navy)" }}
             >
-              {props.chapterTitle}
+              {page.chapterTitle}
             </h2>
             <p
               className="mt-3 text-[14.5px] leading-relaxed"
-              style={{ color: "var(--ir-muted)" }}
+              style={{ color: "var(--nb-ink)" }}
             >
-              {props.summary}
+              {page.chapterSummary}
             </p>
 
-            {/* Show FULL uncropped cover graphic when NOT already embedded inside chapter HTML */}
-            {!htmlHasCustomCover && (
-              <div className="mt-4 w-full overflow-hidden rounded-[2px] border border-black/10 bg-white">
-                {props.customCoverPath ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={props.customCoverPath}
-                    alt={props.chapterTitle}
-                    className="block h-auto w-full object-contain"
-                  />
-                ) : (
-                  <div className="w-full [&>figure]:m-0 [&>figure]:border-0 [&_img]:block [&_img]:h-auto [&_img]:w-full [&_img]:object-contain">
-                    <LearnChapterCoverGraphic
-                      moduleSlug={props.moduleSlug}
-                      chapterSlug={props.chapterSlug}
-                      title={props.chapterTitle}
-                    />
+            {/* Clean non-repetitive chapter outline instead of repeating title inside OG card */}
+            {(() => {
+              const headings = Array.from(
+                (page.sectionHtml ?? "").matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)
+              )
+                .map((m) =>
+                  m[1]
+                    .replace(/<[^>]+>/g, "")
+                    .replace(/&amp;/g, "&")
+                    .replace(/&ndash;/g, "–")
+                    .replace(/\s+/g, " ")
+                    .trim()
+                )
+                .filter(Boolean)
+                .slice(0, 8);
+              if (headings.length === 0) return null;
+              return (
+                <div
+                  className="mt-6 border-t-2 border-b pt-3 pb-3"
+                  style={{
+                    borderTopColor: "var(--nb-navy)",
+                    borderBottomColor: "var(--ir-rule)",
+                  }}
+                >
+                  <div
+                    className="mb-2.5 text-[0.78em] font-bold uppercase tracking-[0.1em]"
+                    style={{ color: "var(--nb-red)" }}
+                  >
+                    In This Chapter
                   </div>
-                )}
-              </div>
-            )}
+                  <ol className="space-y-1.5">
+                    {headings.map((h, i) => (
+                      <li
+                        key={i}
+                        className="flex items-baseline gap-2.5 text-[0.95em] leading-snug"
+                        style={{ color: "var(--nb-ink)" }}
+                      >
+                        <span
+                          className="shrink-0 font-bold tabular-nums"
+                          style={{ color: "var(--nb-red)" }}
+                        >
+                          {String(i + 1).padStart(2, "0")}.
+                        </span>
+                        <span>{h.replace(/^\d+\.\s*/, "")}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              );
+            })()}
           </div>
 
           <div
             className="mt-4 flex flex-wrap items-center gap-2.5 border-t pt-3 text-[11.5px]"
             style={{ borderColor: "var(--ir-rule)", color: "var(--ir-muted)" }}
           >
-            <span>{props.readTimeMinutes} min read</span>
+            <span>{page.chapterReadTime} min read</span>
             <span>&middot;</span>
-            <span>Updated {props.updatedLabel}</span>
-            <span>&middot;</span>
-            <span>{props.quiz.length} quiz questions</span>
+            <span>Updated {page.chapterUpdatedLabel}</span>
+            {page.chapterQuiz.length > 0 && (
+              <>
+                <span>&middot;</span>
+                <span>{page.chapterQuiz.length} quiz questions</span>
+              </>
+            )}
           </div>
         </div>
       );
@@ -1022,7 +1208,13 @@ function BookReaderOverlay({
       return (
         <div
           className="ir-book-prose rich-prose"
-          style={{ fontSize: `${fontSize}px`, lineHeight: 1.68 }}
+          style={
+            {
+              "--nb-fs": `${fontSize}px`,
+              fontSize: `${fontSize}px`,
+              lineHeight: 1.46,
+            } as React.CSSProperties
+          }
         >
           <LearnChapterBody html={page.sectionHtml} />
         </div>
@@ -1041,14 +1233,14 @@ function BookReaderOverlay({
           >
             Key Takeaways
           </div>
-          <ol className="divide-y" style={{ borderColor: "var(--ir-rule)" }}>
-            {props.keyTakeaways.map((pt, i) => (
+          <ol className="ir-nb-takeaways divide-y" style={{ borderColor: "var(--ir-rule)" }}>
+            {page.chapterTakeaways.map((pt, i) => (
               <li
                 key={i}
-                className="flex items-baseline gap-3 py-2.5 text-[13.5px] leading-relaxed"
+                className="flex items-baseline gap-3 py-2.5 leading-snug"
                 style={{
                   borderColor: "var(--ir-rule)",
-                  color: "var(--ir-ink)",
+                  color: "var(--nb-ink)",
                 }}
               >
                 <span
@@ -1068,7 +1260,7 @@ function BookReaderOverlay({
     if (page.kind === "quiz") {
       return (
         <div className="[&>section]:mt-0 [&>section]:border-0 [&>section]:bg-transparent [&>section]:p-0">
-          <LearnQuiz items={props.quiz} />
+          <LearnQuiz items={page.chapterQuiz} />
         </div>
       );
     }
@@ -1084,14 +1276,14 @@ function BookReaderOverlay({
             className="font-serif text-[15px] italic"
             style={{ color: "var(--ir-muted)" }}
           >
-            &ldquo;The stock market is a device for transferring money from the
-            impatient to the patient.&rdquo;
+            &ldquo;The Constitution is not a mere lawyer&rsquo;s document; it is
+            a vehicle of life, and its spirit is always the spirit of age.&rdquo;
           </div>
           <div
             className="mt-2 text-[11px] font-bold uppercase tracking-[0.1em]"
             style={{ color: "var(--ir-muted)" }}
           >
-            &mdash; Warren Buffett
+            &mdash; Dr. B. R. Ambedkar
           </div>
           <div
             className="mx-auto mt-3 h-px w-16"
@@ -1111,48 +1303,38 @@ function BookReaderOverlay({
           className="text-[11px] font-bold uppercase tracking-[0.1em]"
           style={{ color: "var(--ir-muted)" }}
         >
-          End of Chapter {props.chapterNumber}
+          End of Book
         </div>
         <h3
           className="mt-2 font-serif text-[23px] font-semibold leading-snug"
           style={{ color: "var(--ir-ink-strong)" }}
         >
-          {props.chapterTitle}
+          {props.moduleTitle}
         </h3>
         <div className="mt-6 flex w-full max-w-[240px] flex-col gap-2.5">
-          {props.nextChapter ? (
-            <Link
-              href={`/learn/${props.moduleSlug}/${props.nextChapter.slug}`}
-              onClick={markReopen}
-              className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-[#b91c1c] px-4 py-2.5 text-[12.5px] font-semibold text-white transition hover:bg-[#991b1b]"
-            >
-              <span>Next: Ch. {props.nextChapter.chapterNumber}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          ) : (
-            <Link
-              href={`/learn/${props.moduleSlug}`}
-              onClick={handleClose}
-              className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-[#b91c1c] px-4 py-2.5 text-[12.5px] font-semibold text-white transition hover:bg-[#991b1b]"
-            >
-              <span>Back to Module {props.moduleNumber}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          )}
-          {props.prevChapter && (
-            <Link
-              href={`/learn/${props.moduleSlug}/${props.prevChapter.slug}`}
-              onClick={markReopen}
-              className="inline-flex items-center justify-center gap-2 rounded-[3px] border px-4 py-2 text-[12.5px] font-medium transition hover:border-[#b91c1c] hover:text-[#b91c1c]"
-              style={{
-                borderColor: "var(--ir-rule)",
-                color: "var(--ir-ink)",
-              }}
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Prev: Ch. {props.prevChapter.chapterNumber}</span>
-            </Link>
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              pfRef.current?.turnToPage(0);
+              setCurrentPage(0);
+            }}
+            className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-[#b91c1c] px-4 py-2.5 text-[12.5px] font-semibold text-white transition hover:bg-[#991b1b]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to Front Cover</span>
+          </button>
+          <Link
+            href={`/learn/${props.moduleSlug}`}
+            onClick={handleClose}
+            className="inline-flex items-center justify-center gap-2 rounded-[3px] border px-4 py-2 text-[12.5px] font-medium transition hover:border-[#b91c1c] hover:text-[#b91c1c]"
+            style={{
+              borderColor: "var(--ir-rule)",
+              color: "var(--ir-ink)",
+            }}
+          >
+            <span>All Chapters</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
           <button
             type="button"
             onClick={handleClose}
@@ -1242,7 +1424,7 @@ function BookReaderOverlay({
             <span className="hidden font-normal text-[#64748b] lg:inline">
               Module {props.moduleNumber} &middot;{" "}
             </span>
-            Ch. {props.chapterNumber}: {props.chapterTitle}
+            Ch. {activeChapterNumber}: {activeChapterTitle}
           </div>
         </div>
 
@@ -1513,20 +1695,42 @@ function BookReaderOverlay({
                           modChapters.map((c) => {
                             const active =
                               m.slug === props.moduleSlug &&
-                              c.slug === props.chapterSlug;
+                              c.slug === activeChapterSlug;
+                            const isSameMod = m.slug === props.moduleSlug;
+                            if (isSameMod) {
+                              return (
+                                <button
+                                  key={c.id}
+                                  type="button"
+                                  onClick={() => {
+                                    setTocOpen(false);
+                                    jumpToChapterInBook(c.slug);
+                                  }}
+                                  className={cn(
+                                    "flex w-full items-baseline gap-2 border-l-[3px] px-4 py-2 text-left text-[12.5px] leading-snug transition",
+                                    active
+                                      ? "border-[#b91c1c] bg-[#fef2f2] font-semibold text-[#b91c1c]"
+                                      : "border-transparent text-[#334155] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
+                                  )}
+                                >
+                                  <span className="shrink-0 tabular-nums text-[11px] opacity-70">
+                                    {c.chapterNumber}.
+                                  </span>
+                                  <span>{c.title}</span>
+                                </button>
+                              );
+                            }
                             return (
                               <Link
                                 key={c.id}
                                 href={`/learn/${m.slug}/${c.slug}`}
                                 onClick={() => {
                                   setTocOpen(false);
-                                  if (!active) markReopen();
+                                  markReopen();
                                 }}
                                 className={cn(
                                   "flex items-baseline gap-2 border-l-[3px] px-4 py-2 text-[12.5px] leading-snug transition",
-                                  active
-                                    ? "border-[#b91c1c] bg-[#fef2f2] font-semibold text-[#b91c1c]"
-                                    : "border-transparent text-[#334155] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
+                                  "border-transparent text-[#334155] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
                                 )}
                               >
                                 <span className="shrink-0 tabular-nums text-[11px] opacity-70">
@@ -1546,11 +1750,11 @@ function BookReaderOverlay({
 
             <div className="shrink-0 border-t border-[#e5e7eb] bg-white px-4 py-2.5 text-[11.5px]">
               <Link
-                href="/learn"
+                href="/"
                 onClick={handleClose}
                 className="font-semibold text-[#1e3a8a] hover:underline"
               >
-                &larr; All Modules Overview
+                &larr; All Subjects Overview
               </Link>
             </div>
           </aside>
@@ -1625,19 +1829,38 @@ function BookReaderOverlay({
                           modChapters.map((c) => {
                             const active =
                               m.slug === props.moduleSlug &&
-                              c.slug === props.chapterSlug;
+                              c.slug === activeChapterSlug;
+                            const isSameMod = m.slug === props.moduleSlug;
+                            if (isSameMod) {
+                              return (
+                                <button
+                                  key={c.id}
+                                  type="button"
+                                  onClick={() => jumpToChapterInBook(c.slug)}
+                                  className={cn(
+                                    "flex w-full items-baseline gap-2 border-l-[3px] px-4 py-2 text-left text-[12.5px] leading-snug transition",
+                                    active
+                                      ? "border-[#b91c1c] bg-[#fef2f2] font-semibold text-[#b91c1c]"
+                                      : "border-transparent text-[#334155] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
+                                  )}
+                                >
+                                  <span className="shrink-0 tabular-nums text-[11px] opacity-70">
+                                    {c.chapterNumber}.
+                                  </span>
+                                  <span>{c.title}</span>
+                                </button>
+                              );
+                            }
                             return (
                               <Link
                                 key={c.id}
                                 href={`/learn/${m.slug}/${c.slug}`}
                                 onClick={() => {
-                                  if (!active) markReopen();
+                                  markReopen();
                                 }}
                                 className={cn(
                                   "flex items-baseline gap-2 border-l-[3px] px-4 py-2 text-[12.5px] leading-snug transition",
-                                  active
-                                    ? "border-[#b91c1c] bg-[#fef2f2] font-semibold text-[#b91c1c]"
-                                    : "border-transparent text-[#334155] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
+                                  "border-transparent text-[#334155] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
                                 )}
                               >
                                 <span className="shrink-0 tabular-nums text-[11px] opacity-70">
@@ -1657,11 +1880,11 @@ function BookReaderOverlay({
 
             <div className="shrink-0 border-t border-[#e5e7eb] bg-white px-4 py-2.5 text-[11.5px]">
               <Link
-                href="/learn"
+                href="/"
                 onClick={handleClose}
                 className="font-semibold text-[#1e3a8a] hover:underline"
               >
-                &larr; All Modules Overview
+                &larr; All Subjects Overview
               </Link>
             </div>
           </aside>
@@ -1714,8 +1937,9 @@ function BookReaderOverlay({
                   key={idx}
                   data-density="soft"
                   className="ir-stf-page"
+                  style={{ "--nb-fs": `${fontSize}px` } as React.CSSProperties}
                 >
-                  <div className="flex h-full flex-col overflow-hidden px-4 pb-3 pt-4 sm:px-8 sm:pb-3.5 sm:pt-6">
+                  <div className="ir-book-inner-pad flex h-full flex-col overflow-hidden pr-4 pb-3 pt-4 sm:pr-7 sm:pb-3.5 sm:pt-5">
                     {/* Running Header */}
                     <div
                       className="mb-3 flex shrink-0 items-center justify-between gap-3 border-b pb-1.5 text-[10px] font-bold uppercase tracking-[0.07em]"
@@ -1746,7 +1970,7 @@ function BookReaderOverlay({
                         color: "var(--ir-muted)",
                       }}
                     >
-                      <span>InvestingRadar</span>
+                      <span>ExamNotes</span>
                       <span>{page.folio}</span>
                     </div>
                   </div>
@@ -1867,7 +2091,7 @@ export function LearnBookProvider({ children }: { children: React.ReactNode }) {
         typeof document !== "undefined" &&
         createPortal(
           <BookReaderOverlay
-            key={`${chapterProps.moduleSlug}/${chapterProps.chapterSlug}`}
+            key={chapterProps.moduleSlug}
             props={chapterProps}
             onClose={closeBook}
           />,
