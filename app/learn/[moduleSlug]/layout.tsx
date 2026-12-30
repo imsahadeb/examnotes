@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { LearnBookProvider } from "@/components/LearnBookReader";
+import { LearnLanguageProvider } from "@/components/LearnLanguage";
 import { LearnSidebar } from "@/components/LearnSidebar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -25,20 +26,22 @@ async function LearnModuleShell({ children }: { children: React.ReactNode }) {
       : settings.siteName;
 
   return (
-    <LearnBookProvider>
-      <div className="flex min-h-screen flex-col bg-white">
-        <SiteHeader siteName={siteName} />
+    <LearnLanguageProvider>
+      <LearnBookProvider>
+        <div className="flex min-h-screen flex-col bg-white">
+          <SiteHeader siteName={siteName} />
 
-        <main className="w-full flex-1 px-0 py-4 sm:px-6 sm:py-7 lg:px-8">
-          <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row">
-            <LearnSidebar modules={modules} chapters={chapters} />
-            <div className="min-w-0 flex-1">{children}</div>
-          </div>
-        </main>
+          <main className="w-full flex-1 px-0 py-4 sm:px-6 sm:py-7 lg:px-8">
+            <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row">
+              <LearnSidebar modules={modules} chapters={chapters} />
+              <div className="min-w-0 flex-1">{children}</div>
+            </div>
+          </main>
 
-        <SiteFooter siteName={siteName} />
-      </div>
-    </LearnBookProvider>
+          <SiteFooter siteName={siteName} />
+        </div>
+      </LearnBookProvider>
+    </LearnLanguageProvider>
   );
 }
 

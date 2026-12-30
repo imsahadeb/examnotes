@@ -35,6 +35,16 @@ export function extractChapterHeadings(html: string): {
       used.add(id);
       headings.push({ id, text });
       if (/id\s*=/i.test(attrs)) return full;
+      if (/class\s*=\s*"([^"]*)"/i.test(attrs)) {
+        const mergedAttrs = attrs.replace(
+          /class\s*=\s*"([^"]*)"/i,
+          (_, cls: string) =>
+            cls.includes("scroll-mt-24")
+              ? `class="${cls}"`
+              : `class="${cls} scroll-mt-24"`
+        );
+        return `<h2${mergedAttrs} id="${id}">${inner}</h2>`;
+      }
       return `<h2${attrs} id="${id}" class="scroll-mt-24">${inner}</h2>`;
     }
   );

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Antonio, Geist_Mono, Inter, Kalam, Source_Serif_4 } from "next/font/google";
+import { Antonio, Geist_Mono, Hind_Siliguri, Inter, Kalam, Source_Serif_4 } from "next/font/google";
 import { SnowEffect } from "@/components/SnowEffect";
 import { VisitorTracker } from "@/components/VisitorTracker";
 import { getCachedSettings } from "@/lib/public-cache";
@@ -48,6 +48,12 @@ const kalam = Kalam({
   variable: "--font-kalam",
   subsets: ["latin"],
   weight: ["400", "700"],
+});
+
+const hindSiliguri = Hind_Siliguri({
+  variable: "--font-bengali",
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const siteUrl = getSiteUrl();
@@ -99,7 +105,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sourceSerif.variable} ${antonio.variable} ${geistMono.variable} ${kalam.variable} h-full antialiased`}
+      className={`${inter.variable} ${sourceSerif.variable} ${antonio.variable} ${geistMono.variable} ${kalam.variable} ${hindSiliguri.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#1f2937] font-sans">
         <script

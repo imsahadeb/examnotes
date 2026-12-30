@@ -1,0 +1,339 @@
+"use client";
+
+import { useMemo } from "react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ChevronRight, Clock } from "lucide-react";
+import {
+  LearnChapterBody,
+  extractChapterHeadings,
+} from "@/components/LearnChapterBody";
+import {
+  LearnBookReaderTrigger,
+  type BookCatalogChapter,
+  type BookCatalogModule,
+} from "@/components/LearnBookReader";
+import { LearnCompleteButton } from "@/components/LearnCompleteButton";
+import { LearnLangToggle, useLearnLanguage } from "@/components/LearnLanguage";
+import { LearnQuiz } from "@/components/LearnQuiz";
+import { LearnShareButtons } from "@/components/LearnShareButtons";
+import { LearnTocNav, type LearnTocItem } from "@/components/LearnTocNav";
+import { POLITY_BN_CHAPTERS } from "@/lib/learn-polity-bn";
+import type { LearnQuizItem } from "@/lib/types";
+
+interface NavChapterRef {
+  slug: string;
+  chapterNumber: number;
+  title: string;
+}
+
+export interface LearnChapterViewProps {
+  mod: {
+    id: string;
+    moduleNumber: number;
+    slug: string;
+    title: string;
+    level: string;
+    accentColor: string;
+  };
+  chapter: {
+    id: string;
+    slug: string;
+    chapterNumber: number;
+    title: string;
+    summary: string;
+    readTimeMinutes: number;
+    keyTakeaways: string[];
+    quiz: LearnQuizItem[];
+  };
+  englishHtmlWithIds: string;
+  englishHeadings: Array<{ id: string; text: string }>;
+  updatedLabel: string;
+  shareUrl: string;
+  prevChapter: NavChapterRef | null;
+  nextChapter: NavChapterRef | null;
+  allModules: BookCatalogModule[];
+  allChapters: BookCatalogChapter[];
+}
+
+export function LearnChapterView({
+  mod,
+  chapter,
+  englishHtmlWithIds,
+  englishHeadings,
+  updatedLabel,
+  shareUrl,
+  prevChapter,
+  nextChapter,
+  allModules,
+  allChapters,
+}: LearnChapterViewProps) {
+  const { lang } = useLearnLanguage();
+
+  const isPolityModule = mod.slug === "indian-polity-and-constitution";
+  const bnOverlay =
+    lang === "bn" && isPolityModule
+      ? POLITY_BN_CHAPTERS[chapter.slug]
+      : undefined;
+  const usingBn = Boolean(bnOverlay);
+
+  const { activeHtml, activeHeadings } = useMemo(() => {
+    if (!bnOverlay) {
+      return {
+        activeHtml: englishHtmlWithIds,
+        activeHeadings: englishHeadings,
+      };
+    }
+    const extracted = extractChapterHeadings(bnOverlay.contentHtml);
+    return {
+      activeHtml: extracted.htmlWithIds,
+      activeHeadings: extracted.headings,
+    };
+  }, [bnOverlay, englishHtmlWithIds, englishHeadings]);
+
+  const activeTitle = bnOverlay?.title ?? chapter.title;
+  const activeSummary = bnOverlay?.summary ?? chapter.summary;
+  const activeTakeaways = bnOverlay?.keyTakeaways ?? chapter.keyTakeaways;
+  const activeQuiz = bnOverlay?.quiz ?? chapter.quiz;
+
+  const prevTitle = prevChapter
+    ? (lang === "bn" && isPolityModule
+        ? POLITY_BN_CHAPTERS[prevChapter.slug]?.title
+        : undefined) ?? prevChapter.title
+    : "";
+  const nextTitle = nextChapter
+    ? (lang === "bn" && isPolityModule
+        ? POLITY_BN_CHAPTERS[nextChapter.slug]?.title
+        : undefined) ?? nextChapter.title
+    : "";
+
+  const tocItems: LearnTocItem[] = [
+    ...activeHeadings.map((h) => ({
+      id: h.id,
+      label: h.text,
+      group: "section" as const,
+    })),
+    ...(activeTakeaways.length > 0
+      ? [
+          {
+            id: "key-takeaways",
+            label: usingBn ? "মূল পয়েন্ট (Key Takeaways)" : "Key Takeaways",
+            group: "footer" as const,
+          },
+        ]
+      : []),
+    ...(activeQuiz.length > 0
+      ? [
+          {
+            id: "quick-quiz",
+            label: usingBn
+              ? `কুইজ (Quick Check · ${activeQuiz.length})`
+              : `Quick Check Quiz (${activeQuiz.length})`,
+            group: "footer" as const,
+          },
+        ]
+      : []),
+  ];
+
+  return (
+    <div className="flex flex-col gap-6 lg:flex-row">
+      <article className="min-w-0 flex-1">
+        <div className="px-3 sm:px-0">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-[12px] font-medium text-[#64748b]"
+          >
+            <Link href="/" className="hover:text-[#b91c1c]">
+              Subjects
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5" />
+            <Link href={`/learn/${mod.slug}`} className="hover:text-[#b91c1c]">
+              Module {mod.moduleNumber}: {mod.title}
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5" />
+            <span className="font-semibold text-[#111827]">
+              Ch. {chapter.chapterNumber}
+            </span>
+          </nav>
+
+          <div className="mt-4 flex items-center gap-2.5">
+            <span
+              className="inline-block h-1 w-10"
+              style={{ backgroundColor: mod.accentColor }}
+            />
+            <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b]">
+              Chapter {chapter.chapterNumber} · {mod.level}
+            </span>
+          </div>
+
+          <h1
+            className={
+              usingBn
+                ? "mt-2 text-[30px] font-bold leading-tight text-[#111827] sm:text-[36px]"
+                : "mt-2 font-serif text-[32px] font-semibold leading-tight text-[#111827] sm:text-[38px]"
+            }
+            style={
+              usingBn
+                ? { fontFamily: "var(--font-bengali), sans-serif" }
+                : undefined
+            }
+          >
+            {activeTitle}
+          </h1>
+          <p
+            className="mt-2.5 text-[16px] leading-relaxed text-[#475569]"
+            style={
+              usingBn
+                ? { fontFamily: "var(--font-bengali), sans-serif" }
+                : undefined
+            }
+          >
+            {activeSummary}
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-y border-[#e5e7eb] py-2.5 text-[12.5px] text-[#6b7280]">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5" />
+                {chapter.readTimeMinutes} min read
+              </span>
+              <span>Updated {updatedLabel}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {isPolityModule && <LearnLangToggle />}
+              <LearnBookReaderTrigger
+                moduleId={mod.id}
+                moduleSlug={mod.slug}
+                moduleNumber={mod.moduleNumber}
+                moduleTitle={mod.title}
+                moduleLevel={mod.level}
+                chapterSlug={chapter.slug}
+                chapterNumber={chapter.chapterNumber}
+                chapterTitle={activeTitle}
+                summary={activeSummary}
+                readTimeMinutes={chapter.readTimeMinutes}
+                updatedLabel={updatedLabel}
+                contentHtml={activeHtml}
+                keyTakeaways={activeTakeaways}
+                quiz={activeQuiz}
+                prevChapter={prevChapter}
+                nextChapter={nextChapter}
+                allModules={allModules}
+                allChapters={allChapters}
+              />
+              <LearnCompleteButton chapterId={chapter.id} />
+            </div>
+          </div>
+
+          {lang === "bn" && isPolityModule && !usingBn && (
+            <div className="mt-3 rounded-[3px] border border-[#fde68a] bg-[#fffbeb] px-3.5 py-2 text-[13px] font-medium text-[#92400e]">
+              বাংলা সংস্করণ শীঘ্রই আসছে — এখন ইংরেজি সংস্করণ দেখানো হচ্ছে।
+            </div>
+          )}
+        </div>
+
+        <div className="ir-nb-article mt-4 sm:mt-6">
+          <LearnChapterBody html={activeHtml} />
+
+          {activeTakeaways.length > 0 && (
+            <section
+              id="key-takeaways"
+              className="mt-8 scroll-mt-24 border-t-2 border-[#1e3a8a] border-b border-b-[#cbd5e1] bg-[#fef9c3]/60 px-5 py-4"
+            >
+              <h2 className="text-[15px] font-bold uppercase tracking-[0.04em] text-[#b91c1c]">
+                {usingBn ? "মূল পয়েন্ট (Key Takeaways)" : "Key Takeaways"}
+              </h2>
+              <ol className="mt-2.5 divide-y divide-[#e2e8f0]">
+                {activeTakeaways.map((pt, i) => (
+                  <li
+                    key={i}
+                    className="flex items-baseline gap-3 py-2 first:pt-1 last:pb-0 text-[16px] leading-snug text-[#111827]"
+                  >
+                    <span className="min-w-[22px] shrink-0 font-bold tabular-nums text-[#b91c1c]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          <LearnQuiz
+            key={`${usingBn ? "bn" : "en"}-${chapter.slug}`}
+            items={activeQuiz}
+          />
+        </div>
+
+        <div className="mt-8 border-t border-[#e5e7eb] px-3 pt-6 sm:mt-10 sm:px-0">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {prevChapter ? (
+              <Link
+                href={`/learn/${mod.slug}/${prevChapter.slug}`}
+                className="group flex h-full flex-col justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-left transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+              >
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  {usingBn ? "আগের অধ্যায়" : "Previous Chapter"}
+                </span>
+                <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
+                  {prevChapter.chapterNumber}. {prevTitle}
+                </span>
+              </Link>
+            ) : (
+              <Link
+                href={`/learn/${mod.slug}`}
+                className="group flex h-full flex-col justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-left transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+              >
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Subject Overview
+                </span>
+                <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
+                  Back to Module {mod.moduleNumber}
+                </span>
+              </Link>
+            )}
+
+            {nextChapter ? (
+              <Link
+                href={`/learn/${mod.slug}/${nextChapter.slug}`}
+                className="group flex h-full flex-col items-end justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-right transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+              >
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
+                  {usingBn ? "পরের অধ্যায়" : "Next Chapter"}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+                <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
+                  {nextChapter.chapterNumber}. {nextTitle}
+                </span>
+              </Link>
+            ) : (
+              <Link
+                href="/"
+                className="group flex h-full flex-col items-end justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-right transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+              >
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
+                  Completed Subject
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+                <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
+                  Explore All Subjects
+                </span>
+              </Link>
+            )}
+          </div>
+        </div>
+      </article>
+
+      <aside className="hidden xl:block xl:w-[228px] xl:shrink-0">
+        <div className="sticky top-[116px] space-y-5 pl-2">
+          <LearnShareButtons
+            url={shareUrl}
+            title={`${activeTitle} - ${mod.title}`}
+          />
+          <LearnTocNav items={tocItems} />
+        </div>
+      </aside>
+    </div>
+  );
+}
