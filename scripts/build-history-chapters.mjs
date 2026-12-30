@@ -34,28 +34,30 @@ const allSource = [
 
 const FORBIDDEN = /\b(PDF|handwritten|DTL|cheat-sheet|revision sheet|notebook-style|pp\.)\b/i;
 
-const generated = allSource.map((ch) => {
-  const quiz = quizzes[String(ch.chapterNumber)] ?? [];
+const generated = allSource.map((ch, idx) => {
+  const chapterNumber = idx + 1;
+  const quizLookupKey = ch.quizKey ?? String(ch.chapterNumber);
+  const quiz = quizzes[quizLookupKey] ?? [];
   if (quiz.length < 3) {
-    throw new Error(`Chapter ${ch.chapterNumber} expected at least 3 quiz items, got ${quiz.length}`);
+    throw new Error(`Chapter ${chapterNumber} (key ${quizLookupKey}) expected at least 3 quiz items, got ${quiz.length}`);
   }
   const textBundle = `${ch.title}\n${ch.summary}\n${ch.contentHtml}\n${ch.keyTakeaways.join("\n")}`;
   const bad = textBundle.match(FORBIDDEN);
   if (bad) {
-    throw new Error(`Chapter ${ch.chapterNumber} contains forbidden term: ${bad[0]}`);
+    throw new Error(`Chapter ${chapterNumber} contains forbidden term: ${bad[0]}`);
   }
   if (ch.contentHtml.includes("**")) {
-    throw new Error(`Chapter ${ch.chapterNumber} contains raw markdown **`);
+    throw new Error(`Chapter ${chapterNumber} contains raw markdown **`);
   }
   return {
-    id: `ch-history-${String(ch.chapterNumber).padStart(2, "0")}`,
+    id: ch.id ?? `ch-history-${String(ch.chapterNumber).padStart(2, "0")}`,
     moduleId: "mod-modern-history",
     slug: ch.slug,
-    chapterNumber: ch.chapterNumber,
+    chapterNumber,
     title: ch.title,
     summary: ch.summary,
     readTimeMinutes: ch.readTimeMinutes,
-    sortOrder: ch.chapterNumber * 10,
+    sortOrder: chapterNumber * 10,
     status: "published",
     contentHtml: ch.contentHtml,
     keyTakeaways: ch.keyTakeaways,

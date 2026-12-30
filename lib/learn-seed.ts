@@ -27,10 +27,10 @@ export const DEFAULT_LEARNING_MODULES: LearningModule[] = [
     moduleNumber: 2,
     title: "Modern Indian History",
     description:
-      "Complete Modern Indian History textbook across 24 chapters — Carnatic Wars, Plassey & Buxar, Mysore & Maratha Wars, British Policies, Reforms, Freedom Struggle, Independence, and Governor-Generals.",
+      "Complete Modern Indian History textbook across 25 chapters — Advent of Europeans, Carnatic Wars, Plassey & Buxar, Mysore & Maratha Wars, British Policies, Reforms, Freedom Struggle, Independence, and Governor-Generals.",
     accentColor: "#1e3a8a",
     level: "Beginner",
-    plannedChapterCount: 24,
+    plannedChapterCount: 25,
     sortOrder: 20,
     status: "published",
   },

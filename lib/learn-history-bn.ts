@@ -5,6 +5,181 @@ import { HISTORY_BN_16_20 } from "./learn-history-bn-16-20";
 import { HISTORY_BN_21_24 } from "./learn-history-bn-21-24";
 
 export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
+  "advent-of-europeans-in-india": {
+    title: "Advent of Europeans in India (1498–1740)",
+    summary:
+      "Vasco da Gama ও পর্তুগিজদের আগমন, ইউরোপীয়দের আসার সঠিক ক্রম (Portuguese, Dutch, English, Danes, French), কে প্রথম এল ও কে শেষ গেল, প্রথম ও প্রধান কারখানা, গুরুত্বপূর্ণ ব্যক্তিত্ব এবং Battle of Colachel।",
+    contentHtml: `<div class="hand-sheet">
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">1. Why Europeans Came &amp; Vasco da Gama (1498)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>কারণ:</strong> <strong>1453</strong> সালে অটোমান তুর্কিদের <strong>Constantinople</strong> দখলের ফলে স্থলপথের মসলা বাণিজ্য বন্ধ হয়ে যায়</li>
+        <li><strong>1487–88:</strong> পর্তুগিজ নাবিক <strong>Bartolomeu Dias</strong> আফ্রিকার দক্ষিণ প্রান্ত (<em>Cape of Good Hope</em>) ঘুরে পৌঁছান</li>
+        <li><mark>Vasco da Gama (May 1498):</mark> Cape of Good Hope ঘুরে গুজরাটি নাবিক <strong>Abdul Majid</strong>-এর সহায়তায় ভারতে পৌঁছান</li>
+        <li>কেরালার <strong>Calicut (Kozhikode)</strong> বন্দরে নামেন — হিন্দু শাসক <strong>Zamorin (Samudri)</strong> তাঁকে স্বাগত জানান</li>
+        <li>কালোমরিচ ও মসলা নিয়ে পর্তুগালে ফিরে যাত্রা খরচের প্রায় <strong>60 গুণ</strong> লাভ করেন!</li>
+        <li><strong>পরবর্তী যাত্রা:</strong> 2য় যাত্রা (1502) · 3য় যাত্রা (1524, ভাইসরয় হয়ে আসেন; <strong>Cochin-এ মৃত্যু</strong>)</li>
+      </ul>
+    </div>
+    <div class="hand-oval">
+      <strong>Arrival Order: P – D – E – Dan – Fren</strong>
+      <b>1. P</b>ortuguese (1498)<br />
+      <b>2. D</b>utch (1605)<br />
+      <b>3. E</b>nglish (1608 / 1611 / 1613)<br />
+      <b>4. Dan</b>es (1620)<br />
+      <b>5. Fren</b>ch (1668)
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">2. Company Formation vs. Arrival in India (Exam Trap!)</h2>
+      <table class="hand-table">
+        <thead>
+          <tr>
+            <th>Power</th>
+            <th>Company Formed</th>
+            <th>Arrived / 1st Factory</th>
+            <th>Left India</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Portuguese</strong></td><td>Estado da India (1505)</td><td><strong>1498</strong> (Calicut আগমন)</td><td><strong>1961</strong> (Goa — <em>সর্বশেষ!</em>)</td></tr>
+          <tr><td><strong>Dutch</strong></td><td>VOC (<strong>1602</strong>)</td><td><strong>1605</strong> (Masulipatnam)</td><td>1759 পরাজয় / <strong>1825</strong> চুক্তি</td></tr>
+          <tr><td><strong>English</strong></td><td>EIC (<strong>1600</strong>)</td><td>1608 / <strong>1611</strong> (T) / <strong>1613</strong> (P)</td><td><strong>15 Aug 1947</strong></td></tr>
+          <tr><td><strong>Danes</strong></td><td>Danish EIC (1616)</td><td><strong>1620</strong> (Tranquebar, TN)</td><td><strong>1845</strong> (ব্রিটিশদের কাছে <em>বিক্রি</em>)</td></tr>
+          <tr><td><strong>French</strong></td><td>French EIC (1664)</td><td><strong>1668</strong> (Surat)</td><td><strong>1954</strong> (de facto) / 1962 (de jure)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">First In, Last Out!</span>
+      <strong>প্রথম আগমন:</strong> Portuguese (<strong>1498</strong>)<br />
+      <strong>সর্বশেষ প্রস্থান:</strong> Portuguese (<strong>19 Dec 1961</strong>, <em>Operation Vijay</em>-এর মাধ্যমে Goa, Daman ও Diu মুক্ত — প্রায় 463 বছর!)<br />
+      <small><strong>Trap:</strong> ইংরেজ EIC (1600) ডাচ VOC (1602)-এর আগে গঠিত হলেও ভারতে <strong>ডাচরা আগে কারখানা খোলে</strong> (1605)!</small>
+    </div>
+  </div>
+</div>
+
+[[visual:history-european-chronology]]
+[[visual:history-map-european-factories]]
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">3. The Portuguese (1498–1961) — Key Viceroys &amp; Contributions</h2>
+  <div class="hand-row">
+    <div>
+      <ul class="hand-list">
+        <li><strong>প্রথম কারখানা ও দুর্গ:</strong> <strong>Calicut (1500)</strong> (<em>Pedro Álvares Cabral</em>) &rarr; <mark>1st স্থায়ী: Cochin (1503)</mark> (<em>Fort Emmanuel</em>) &rarr; <mark class="hand-blue">2nd: Cannanore (1505)</mark></li>
+        <li><strong>Francisco de Almeida (1505–09):</strong> ভারতের <strong>প্রথম পর্তুগিজ ভাইসরয়</strong> · চালু করেন <strong>Blue Water Policy</strong> ও <strong>Cartaz System</strong> (নৌ-অনুমতিপত্র)</li>
+        <li><strong>Alfonso de Albuquerque (1509–15):</strong> ভারতে পর্তুগিজ শক্তির <strong>প্রকৃত প্রতিষ্ঠাতা</strong> · <mark class="hand-pink">Goa দখল (1510)</mark> (<em>Yusuf Adil Shah</em>-এর কাছ থেকে) · গোয়ায় <strong>সতীদাহ নিষিদ্ধ</strong> করেন</li>
+        <li><strong>Nino da Cunha (1529–38):</strong> রাজধানী <strong>Cochin &rarr; Goa (1530)</strong>-এ স্থানান্তর; <strong>Bassein ও Diu</strong> দখল</li>
+        <li><strong>অন্যান্য ঘাঁটি:</strong> Daman (1559), Salsette, Bombay (1661 সালে যৌতুক), <strong>Hooghly</strong> (1632 সালে Shah Jahan বিতাড়িত করেন)</li>
+      </ul>
+    </div>
+    <div class="hand-oval-green">
+      <strong>Portuguese Contributions</strong>
+      &#x2713; গোয়ায় প্রথম <strong>Printing Press</strong> (1556)<br />
+      &#x2713; ফসল: <strong>তামাক, আলু, টমেটো, লঙ্কা, কাজু, পেঁপে, আনারস, ভুট্টা</strong><br />
+      &#x2713; জাহাজ নির্মাণ ও Gothic স্থাপত্য<br />
+      &#x2713; <strong>প্রস্থান:</strong> Operation Vijay (19 Dec 1961)
+    </div>
+  </div>
+
+  <h2 class="hand-sec">4. Dutch, English, Danes &amp; French — Where They Settled &amp; Key People</h2>
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Dutch (VOC, 1602)</h3>
+      <ul class="hand-list">
+        <li><strong>1st কারখানা:</strong> <mark>Masulipatnam (1605)</mark> (<em>Van der Hagen</em>)</li>
+        <li><strong>অন্যান্য ঘাঁটি:</strong> Pulicat (1610, <em>Fort Geldria</em>), Surat (1616), Chinsurah/Bengal (1653), Nagapattinam (1658 — 1690 থেকে সদর দপ্তর), Cochin (1663)</li>
+        <li><strong>গুরুত্বপূর্ণ ব্যক্তিত্ব:</strong> <em>Cornelis de Houtman</em> (1596), <em>Pieter Both</em></li>
+        <li><mark class="hand-pink">Battle of Colachel (1741):</mark> ত্রিবাঙ্কুরের রাজা <strong>Marthanda Varma</strong> ডাচদের শোচনীয়ভাবে পরাজিত করেন!</li>
+        <li><strong>Battle of Bedara (1759):</strong> ইংরেজদের কাছে পরাজয়ের পর ডাচরা ইন্দোনেশিয়ায় মনোযোগ দেয় (1825-এ সম্পূর্ণ প্রস্থান)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Danes (Danish EIC, 1616)</h3>
+      <ul class="hand-list">
+        <li><strong>1st কারখানা:</strong> <mark class="hand-blue">Tranquebar / Tharangambadi (Tamil Nadu, 1620)</mark> — <em>Ove Gjedde</em></li>
+        <li><strong>বাংলার ঘাঁটি:</strong> <strong>Serampore (1755)</strong> — <em>William Carey</em>-এর মিশন প্রেসের জন্য বিখ্যাত</li>
+        <li><strong>প্রস্থান (Sell):</strong> <strong>1845</strong> সালে ভারতের সমস্ত ঘাঁটি <strong>ব্রিটিশদের কাছে বিক্রি</strong> করে দেয়</li>
+      </ul>
+      <div class="hand-oval-blue" style="margin-top:10px;">
+        <strong>Dutch Downfall Twin Battles</strong>
+        <b>1741 — Colachel:</b> বনাম Marthanda Varma<br />
+        <b>1759 — Bedara:</b> বনাম British EIC
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">English (EIC, 31 Dec 1600)</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>স্থলপথে প্রথম:</strong> <em>John Mildenhall</em> (1599, আকবরের দরবার)</li>
+        <li><strong>1608:</strong> <strong>Capt. William Hawkins</strong> (জাহাজ <em>Hector</em>) জাহাঙ্গীরের দরবারে যান (<em>English Khan</em> উপাধি), কিন্তু পর্তুগিজ বাধায় Surat অনুমতি পাননি</li>
+        <li><strong>কারখানা:</strong> <mark>Temporary (T) — Machilipatnam (1611)</mark> · <strong>Battle of Swally (1612)</strong> &rarr; <mark class="hand-green">Permanent (Perm) — Surat (1613)</mark></li>
+        <li><strong>1615–19:</strong> <strong>Sir Thomas Roe</strong> জাহাঙ্গীরের কাছ থেকে সারা মোগল সাম্রাজ্যে ব্যবসার ফরমান পান</li>
+        <li><strong>3টি Presidency:</strong> <strong>Madras (1639)</strong> — <em>Francis Day</em> · <strong>Bombay (1668)</strong> — <em>Gerald Aungier</em> · <strong>Calcutta (1690)</strong> — <em>Job Charnock</em> (<em>Fort William</em>)</li>
+        <li><strong>1717 Farman:</strong> <em>Farrukhsiyar's Farman</em> — <em>&ldquo;Magna Carta of EIC&rdquo;</em></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">French (French EIC, 1664)</h3>
+      <ul class="hand-list">
+        <li><strong>প্রতিষ্ঠাতা:</strong> <strong>Jean-Baptiste Colbert</strong> (সম্রাট Louis XIV-এর অর্থমন্ত্রী)</li>
+        <li><strong>1st কারখানা:</strong> <mark>Surat (1668)</mark> — <strong>Francois Caron</strong></li>
+        <li><strong>2nd কারখানা:</strong> <strong>Masulipatnam (1669)</strong> — <em>Marcara</em></li>
+        <li><strong>সদর দপ্তর:</strong> <strong>Pondicherry (1673–74)</strong> — <strong>Francois Martin</strong></li>
+        <li><strong>অন্যান্য ঘাঁটি:</strong> <strong>Chandernagore</strong>, Mahe (1725), Yanam, Karaikal (1739)</li>
+        <li><strong>প্রস্থান:</strong> Chandernagore (1949/52); Pondicherry ইত্যাদি — de facto <strong>1 Nov 1954</strong>, de jure <strong>1962</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
+      <div>&#x2713; <strong>আগমন ক্রম:</strong> P – D – E – Dan – Fren</div>
+      <div>&#x2713; <strong>প্রথম আগমন ও শেষ প্রস্থান:</strong> Portuguese (1498–1961)</div>
+      <div>&#x2713; <strong>Blue Water / Cartaz:</strong> Almeida</div>
+      <div>&#x2713; <strong>প্রকৃত প্রতিষ্ঠাতা / Goa 1510:</strong> Albuquerque</div>
+      <div>&#x2713; <strong>Colachel (1741):</strong> Marthanda Varma ডাচদের হারান</div>
+      <div>&#x2713; <strong>Danes প্রস্থান:</strong> 1845 সালে ব্রিটিশদের কাছে বিক্রি</div>
+    </div>
+  </div>
+
+  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
+  <div class="hand-row">
+    <div class="hand-mcq">
+      <p><strong>A:</strong> ইংরেজ East India Company ডাচ VOC-এর আগে গঠিত হলেও ডাচরা ভারতে ইংরেজদের আগে কারখানা স্থাপন করেছিল।</p>
+      <p><strong>R:</strong> ডাচ VOC (1602) 1605 সালে Masulipatnam-এ প্রথম কারখানা খোলে, যেখানে ইংরেজ EIC (1600) 1611 সালে Machilipatnam (অস্থায়ী) ও 1613 সালে Surat (স্থায়ী) কারখানা খোলে।</p>
+      <ul class="hand-list">
+        <li>(a) A ও R উভয়ই সত্য এবং R হলো A-এর সঠিক ব্যাখ্যা</li>
+        <li>(b) উভয়ই সত্য, কিন্তু R ব্যাখ্যা নয়</li>
+        <li>(c) A সত্য, R মিথ্যা</li>
+        <li>(d) A মিথ্যা, R সত্য</li>
+      </ul>
+      <span class="hand-ans">Ans: (a)</span>
+    </div>
+    <div class="hand-oval">
+      <strong>Exam Trap Check!</strong>
+      পর্তুগিজদের <strong>প্রথম অবতরণ</strong> = Calicut (1498), কিন্তু <strong>প্রথম স্থায়ী কারখানা/দুর্গ</strong> = <strong>Cochin (1503)</strong> এবং <strong>দ্বিতীয়</strong> = <strong>Cannanore (1505)</strong>!
+    </div>
+  </div>
+</div>`,
+    keyTakeaways: [
+      "আগমন ক্রম (P–D–E–Dan–Fren): Portuguese (1498) → Dutch (1605) → English (1608/1611/1613) → Danes (1620) → French (1668)।",
+      "পর্তুগিজরাই ভারতে প্রথম আসে (1498) এবং সবার শেষে যায় (19 Dec 1961, Operation Vijay)।",
+      "Vasco da Gama Abdul Majid-এর সহায়তায় Calicut-এ নামেন; Zamorin তাঁকে স্বাগত জানান। পর্তুগিজ 1st স্থায়ী ঘাঁটি Cochin (1503) ও 2nd Cannanore (1505)।",
+      "Francisco de Almeida চালু করেন Blue Water Policy ও Cartaz System; Alfonso de Albuquerque 1510 সালে Goa দখল করেন।",
+      "Battle of Colachel (1741)-এ ত্রিবাঙ্কুরের রাজা Marthanda Varma ডাচদের পরাজিত করেন।",
+      "ইংরেজদের অস্থায়ী কারখানা Machilipatnam (1611) ও স্থায়ী Surat (1613); Danes 1845-এ ঘাঁটি বিক্রি করে; French সদর দপ্তর ছিল Pondicherry।",
+    ],
+    quiz: [],
+  },
+
   "carnatic-wars-anglo-french-rivalry": {
     title: "Carnatic Wars & Anglo-French Rivalry (1740–1763)",
     summary:
@@ -50,7 +225,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     <div>
       <ul class="hand-list hand-check">
         <li><strong>কারণ:</strong> দেশীয় উত্তরাধিকার বিরোধ — <strong>ইউরোপীয় যুদ্ধ নয়!</strong></li>
-        <li><strong>1749:</strong> ফরাসি + Chanda Sahib + Muzaffar Jung Anwaruddin-কে হত্যা করে; Nasir Jung খুন হন &rarr; Dupleix ক্ষমতার শীর্ষে</li>
+        <li><mark class="hand-pink">Battle of Ambur (3 Aug 1749):</mark> ফরাসি + Chanda Sahib + Muzaffar Jung Anwaruddin-কে হত্যা করে; Nasir Jung খুন হন &rarr; Dupleix ক্ষমতার শীর্ষে</li>
         <li><strong>টার্নিং পয়েন্ট (1751):</strong> <mark>Robert Clive</mark> <strong>Arcot</strong> দখল করে <strong>50 দিন</strong> রক্ষা করেন</li>
         <li>Trichirapally ও Kaveripakkam-এ ফরাসিদের হার; Tanjore-এ Chanda Sahib নিহত &rarr; <strong>Mohd. Ali</strong> Arcot-এর নবাব হন</li>
         <li><strong>ফলাফল:</strong> Dupleix-কে দেশে ফেরানো হয় (1754) &rarr; <strong>Treaty of Pondicherry (1754)</strong></li>
@@ -110,7 +285,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     </thead>
     <tbody>
       <tr><td><strong>1st</strong></td><td>1740–48</td><td>Austrian Succession</td><td>Adyar (1746)</td><td>Aix-la-Chapelle (1748)</td></tr>
-      <tr><td><strong>2nd</strong></td><td>1749–54</td><td>Hyderabad ও Arcot</td><td>Siege of Arcot (1751)</td><td>Pondicherry (1754)</td></tr>
+      <tr><td><strong>2nd</strong></td><td>1749–54</td><td>Hyderabad ও Arcot</td><td>Ambur (1749) ও Arcot (1751)</td><td>Pondicherry (1754)</td></tr>
       <tr><td><strong>3rd</strong></td><td>1758–63</td><td>Seven Years' War</td><td>Wandiwash (1760)</td><td>Paris (1763)</td></tr>
     </tbody>
   </table>
@@ -120,6 +295,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     <div class="hand-rev-body">
       <div>&#x2713; <strong>Treaty trick:</strong> A – P – P (1748, 1754, 1763)</div>
       <div>&#x2713; <strong>Adyar (1746):</strong> Paradise বনাম Mahfuz Khan</div>
+      <div>&#x2713; <strong>Ambur (1749):</strong> Anwaruddin নিহত</div>
       <div>&#x2713; <strong>Arcot (1751):</strong> Clive 50 দিন রক্ষা করেন</div>
       <div>&#x2713; <strong>Wandiwash:</strong> 22 Jan 1760 (Coote বনাম Lally)</div>
       <div>&#x2713; <strong>2nd War origin:</strong> ভারতীয় বিরোধ (ইউরোপ নয়)</div>
@@ -150,7 +326,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       "ভারতে Anglo-French প্রতিদ্বন্দ্বিতা তিনটি Carnatic War (1740–63)-এর মাধ্যমে Coromandel Coast ও Hyderabad-এ ঘটে।",
       "চুক্তির ক্রম (A–P–P): Aix-la-Chapelle (1748), Pondicherry (1754) ও Paris (1763)।",
       "Battle of Adyar (1746) প্রমাণ করে ছোট সুশৃঙ্খল ইউরোপীয় বাহিনী বিশাল দেশীয় সেনাকে হারাতে পারে।",
-      "1751 সালে Robert Clive-এর 50 দিনের Arcot অবরোধ প্রতিরোধ ফরাসি প্রভাব উল্টে দেয়।",
+      "Second Carnatic War-এ Battle of Ambur (3 Aug 1749)-এ নবাব Anwaruddin নিহত হন; পরে 1751 সালে Robert Clive-এর 50 দিনের Arcot অবরোধ প্রতিরোধ ফরাসি প্রভাব উল্টে দেয়।",
       "Battle of Wandiwash (22 Jan 1760)-এ Eyre Coote Count de Lally-কে হারিয়ে ফরাসি রাজনৈতিক শক্তির ইতি টানেন।",
     ],
     quiz: [
@@ -360,23 +536,62 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   "anglo-mysore-and-anglo-maratha-wars": {
     title: "Anglo-Mysore & Anglo-Maratha Wars",
     summary:
-      "4টি Anglo-Mysore War (Hyder Ali ও Tipu Sultan), 3টি Anglo-Maratha War (Salbai, Bassein, Pindari War) এবং ভারতীয় শক্তির পতনের কারণ।",
+      "Wodeyar বংশ থেকে Hyder Ali ও Tipu Sultan-এর উত্থান, 4টি Anglo-Mysore War (জোট, মানচিত্র, চুক্তি ও 1799 রাজ্য ভাগ), 3টি Anglo-Maratha War (Salbai, Bassein, Pindari War) এবং পতনের কারণ।",
     contentHtml: `<div class="hand-sheet">
-  <h2 class="hand-sec">1. Four Anglo-Mysore Wars (1767–1799)</h2>
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">1. Mysore Empire Background (Wodeyars &rarr; Hyder Ali &rarr; Tipu)</h2>
+      <ul class="hand-list hand-arrow">
+        <li>হিন্দু <strong>Wodeyar রাজবংশের</strong> শাসন · রাজধানী: <strong>Seringapatam (Srirangapatna)</strong></li>
+        <li><strong>Hyder Ali (1761–1782):</strong> সাধারণ সৈনিক থেকে <strong>1761</strong> সালে প্রকৃত শাসক হন; ফরাসিদের সহায়তায় <strong>Dindigul (TN)</strong>-এ আধুনিক অস্ত্র কারখানা গড়েন</li>
+        <li><strong>Tipu Sultan (1782–1799):</strong> <em>&ldquo;Tiger of Mysore&rdquo;</em>; মালাবার বাণিজ্য, নৌবাহিনী ও রকেট শক্তি বাড়ান; Subsidiary Alliance প্রত্যাখ্যান করেন</li>
+      </ul>
+    </div>
+    <div class="hand-oval">
+      <strong>Memory Trick: Mysore Wars</strong>
+      <b>M – M – S – Dead</b><br />
+      1769: <b>M</b>adras<br />
+      1784: <b>M</b>angalore<br />
+      1792: <b>S</b>eringapatam<br />
+      1799: Tipu নিহত (Wellesley)
+    </div>
+  </div>
+
+  <h2 class="hand-sec">2. Four Anglo-Mysore Wars (1767–1799) — Alliances, Treaties &amp; Results</h2>
   <table class="hand-table">
     <thead>
       <tr>
-        <th>War</th>
-        <th>Years</th>
-        <th>Rulers / Governor</th>
-        <th>Ending Treaty &amp; Result</th>
+        <th>War &amp; Years</th>
+        <th>Alliance / Sides</th>
+        <th>Trigger &amp; Key Battles</th>
+        <th>Treaty, Terms &amp; Result</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>1st War</strong></td><td>1767–69</td><td>Hyder Ali বনাম EIC + Nizam + Marathas</td><td><mark>Treaty of Madras (1769)</mark> — Hyder Madras পর্যন্ত পৌঁছান; প্রতিরক্ষা চুক্তি</td></tr>
-      <tr><td><strong>2nd War</strong></td><td>1780–84</td><td>Hyder Ali (মৃত্যু 1782) ও Tipu বনাম <strong>Warren Hastings</strong></td><td><mark class="hand-blue">Treaty of Mangalore (1784)</mark> — পরস্পর এলাকা ফেরত</td></tr>
-      <tr><td><strong>3rd War</strong></td><td>1790–92</td><td>Tipu Sultan বনাম <strong>Lord Cornwallis</strong> + Marathas + Nizam</td><td><mark class="hand-green">Treaty of Seringapatam (1792)</mark> — Tipu <strong>অর্ধেক রাজ্য</strong> ও ₹3 Cr হারান</td></tr>
-      <tr><td><strong>4th War</strong></td><td>1799</td><td>Tipu Sultan বনাম <strong>Lord Wellesley</strong></td><td><strong>চুক্তি নেই</strong> — Tipu নিহত (4 May 1799); SA-র অধীনে Wodeyars পুনর্বহাল</td></tr>
+      <tr>
+        <td><strong>1st War</strong><br /><em>(1767–69)</em></td>
+        <td><strong>Hyder Ali</strong> বনাম EIC (+ Nizam ও Marathas) &rarr; <em>Hyder কৌশলে Nizam ও Marathas-কে নিজের দিকে টানেন!</em></td>
+        <td>Hyder-এর উত্থানে ইংরেজদের ভয়; Hyder <strong>Madras</strong>-এর দোরগোড়ায় পৌঁছান</td>
+        <td><mark>Treaty of Madras (1769)</mark> — বন্দি ও এলাকা বিনিময় + <strong>প্রতিরক্ষা চুক্তি</strong></td>
+      </tr>
+      <tr>
+        <td><strong>2nd War</strong><br /><em>(1780–84)</em></td>
+        <td><strong>ত্রিশক্তি জোট:</strong> Hyder (মৃত্যু 1782) ও Tipu + <strong>Nizam + Marathas</strong> বনাম <strong>Warren Hastings (EIC)</strong></td>
+        <td>ফরাসি বন্দর <strong>Mahe</strong> দখল · <strong>Pollilur (1780)</strong> ও <strong>Porto Novo (1781, Eyre Coote)</strong></td>
+        <td><mark class="hand-blue">Treaty of Mangalore (1784)</mark> — পরস্পর এলাকা ফেরত (<em>ইংরেজদের সাথে সমান মর্যাদায় শেষ চুক্তি!</em>)</td>
+      </tr>
+      <tr>
+        <td><strong>3rd War</strong><br /><em>(1790–92)</em></td>
+        <td><strong>Tipu Sultan</strong> বনাম <strong>Lord Cornwallis (EIC)</strong> + <strong>Marathas + Nizam</strong></td>
+        <td>ব্রিটিশ মিত্র <strong>Travancore</strong>-এ Tipu-র আক্রমণ</td>
+        <td><mark class="hand-green">Treaty of Seringapatam (1792)</mark> — <strong>অর্ধেক রাজ্য</strong> + <strong>₹3 Cr ক্ষতিপূরণ</strong> + <strong>2 পুত্র জিম্মি</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4th War</strong><br /><em>(1799)</em></td>
+        <td><strong>Tipu Sultan</strong> বনাম <strong>Lord Wellesley (EIC)</strong> + <strong>Nizam</strong> <em>(মারাঠারা নিরপেক্ষ)</em></td>
+        <td>ফ্রান্স/নেপোলিয়নের সাথে যোগাযোগ ও Subsidiary Alliance প্রত্যাখ্যান</td>
+        <td><strong>চুক্তি নেই</strong> — Tipu নিহত (<strong>4 May 1799</strong>); <strong>রাজ্য ভাগ</strong> (ইংরেজ ও নিজাম)। অবশিষ্ট অংশ <strong>Wodeyar (Krishnaraja III)</strong>-কে Subsidiary Alliance-এ দেওয়া হয়</td>
+      </tr>
     </tbody>
   </table>
 
@@ -389,17 +604,19 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       &#x2713; ফ্রান্স, তুরস্ক ও ইরানে দূত প্রেরণ<br />
       &#x2713; <strong>লোহার রকেট (iron-cased rockets)</strong>-এর পথপ্রদর্শক
     </div>
-    <div class="hand-oval">
-      <strong>Memory Trick: Mysore Wars</strong>
-      <b>M – M – S – Dead</b><br />
-      1769: <b>M</b>adras<br />
-      1784: <b>M</b>angalore<br />
-      1792: <b>S</b>eringapatam<br />
-      1799: Tipu নিহত (Wellesley)
+    <div class="hand-oval-blue">
+      <strong>Alliance Flip Trap!</strong>
+      <b>2nd War (1780–84):</b> নিজাম ও মারাঠা <em>Mysore-এর পক্ষে</em> ছিল।<br />
+      <b>3rd War (1790–92):</b> নিজাম ও মারাঠা <em>ইংরেজদের পক্ষে</em> Tipu-র বিরুদ্ধে লড়ে!<br />
+      <b>4th War (1799):</b> কেবল নিজাম ইংরেজদের পক্ষে (মারাঠা নিরপেক্ষ)।
     </div>
   </div>
+</div>
 
-  <h2 class="hand-sec">2. Three Anglo-Maratha Wars (1775–1818)</h2>
+[[visual:history-map-anglo-mysore]]
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">3. Three Anglo-Maratha Wars (1775–1818)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -418,7 +635,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Why the Marathas Lost (4 Root Causes)</h2>
+      <h2 class="hand-sec">4. Why the Marathas Lost (4 Root Causes)</h2>
       <ul class="hand-list hand-arrow">
         <li><strong>দুর্বল অর্থনীতি:</strong> স্থায়ী শিল্পের বদলে <em>chauth</em> ও <em>sardeshmukhi</em>-র ওপর নির্ভরতা</li>
         <li><strong>অন্তর্দ্বন্দ্ব:</strong> Nana Phadnavis-এর মৃত্যুর পর Scindia, Holkar, Bhonsle ও Gaekwad নিজেদের মধ্যে লড়াই করে</li>
@@ -449,7 +666,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> Third Anglo-Maratha War (1817–18) Pindari War নামেও পরিচিত।</p>
@@ -469,7 +686,10 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   </div>
 </div>`,
     keyTakeaways: [
-      "4টি Anglo-Mysore War-এর চুক্তির ট্রিক: Madras (1769) → Mangalore (1784) → Seringapatam (1792) → Tipu নিহত (1799)।",
+      "Wodeyar রাজবংশের অধীনে 1761 সালে Hyder Ali প্রকৃত শাসক হন (Dindigul অস্ত্র কারখানা); তাঁর উত্তরসূরি Tipu Sultan (1782–99, রাজধানী Seringapatam)।",
+      "4টি Anglo-Mysore War-এর চুক্তির ট্রিক: Madras (1769) → Mangalore (1784) → Seringapatam (1792, অর্ধেক রাজ্য + ₹3 Cr + 2 পুত্র জিম্মি) → Tipu নিহত (4 May 1799)।",
+      "জোটের পরিবর্তন: 2য় যুদ্ধে নিজাম ও মারাঠা Mysore-এর পক্ষে; 3য় যুদ্ধে ইংরেজদের পক্ষে; 4র্থ যুদ্ধে কেবল নিজাম ইংরেজদের পক্ষে (মারাঠারা নিরপেক্ষ)।",
+      "1799-এ Mysore রাজ্য ইংরেজ ও নিজামের মধ্যে ভাগ হয় এবং সংকুচিত রাজ্যটি Subsidiary Alliance-এ নাবালক Wodeyar (Krishnaraja III)-কে দেওয়া হয়।",
       "Tipu Sultan Seringapatam-এ Tree of Liberty রোপণ করেন, Jacobin Club-এ যোগ দেন এবং লোহার রকেট ব্যবহার করেন।",
       "3টি Anglo-Maratha War: Salbai (1782, 20 বছরের শান্তি), Bassein (1802, Baji Rao II SA মানেন), এবং 3rd War / Pindari War (1817–18, Peshwaship বিলুপ্ত)।",
       "1818 সালে শিবাজির বংশধর Pratap Singh-কে Satara রাজ্য দেওয়া হয়।",

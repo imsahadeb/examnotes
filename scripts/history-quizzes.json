@@ -1,4 +1,162 @@
 {
+  "0": [
+    {
+      "question": "Which is the correct chronological order of the arrival of European powers in India?",
+      "options": [
+        "Portuguese – English – Dutch – Danes – French",
+        "Portuguese – Dutch – English – Danes – French",
+        "Dutch – Portuguese – English – French – Danes",
+        "Portuguese – Dutch – Danes – English – French"
+      ],
+      "correctIndex": 1,
+      "explanation": "Arrival order (P–D–E–Dan–Fren): Portuguese (1498), Dutch (1605), English (1608/1611/1613), Danes (1620), and French (1668).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which European power was BOTH the first to arrive in India and the last to leave?",
+      "options": [
+        "Dutch",
+        "French",
+        "Portuguese",
+        "Danish"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Portuguese arrived in 1498 (Vasco da Gama at Calicut) and left last on 19 December 1961 when Goa, Daman & Diu were liberated via Operation Vijay.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "At which port did Vasco da Gama land in May 1498, and which Hindu ruler welcomed him?",
+      "options": [
+        "Cochin — Krishnadevaraya",
+        "Calicut — Zamorin (Samudri)",
+        "Goa — Yusuf Adil Shah",
+        "Surat — Jahangir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Guided by Gujarati pilot Abdul Majid from Malindi, Vasco da Gama landed at Calicut (Kozhikode, Kerala) and was welcomed by the Zamorin.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who introduced the 'Blue Water Policy' and the Cartaz (naval pass) system in India?",
+      "options": [
+        "Alfonso de Albuquerque",
+        "Francisco de Almeida",
+        "Nino da Cunha",
+        "Pedro Álvares Cabral"
+      ],
+      "correctIndex": 1,
+      "explanation": "Francisco de Almeida (first Portuguese Viceroy of India, 1505–09) introduced the Blue Water Policy to control the Indian Ocean via naval power and Cartaz passes.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who is regarded as the 'real founder' of Portuguese power in India and captured Goa in 1510?",
+      "options": [
+        "Vasco da Gama",
+        "Francisco de Almeida",
+        "Alfonso de Albuquerque",
+        "Nino da Cunha"
+      ],
+      "correctIndex": 2,
+      "explanation": "Alfonso de Albuquerque (1509–15) captured Goa from Yusuf Adil Shah of Bijapur in 1510 and also abolished Sati in Goa.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Where were the Portuguese first and second permanent factories/forts established in India?",
+      "options": [
+        "1st Goa, 2nd Surat",
+        "1st Cochin (1503), 2nd Cannanore (1505)",
+        "1st Masulipatnam, 2nd Pulicat",
+        "1st Calicut, 2nd Pondicherry"
+      ],
+      "correctIndex": 1,
+      "explanation": "While Vasco da Gama landed at Calicut (1498), the first permanent Portuguese fort/factory was at Cochin (1503, Fort Emmanuel) and the second at Cannanore (1505). HQ shifted to Goa in 1530 under Nino da Cunha.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "In the Battle of Colachel (1741), which Indian ruler decisively defeated the Dutch East India Company?",
+      "options": [
+        "Hyder Ali of Mysore",
+        "Marthanda Varma of Travancore",
+        "Chhatrapati Shivaji",
+        "Tipu Sultan"
+      ],
+      "correctIndex": 1,
+      "explanation": "King Marthanda Varma of Travancore defeated the Dutch at Colachel in 1741, permanently checking Dutch political expansion in South India.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which statement correctly describes the English East India Company's first temporary and permanent factories?",
+      "options": [
+        "Temporary at Surat (1611), permanent at Madras (1639)",
+        "Temporary at Machilipatnam (1611), permanent at Surat (1613)",
+        "Temporary at Calcutta (1611), permanent at Bombay (1668)",
+        "Temporary at Pulicat (1605), permanent at Surat (1608)"
+      ],
+      "correctIndex": 1,
+      "explanation": "The English set up a temporary factory at Machilipatnam (Masulipatnam) in 1611 and their first permanent factory at Surat in 1613 after the Battle of Swally (1612).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which British ambassador obtained royal farmans from Mughal Emperor Jahangir (1615–19) to trade across the empire?",
+      "options": [
+        "Captain William Hawkins",
+        "Sir Thomas Roe",
+        "John Mildenhall",
+        "Job Charnock"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sir Thomas Roe came as King James I's ambassador to Jahangir's court (1615–19) and succeeded in securing trade farmans after Hawkins had failed earlier in 1608.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Where did the Danish East India Company set up its first factory in India (1620), and how did Danish rule end?",
+      "options": [
+        "Pondicherry — defeated in Battle of Wandiwash",
+        "Masulipatnam — defeated in Battle of Colachel",
+        "Tranquebar (Tamil Nadu) — sold all settlements to the British in 1845",
+        "Surat — expelled by Shah Jahan in 1632"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Danes established their first factory at Tranquebar (Tamil Nadu) in 1620 and later Serampore (Bengal, 1755); they sold all Indian settlements to the British in 1845.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who founded the French East India Company (1664) and who set up its first Indian factory at Surat (1668)?",
+      "options": [
+        "Dupleix; Count de Lally",
+        "Jean-Baptiste Colbert; Francois Caron",
+        "Francois Martin; La Bourdonnais",
+        "Louis XIV; Marcara"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jean-Baptiste Colbert founded the French East India Company in 1664. Francois Caron established the first French factory at Surat (1668), and Francois Martin later founded Pondicherry (1673–74).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which European company's formation year is earlier than the Dutch VOC (1602), even though the Dutch opened a factory in India earlier?",
+      "options": [
+        "French East India Company (1664)",
+        "Danish East India Company (1616)",
+        "English East India Company (1600)",
+        "Swedish East India Company (1731)"
+      ],
+      "correctIndex": 2,
+      "explanation": "The English EIC was chartered on 31 December 1600 — two years before the Dutch VOC (1602) — yet the Dutch set up their first factory at Masulipatnam (1605) before the English.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    }
+  ],
   "1": [
     {
       "question": "Which treaty ended the Second Carnatic War (1749–1754)?",

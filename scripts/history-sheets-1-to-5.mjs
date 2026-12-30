@@ -1,5 +1,205 @@
 export const HISTORY_CH_1_TO_5 = [
   {
+    id: "ch-history-00",
+    quizKey: "0",
+    chapterNumber: 1,
+    slug: "advent-of-europeans-in-india",
+    title: "Advent of Europeans in India (1498–1740)",
+    summary:
+      "How Vasco da Gama and the Portuguese reached India, exact arrival order (Portuguese, Dutch, English, Danes, French), first to come and last to leave, first and major factories, key leaders, and the Battle of Colachel.",
+    readTimeMinutes: 8,
+    keyTakeaways: [
+      "Arrival order trick (P–D–E–Dan–Fren): Portuguese (1498) → Dutch (1605) → English (1608/1611/1613) → Danes (1620) → French (1668). Note the trap: English EIC formed in 1600 (before Dutch VOC in 1602), yet the Dutch arrived and opened a factory first.",
+      "Portuguese were both the FIRST to come (1498) and the LAST to leave India (1961 — Goa, Daman & Diu liberated by Operation Vijay on 19 Dec 1961, ending ~463 years of presence).",
+      "Vasco da Gama landed at Calicut (Kerala) in May 1498 guided by Gujarati pilot Abdul Majid and was welcomed by ruler Zamorin (Samudri). Portuguese 1st permanent factory/fort was at Cochin (1503) and 2nd at Cannanore (1505).",
+      "Francisco de Almeida (1st Portuguese Viceroy, 1505–09) introduced the Blue Water Policy and Cartaz (naval pass) system; Alfonso de Albuquerque (real founder, 1509–15) captured Goa in 1510 and abolished Sati there.",
+      "Dutch 1st factory was Masulipatnam (1605); they were decisively defeated by Marthanda Varma (Travancore) in the Battle of Colachel (1741) and by the British at Bedara (1759).",
+      "English opened a temporary factory at Machilipatnam (1611) and permanent factory at Surat (1613); Danes settled at Tranquebar, TN (1620) and sold all Indian posts to Britain in 1845; French opened Surat (1668) and made Pondicherry their HQ (1673–74).",
+    ],
+    contentHtml: `<div class="hand-sheet">
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">1. Why Europeans Came &amp; Vasco da Gama (1498)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Trigger:</strong> Fall of <strong>Constantinople (1453)</strong> to Ottoman Turks blocked old land spice routes to Europe</li>
+        <li><strong>1487–88:</strong> Portuguese sailor <strong>Bartolomeu Dias</strong> rounded the southern tip of Africa (<em>Cape of Good Hope</em>)</li>
+        <li><mark>Vasco da Gama (May 1498):</mark> Sailed around Cape of Good Hope, guided across the Indian Ocean by Gujarati pilot <strong>Abdul Majid</strong> (from Malindi, East Africa)</li>
+        <li>Landed at <strong>Calicut (Kozhikode, Kerala)</strong> — welcomed by Hindu ruler <strong>Zamorin (Samudri)</strong></li>
+        <li>Carried black pepper &amp; spices back to Portugal — earned ~<strong>60 times</strong> the cost of his voyage!</li>
+        <li><strong>Later voyages:</strong> 2nd voyage (1502) &middot; 3rd voyage (1524, appointed Viceroy; <strong>died at Cochin</strong>, Dec 1524)</li>
+      </ul>
+    </div>
+    <div class="hand-oval">
+      <strong>Arrival Order: P – D – E – Dan – Fren</strong>
+      <b>1. P</b>ortuguese (1498)<br />
+      <b>2. D</b>utch (1605)<br />
+      <b>3. E</b>nglish (1608 / 1611 / 1613)<br />
+      <b>4. Dan</b>es (1620)<br />
+      <b>5. Fren</b>ch (1668)
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">2. Company Formation vs. Arrival in India (Exam Trap!)</h2>
+      <table class="hand-table">
+        <thead>
+          <tr>
+            <th>Power</th>
+            <th>Company Formed</th>
+            <th>Arrived / 1st Factory</th>
+            <th>Left India</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Portuguese</strong></td><td>Estado da India (1505)</td><td><strong>1498</strong> (Calicut landing)</td><td><strong>1961</strong> (Goa — <em>LAST!</em>)</td></tr>
+          <tr><td><strong>Dutch</strong></td><td>VOC (<strong>1602</strong>)</td><td><strong>1605</strong> (Masulipatnam)</td><td>1759 defeat / <strong>1825</strong> treaty</td></tr>
+          <tr><td><strong>English</strong></td><td>EIC (<strong>1600</strong>)</td><td>1608 / <strong>1611</strong> (T) / <strong>1613</strong> (P)</td><td><strong>15 Aug 1947</strong></td></tr>
+          <tr><td><strong>Danes</strong></td><td>Danish EIC (1616)</td><td><strong>1620</strong> (Tranquebar, TN)</td><td><strong>1845</strong> (<em>sold</em> to British)</td></tr>
+          <tr><td><strong>French</strong></td><td>French EIC (1664)</td><td><strong>1668</strong> (Surat)</td><td><strong>1954</strong> (de facto) / 1962 (de jure)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">First In, Last Out!</span>
+      <strong>First to come:</strong> Portuguese (<strong>1498</strong>)<br />
+      <strong>Last to leave:</strong> Portuguese (<strong>19 Dec 1961</strong>, <em>Operation Vijay</em> liberated Goa, Daman &amp; Diu — ~463 yrs!)<br />
+      <small><strong>Trap:</strong> EIC formed in 1600 (before Dutch VOC in 1602), yet the <strong>Dutch came to India first</strong> (1605)!</small>
+    </div>
+  </div>
+</div>
+
+[[visual:history-european-chronology]]
+[[visual:history-map-european-factories]]
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">3. The Portuguese (1498–1961) — Key Viceroys &amp; Contributions</h2>
+  <div class="hand-row">
+    <div>
+      <ul class="hand-list">
+        <li><strong>Early Factories &amp; Forts:</strong> Initial post at <strong>Calicut (1500)</strong> by <em>Pedro Álvares Cabral</em> &rarr; <mark>1st permanent: Cochin (1503)</mark> (<em>Fort Emmanuel</em>) &rarr; <mark class="hand-blue">2nd: Cannanore (1505)</mark></li>
+        <li><strong>Francisco de Almeida (1505–09):</strong> <strong>1st Portuguese Viceroy of India</strong> &middot; introduced <strong>Blue Water Policy</strong> (naval supremacy over land forts) &amp; <strong>Cartaz System</strong> (sea-trade permit/pass)</li>
+        <li><strong>Alfonso de Albuquerque (1509–15):</strong> <strong>Real founder</strong> of Portuguese power &middot; <mark class="hand-pink">Captured Goa (1510)</mark> from <em>Yusuf Adil Shah</em> of Bijapur &middot; abolished <strong>Sati</strong> in Goa &middot; encouraged mixed marriages</li>
+        <li><strong>Nino da Cunha (1529–38):</strong> Shifted capital from <strong>Cochin &rarr; Goa (1530)</strong>; acquired <strong>Bassein &amp; Diu</strong></li>
+        <li><strong>Other bases:</strong> Daman (1559), Salsette, Bombay (gifted as dowry 1661), <strong>Hooghly</strong> (expelled by Shah Jahan, 1632)</li>
+      </ul>
+    </div>
+    <div class="hand-oval-green">
+      <strong>Portuguese Contributions</strong>
+      &#x2713; 1st <strong>Printing Press</strong> in Goa (1556)<br />
+      &#x2713; Crops: <strong>Tobacco, Potato, Tomato, Chilli, Cashew, Papaya, Pineapple, Maize</strong><br />
+      &#x2713; Ship-building &amp; Gothic architecture<br />
+      &#x2713; <strong>Exit:</strong> Operation Vijay (19 Dec 1961)
+    </div>
+  </div>
+
+  <h2 class="hand-sec">4. Dutch, English, Danes &amp; French — Where They Settled &amp; Key People</h2>
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Dutch (VOC, 1602)</h3>
+      <ul class="hand-list">
+        <li><strong>1st Factory:</strong> <mark>Masulipatnam (1605)</mark> in Andhra (by <em>Van der Hagen</em>)</li>
+        <li><strong>Other Settlements:</strong> Pulicat (1610, <em>Fort Geldria</em> — early HQ), Surat (1616), Chinsurah/Bengal (1653, <em>Fort Gustavus</em>), Nagapattinam (1658 — HQ from 1690), Cochin (1663)</li>
+        <li><strong>Key People:</strong> <em>Cornelis de Houtman</em> (1st Dutchman to reach East Indies, 1596), <em>Pieter Both</em> (1st Gov.-Gen.)</li>
+        <li><mark class="hand-pink">Battle of Colachel (1741):</mark> Dutch decisively defeated by <strong>Marthanda Varma</strong> (Kingdom of Travancore) — shattered Dutch dream in South India!</li>
+        <li><strong>Battle of Bedara / Chinsurah (1759):</strong> Defeated by British EIC &rarr; shifted focus to Indonesia (remaining Indian posts exchanged by 1825)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Danes (Danish EIC, 1616)</h3>
+      <ul class="hand-list">
+        <li><strong>1st Factory:</strong> <mark class="hand-blue">Tranquebar / Tharangambadi (Tamil Nadu, 1620)</mark> — obtained by <em>Ove Gjedde</em> from Raghunatha Nayak of Tanjore</li>
+        <li><strong>Bengal Base:</strong> <strong>Serampore / Frederiknagore (1755)</strong> — became HQ &amp; famous for <em>William Carey's</em> Serampore Mission press</li>
+        <li><strong>Exit (Sell):</strong> <strong>Sold</strong> all Indian settlements (Tranquebar, Serampore, Nicobar) to the <strong>British in 1845</strong></li>
+      </ul>
+      <div class="hand-oval-blue" style="margin-top:10px;">
+        <strong>Dutch Downfall Twin Battles</strong>
+        <b>1741 — Colachel:</b> vs Marthanda Varma<br />
+        <b>1759 — Bedara:</b> vs British EIC
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">English (EIC, 31 Dec 1600 — Charter of Queen Elizabeth I)</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>1st Overland Traveller:</strong> <em>John Mildenhall</em> (1599, Akbar's court)</li>
+        <li><strong>1608:</strong> <strong>Capt. William Hawkins</strong> (ship <em>Hector</em>) visited Jahangir (called him <em>English Khan</em>) — Portuguese blocked Surat permission</li>
+        <li><strong>Factories:</strong> <mark>Temporary (T) — Machilipatnam (1611)</mark> &middot; <strong>Battle of Swally (1612)</strong> (<em>Thomas Best</em> beat Portuguese) &rarr; <mark class="hand-green">Permanent (Perm) — Surat (1613)</mark> (<em>Thomas Aldworth</em>)</li>
+        <li><strong>1615–19:</strong> <strong>Sir Thomas Roe</strong> (ambassador of King James I) won royal farmans from Jahangir for trade across Mughal India</li>
+        <li><strong>3 Presidencies:</strong> <strong>Madras (1639)</strong> — <em>Francis Day</em> (<em>Fort St. George</em>) &middot; <strong>Bombay (1668)</strong> — leased from Charles II for £10/yr (<em>Gerald Aungier</em>) &middot; <strong>Calcutta (1690)</strong> — <em>Job Charnock</em> (Sutanuti, Gobindapur, Kalikata; <em>Fort William</em>)</li>
+        <li><strong>1717 Farman:</strong> <em>Farrukhsiyar's Farman</em> (via <em>John Surman</em> &amp; surgeon <em>Dr. William Hamilton</em>) — <em>&ldquo;Magna Carta of EIC&rdquo;</em> (duty-free Bengal trade for ₹3,000/yr)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">French (French EIC, 1664 — last major rival)</h3>
+      <ul class="hand-list">
+        <li><strong>Founded by:</strong> <strong>Jean-Baptiste Colbert</strong> (finance minister of King Louis XIV) — state-controlled company</li>
+        <li><strong>1st Factory:</strong> <mark>Surat (1668)</mark> — set up by <strong>Francois Caron</strong></li>
+        <li><strong>2nd Factory:</strong> <strong>Masulipatnam (1669)</strong> — by <em>Marcara</em></li>
+        <li><strong>Headquarters:</strong> <strong>Pondicherry (1673–74)</strong> — founded by <strong>Francois Martin</strong> (<em>Fort Louis</em>)</li>
+        <li><strong>Other bases:</strong> <strong>Chandernagore</strong> (Bengal, 1673/90), Mahe (1725), Yanam (1723/31), Karaikal (1739)</li>
+        <li><strong>Bridge to Ch. 2:</strong> Under <strong>Dupleix</strong> (1742), French turned commercial rivalry into the 3 Carnatic Wars</li>
+        <li><strong>Exit:</strong> Chandernagore (1949/52); Pondicherry, Karaikal, Mahe, Yanam — de facto <strong>1 Nov 1954</strong>, de jure <strong>1962</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="hand-sec">5. Master Comparison Table — All 5 European Powers</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Power (Order)</th>
+        <th>First / Key Factories</th>
+        <th>Main HQ</th>
+        <th>Important People</th>
+        <th>End / Departure</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. Portuguese</strong><br /><em>(1498)</em></td><td>1st Cochin (1503), 2nd Cannanore (1505), Goa, Diu, Daman, Hooghly</td><td>Cochin &rarr; <strong>Goa (1530)</strong></td><td>Vasco da Gama, Cabral, <strong>Almeida</strong>, <strong>Albuquerque</strong>, Nino da Cunha</td><td><strong>1961</strong> (Operation Vijay — <em>LAST</em>)</td></tr>
+      <tr><td><strong>2. Dutch</strong><br /><em>(1605)</em></td><td><strong>Masulipatnam (1605)</strong>, Pulicat, Surat, Chinsurah, Nagapattinam</td><td>Pulicat &rarr; Nagapattinam (1690)</td><td>Cornelis de Houtman, Van der Hagen, Pieter Both</td><td>Lost <strong>Colachel (1741)</strong> &amp; Bedara (1759); left 1825</td></tr>
+      <tr><td><strong>3. English</strong><br /><em>(1608/11/13)</em></td><td><strong>Temp:</strong> Machilipatnam (1611)<br /><strong>Perm:</strong> Surat (1613)</td><td>Madras, Bombay, <strong>Calcutta</strong></td><td>Hawkins, Thomas Best, <strong>Thomas Roe</strong>, Francis Day, Job Charnock</td><td><strong>15 Aug 1947</strong> (Independence)</td></tr>
+      <tr><td><strong>4. Danes</strong><br /><em>(1620)</em></td><td><strong>Tranquebar, TN (1620)</strong>, Serampore, Bengal (1755)</td><td>Tranquebar &rarr; Serampore</td><td>Ove Gjedde, William Carey (mission press)</td><td><strong>1845</strong> (<em>Sold</em> to British)</td></tr>
+      <tr><td><strong>5. French</strong><br /><em>(1668)</em></td><td><strong>Surat (1668)</strong>, Masulipatnam (1669), Chandernagore, Mahe, Karaikal</td><td><strong>Pondicherry (1673–74)</strong></td><td>Colbert, Francois Caron, <strong>Francois Martin</strong>, Dupleix</td><td><strong>1954</strong> de facto / 1962 de jure</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
+      <div>&#x2713; <strong>Arrival:</strong> P – D – E – Dan – Fren</div>
+      <div>&#x2713; <strong>First in &amp; last out:</strong> Portuguese (1498–1961)</div>
+      <div>&#x2713; <strong>Blue Water / Cartaz:</strong> Almeida</div>
+      <div>&#x2713; <strong>Real founder / Goa 1510:</strong> Albuquerque</div>
+      <div>&#x2713; <strong>Colachel (1741):</strong> Marthanda Varma beat Dutch</div>
+      <div>&#x2713; <strong>Danes exit:</strong> Sold Tranquebar &amp; Serampore (1845)</div>
+    </div>
+  </div>
+
+  <h2 class="hand-sec">6. Assertion–Reason Practice</h2>
+  <div class="hand-row">
+    <div class="hand-mcq">
+      <p><strong>A:</strong> Even though the English East India Company was formed before the Dutch East India Company (VOC), the Dutch established a factory in India earlier than the English.</p>
+      <p><strong>R:</strong> The Dutch VOC (1602) opened its first factory at Masulipatnam in 1605, whereas the English EIC (1600) opened its first temporary factory at Machilipatnam in 1611 and permanent factory at Surat in 1613.</p>
+      <ul class="hand-list">
+        <li>(a) Both A &amp; R true and R explains A</li>
+        <li>(b) Both true, R does not explain A</li>
+        <li>(c) A true, R false</li>
+        <li>(d) A false, R true</li>
+      </ul>
+      <span class="hand-ans">Ans: (a)</span>
+    </div>
+    <div class="hand-oval">
+      <strong>Exam Trap Check!</strong>
+      Portuguese <strong>1st landing</strong> = Calicut (1498, Vasco da Gama), but <strong>1st permanent factory/fort</strong> = <strong>Cochin (1503)</strong> and <strong>2nd</strong> = <strong>Cannanore (1505)</strong>!
+    </div>
+  </div>
+</div>`,
+  },
+
+  {
     chapterNumber: 1,
     slug: "carnatic-wars-anglo-french-rivalry",
     title: "Carnatic Wars & Anglo-French Rivalry (1740–1763)",
@@ -10,7 +210,7 @@ export const HISTORY_CH_1_TO_5 = [
       "The Anglo-French rivalry in India unfolded in three Carnatic Wars (1740–63) along the Coromandel Coast and Hyderabad.",
       "Treaty order trick (A–P–P): Aix-la-Chapelle (1748) ended the 1st War, Pondicherry (1754) ended the 2nd, and Paris (1763) ended the 3rd.",
       "Battle of Adyar (1746) proved a small disciplined European army could defeat a much larger Indian force.",
-      "Robert Clive's daring 50-day Siege of Arcot (1751) reversed French dominance and led to Dupleix's recall (1754).",
+      "In the Second Carnatic War, the Battle of Ambur (3 Aug 1749) killed Nawab Anwaruddin, before Robert Clive's 50-day Siege of Arcot (1751) reversed French dominance and led to Dupleix's recall (1754).",
       "Battle of Wandiwash (22 Jan 1760) — Sir Eyre Coote defeated Count de Lally — permanently ended French political ambitions in India.",
     ],
     contentHtml: `<div class="hand-sheet">
@@ -54,7 +254,7 @@ export const HISTORY_CH_1_TO_5 = [
     <div>
       <ul class="hand-list hand-check">
         <li><strong>Cause:</strong> Local succession disputes — <strong>NOT</strong> a European war!</li>
-        <li><strong>1749:</strong> French + Chanda Sahib + Muzaffar Jung defeated &amp; killed Anwaruddin; Nasir Jung murdered &rarr; Dupleix at peak power</li>
+        <li><mark class="hand-pink">Battle of Ambur (3 Aug 1749):</mark> French + Chanda Sahib + Muzaffar Jung defeated &amp; killed Anwaruddin; Nasir Jung murdered &rarr; Dupleix at peak power</li>
         <li><strong>Turning Point (1751):</strong> <mark>Robert Clive</mark> captured <strong>Arcot</strong> &amp; defended it for <strong>50 days</strong></li>
         <li>French lost at Trichirapally &amp; Kaveripakkam; Chanda Sahib killed at Tanjore &rarr; <strong>Mohd. Ali</strong> became Nawab of Arcot</li>
         <li><strong>Result:</strong> Dupleix recalled (1754) &rarr; <strong>Treaty of Pondicherry (1754)</strong></li>
@@ -114,7 +314,7 @@ export const HISTORY_CH_1_TO_5 = [
     </thead>
     <tbody>
       <tr><td><strong>1st</strong></td><td>1740–48</td><td>Austrian Succession</td><td>Adyar (1746)</td><td>Aix-la-Chapelle (1748)</td></tr>
-      <tr><td><strong>2nd</strong></td><td>1749–54</td><td>Hyderabad &amp; Arcot</td><td>Siege of Arcot (1751)</td><td>Pondicherry (1754)</td></tr>
+      <tr><td><strong>2nd</strong></td><td>1749–54</td><td>Hyderabad &amp; Arcot</td><td>Ambur (1749) &amp; Arcot (1751)</td><td>Pondicherry (1754)</td></tr>
       <tr><td><strong>3rd</strong></td><td>1758–63</td><td>Seven Years' War</td><td>Wandiwash (1760)</td><td>Paris (1763)</td></tr>
     </tbody>
   </table>
@@ -124,6 +324,7 @@ export const HISTORY_CH_1_TO_5 = [
     <div class="hand-rev-body">
       <div>&#x2713; <strong>Treaty trick:</strong> A – P – P (1748, 1754, 1763)</div>
       <div>&#x2713; <strong>Adyar (1746):</strong> Paradise vs Mahfuz Khan</div>
+      <div>&#x2713; <strong>Ambur (1749):</strong> Anwaruddin killed</div>
       <div>&#x2713; <strong>Arcot (1751):</strong> Clive defended 50 days</div>
       <div>&#x2713; <strong>Wandiwash:</strong> 22 Jan 1760 (Coote vs Lally)</div>
       <div>&#x2713; <strong>2nd War origin:</strong> Indian (not Europe)</div>
@@ -291,41 +492,25 @@ export const HISTORY_CH_1_TO_5 = [
     slug: "anglo-mysore-and-anglo-maratha-wars",
     title: "Anglo-Mysore & Anglo-Maratha Wars",
     summary:
-      "All 4 Anglo-Mysore Wars (Hyder Ali & Tipu Sultan), all 3 Anglo-Maratha Wars (Salbai, Bassein, Pindari War), treaties, and why Indian powers fell.",
-    readTimeMinutes: 7,
+      "Rise of Mysore under Hyder Ali & Tipu Sultan, all 4 Anglo-Mysore Wars (alliances, map, treaties, partition & Wodeyar restoration), all 3 Anglo-Maratha Wars (Salbai, Bassein, Pindari War), and why Indian powers fell.",
+    readTimeMinutes: 8,
     keyTakeaways: [
-      "Four Anglo-Mysore Wars (1767–99) treaty trick: Madras (1769) → Mangalore (1784) → Seringapatam (1792) → Tipu killed at Seringapatam (1799).",
+      "Hyder Ali rose to power in 1761 under the Wodeyar dynasty of Mysore (arms factory at Dindigul with French help) and was succeeded by Tipu Sultan (1782–99, capital Seringapatam).",
+      "Four Anglo-Mysore Wars (1767–99) treaty trick (M–M–S–Dead): Madras (1769) → Mangalore (1784) → Seringapatam (1792, half kingdom + ₹3 Cr indemnity + 2 sons as hostages) → Tipu killed at Seringapatam (4 May 1799).",
+      "Shifting alliances: 1st War — Hyder broke EIC–Nizam–Maratha link; 2nd War — Hyder/Tipu + Nizam + Marathas vs EIC; 3rd War — EIC + Nizam + Marathas vs Tipu; 4th War — EIC + Nizam vs Tipu (Marathas neutral).",
+      "After 1799, Mysore was partitioned among the British and Nizam (Marathas declined their share), and the shrunk kingdom returned to minor Wodeyar prince Krishnaraja III under Subsidiary Alliance.",
       "Tipu Sultan planted the 'Tree of Liberty' at Seringapatam, joined the Jacobin Club, and pioneered iron-cased Mysorean rockets.",
-      "Three Anglo-Maratha Wars (1775–1818): Salbai (1782) gave 20 years of peace; Bassein (1802) placed Peshwa Baji Rao II under Subsidiary Alliance; 3rd War (1817–18, Pindari War) abolished Peshwaship.",
-      "After the 3rd Maratha War (1818), the Kingdom of Satara was carved out for Pratap Singh (descendant of Chhatrapati Shivaji).",
+      "Three Anglo-Maratha Wars (1775–1818): Salbai (1782) gave 20 years of peace; Bassein (1802) placed Peshwa Baji Rao II under Subsidiary Alliance; 3rd War (1817–18, Pindari War) abolished Peshwaship and created Satara for Pratap Singh.",
     ],
     contentHtml: `<div class="hand-sheet">
-  <h2 class="hand-sec">1. Four Anglo-Mysore Wars (1767–1799)</h2>
-  <table class="hand-table">
-    <thead>
-      <tr>
-        <th>War</th>
-        <th>Years</th>
-        <th>Rulers / Governor</th>
-        <th>Ending Treaty &amp; Result</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>1st War</strong></td><td>1767–69</td><td>Hyder Ali vs EIC + Nizam + Marathas</td><td><mark>Treaty of Madras (1769)</mark> — Hyder reached Madras; defensive alliance</td></tr>
-      <tr><td><strong>2nd War</strong></td><td>1780–84</td><td>Hyder Ali (died 1782) &amp; Tipu vs <strong>Warren Hastings</strong></td><td><mark class="hand-blue">Treaty of Mangalore (1784)</mark> — mutual restitution of territories</td></tr>
-      <tr><td><strong>3rd War</strong></td><td>1790–92</td><td>Tipu Sultan vs <strong>Lord Cornwallis</strong> + Marathas + Nizam</td><td><mark class="hand-green">Treaty of Seringapatam (1792)</mark> — Tipu lost <strong>half his kingdom</strong> + ₹3 Cr</td></tr>
-      <tr><td><strong>4th War</strong></td><td>1799</td><td>Tipu Sultan vs <strong>Lord Wellesley</strong></td><td><strong>No treaty</strong> — Tipu killed (4 May 1799); Wodeyars restored under SA</td></tr>
-    </tbody>
-  </table>
-
   <div class="hand-row">
-    <div class="hand-sticky">
-      <span class="hand-sticky-title">Tipu Sultan Highlights</span>
-      &#x2713; Called <em>&ldquo;Tiger of Mysore&rdquo;</em><br />
-      &#x2713; Planted <strong>Tree of Liberty</strong> at Seringapatam<br />
-      &#x2713; Member of <strong>Jacobin Club</strong> (France)<br />
-      &#x2713; Embassies to France, Turkey, Iran<br />
-      &#x2713; Pioneered <strong>iron-cased rockets</strong>
+    <div>
+      <h2 class="hand-sec">1. Mysore Empire Background (Wodeyars &rarr; Hyder Ali &rarr; Tipu)</h2>
+      <ul class="hand-list hand-arrow">
+        <li>Ruled by the Hindu <strong>Wodeyar dynasty</strong> (after Vijayanagara declined) &middot; capital: <strong>Seringapatam (Srirangapatna)</strong></li>
+        <li><strong>Hyder Ali (1761–1782):</strong> Started as a soldier, became <em>de facto</em> ruler in <strong>1761</strong>; built a modern arms factory at <strong>Dindigul (TN)</strong> with <strong>French</strong> help</li>
+        <li><strong>Tipu Sultan (1782–1799):</strong> <em>&ldquo;Tiger of Mysore&rdquo;</em>; strengthened Malabar trade, navy &amp; rocket artillery; refused Subsidiary Alliance</li>
+      </ul>
     </div>
     <div class="hand-oval">
       <strong>Memory Trick: Mysore Wars</strong>
@@ -337,7 +522,66 @@ export const HISTORY_CH_1_TO_5 = [
     </div>
   </div>
 
-  <h2 class="hand-sec">2. Three Anglo-Maratha Wars (1775–1818)</h2>
+  <h2 class="hand-sec">2. Four Anglo-Mysore Wars (1767–1799) — Alliances, Treaties &amp; Results</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>War &amp; Years</th>
+        <th>Alliance / Sides</th>
+        <th>Trigger &amp; Key Battles</th>
+        <th>Treaty, Terms &amp; Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1st War</strong><br /><em>(1767–69)</em></td>
+        <td><strong>Hyder Ali</strong> vs EIC (initially + Nizam &amp; Marathas) &rarr; <em>Hyder won over Marathas &amp; Nizam!</em></td>
+        <td>Fear of Hyder's rising power; Hyder marched up to the gates of <strong>Madras</strong></td>
+        <td><mark>Treaty of Madras (1769)</mark> — Exchange of prisoners &amp; conquests + <strong>defensive alliance</strong> (mutual help if attacked)</td>
+      </tr>
+      <tr>
+        <td><strong>2nd War</strong><br /><em>(1780–84)</em></td>
+        <td><strong>Triple Alliance:</strong> Hyder Ali (died 1782) &amp; Tipu + <strong>Nizam + Marathas</strong> vs <strong>Warren Hastings (EIC)</strong></td>
+        <td>British attacked French port <strong>Mahe</strong> (under Hyder's protection) · Battles of <strong>Pollilur (1780)</strong> &amp; <strong>Porto Novo (1781, Eyre Coote)</strong></td>
+        <td><mark class="hand-blue">Treaty of Mangalore (1784)</mark> — Mutual restitution (status quo); <em>last time an Indian ruler dictated peace on equal terms!</em></td>
+      </tr>
+      <tr>
+        <td><strong>3rd War</strong><br /><em>(1790–92)</em></td>
+        <td><strong>Tipu Sultan</strong> vs <strong>Triple Alliance:</strong> <strong>Lord Cornwallis (EIC)</strong> + <strong>Marathas + Nizam</strong></td>
+        <td>Tipu attacked <strong>Travancore</strong> (British ally, over Jalkottal &amp; Cranganore forts)</td>
+        <td><mark class="hand-green">Treaty of Seringapatam (1792)</mark> — Tipu lost <strong>half his kingdom</strong> (Malabar, Dindigul, Baramahal &rarr; EIC; north &rarr; Marathas/Nizam) + <strong>₹3 Cr indemnity</strong> + <strong>2 sons held hostage</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4th War</strong><br /><em>(1799)</em></td>
+        <td><strong>Tipu Sultan</strong> vs <strong>Lord Wellesley (EIC)</strong> + <strong>Nizam</strong> <em>(Marathas neutral)</em></td>
+        <td>Tipu sought <strong>French / Napoleon</strong> alliance &amp; rejected Subsidiary Alliance · Fall of Seringapatam</td>
+        <td><strong>No treaty</strong> — Tipu killed (<strong>4 May 1799</strong>). <strong>Empire partitioned</strong> (EIC: coasts, Kanara, Coimbatore, Seringapatam; Nizam: NE; Marathas declined). Shrunk Mysore restored to minor <strong>Wodeyar (Krishnaraja III)</strong> under <strong>Subsidiary Alliance</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="hand-row">
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">Tipu Sultan Highlights</span>
+      &#x2713; Called <em>&ldquo;Tiger of Mysore&rdquo;</em><br />
+      &#x2713; Planted <strong>Tree of Liberty</strong> at Seringapatam<br />
+      &#x2713; Member of <strong>Jacobin Club</strong> (France)<br />
+      &#x2713; Embassies to France, Turkey, Iran &amp; Afghanistan<br />
+      &#x2713; Pioneered <strong>iron-cased Mysorean rockets</strong>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Alliance Flip Trap!</strong>
+      <b>2nd War (1780–84):</b> Nizam + Marathas sided <em>WITH Mysore</em> against EIC.<br />
+      <b>3rd War (1790–92):</b> Nizam + Marathas sided <em>WITH EIC</em> against Tipu!<br />
+      <b>4th War (1799):</b> Only Nizam joined EIC (Marathas stayed neutral).
+    </div>
+  </div>
+</div>
+
+[[visual:history-map-anglo-mysore]]
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">3. Three Anglo-Maratha Wars (1775–1818)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -356,7 +600,7 @@ export const HISTORY_CH_1_TO_5 = [
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Why the Marathas Lost (4 Root Causes)</h2>
+      <h2 class="hand-sec">4. Why the Marathas Lost (4 Root Causes)</h2>
       <ul class="hand-list hand-arrow">
         <li><strong>Weak economic base:</strong> Over-reliance on <em>chauth</em>, <em>sardeshmukhi</em> &amp; raids instead of stable industry</li>
         <li><strong>Internal infighting:</strong> Scindia, Holkar, Bhonsle &amp; Gaekwad fought each other after Nana Phadnavis's death</li>
@@ -387,7 +631,7 @@ export const HISTORY_CH_1_TO_5 = [
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> The Third Anglo-Maratha War (1817–18) is also known as the Pindari War.</p>
@@ -497,7 +741,7 @@ export const HISTORY_CH_1_TO_5 = [
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> Awadh was annexed by Lord Dalhousie in 1856 under the Doctrine of Lapse.</p>
@@ -609,7 +853,7 @@ export const HISTORY_CH_1_TO_5 = [
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> In the Mahalwari System, land revenue was collected from the village community collectively.</p>

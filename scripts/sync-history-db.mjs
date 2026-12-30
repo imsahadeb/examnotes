@@ -63,8 +63,8 @@ async function main() {
     await client.query("BEGIN");
     await client.query(
       `UPDATE learning_modules
-       SET planned_chapter_count = 24,
-           description = 'Complete Modern Indian History textbook across 24 chapters — Carnatic Wars, Plassey & Buxar, Mysore & Maratha Wars, British Policies, Reforms, Freedom Struggle, Independence, and Governor-Generals.',
+       SET planned_chapter_count = 25,
+           description = 'Complete Modern Indian History textbook across 25 chapters — Advent of Europeans, Carnatic Wars, Plassey & Buxar, Mysore & Maratha Wars, British Policies, Reforms, Freedom Struggle, Independence, and Governor-Generals.',
            updated_at = NOW()
        WHERE id = 'mod-modern-history'`
     );

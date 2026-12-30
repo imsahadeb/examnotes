@@ -81,6 +81,200 @@ function MapPin({
   );
 }
 
+function EuropeanChronology() {
+  const rows = [
+    {
+      power: "1. Portuguese",
+      company: "Estado da India (1505)",
+      arrival: "1498 · Calicut",
+      factory: "Cochin (1503)",
+      exit: "1961 · Goa (LAST)",
+      exitColor: "#b91c1c",
+      barStart: 12,
+      barWidth: 266,
+      fill: "#b91c1c",
+    },
+    {
+      power: "2. Dutch",
+      company: "VOC (1602)",
+      arrival: "1605 · Masulipatnam",
+      factory: "Masulipatnam (1605)",
+      exit: "1759 loss / 1825",
+      exitColor: "#334155",
+      barStart: 78,
+      barWidth: 118,
+      fill: "#475569",
+    },
+    {
+      power: "3. English",
+      company: "EIC (1600)*",
+      arrival: "1608 · Surat",
+      factory: "1611 (T) / 1613 (P)",
+      exit: "15 Aug 1947",
+      exitColor: "#1e3a8a",
+      barStart: 86,
+      barWidth: 184,
+      fill: "#1e3a8a",
+    },
+    {
+      power: "4. Danes",
+      company: "Danish EIC (1616)",
+      arrival: "1620 · Tranquebar",
+      factory: "Tranquebar (1620)",
+      exit: "1845 · Sold to UK",
+      exitColor: "#047857",
+      barStart: 94,
+      barWidth: 112,
+      fill: "#047857",
+    },
+    {
+      power: "5. French",
+      company: "French EIC (1664)",
+      arrival: "1668 · Surat",
+      factory: "Surat (1668)",
+      exit: "1954 / 1962",
+      exitColor: "#6d28d9",
+      barStart: 118,
+      barWidth: 162,
+      fill: "#64748b",
+    },
+  ];
+
+  return (
+    <HistoryFigureFrame
+      title="Timeline · Arrival vs. Departure Order of European Powers (1498–1961)"
+      caption="Order of arrival follows P–D–E–Dan–Fren. *Exam trap: English EIC was chartered in 1600 (before Dutch VOC in 1602), yet the Dutch arrived and opened a factory first (1605). Portuguese came first and left last."
+    >
+      <svg viewBox="0 0 660 286" className="mx-auto block w-full max-w-[650px]" role="img" aria-label="Chronology of arrival and departure of European powers in India">
+        <rect x="0" y="0" width="660" height="286" fill="#ffffff" />
+        {/* Top header rule */}
+        <line x1="12" y1="30" x2="648" y2="30" stroke="#1e3a8a" strokeWidth="2" />
+        <text x="16" y="21" fontSize="10.5" fontWeight="700" fill="#1e3a8a">POWER (ARRIVAL ORDER)</text>
+        <text x="150" y="21" fontSize="10.5" fontWeight="700" fill="#1e3a8a">COMPANY</text>
+        <text x="278" y="21" fontSize="10.5" fontWeight="700" fill="#1e3a8a">PRESENCE SPAN (1498 → 1961)</text>
+        <text x="556" y="21" fontSize="10.5" fontWeight="700" fill="#b91c1c">LEFT INDIA</text>
+
+        {/* Scale ticks */}
+        <line x1="278" y1="46" x2="544" y2="46" stroke="#cbd5e1" strokeWidth="1" />
+        {[
+          { label: "1498", x: 278 },
+          { label: "1600", x: 334 },
+          { label: "1750", x: 422 },
+          { label: "1850", x: 480 },
+          { label: "1947", x: 534 },
+          { label: "1961", x: 544 },
+        ].map((t) => (
+          <g key={t.label}>
+            <line x1={t.x} y1="42" x2={t.x} y2="232" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="2 3" />
+            <text x={t.x} y="40" textAnchor={t.label === "1947" ? "end" : "middle"} fontSize="8.5" fill="#64748b">
+              {t.label}
+            </text>
+          </g>
+        ))}
+
+        {rows.map((r, i) => {
+          const y = 70 + i * 35;
+          return (
+            <g key={r.power}>
+              {i % 2 === 1 && <rect x="12" y={y - 16} width="636" height="35" fill="#f8fafc" />}
+              <text x="16" y={y + 3} fontSize="11.2" fontWeight="700" fill="#0f172a">{r.power}</text>
+              <text x="150" y={y + 1} fontSize="9.8" fill="#334155">{r.company}</text>
+              <text x="150" y={y + 12} fontSize="8.6" fill="#64748b">{r.arrival}</text>
+
+              {/* Presence span bar */}
+              <rect x={266 + r.barStart} y={y - 6} width={r.barWidth} height="13" fill={r.fill} opacity="0.88" />
+              <circle cx={266 + r.barStart} cy={y + 0.5} r="3" fill="#ffffff" stroke={r.fill} strokeWidth="1.5" />
+              <text x={556} y={y + 4} fontSize="10" fontWeight="700" fill={r.exitColor}>{r.exit}</text>
+              <line x1="12" y1={y + 19} x2="648" y2={y + 19} stroke="#e5e7eb" strokeWidth="1" />
+            </g>
+          );
+        })}
+
+        {/* Bottom summary strip */}
+        <line x1="12" y1="244" x2="648" y2="244" stroke="#cbd5e1" strokeWidth="1" />
+        <text x="16" y="262" fontSize="10" fontWeight="700" fill="#1e3a8a">FIRST TO COME:</text>
+        <text x="108" y="262" fontSize="10" fill="#0f172a">Portuguese (1498)</text>
+        <text x="234" y="262" fontSize="10" fontWeight="700" fill="#b91c1c">LAST TO LEAVE:</text>
+        <text x="326" y="262" fontSize="10" fill="#0f172a">Portuguese (19 Dec 1961 — Operation Vijay)</text>
+        <text x="16" y="277" fontSize="9.2" fill="#475569">Departure order (effective end): Dutch (1759/1825) → Danes (1845, sold) → British (1947) → French (1954/62) → Portuguese (1961)</text>
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
+function EuropeanFactoriesMap() {
+  return (
+    <HistoryFigureFrame
+      title="Map · Key European Landing Points & First Factories in India"
+      caption="West coast (Portuguese & Surat hubs) and east coast (Coromandel & Bengal factories). Color dots denote the primary European power associated with each early settlement."
+    >
+      <svg viewBox="0 0 640 400" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Map of early European factories and landing sites in India">
+        <rect x="0" y="0" width="640" height="400" fill="#f8fafc" />
+        <g transform="translate(10,0)">
+          <path d={INDIA_OUTLINE_PATH} fill="#ffffff" stroke="#1e3a8a" strokeWidth="2" />
+          <text x="48" y="275" fontSize="9.5" fill="#64748b" fontStyle="italic">Arabian Sea</text>
+          <text x="206" y="285" fontSize="9.5" fill="#64748b" fontStyle="italic">Bay of Bengal</text>
+
+          {/* West Coast */}
+          <MapPin x={80} y={208} label="Surat" dx={-9} dy={-4} anchor="end" color="#1e3a8a" sub="Eng 1613 (P) · Fr 1668" />
+          <MapPin x={86} y={224} label="Bombay" dx={-9} dy={4} anchor="end" color="#1e3a8a" sub="Eng 1668" />
+          <MapPin x={95} y={258} label="Goa" dx={-9} dy={2} anchor="end" color="#b91c1c" sub="Port 1510 · HQ 1530" />
+          <MapPin x={106} y={294} label="Cannanore" dx={-9} dy={-4} anchor="end" color="#b91c1c" sub="Port 2nd (1505)" />
+          <MapPin x={110} y={310} label="Calicut" dx={-9} dy={2} anchor="end" color="#b91c1c" sub="Vasco 1498 · Zamorin" />
+          <MapPin x={116} y={330} label="Cochin" dx={-9} dy={4} anchor="end" color="#b91c1c" sub="Port 1st (1503)" />
+          <MapPin x={125} y={356} label="Colachel" dx={-9} dy={10} anchor="end" color="#475569" sub="1741 · Marthanda Varma" />
+
+          {/* East Coast & Bengal */}
+          <MapPin x={236} y={190} label="Hooghly / Chinsurah" dx={10} dy={-4} color="#475569" sub="Port · Dutch · Serampore" />
+          <MapPin x={238} y={204} label="Calcutta" dx={10} dy={8} color="#1e3a8a" sub="Eng 1690 (Fort William)" />
+          <MapPin x={176} y={262} label="Masulipatnam" dx={10} dy={-2} color="#475569" sub="Dutch 1605 · Eng 1611 (T)" />
+          <MapPin x={156} y={288} label="Madras" dx={10} dy={-6} color="#1e3a8a" sub="Eng 1639 (Fort St. George)" />
+          <MapPin x={155} y={308} label="Pondicherry" dx={10} dy={2} color="#6d28d9" sub="Fr HQ 1673–74" />
+          <MapPin x={151} y={326} label="Tranquebar" dx={10} dy={8} color="#047857" sub="Danes 1620 (Sold 1845)" />
+        </g>
+
+        {/* Legend Card */}
+        <g transform="translate(366,30)">
+          <rect x="0" y="0" width="252" height="334" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.5" />
+          <rect x="0" y="0" width="252" height="28" fill="#1e3a8a" />
+          <text x="126" y="18" textAnchor="middle" fontSize="11.2" fontWeight="700" fill="#ffffff">
+            First Factories Quick Key
+          </text>
+
+          <circle cx="18" cy="48" r="4.5" fill="#b91c1c" />
+          <text x="30" y="52" fontSize="10.5" fontWeight="700" fill="#0f172a">Portuguese (1498)</text>
+          <text x="30" y="66" fontSize="9.6" fill="#334155">1st: Cochin (1503) · 2nd: Cannanore (1505)</text>
+          <text x="30" y="79" fontSize="9.6" fill="#475569">HQ: Goa (1530) · Left: 1961</text>
+
+          <line x1="14" y1="92" x2="238" y2="92" stroke="#e5e7eb" />
+          <circle cx="18" cy="110" r="4.5" fill="#475569" />
+          <text x="30" y="114" fontSize="10.5" fontWeight="700" fill="#0f172a">Dutch (1605)</text>
+          <text x="30" y="128" fontSize="9.6" fill="#334155">1st: Masulipatnam (1605) · Pulicat HQ</text>
+          <text x="30" y="141" fontSize="9.6" fill="#475569">Lost Colachel (1741) &amp; Bedara (1759)</text>
+
+          <line x1="14" y1="154" x2="238" y2="154" stroke="#e5e7eb" />
+          <circle cx="18" cy="172" r="4.5" fill="#1e3a8a" />
+          <text x="30" y="176" fontSize="10.5" fontWeight="700" fill="#0f172a">English (1608 / 1611 / 1613)</text>
+          <text x="30" y="190" fontSize="9.6" fill="#334155">Temp: Machilipatnam (1611)</text>
+          <text x="30" y="203" fontSize="9.6" fill="#334155">Perm: Surat (1613) · 3 Presidencies</text>
+
+          <line x1="14" y1="216" x2="238" y2="216" stroke="#e5e7eb" />
+          <circle cx="18" cy="234" r="4.5" fill="#047857" />
+          <text x="30" y="238" fontSize="10.5" fontWeight="700" fill="#0f172a">Danes (1620)</text>
+          <text x="30" y="252" fontSize="9.6" fill="#334155">1st: Tranquebar, TN (1620)</text>
+          <text x="30" y="265" fontSize="9.6" fill="#475569">Serampore (1755) · Sold in 1845</text>
+
+          <line x1="14" y1="278" x2="238" y2="278" stroke="#e5e7eb" />
+          <circle cx="18" cy="296" r="4.5" fill="#6d28d9" />
+          <text x="30" y="300" fontSize="10.5" fontWeight="700" fill="#0f172a">French (1668)</text>
+          <text x="30" y="314" fontSize="9.6" fill="#334155">1st: Surat (1668) · HQ: Pondicherry</text>
+          <text x="30" y="326" fontSize="9.6" fill="#475569">Left: 1954 de facto / 1962 de jure</text>
+        </g>
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
 function CarnaticBengalMap() {
   return (
     <HistoryFigureFrame
@@ -175,7 +369,7 @@ function CarnaticWarsMatrix() {
       num: "2nd War",
       years: "1749–54",
       cause: "Succession dispute: Hyderabad & Arcot",
-      battle: "Siege of Arcot (Clive, 1751)",
+      battle: "Ambur (1749) & Arcot (1751)",
       treaty: "Pondicherry (1754)",
       outcome: "Dupleix recalled; Mohd. Ali Nawab",
       bg: "#fef9c3",
@@ -195,7 +389,7 @@ function CarnaticWarsMatrix() {
 
   return (
     <HistoryFigureFrame
-      title="Figure 1.1 · Anglo-French Carnatic Wars Ladder (1740–1763)"
+      title="Figure 2.1 · Anglo-French Carnatic Wars Ladder (1740–1763)"
       caption="Remember the treaty sequence A–P–P: Aix-la-Chapelle (1748) → Pondicherry (1754) → Paris (1763)."
     >
       <svg viewBox="0 0 640 218" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Three Carnatic Wars comparison flow">
@@ -271,6 +465,101 @@ function DualSystemBengalFlow() {
         <text x="310" y="231" textAnchor="middle" fontSize="11" fontWeight="700" fill="#ffffff">
           Result: Great Bengal Famine (1770) → Abolished by Warren Hastings (1772)
         </text>
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
+function AngloMysoreMap() {
+  return (
+    <HistoryFigureFrame
+      title="Map · Anglo-Mysore Wars, Shifting Borders & 1799 Partition"
+      caption="Focused South India map showing Mysore's extent before 1792 (dashed), after the Treaty of Seringapatam (1792, lost half), and the key battle, treaty, and alliance territories."
+    >
+      <svg viewBox="0 0 650 385" className="mx-auto block w-full max-w-[640px]" role="img" aria-label="Map of Anglo-Mysore Wars territories, alliances and treaty locations">
+        <rect x="0" y="0" width="650" height="385" fill="#f8fafc" />
+
+        {/* Simplified South India Peninsula (x: 20..360) */}
+        <g transform="translate(8,6)">
+          <path
+            d="M42,36 L340,36 L316,96 L284,154 L268,214 L250,264 L222,312 L192,350 L170,362 L152,340 L132,292 L110,234 L90,178 L72,118 L52,72 Z"
+            fill="#ffffff"
+            stroke="#1e3a8a"
+            strokeWidth="2"
+          />
+
+          {/* Neighboring Empires */}
+          <path d="M52,38 L194,38 L184,108 L92,126 L70,114 Z" fill="#fef3c7" fillOpacity="0.65" stroke="#d97706" strokeWidth="1" strokeDasharray="3 2" />
+          <text x="122" y="74" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#92400e">MARATHA</text>
+          <text x="122" y="86" textAnchor="middle" fontSize="8.8" fill="#92400e">EMPIRE</text>
+
+          <path d="M196,38 L328,38 L302,118 L226,144 L184,110 Z" fill="#dbeafe" fillOpacity="0.65" stroke="#1d4ed8" strokeWidth="1" strokeDasharray="3 2" />
+          <text x="252" y="82" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#1e3a8a">NIZAM OF</text>
+          <text x="252" y="94" textAnchor="middle" fontSize="9.4" fontWeight="700" fill="#1e3a8a">HYDERABAD</text>
+
+          {/* Mysore pre-1792 dashed footprint */}
+          <ellipse cx="174" cy="212" rx="76" ry="72" fill="#fee2e2" fillOpacity="0.4" stroke="#b91c1c" strokeWidth="1.5" strokeDasharray="5 3" />
+          <text x="176" y="156" textAnchor="middle" fontSize="8.2" fontWeight="700" fill="#991b1b">Lost in 1792 / 1799</text>
+
+          {/* Shrunk Mysore post-1799 Wodeyar state */}
+          <ellipse cx="174" cy="218" rx="38" ry="34" fill="#dcfce7" fillOpacity="0.88" stroke="#047857" strokeWidth="1.8" />
+          <text x="174" y="216" textAnchor="middle" fontSize="9.4" fontWeight="700" fill="#065f46">MYSORE</text>
+          <text x="174" y="227" textAnchor="middle" fontSize="7.4" fill="#065f46">Wodeyar 1799 (SA)</text>
+
+          {/* Sea Labels */}
+          <text x="26" y="246" fontSize="9" fill="#64748b" fontStyle="italic">Arabian</text>
+          <text x="32" y="258" fontSize="9" fill="#64748b" fontStyle="italic">Sea</text>
+          <text x="288" y="268" fontSize="9" fill="#64748b" fontStyle="italic">Bay of</text>
+          <text x="286" y="280" fontSize="9" fill="#64748b" fontStyle="italic">Bengal</text>
+
+          {/* Key Sites */}
+          <MapPin x={162} y={200} label="Seringapatam" dx={-8} dy={-8} anchor="end" color="#b91c1c" sub="Capital · 1792 & 1799" />
+          <MapPin x={110} y={216} label="Mangalore" dx={-8} dy={4} anchor="end" color="#1e3a8a" sub="Treaty 1784" />
+          <MapPin x={122} y={258} label="Mahe" dx={-8} dy={4} anchor="end" color="#6d28d9" sub="French port (1780)" />
+          <MapPin x={144} y={292} label="Malabar" dx={-8} dy={6} anchor="end" color="#b91c1c" sub="Ceded 1792" />
+          <MapPin x={166} y={338} label="Travancore" dx={-8} dy={6} anchor="end" color="#047857" sub="3rd War trigger" />
+          <MapPin x={266} y={196} label="Madras" dx={9} dy={-4} color="#1e3a8a" sub="Treaty 1769" />
+          <MapPin x={248} y={208} label="Pollilur" dx={9} dy={6} color="#475569" sub="1780" />
+          <MapPin x={256} y={232} label="Porto Novo" dx={9} dy={8} color="#475569" sub="1781 (Coote)" />
+          <MapPin x={218} y={248} label="Baramahal" dx={8} dy={4} color="#b91c1c" sub="Ceded 1792" />
+          <MapPin x={200} y={288} label="Dindigul" dx={9} dy={4} color="#047857" sub="Hyder arms factory" />
+        </g>
+
+        {/* Right Side Panel: Alliances & Partition */}
+        <g transform="translate(372,18)">
+          <rect x="0" y="0" width="262" height="348" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.5" />
+          <rect x="0" y="0" width="262" height="28" fill="#1e3a8a" />
+          <text x="131" y="18" textAnchor="middle" fontSize="10.8" fontWeight="700" fill="#ffffff">
+            Alliances, Treaties &amp; 1799 Partition
+          </text>
+
+          <text x="12" y="47" fontSize="9.8" fontWeight="700" fill="#b91c1c">1st War (1767–69) — Madras</text>
+          <text x="12" y="60" fontSize="9" fill="#334155">Hyder broke EIC + Nizam + Marathas</text>
+          <text x="12" y="72" fontSize="9" fill="#475569">Result: Defensive alliance treaty</text>
+
+          <line x1="12" y1="81" x2="250" y2="81" stroke="#e5e7eb" />
+          <text x="12" y="98" fontSize="9.8" fontWeight="700" fill="#1e3a8a">2nd War (1780–84) — Mangalore</text>
+          <text x="12" y="111" fontSize="9" fill="#334155">Mysore + Nizam + Marathas vs EIC</text>
+          <text x="12" y="123" fontSize="9" fill="#475569">Result: Equal terms, mutual restitution</text>
+
+          <line x1="12" y1="132" x2="250" y2="132" stroke="#e5e7eb" />
+          <text x="12" y="149" fontSize="9.8" fontWeight="700" fill="#047857">3rd War (1790–92) — Seringapatam</text>
+          <text x="12" y="162" fontSize="9" fill="#334155">EIC + Nizam + Marathas vs Tipu</text>
+          <text x="12" y="174" fontSize="9" fill="#475569">Result: Lost ½ kingdom + ₹3 Cr + 2 sons</text>
+
+          <line x1="12" y1="183" x2="250" y2="183" stroke="#e5e7eb" />
+          <text x="12" y="200" fontSize="9.8" fontWeight="700" fill="#b91c1c">4th War (1799) — No Treaty</text>
+          <text x="12" y="213" fontSize="9" fill="#334155">EIC (Wellesley) + Nizam vs Tipu</text>
+          <text x="12" y="225" fontSize="9" fill="#475569">Marathas stayed neutral · Tipu died</text>
+
+          <line x1="12" y1="238" x2="250" y2="238" stroke="#cbd5e1" />
+          <rect x="12" y="248" width="238" height="86" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="22" y="265" fontSize="9.8" fontWeight="700" fill="#0f172a">1799 Mysore Empire Partition</text>
+          <text x="22" y="281" fontSize="8.9" fill="#334155">• British: Kanara, Coimbatore,</text>
+          <text x="28" y="293" fontSize="8.9" fill="#334155">Seringapatam &amp; coasts</text>
+          <text x="22" y="307" fontSize="8.9" fill="#334155">• Nizam: North-eastern tracts</text>
+          <text x="22" y="321" fontSize="8.9" fill="#334155">• Wodeyar (Krishnaraja III): Shrunk SA</text>
+        </g>
       </svg>
     </HistoryFigureFrame>
   );
@@ -1000,12 +1289,18 @@ function Timeline1927To1947() {
 
 export function renderHistoryVisual(id: string): ReactNode | null {
   switch (id) {
+    case "history-european-chronology":
+      return <EuropeanChronology />;
+    case "history-map-european-factories":
+      return <EuropeanFactoriesMap />;
     case "history-map-carnatic-bengal":
       return <CarnaticBengalMap />;
     case "history-carnatic-wars-matrix":
       return <CarnaticWarsMatrix />;
     case "history-dual-system-flow":
       return <DualSystemBengalFlow />;
+    case "history-map-anglo-mysore":
+      return <AngloMysoreMap />;
     case "history-map-expansion":
       return <ExpansionMap />;
     case "history-timeline-1740-1856":
