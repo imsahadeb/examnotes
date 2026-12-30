@@ -8,7 +8,7 @@ export const HISTORY_CH_6_TO_10 = [
     readTimeMinutes: 8,
     keyTakeaways: [
       "Early EIC institutions: Calcutta Madrasa (1781, Warren Hastings), Sanskrit College Banaras (1791, Jonathan Duncan), Fort William College (1800, Wellesley), Hindu College Calcutta (1817, Raja Ram Mohan Roy & David Hare).",
-      "Wood's Despatch (1854) is the 'Magna Carta of English Education'; Wardha Scheme (1937, Nai Talim, Dr. Zakir Hussain Comm.) proposed craft-based free education; Sargent Plan (1944) planned universal education for ages 6–14.",
+      "Wood's Despatch (1854, authored by Sir Charles Wood — President, Board of Control) is the 'Magna Carta of English Education'; Wardha Scheme (1937, Nai Talim, Dr. Zakir Hussain Comm.) proposed craft-based free education; Sargent Plan (1944) planned universal education for ages 6–14.",
       "Vernacular Press Act (1878, 'Gagging Act') was passed by Lord Lytton targeting Indian-language papers (Amrita Bazar Patrika switched overnight to English) and repealed by Lord Ripon in 1882.",
       "Charles Metcalfe (1835) is remembered as the 'Liberator of the Indian Press'.",
     ],
@@ -29,9 +29,28 @@ export const HISTORY_CH_6_TO_10 = [
       <tr><td><strong>1813</strong></td><td><strong>Charter Act 1813</strong></td><td><mark>₹1 lakh/yr</mark> allocated for modern education</td></tr>
       <tr><td><strong>1817</strong></td><td><strong>Hindu College, Calcutta</strong></td><td><strong>Raja Ram Mohan Roy, David Hare &amp; Sir Edward Hyde East</strong></td></tr>
       <tr><td><strong>1835</strong></td><td><strong>Macaulay's Minute</strong></td><td>English medium under <strong>Bentinck</strong>; <em>Downward Filtration Theory</em></td></tr>
-      <tr><td><strong>1854</strong></td><td><strong>Wood's Despatch</strong></td><td><mark class="hand-green">Magna Carta of English Education</mark> — Cal, Bom, Mad Univ. (1857)</td></tr>
+      <tr><td><strong>1854</strong></td><td><strong>Wood's Despatch</strong></td><td><strong>Sir Charles Wood</strong> (Pres., BOC) — <mark class="hand-green">Magna Carta of English Education</mark> — Cal, Bom, Mad Univ. (1857)</td></tr>
     </tbody>
   </table>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Wood's Despatch (1854) — Key Recommendations</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>Author:</strong> <strong>Sir Charles Wood</strong> (President, <strong>Board of Control</strong>) — sent to <strong>Lord Dalhousie</strong> (July 1854); <em>rejected</em> Macaulay's Downward Filtration Theory</li>
+        <li><strong>3-Tier Ladder:</strong> <strong>Vernacular</strong> (primary) &rarr; <strong>Anglo-Vernacular</strong> (high school) &rarr; <strong>English</strong> (colleges &amp; universities)</li>
+        <li><strong>Universities (1857):</strong> Modeled on London University at <strong>Calcutta, Bombay &amp; Madras</strong> (opened under <em>Lord Canning</em>)</li>
+        <li><strong>Admin &amp; Funding:</strong> Separate <strong>Dept. of Public Instruction (DPI)</strong> in every province &middot; <strong>Grants-in-aid</strong> for private institutions</li>
+        <li><strong>Scope:</strong> <strong>Female education</strong>, teacher training, vocational instruction &amp; strictly <strong>secular</strong> govt education</li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Exam Trap!</strong>
+      <b>Author (1854):</b> Sir Charles Wood (BOC)<br />
+      <b>GG when issued (1854):</b> Lord Dalhousie<br />
+      <b>GG when univ. opened (1857):</b> Lord Canning
+    </div>
+  </div>
 
   <h2 class="hand-sec">2. Later Education Commissions (1882–1944)</h2>
   <div class="hand-row">
@@ -119,13 +138,18 @@ export const HISTORY_CH_6_TO_10 = [
     title: "Socio-Religious Reform Movements",
     summary:
       "Brahmo Samaj, Arya Samaj, Prarthana Samaj, Satyashodhak Samaj, Young Bengal, Theosophical Society & Annie Besant, Parsi Reforms (Rast Goftar), Wahabi Movement, and Justice Party.",
-    readTimeMinutes: 8,
+    readTimeMinutes: 18,
     keyTakeaways: [
-      "Brahmo Samaj (1828, Raja Ram Mohan Roy) preached monotheism, opposed Sati (banned 1829 under Bentinck), and founded Vedanta College (1825).",
-      "Arya Samaj (1875, Bombay, Swami Dayanand Saraswati) gave the call 'Go Back to the Vedas' and authored Satyarth Prakash (Hindi).",
-      "Satyashodhak Samaj (1873, Pune, Jyotirao Phule) fought caste oppression; Phule authored Gulamgiri (1873). Justice Party (1916–17, T. M. Nair & P. Theagaraya Chetty) championed non-Brahmin rights in Madras.",
-      "Rahnumai Mazdayasnan Sabha (1851, Dadabhai Naoroji et al.) reformed Parsi society through its newspaper Rast Goftar ('Voice of Truth').",
-      "Annie Besant set up Central Hindu College at Banaras (1898 — nucleus of BHU 1916); Charles Wilkins first translated the Bhagavad Gita into English (1785).",
+      "Raja Ram Mohan Roy (1772–1833) — polyglot (10+ languages), given the 'Raja' title by Mughal Emperor Akbar II (1830); founded Atmiya Sabha (1815), Hindu College (1817), Anglo-Hindu School (1822), Vedanta College (1825, Calcutta), and Brahmo Samaj (20 Aug 1828).",
+      "Roy campaigned to abolish Sati (Regulation XVII, 1829 under Bentinck), translated Vedas & 5 Upanishads into Bengali, wrote Tuhfat-ul-Muwahhidin (1809, Persian), Precepts of Jesus (1820), Sambad Kaumudi (1821, Bengali weekly) & Mirat-ul-Akhbar (1822, Persian weekly), met King William IV in England (1830), and died at Bristol (27 Sept 1833).",
+      "Brahmo Samaj splits: Debendranath Tagore started Tattvabodhini Sabha (1839) & led Adi Brahmo Samaj (1866); Keshab Chandra Sen led Brahmo Samaj of India (1866, Civil Marriage Act 1872); Sadharan Brahmo Samaj formed in 1878.",
+      "Young Bengal Movement (1820s–30s) was led by Henry Vivian Derozio (Hindu College teacher at 17, Academic Association 1828, Fakeer of Jungheera, 'First Nationalist Poet of Modern India', died at 22).",
+      "Prarthana Samaj (1867, Bombay — 'Society of God') was founded by Dr. Atmaram Pandurang and led by M. G. Ranade ('Socrates of Maharashtra'), R. G. Bhandarkar & N. G. Chandavarkar; worked peacefully within Hindu society for widow remarriage, women's education & raising marriage age.",
+      "Satyashodhak Samaj (1873, Pune) was founded by Mahatma Jyotirao Phule (Gulamgiri 1873, Shetkaryacha Asud); with Savitribai Phule (1st female teacher), he opened India's 1st girls' school at Pune (1848) & school for untouchables (1851).",
+      "Arya Samaj (1875, Bombay; HQ Lahore 1877 — 'Society of Nobles') was founded by Swami Dayanand Saraswati (Mul Shankar; guru Swami Virjanand). Slogans: 'Go Back to the Vedas' & 'India for Indians' (1st to use Swaraj); books: Satyarth Prakash (Hindi) & Veda Bhashya; DAV (1886) vs. Gurukul Kangri (1902).",
+      "Theosophical Society (1875 NY / 1882 Adyar) was founded by Blavatsky & Olcott; Annie Besant became President (1907), set up Central Hindu College (1898 → BHU 1916), launched Home Rule League (1916), and was 1st woman INC President (1917).",
+      "Swami Vivekananda (Narendranath Datta, born 12 Jan 1863 — National Youth Day; guru Ramakrishna Paramahamsa; title by Maharaja of Khetri) delivered the Chicago speech (11 Sept 1893), founded Ramakrishna Mission (1 May 1897, Belur Math), and edited Prabuddha Bharata & Udbodhana.",
+      "Rahnumai Mazdayasnan Sabha (1851, Dadabhai Naoroji et al.) reformed Parsi society via Rast Goftar; Wahabi Movement (Syed Ahmad Barelvi, Patna/Sitana) aimed for Dar-ul-Islam; Justice Party / SILF (1916–17, T. M. Nair & P. Theagaraya Chetty) fought for non-Brahmin rights (Communal G.O. → Dravidar Kazhagam 1944).",
     ],
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Key Reform Organisations — Quick Comparison Table</h2>
@@ -153,37 +177,277 @@ export const HISTORY_CH_6_TO_10 = [
   </table>
 </div>
 
-[[visual:history-reforms-matrix]]
-
 <div class="hand-sheet">
+  <h2 class="hand-sec">2. Part A — Societies &amp; Movements (All 10 Organisations)</h2>
+
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Raja Ram Mohan Roy vs Dayanand Saraswati</h2>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">2.1 Brahmo Samaj (1828, Calcutta) &amp; Its Branches</h3>
       <ul class="hand-list hand-check">
-        <li><strong>Raja Ram Mohan Roy:</strong> <em>Father of Indian Renaissance</em> · Fusion of East &amp; West · Founded <strong>Atmiya Sabha (1815)</strong>, <strong>Hindu College (1817)</strong>, <strong>Vedanta College (1825)</strong>, <strong>Brahmo Samaj (1828)</strong> · Campaigned for Sati abolition (<strong>1829</strong>)</li>
-        <li><strong>Dayanand Saraswati:</strong> Rejected Western reform ideas &amp; idolatry · Accepted Vedas as supreme authority · Books: <strong>Satyarth Prakash (Hindi)</strong>, <strong>Ved Bhashya Bhumika</strong> &amp; <strong>Ved Bhashya (Sanskrit)</strong></li>
+        <li><strong>Precursor — Atmiya Sabha (1815, Calcutta):</strong> Philosophical circle opposing idolatry, rigid caste rules, and meaningless rituals; laid the intellectual foundation for Brahmoism</li>
+        <li><strong>Brahmo Sabha (20 Aug 1828) &rarr; Brahmo Samaj:</strong> Opened as a universal house of worship for one formless God (<em>Brahman</em>) — no images, statues, animal sacrifice, or priesthood. Preached <strong>monotheism</strong>, rationalism, brotherhood, widow remarriage &amp; women's property rights</li>
+        <li><strong>Tattvabodhini Sabha (1839, Calcutta):</strong> Created to revive Brahmo ideals and counter Christian missionary criticism. Published <strong><em>Tattvabodhini Patrika</em></strong> (Bengali, 1843) promoting rational inquiry &amp; Upanishadic philosophy; merged into Brahmo Samaj (1843)</li>
+        <li><strong>First Split (1866):</strong> Clashes over wearing the sacred thread (<em>janeu</em>), inter-caste dining, and marriage reforms split the Samaj into:<br />
+          &bull; <strong>Adi Brahmo Samaj (1866):</strong> Moderate wing keeping roots in Hindu Upanishads &amp; scripture<br />
+          &bull; <strong>Brahmo Samaj of India (1866):</strong> Progressive, universalist wing — dropped sacred threads, included readings from all faiths, and drove the <strong>Native / Civil Marriage Act (1872)</strong> (set minimum marriage age &amp; banned polygamy for Brahmos)</li>
+        <li><strong>Second Split (1878):</strong> Dissidents broke away over the Cooch Behar child-marriage controversy to establish <strong>Sadharan Brahmo Samaj (1878)</strong> on a democratic constitution</li>
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>Bhagavad Gita Fact!</strong>
-      Who <strong>FIRST</strong> translated the Bhagavad Gita into English (1785)?<br />
-      <mark class="hand-green">Charles Wilkins</mark> (not Annie Besant!).
+      <strong>Brahmo Samaj Branches</strong>
+      <b>1815:</b> Atmiya Sabha<br />
+      <b>1828:</b> Brahmo Samaj<br />
+      <b>1839:</b> Tattvabodhini Sabha<br />
+      <b>1866:</b> Adi vs. BS of India<br />
+      <b>1878:</b> Sadharan Brahmo Samaj<br />
+      <small><b>1872:</b> Native Marriage Act</small>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.2 Young Bengal Movement (1820s–30s, Calcutta)</h3>
+      <ul class="hand-list">
+        <li>Emerged among brilliant students at <strong>Hindu College, Calcutta</strong>; members were called <strong>Derozians</strong></li>
+        <li><strong>Organisations:</strong> <strong>Academic Association (1828)</strong> (debating club on free will, fate, faith &amp; patriotism) &amp; <em>Society for the Acquisition of General Knowledge (1838)</em></li>
+        <li><strong>Agenda:</strong> Radical rationalism inspired by the French Revolution (liberty, equality, fraternity), freedom of the press, Indian representation in higher services, protection of ryots from oppressive zamindars, and women's education</li>
+        <li><strong>Limitation:</strong> Stayed largely confined to English-educated youth in Calcutta; lacked mass rural connect</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.3 Prarthana Samaj (1867, Bombay) — &ldquo;Society of God&rdquo;</h3>
+      <ul class="hand-list">
+        <li><strong>Background:</strong> Grew out of the earlier <em>Paramahansa Sabha (1849)</em> secret society; formally launched in Bombay (1867) as the Maharashtra counterpart of Brahmo Samaj</li>
+        <li><strong>4-Point Social Agenda:</strong> (1) Disapproval of caste system &middot; (2) Promotion of widow remarriage &middot; (3) Spread of women's education &middot; (4) Raising the minimum age of marriage for both boys and girls</li>
+        <li><strong>Approach:</strong> Worked peacefully <em>within</em> Hindu society (drew upon Bhakti saints like <em>Tukaram &amp; Namdev</em>) instead of breaking away into a separate sect; opened night schools, orphanages &amp; foundling homes</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.4 Satyashodhak Samaj (1873, Pune)</h3>
+      <ul class="hand-list">
+        <li><strong>Meaning:</strong> <em>&ldquo;Truth-Seekers' Society&rdquo;</em> — anti-caste social movement founded on <strong>24 Sept 1873</strong> in Pune, Maharashtra</li>
+        <li><strong>Core Aims:</strong> End Brahminical social &amp; religious domination; liberate Shudras, Ati-Shudras (Dalits), and women from exploitation and illiteracy</li>
+        <li><strong>Key Practices:</strong> Conducted <strong>simple, priestless marriages</strong> at low cost; campaigned for universal education &amp; equal human dignity; opened rural schools &amp; shelters</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.5 Arya Samaj (1875, Bombay) — &ldquo;Society of Nobles&rdquo;</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>Founding &amp; HQ:</strong> Established <strong>10 April 1875, Bombay</strong>; HQ shifted to <strong>Lahore (1877)</strong> — became strongest across Punjab, UP &amp; NW India</li>
+        <li><strong>Slogans &amp; 10 Principles:</strong> <mark>&ldquo;Go Back to the Vedas&rdquo;</mark> &amp; <strong>&ldquo;India for Indians&rdquo;</strong>; Vedas declared source of true knowledge; God is one, formless &amp; omnipresent; rejected idolatry, polytheism, birth-based caste, child marriage, untouchability &amp; purdah</li>
+        <li><strong>Social Programmes:</strong> Launched <strong>Shuddhi Movement</strong> (reconversion to Hinduism), widow remarriage, famine relief &amp; cow protection (<em>Gaurakshini Sabha</em>)</li>
+        <li><strong>Education Split (1893):</strong> <strong>DAV Schools &amp; Colleges (Lahore, 1886)</strong> (modern English + Vedic) vs <strong>Gurukul Kangri (Haridwar, 1902)</strong> (strict traditional Vedic ashram system)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.6 Theosophical Society (1875 NY / 1882 Adyar)</h3>
+      <ul class="hand-list">
+        <li><strong>Origin:</strong> Founded in <strong>New York (1875)</strong>; moved to India (1879) and established international HQ at <strong>Adyar, Madras (1882)</strong></li>
+        <li><strong>3 Core Objects:</strong> (1) Universal brotherhood of humanity &middot; (2) Comparative study of religion, philosophy &amp; science &middot; (3) Investigation of unexplained laws of nature</li>
+        <li><strong>Impact in India:</strong> Restored pride in ancient Hindu, Buddhist &amp; Zoroastrian heritage; accepted <em>karma &amp; reincarnation</em>; opposed child marriage &amp; untouchability; founded <strong>Central Hindu College, Banaras (1898)</strong> (nucleus of <strong>BHU, 1916</strong>)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.7 Ramakrishna Mission (1 May 1897, Belur Math)</h3>
+      <ul class="hand-list">
+        <li><strong>Structure:</strong> Two sister bodies — <strong>Ramakrishna Math</strong> (monastic spiritual order) &amp; <strong>Ramakrishna Mission</strong> (registered philanthropic wing); HQ at <strong>Belur Math, Howrah (Bengal)</strong></li>
+        <li><strong>Philosophy:</strong> <strong>Neo-Vedanta</strong> — all religions lead to the same God; <strong><em>Daridra Narayana</em></strong> (<em>&ldquo;service to humanity is service to God&rdquo;</em>)</li>
+        <li><strong>Activities:</strong> Emphasised practical spirituality through schools, colleges, hospitals, orphanages, rural development &amp; disaster relief across India and abroad</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.8 Rahnumai Mazdayasnan Sabha (1851, Bombay)</h3>
+      <ul class="hand-list">
+        <li><strong>Meaning:</strong> <em>&ldquo;Religious Reform Association&rdquo;</em> — launched by educated Parsis to modernise Zoroastrian society &amp; restore its pure early teachings</li>
+        <li><strong>Mouthpiece:</strong> Weekly <mark class="hand-blue">Rast Goftar</mark> (<em>&ldquo;Voice of Truth&rdquo;</em>)</li>
+        <li><strong>Reforms:</strong> Opposed rigid rituals, child marriage &amp; purdah; promoted women's education, modern dress, legal equality &amp; helped pass the <em>Parsi Marriage and Divorce Act (1865)</em></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.9 Wahabi Movement (1820s–70s, North India)</h3>
+      <ul class="hand-list">
+        <li><strong>Nature:</strong> Militant Islamic revivalist movement inspired by <em>Shah Waliullah</em> of Delhi &amp; Arabian Wahabism; aimed to convert <strong><em>Dar-ul-Harb</em></strong> (land of conflict) into <strong><em>Dar-ul-Islam</em></strong> (land of Islam)</li>
+        <li><strong>Network:</strong> Main Indian coordination HQ at <strong>Patna (Bihar)</strong>; frontier operational base at <strong>Sitana</strong> (NW Frontier tribal belt)</li>
+        <li><strong>Campaigns:</strong> Initially fought Sikh rule in Punjab; after 1849 turned sharply against the British — eventually suppressed via the <strong>Ambala (1863–64) &amp; Patna trials</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.10 Justice Party / South Indian Liberal Federation (1916–17, Madras)</h3>
+  <ul class="hand-list">
+    <li><strong>Origin:</strong> Formed in Madras Presidency (Nov 1916) as <strong>South Indian Liberal Federation (SILF)</strong>; issued the landmark <strong>Non-Brahmin Manifesto (Dec 1916)</strong> protesting Brahmin dominance in government jobs, universities &amp; councils</li>
+    <li><strong>Achievements in Power:</strong> Won the <strong>1920 Madras elections</strong> under Dyarchy (opposed Gandhi's NCM); issued the historic <strong>Communal G.O. (1921/1922)</strong> introducing caste-based reservations in public jobs; set up the <strong>Staff Selection Board (1924)</strong> &amp; <em>Hindu Religious Endowments Act (1925)</em></li>
+    <li><strong>Evolution:</strong> Later taken over by <em>Periyar (E. V. Ramasamy)</em> and transformed into <strong>Dravidar Kazhagam (1944)</strong></li>
+  </ul>
+</div>
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">3. Part B — Key Founders &amp; Reformers (Individual Profiles)</h2>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">3.1 Raja Ram Mohan Roy (1772–1833)</h3>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Birth &amp; Polyglot:</strong> Born <strong>1772</strong>, Radhanagar (Hooghly, Bengal) &middot; worked briefly in EIC revenue service (Rangpur) &middot; fluent in <strong>10+ languages</strong> (<em>Bengali, Sanskrit, Persian, Arabic, English, French, Greek, Latin, Hebrew</em>)</li>
+        <li><strong>Titles:</strong> <strong>&ldquo;Raja&rdquo;</strong> conferred by Mughal Emperor <strong>Akbar II (1830)</strong> (sent him to England to plead for higher pension) &middot; <em>Father of Indian Renaissance</em> &middot; <em>Father of Modern India</em> &middot; <em>Father of Indian Nationalism</em></li>
+        <li><strong>Major Campaigns:</strong> Campaigned tirelessly against Sati (after witnessing his sister-in-law's forced immolation) &rarr; <strong>Regulation XVII (1829)</strong> under <em>Lord William Bentinck</em>; opposed press censorship (shut down <em>Mirat-ul-Akhbar</em> in 1823)</li>
+        <li><strong>Education:</strong> Co-founded <strong>Hindu College (1817)</strong>, <strong>Anglo-Hindu School (1822)</strong> &amp; <strong>Vedanta College (1825, Calcutta)</strong> (blended monotheistic <em>Vedanta</em> with <em>Western science</em>) &middot; wrote <strong>1823 letter to Lord Amherst</strong> favouring Western scientific education over pure Sanskrit</li>
+        <li><strong>Bengali Translations:</strong> Translated the <strong>Vedas &amp; 5 Upanishads</strong> (<em>Kena, Isha, Katha, Mundaka, Mandukya</em>) + <em>Vedanta Sutra</em> into <strong>Bengali</strong></li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">England Tour &amp; Death</span>
+      Sailed to <strong>England (1830)</strong> as envoy of <strong>Akbar II</strong> (1st educated Indian to visit Britain).<br />
+      &#x2713; Attended coronation of <strong>King William IV</strong> (met philosopher <em>Jeremy Bentham</em>)<br />
+      &#x2713; Died of meningitis at <strong>Bristol, England</strong> on <mark class="hand-pink">27 Sept 1833</mark> (buried at <em>Arnos Vale Cemetery</em>)
+    </div>
+  </div>
+
+  <table class="hand-table" style="margin-top:6px;">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Raja Ram Mohan Roy's Works</th>
+        <th>Year &amp; Language</th>
+        <th>Focus</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Book</strong></td><td><strong><em>Tuhfat-ul-Muwahhidin</em></strong></td><td>1809 · Persian</td><td><em>&ldquo;A Gift to Monotheists&rdquo;</em> — anti-idolatry</td></tr>
+      <tr><td><strong>Book</strong></td><td><strong><em>Precepts of Jesus</em></strong> &amp; <em>Guide to Peace</em></td><td>1820 · English</td><td>Moral teachings of Christ (without miracles)</td></tr>
+      <tr><td><strong>Pamphlet</strong></td><td><strong><em>Modern Encroachments on Ancient Rights of Females</em></strong></td><td>1822 · English</td><td>Women's inheritance &amp; property rights</td></tr>
+      <tr><td><strong>Weekly</strong></td><td><strong><em>Sambad Kaumudi</em></strong></td><td>1821 · <strong>Bengali</strong></td><td>Anti-Sati &amp; social reform</td></tr>
+      <tr><td><strong>Weekly</strong></td><td><strong><em>Mirat-ul-Akhbar</em></strong></td><td>1822 · <strong>Persian</strong></td><td>Closed over <em>1823 Licensing Act</em></td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.2 Debendranath Tagore (1817–1905)</h3>
+      <ul class="hand-list">
+        <li>Eldest son of <em>Dwarkanath Tagore</em> &amp; father of <strong>Rabindranath Tagore</strong>; honoured with the title <strong>&ldquo;Maharshi&rdquo;</strong></li>
+        <li>Founded <strong>Tattvabodhini Sabha (1839)</strong> &amp; launched <em>Tattvabodhini Patrika</em> (edited by rationalist <strong>Akshay Kumar Datta</strong>)</li>
+        <li>Revived Brahmo Samaj (1843) with the <em>Brahmo Covenant</em>; compiled <em>Brahmo Dharma</em>; led conservative <strong>Adi Brahmo Samaj (1866)</strong></li>
+        <li>Established the spiritual retreat at <strong>Santiniketan (1863)</strong> — later developed into <em>Visva-Bharati University</em></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.3 Keshab Chandra Sen (1838–1884)</h3>
+      <ul class="hand-list">
+        <li>Dynamic orator who joined Brahmo Samaj (1857) and transformed it into an <strong>all-India movement</strong> (tours inspired <strong>Prarthana Samaj</strong> in Bombay &amp; <strong>Veda Samaj</strong> in Madras!)</li>
+        <li>Founded the radical <strong>Brahmo Samaj of India (1866)</strong>; started English newspaper <strong><em>Indian Mirror</em> (1861)</strong> &amp; <em>Indian Reform Association (1870)</em></li>
+        <li>Campaigned for the <strong>Native / Civil Marriage Act (1872)</strong>; later founded <strong><em>Naba Bidhan</em></strong> (<em>New Dispensation, 1880</em>) blending Hindu, Christian &amp; Islamic ideals</li>
+        <li><strong>Controversy (1878):</strong> Married his underage daughter to the Maharaja of Cooch Behar, triggering the <em>Sadharan Brahmo Samaj</em> split</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.4 Henry Vivian Derozio (1809–1831)</h3>
+      <ul class="hand-list">
+        <li>Anglo-Indian scholar born in Calcutta; joined <strong>Hindu College</strong> as a teacher at just <strong>age 17</strong></li>
+        <li>Founded <strong>Academic Association (1828)</strong>; edited the newspaper <strong><em>The East Indian</em></strong>; wrote the famous patriotic poem <strong><em>The Fakeer of Jungheera</em></strong> &amp; <em>To India — My Native Land</em></li>
+        <li>Called <strong>&ldquo;First Nationalist Poet of Modern India&rdquo;</strong>; notable <strong>Derozians</strong> included <em>Ramgopal Ghosh, Peary Chand Mitra, Krishnamohan Banerjee &amp; Rasik Krishna Mallick</em></li>
+        <li>Dismissed (April 1831) by conservative Hindu College managers; died of cholera on <strong>26 Dec 1831</strong> (age <strong>22</strong>)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.5 Atmaram Pandurang (1823–98) &amp; M. G. Ranade (1842–1901)</h3>
+      <ul class="hand-list">
+        <li><strong>Dr. Atmaram Pandurang:</strong> Pioneering Bombay physician (Grant Medical College) who founded <strong>Prarthana Samaj (1867)</strong> &amp; presided over Bombay Natural History Society</li>
+        <li><strong>Justice M. G. Ranade:</strong> Called <strong>&ldquo;Socrates of Maharashtra&rdquo;</strong> &amp; <em>&ldquo;Father of Modern Economics in India&rdquo;</em>; co-founded <strong>Widow Remarriage Association (1861)</strong>, <strong>Poona Sarvajanik Sabha (1870)</strong>, <strong>Deccan Education Society (1884)</strong> &amp; <strong>Indian National Social Conference (1887)</strong></li>
+        <li>Wrote <strong><em>Essays on Indian Economics</em></strong> &amp; <em>Rise of the Maratha Power</em>; political mentor to <em>Gopal Krishna Gokhale</em> (who mentored Gandhi!)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.6 Jyotirao Phule (1827–90) &amp; Savitribai Phule (1831–97)</h3>
+      <ul class="hand-list">
+        <li>Born in the Mali caste (Maharashtra); honoured with the title <strong>&ldquo;Mahatma&rdquo; (1888)</strong> by the people of Bombay</li>
+        <li>With wife <strong>Savitribai Phule</strong> (India's <strong>1st female teacher</strong>), opened India's <strong>1st girls' school at Pune (1848)</strong>, a school for untouchables (<strong>1851</strong>), opened his own well to lower castes, and ran <em>Balhatya Pratibandhak Griha</em> (home for pregnant widows)</li>
+        <li>Founded <strong>Satyashodhak Samaj (1873)</strong>; major books: <strong><em>Gulamgiri</em> (1873)</strong> (dedicated to US anti-slavery movement), <strong><em>Shetkaryacha Asud</em></strong> (<em>Cultivator's Whipcord</em>) &amp; <strong><em>Sarvajanik Satyadharma</em></strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.7 Swami Dayanand Saraswati (1824–1883)</h3>
+      <ul class="hand-list">
+        <li>Born <strong>Mul Shankar</strong> at Tankara (Morbi, Gujarat); left home at 21 seeking truth; trained under blind Vedic scholar <strong>Swami Virjanand</strong> at Mathura</li>
+        <li>Founded <strong>Arya Samaj (1875, Bombay)</strong>; gave the political call <strong>&ldquo;India for Indians&rdquo;</strong> &amp; was the <strong>first to use the term <em>Swaraj</em></strong> (later popularized by Tilak &amp; Gandhi)</li>
+        <li>Major books: <strong><em>Satyarth Prakash</em> (1875, Hindi)</strong>, <strong><em>Rigvedadi Bhashya Bhumika</em></strong> &amp; <strong><em>Veda Bhashya</em></strong> (Sanskrit); founded <em>Gaurakshini Sabha (1882)</em></li>
+        <li>Died at <strong>Ajmer (30 Oct 1883)</strong> after reportedly being poisoned by a cook at Jodhpur's court</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.8 Blavatsky, Olcott &amp; Annie Besant (1847–1933)</h3>
+      <ul class="hand-list">
+        <li><strong>Helena P. Blavatsky (1831–91):</strong> Russian mystic; co-founder of Theosophical Society (1875); authored <em>The Secret Doctrine</em> &amp; <em>Isis Unveiled</em></li>
+        <li><strong>Col. H. S. Olcott (1832–1907):</strong> American Civil War officer &amp; 1st President; led Buddhist revival in Sri Lanka &amp; opened Adyar HQ (1882)</li>
+        <li><strong>Annie Besant (1847–1933):</strong> Irish socialist &amp; orator; arrived in India (1893); President of Theosophical Society (<strong>1907</strong>); founded <strong>Central Hindu College, Banaras (1898)</strong>; papers: <strong><em>Commonweal</em> &amp; <em>New India</em></strong>; launched <strong>Home Rule League (Sept 1916)</strong>; became <strong>1st woman INC President (Calcutta, 1917)</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.9 Swami Vivekananda (1863–1902)</h3>
+      <ul class="hand-list">
+        <li>Born <strong>Narendranath Datta</strong> on <strong>12 Jan 1863</strong>, Calcutta (<strong>National Youth Day</strong>); spiritual disciple of <strong>Ramakrishna Paramahamsa</strong> (<em>Dakshineswar</em>)</li>
+        <li>Title <strong>&ldquo;Vivekananda&rdquo;</strong> suggested by <strong>Maharaja of Khetri (Ajit Singh)</strong>; meditated on <strong>Kanyakumari Rock (Dec 1892)</strong> before sailing west</li>
+        <li><strong>Chicago Parliament of Religions (11 Sept 1893):</strong> Electrified the world with <em>&ldquo;Sisters and Brothers of America&rdquo;</em>; returned for a <strong>2nd Western tour (1899–1900)</strong></li>
+        <li>Founded <strong>Ramakrishna Mission (1897, Belur Math)</strong>; journals: <em>Prabuddha Bharata</em> (EN), <em>Udbodhana</em> (BN); books: <em>Raja Yoga, Karma Yoga, Jnana Yoga, Bhakti Yoga</em> &amp; <em>Lectures from Colombo to Almora</em>; died <strong>4 July 1902</strong> (age <strong>39</strong>)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.10 Dadabhai Naoroji (1825–1917)</h3>
+      <ul class="hand-list">
+        <li><strong>&ldquo;Grand Old Man of India&rdquo;</strong>; 1st Indian professor at Elphinstone College, Bombay; co-founder of <strong>Rahnumai Mazdayasnan Sabha (1851)</strong> &amp; editor of <strong><em>Rast Goftar</em></strong> (with <em>S. S. Bengalee &amp; K. R. Cama</em>)</li>
+        <li>Founded <strong>East India Association (1866, London)</strong>; author of <strong><em>Poverty and Un-British Rule in India</em> (1901)</strong> — pioneered the economic <strong>Drain Theory</strong></li>
+        <li><strong>3&times; INC President</strong> (<em>Calcutta 1886, Lahore 1893, Calcutta 1906 — Swaraj call!</em>); <strong>1st Indian MP</strong> in British House of Commons (<em>Finsbury, 1892</em>)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.11 Syed Ahmad Barelvi (1786–1831) &amp; 3.12 Nair / Chetty</h3>
+      <ul class="hand-list">
+        <li><strong>Syed Ahmad Barelvi (1786–1831):</strong> Born in Rae Bareli (UP); influenced by <em>Shah Waliullah</em> &amp; pilgrimage to Mecca (1821–23); built Patna–NW Frontier network; killed fighting Ranjit Singh's Sikh army at the <strong>Battle of Balakot (May 1831)</strong></li>
+        <li><strong>Dr. T. M. Nair (1868–1919) &amp; Sir P. Theagaraya Chetty (1852–1925):</strong> Co-authored the <strong>Non-Brahmin Manifesto (1916)</strong>; co-founded <strong>Justice Party / SILF</strong>; launched dailies <strong><em>Justice</em> (English)</strong> &amp; <strong><em>Dravidian</em> (Tamil)</strong></li>
+      </ul>
     </div>
   </div>
 
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>Brahmo (1828):</strong> Raja Ram Mohan Roy</div>
-      <div>&#x2713; <strong>Satyashodhak (1873):</strong> Phule (Gulamgiri)</div>
-      <div>&#x2713; <strong>Arya (1875):</strong> Dayanand (Back to Vedas)</div>
-      <div>&#x2713; <strong>Rast Goftar:</strong> Parsi reform (Naoroji)</div>
-      <div>&#x2713; <strong>Justice Party:</strong> T. M. Nair &amp; Chetty</div>
-      <div>&#x2713; <strong>CHC 1898 &rarr; BHU:</strong> Annie Besant</div>
+      <div>&#x2713; <strong>Raja Title (1830):</strong> Akbar II &rarr; Ram Mohan Roy</div>
+      <div>&#x2713; <strong>Roy Works:</strong> <em>Sambad Kaumudi</em> (BN), <em>Mirat-ul-Akhbar</em> (FA)</div>
+      <div>&#x2713; <strong>England Death:</strong> Bristol (27 Sept 1833), William IV</div>
+      <div>&#x2713; <strong>Brahmo Splits:</strong> 1839 (Tattvabodhini), 1866, 1878</div>
+      <div>&#x2713; <strong>Young Bengal (1828):</strong> Derozio (age 17, <em>Fakeer</em>)</div>
+      <div>&#x2713; <strong>Prarthana (Society of God):</strong> Atmaram &amp; Ranade</div>
+      <div>&#x2713; <strong>Satyashodhak (1873):</strong> Phule (<em>Gulamgiri</em>, 1848 school)</div>
+      <div>&#x2713; <strong>Arya (Society of Nobles):</strong> Dayanand (<em>Satyarth Prakash</em>)</div>
+      <div>&#x2713; <strong>Theosophical (1882 Adyar):</strong> Besant (CHC 1898 &rarr; BHU)</div>
+      <div>&#x2713; <strong>RK Mission (1897, Belur):</strong> Vivekananda (Chicago 1893)</div>
+      <div>&#x2713; <strong>Parsi / Wahabi:</strong> <em>Rast Goftar</em> (Naoroji) / Barelvi (1831)</div>
+      <div>&#x2713; <strong>Justice Party (1916):</strong> Nair &amp; Chetty (Communal G.O.)</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> Annie Besant became President of the Theosophical Society in 1907 after Col. Olcott's death.</p>

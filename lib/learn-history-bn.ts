@@ -470,7 +470,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
         <li><strong>Diwani (রাজস্ব ও দেওয়ানি বিচার):</strong> <strong>EIC</strong>-এর হাতে (<em>Mohd. Reza Khan</em> ও <em>Raja Shitab Rai</em>-এর মাধ্যমে)</li>
         <li><strong>Nizamat (পুলিশ ও ফৌজদারি বিচার):</strong> <strong>নবাবের</strong> দায়িত্বে (বার্ষিক ₹53 লক্ষ), কিন্তু প্রকৃত নিয়ন্ত্রণ EIC-র হাতে</li>
         <li><strong>ফল:</strong> চরম শোষণে <strong>1770-এর ছিয়াত্তরের মন্বন্তর (Great Bengal Famine)</strong> — বাংলার প্রায় 1/3 মানুষ মারা যায়</li>
-        <li><strong>বিলুপ্তি:</strong> <mark class="hand-green">Warren Hastings 1772 সালে</mark> বাতিল করে প্রত্যক্ষ শাসন শুরু করেন</li>
+        <li><strong>বিলুপ্তি:</strong> <mark class="hand-green">Warren Hastings 1772 সালে</mark> বাতিল করে প্রত্যক্ষ শাসন শুরু করেন (বিস্তারিত <strong>Ch. 5</strong>)</li>
       </ul>
     </div>
     <div class="hand-oval-green">
@@ -942,35 +942,97 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   "constitutional-acts-and-expansion-1773-1856": {
     title: "Constitutional Acts & Expansion (1773–1856)",
     summary:
-      "Regulating Act 1773, Pitt's Act 1784, Wellesley-র Subsidiary Alliance, Charter Acts (1813, 1833, 1853), Dalhousie-র Doctrine of Lapse ও Wood's Despatch।",
+      "1772 থেকে 1856 সাল পর্যন্ত ধারাবাহিক গাইড — Warren Hastings, Regulating Act 1773, Pitt's Act 1784, Cornwallis, John Shore, Wellesley, Barlow, Minto I (Charter Act 1813), Francis Hastings, Amherst, Bentinck (Charter Act 1833), Metcalfe, Auckland, Ellenborough, Hardinge I ও Dalhousie।",
     contentHtml: `<div class="hand-sheet">
-  <h2 class="hand-sec">1. Key Company Acts (1773–1853) — Master Matrix</h2>
-  <table class="hand-table">
-    <thead>
-      <tr>
-        <th>Act</th>
-        <th>GG / Key Figure</th>
-        <th>High-Yield Provisions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Regulating Act, 1773</strong></td><td>Warren Hastings</td><td>1ম GG Bengal; কলকাতায় SC (1774, CJ <strong>Elijah Impey</strong> + 3); ব্যক্তিগত ব্যবসা ও ঘুষ নিষিদ্ধ</td></tr>
-      <tr><td><strong>Pitt's India Act, 1784</strong></td><td>William Pitt</td><td><strong>Double Govt:</strong> Court of Directors (বাণিজ্যিক) + Board of Control (রাজনৈতিক)</td></tr>
-      <tr><td><strong>Charter Act, 1813</strong></td><td>Lord Minto I</td><td>শিক্ষায় <mark>₹1 লক্ষ/বছর</mark>; মিশনারি অনুমোদন; একচেটিয়া বাণিজ্য শেষ <em>(চা ও চীন বাদে)</em></td></tr>
-      <tr><td><strong>Charter Act, 1833</strong></td><td>William Bentinck</td><td>1ম GG of India; <strong>সব বাণিজ্য বন্ধ</strong>; 4র্থ <strong>Law Member</strong> (<em>Macaulay</em>); Law Commission</td></tr>
-      <tr><td><strong>Charter Act, 1853</strong></td><td>Lord Dalhousie</td><td>Leg. ও Exec. বিভাজন; <strong>6 Leg. Councillor</strong> (4 স্থানীয়); <strong>উন্মুক্ত ICS পরীক্ষা</strong> (Macaulay Comm. 1854)</td></tr>
-    </tbody>
-  </table>
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">1. Warren Hastings (1772–1785) — 10 Key Reforms</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>1. Dual Govt বিলুপ্তি (1772):</strong> <em>Robert Clive</em>-এর ব্যবস্থা বাতিল করেন (<strong>Ch. 3</strong> থেকে ধারাবাহিক!)</li>
+        <li><strong>2. <em>Dastak</em> বিলুপ্তি (1773):</strong> শুল্কমুক্ত পাসের অপব্যবহার বন্ধ</li>
+        <li><strong>3. দৃঢ় ভিত্তি:</strong> <em>Diwani ও Faujdari Adalat</em> চালু করে প্রশাসনিক ভিত্তি গড়েন</li>
+        <li><strong>4. কোষাগার কলকাতায় (1772):</strong> <strong>Murshidabad &rarr; Calcutta</strong></li>
+        <li><strong>5. Ijaradari প্রথা (1772):</strong> 5 বছরের জন্য সর্বোচ্চ ডাককারীকে জমির ইজারা (<strong>Auction</strong>)</li>
+        <li><strong>6. Board of Revenue (1772):</strong> রাজস্ব তদারকির জন্য কলকাতায় গঠন</li>
+        <li><strong>7. Asiatic Society (1784):</strong> <strong>Sir William Jones</strong> কলকাতায় প্রতিষ্ঠা করেন</li>
+        <li><strong>8. Charles Wilkins (1785):</strong> প্রথম <strong>ইংরেজিতে <em>Bhagavad Gita</em> অনুবাদ</strong></li>
+        <li><strong>9. প্রথম শিক্ষাপ্রতিষ্ঠান:</strong> <strong>Calcutta Madrasa (1781)</strong></li>
+        <li><strong>10. যুদ্ধ:</strong> <strong>1st Anglo-Maratha (1775–82)</strong> ও <strong>2nd Anglo-Mysore (1780–84)</strong></li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">Impeachment (1788–1795)!</span>
+      ব্রিটিশ পার্লামেন্টে <strong>Edmund Burke</strong>-এর নেতৃত্বে 3 অভিযোগে অভিযুক্ত (<em>পরে বেকসুর খালাস</em>):<br />
+      &#x2713; <strong>Rohilla War (1774)</strong><br />
+      &#x2713; <strong>Nandakumar মামলা (1775)</strong><br />
+      &#x2713; <em>Chait Singh</em> ও <em>অযোধ্যার বেগমদের</em> ওপর চাপ/জোরপূর্বক আদায়
+    </div>
+  </div>
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Lord Wellesley (1798–1805) — &ldquo;Bengal Tiger&rdquo;</h2>
+      <h2 class="hand-sec">2. Regulating Act (1773) — Hastings-এর আমলে</h2>
       <ul class="hand-list hand-arrow">
-        <li>লক্ষ্য: <em>&ldquo;British Empire in India&rdquo;</em>-কে <strong>&ldquo;British Empire of India&rdquo;</strong> করা</li>
-        <li><strong>Subsidiary Alliance:</strong> ব্রিটিশ সেনা রাখা, খরচ দেওয়া, ব্রিটিশ <strong>Resident</strong> রাখা ও পররাষ্ট্রনীতি সমর্পণ</li>
-        <li><strong>Order Trick (H–M–T–A–P):</strong> <mark>Hyderabad (1798, 1ম)</mark> &rarr; Mysore (1799) &rarr; Tanjore (1799) &rarr; Awadh (1801) &rarr; Peshwa (1802)</li>
+        <li><strong>কারণ:</strong> <strong>Dual Govt</strong>-এর ব্যর্থতা ও দুর্নীতি (<strong>Lord North Committee</strong>-র পর্যালোচনা)</li>
+        <li><strong>1. পদবি পরিবর্তন:</strong> Gov. of Bengal &rarr; <mark>Governor-General of Bengal</mark> (<em>Warren Hastings</em>)</li>
+        <li><strong>2. Supreme Court (কলকাতা, 1774):</strong> <strong>1 CJ + 3 Judges</strong> — CJ <strong>Sir Elijah Impey</strong></li>
+        <li><strong>3. ব্যক্তিগত ব্যবসা:</strong> কর্মচারীদের ব্যক্তিগত ব্যবসা ও উপঢৌকন নিষিদ্ধ</li>
+        <li><strong>4. Court of Directors:</strong> মেয়াদ <strong>1 বছর &rarr; 4 বছর</strong></li>
+        <li><strong>5. Presidencies:</strong> <strong>Bombay ও Madras</strong>-কে বাংলার অধীন করা হয়</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="hand-sec">3. Pitt's India Act (1784) — Double Govt</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>উদ্যোক্তা:</strong> ব্রিটিশ প্রধানমন্ত্রী <strong>William Pitt the Younger</strong></li>
+        <li><strong>1. Double Govt:</strong> বাণিজ্যিক &rarr; <strong>COD/BOD</strong> · রাজনৈতিক &rarr; <strong>Board of Control (BOC)</strong></li>
+        <li><strong>2. যুদ্ধ ও শান্তি:</strong> যুদ্ধ ঘোষণা ও চুক্তিতে বাংলার GG-র সর্বোচ্চ ক্ষমতা</li>
+        <li><strong>3. GG-র কাউন্সিল:</strong> সদস্য সংখ্যা <strong>4 &rarr; 3</strong> করা হয়</li>
+        <li><strong>4. Board of Control:</strong> <strong>British Crown</strong> নিযুক্ত <strong>6 সদস্য</strong></li>
+      </ul>
+      <div class="hand-oval" style="margin-top:8px;">
+        <strong>Year Trap! 1784 বনাম 1786</strong>
+        Pitt's India Act = <strong>1784</strong> (Double Govt)।<br />
+        <strong>Act of 1786</strong> = পৃথক আইন, যা <em>Cornwallis</em>-কে ভেটো ক্ষমতা ও সেনাপতির পদ দেয়!
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">4. Lord Cornwallis (1786–1793) — 10 Key Reforms</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>1. চিরস্থায়ী বন্দোবস্ত (1793):</strong> Permanent Settlement — <em>Ijaradari</em>-র বদলে (বিস্তারিত Ch. 6!)</li>
+        <li><strong>2. Father of Civil Services in India</strong></li>
+        <li><strong>3. বিচার সংস্কার:</strong> <em>Cornwallis Code (1793)</em> — রাজস্ব ও বিচার পৃথকীকরণ</li>
+        <li><strong>4. পুলিশ সংস্কার:</strong> জমিদারদের পুলিশি ক্ষমতা তুলে নিয়ে <em>থানা</em> গঠন</li>
+        <li><strong>5. Sanskrit College (1791, বেনারস):</strong> <strong>Jonathan Duncan</strong> প্রতিষ্ঠা করেন</li>
+        <li><strong>6. দারোগা প্রথা (1792):</strong> প্রতিটি থানায় <strong>Daroga</strong> নিয়োগ</li>
+        <li><strong>7. 3rd Anglo-Mysore যুদ্ধ (1790–92):</strong> <em>Treaty of Seringapatam</em></li>
+        <li><strong>8. 4টি সার্কিট কোর্ট:</strong> <strong>Calcutta, Patna, Dhaka ও Murshidabad</strong></li>
+        <li><strong>9. District Judge:</strong> জেলা বিচারকের পদ সৃষ্টি</li>
+        <li><strong>10. বেতন বৃদ্ধি:</strong> দুর্নীতি বন্ধে কর্মচারীদের বেতন বৃদ্ধি</li>
+      </ul>
+    </div>
+    <div class="hand-oval-green">
+      <strong>Hastings &rarr; Cornwallis</strong>
+      <b>জমি:</b> Ijaradari (1772) &rarr; <strong>Permanent Settlement (1793)</strong><br />
+      <b>শিক্ষা:</b> Calcutta Madrasa (1781) &rarr; <strong>Sanskrit College (1791)</strong><br />
+      <b>পুলিশ:</b> জমিদার &rarr; <strong>Daroga প্রথা (1792)</strong>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">5. Sir John Shore (1793–1798) &amp; Lord Wellesley (1798–1805)</h2>
+      <p style="font-size:13px;margin:0 0 8px;color:#334155;"><strong>ধারাবাহিক সেতু — Sir John Shore (1793–1798):</strong> <em>হস্তক্ষেপ না করার নীতি</em>; <strong>Charter Act of 1793</strong> (একচেটিয়া বাণিজ্য আরও 20 বছর)।</p>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Lord Wellesley (1798–1805) — &ldquo;Bengal Tiger / Lion of Bengal&rdquo;</h3>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Forward Policy:</strong> <em>&ldquo;British Empire in India&rdquo;</em>-কে <strong>&ldquo;British Empire of India&rdquo;</strong> করা</li>
+        <li><strong>Subsidiary Alliance:</strong> বহিরাগত আক্রমণ থেকে রক্ষার প্রতিশ্রুতি — কিন্তু <strong>বাস্তবে</strong> ব্রিটিশ অনুমতি ছাড়া <strong>বিদেশি নিয়োগ</strong>, স্বতন্ত্র সেনা বা <strong>কূটনৈতিক সম্পর্ক</strong> রাখা নিষিদ্ধ (ব্রিটিশ <strong>Resident</strong> রাখা বাধ্যতামূলক)</li>
+        <li><strong>Order Trick (H–M–T–A–P):</strong> <mark>Hyderabad (1798, 1ম — Nizam)</mark> &rarr; Mysore (1799) &rarr; Tanjore (1799) &rarr; Awadh (1801) &rarr; Peshwa (1802)</li>
         <li>সিভিল সার্ভেন্টদের প্রশিক্ষণে কলকাতায় <strong>Fort William College (1800)</strong> (1802-এ বন্ধ)</li>
-        <li>প্রধান ঘটনা: 4র্থ Mysore যুদ্ধ (1799), 2য় Maratha যুদ্ধ (1803–05), Treaty of Bassein (1802)</li>
+        <li><strong>Madras Presidency গঠন (1801)</strong> · 4র্থ Mysore যুদ্ধ (1799), 2য় Maratha যুদ্ধ (1803–05), Treaty of Bassein (1802)</li>
       </ul>
     </div>
     <div class="hand-sticky">
@@ -982,25 +1044,216 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Lord Dalhousie (1848–1856) — &ldquo;Maker of Modern India&rdquo;</h2>
+      <h2 class="hand-sec">6. Sir George Barlow (1805–1807) &amp; Lord Minto I (1807–1813)</h2>
       <ul class="hand-list hand-check">
-        <li><strong>সর্বকনিষ্ঠ গভর্নর-জেনারেল</strong> (মাত্র <strong>36 বছর</strong> বয়সে)</li>
-        <li><mark class="hand-pink">Doctrine of Lapse:</mark> দত্তক পুত্রকে ব্রিটিশ অনুমতি ছাড়া সিংহাসন নয়<br />
-          ক্রম: <strong>Satara (1848, 1ম)</strong> &rarr; Jaitpur ও Sambalpur (1849) &rarr; Baghat (1850) &rarr; Udaipur (1852) &rarr; Jhansi (1853) &rarr; Nagpur (1854)</li>
-        <li><strong>Awadh (1856):</strong> <strong>অভিযুক্ত কুশাসনের (misgovernance)</strong> কারণে দখল (Lapse নয়!)</li>
-        <li><strong>রেলপথ (1853):</strong> বোম্বে–থানে (34 km) · <strong>টেলিগ্রাফ</strong> (কলকাতা–আগ্রা) · <strong>Post Office Act (1854)</strong> · <strong>PWD</strong></li>
-        <li><strong>Widow Remarriage Act (1856)</strong> খসড়া · <strong>2য় Anglo-Sikh যুদ্ধ (1848–49)</strong> পাঞ্জাব দখল</li>
+        <li><strong>Sir George Barlow (1805–1807):</strong> হস্তক্ষেপহীন নীতি; <em>Rajpurghat চুক্তি (1805)</em>; <mark class="hand-pink">Vellore Mutiny (10 July 1806)</mark> — প্রথম বড় সিপাহী বিদ্রোহ</li>
+        <li><strong>Lord Minto I (1807–1813):</strong> <strong>মহারাজা Ranjit Singh</strong>-এর সাথে <mark>Treaty of Amritsar (1809)</mark> (<strong>Sutlej নদী</strong> সীমা)</li>
+        <li><strong>Charter Act of 1813:</strong> ভারতের <strong>একচেটিয়া বাণিজ্য শেষ</strong> <em>(<strong>চা ও চীন বাদে</strong>!)</em> · শিক্ষায় <strong>₹1 লক্ষ/বছর</strong> · <strong>খ্রিস্টান মিশনারি</strong> অনুমোদন</li>
+      </ul>
+    </div>
+    <div class="hand-oval">
+      <strong>Exam Trap! Minto I &ne; Minto II</strong>
+      <b>Lord Minto I (1807–13):</b> Treaty of Amritsar (1809) ও <strong>Charter Act 1813</strong>।<br />
+      <b>Lord Minto II (1905–10):</b> <strong>Morley–Minto Reforms (1909)</strong> — পৃথক নির্বাচন (<em>দেখুন Ch. 12!</em>)।
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">7. Lord Francis Hastings (1813–1823) &amp; Lord Amherst (1823–1828)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Gorkha / নেপাল যুদ্ধ (1814–16):</strong> <mark>Treaty of Sugauli (1816)</mark> — কুমাওন, গাড়োয়াল, সিমলা ও দার্জিলিং অঞ্চল ব্রিটিশদের হাতে</li>
+        <li><strong>পিণ্ডারি দমন ও 3য় মারাঠা যুদ্ধ (1817–18):</strong> পেশোয়া পদ বিলুপ্ত ও <em>Policy of Paramountcy</em></li>
+        <li><strong>Ryotwari প্রথা (1820):</strong> <strong>Madras Presidency</strong>-তে <strong>Sir Thomas Munro</strong> চালু করেন (দেখুন Ch. 6!)</li>
+        <li><strong>Hindu College, কলকাতা (1817):</strong> <strong>Raja Ram Mohan Roy ও David Hare</strong> প্রতিষ্ঠা করেন</li>
+        <li><strong>Lord Amherst (1823–1828):</strong> <strong>1st Anglo-Burmese যুদ্ধ (1824–26)</strong> &rarr; <strong>Treaty of Yandabo (1826)</strong>; ব্যারাকপুর বিদ্রোহ (1824)</li>
       </ul>
     </div>
     <div class="hand-oval-green">
-      <strong>Wood's Despatch (1854)</strong>
-      <em>&ldquo;Magna Carta of English Education&rdquo;</em><br />
-      &#x2713; মাতৃভাষায় প্রাথমিক বিদ্যালয়<br />
-      &#x2713; Anglo-vernacular উচ্চবিদ্যালয়<br />
-      &#x2713; বিশ্ববিদ্যালয়: <strong>Cal, Bom, Mad (1857)</strong><br />
-      &#x2713; Grants-in-aid ও নারী শিক্ষা
+      <strong>1813–28 মূল মাইলফলক</strong>
+      &#x2713; <strong>1816:</strong> Treaty of Sugauli (গোর্খা)<br />
+      &#x2713; <strong>1817:</strong> Hindu College (কলকাতা)<br />
+      &#x2713; <strong>1820:</strong> Ryotwari প্রথা (Munro)<br />
+      &#x2713; <strong>1826:</strong> Treaty of Yandabo (বার্মা)
     </div>
   </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">8. Lord William Bentinck (1828–1835) &amp; Charter Act of 1833</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>পদবির মাইলফলক:</strong> <mark>বাংলার শেষ GG</mark> &rarr; <mark class="hand-blue">ভারতের প্রথম GG</mark> (<strong>Charter Act of 1833</strong>)</li>
+        <li><strong>Charter Act of 1833:</strong> <strong>সব EIC বাণিজ্য বন্ধ</strong> (চা ও চীনসহ) · <strong>4র্থ Law Member (Lord Macaulay)</strong> ও Law Commission</li>
+        <li><strong>সতীদাহ নিষিদ্ধ (1829):</strong> Regulation XVII (<strong>Raja Ram Mohan Roy</strong>-এর সহায়তায়) · <strong>ঠগি দমন</strong> (<em>Sleeman</em>), কন্যাশিশু হত্যা ও <strong>নরবলি রোধের</strong> সূচনা</li>
+        <li><strong>শিক্ষা ও চিকিৎসা:</strong> <strong>Macaulay Committee / Minute (1835)</strong> · <mark class="hand-green">প্রথম মেডিকেল কলেজ (কলকাতা, 1835)</mark></li>
+        <li><strong>অর্থনীতি ও সেনা:</strong> <strong>EIC কর্মচারীদের বেতন হ্রাস</strong> ও ডাবল <strong><em>bhatta</em></strong> বাতিল · <strong>Mahalwari প্রথা (1833)</strong> পুনর্গঠন (<em>R. M. Bird</em>; মূল <em>Holt Mackenzie 1822</em> — Ch. 6!)</li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Title Evolution Master Note!</strong>
+      <b>1ম বাংলা গভর্নর:</b> Robert Clive (1757/65)<br />
+      <b>শেষ গভর্নর / 1ম GG বাংলা:</b> Warren Hastings (1772/73)<br />
+      <b>শেষ GG বাংলা / 1ম GG ভারত:</b> William Bentinck (1828/33)<br />
+      <b>শেষ GG ভারত / 1ম ভাইসরয়:</b> Lord Canning (1856/58)<br />
+      <b>শেষ ভাইসরয় / স্বাধীন ভারতের 1ম GG:</b> Mountbatten (1947)<br />
+      <b>প্রথম ও শেষ ভারতীয় GG:</b> C. Rajagopalachari (1948–50)
+    </div>
+  </div>
+
+  <h2 class="hand-sec">9. Governor-Generals (1835–1848)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Years</th>
+        <th>Governor-General</th>
+        <th>High-Yield Exam Events</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1835–1836</strong></td><td><strong>Sir Charles Metcalfe</strong></td><td><strong>&ldquo;ভারতীয় সংবাদপত্রের মুক্তিদাতা&rdquo;</strong> — <em>Press Act of 1835</em></td></tr>
+      <tr><td><strong>1836–1842</strong></td><td><strong>Lord Auckland</strong></td><td><strong>1st Anglo-Afghan যুদ্ধ (1839–42)</strong> · Tripartite (1838) · Kabul বিপর্যয় (1842)</td></tr>
+      <tr><td><strong>1842–1844</strong></td><td><strong>Lord Ellenborough</strong></td><td><strong>সিন্ধু দখল (1843)</strong> (<em>Charles Napier</em>) · <strong>দাসপ্রথা নিষিদ্ধ (Act V, 1843)</strong></td></tr>
+      <tr><td><strong>1844–1848</strong></td><td><strong>Lord Hardinge I</strong></td><td><strong>1st Anglo-Sikh যুদ্ধ (1845–46)</strong> · <strong>খোন্দদের <em>Meriah</em> নরবলি সম্পূর্ণ বন্ধ</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">10. Lord Dalhousie (1848–1856) — &ldquo;Maker of Modern India&rdquo;</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>সর্বকনিষ্ঠ গভর্নর-জেনারেল</strong> (মাত্র <strong>36 বছর</strong> বয়সে)</li>
+        <li><mark class="hand-pink">Doctrine of Lapse:</mark> দত্তক পুত্রকে ব্রিটিশ অনুমতি ছাড়া সিংহাসন নয় — ক্রম: <strong>Satara (1848, 1ম)</strong> &rarr; Jaitpur ও Sambalpur (1849) &rarr; Baghat (1850) &rarr; Udaipur (1852) &rarr; Jhansi (1853) &rarr; Nagpur (1854)</li>
+        <li><strong>যুদ্ধ ও দখল:</strong> <strong>2য় Anglo-Sikh যুদ্ধ (1848–49)</strong> পাঞ্জাব দখল (<em>Koh-i-Noor</em> হস্তান্তর) · <strong>2য় Anglo-Burmese যুদ্ধ (1852–53)</strong> <strong>Lower Burma (Pegu)</strong> দখল</li>
+        <li><strong>কুশাসন ও বকেয়া:</strong> <strong>Awadh (1856)</strong> <em>Wajid Ali Shah</em>-এর কাছ থেকে কুশাসনের অভিযোগে দখল (<strong>Lapse নয়!</strong>) · <strong>Berar (1853)</strong> নিজামের বকেয়ার কারণে দখল</li>
+        <li><strong>রেলপথ (&ldquo;Father of Indian Railways&rdquo;):</strong> <strong>1ম (16 Apr 1853):</strong> Bombay (Bori Bunder) &rarr; Thane (34 km, GIPR) · <strong>2য় (15 Aug 1854):</strong> Howrah (Calcutta) &rarr; Hooghly (~39 km, EIR; পূর্ব ভারতে 1ম) · <em>Railway Minute (1853)</em></li>
+        <li><strong>টেলিগ্রাফ (1853–54):</strong> <strong>Calcutta &rarr; Agra</strong> (<em>O'Shaughnessy</em>)</li>
+        <li><strong>ডাক ও PWD (1854):</strong> <strong>Post Office Act (1854)</strong> (অভিন্ন <strong>&frac12;-আনা ডাকটিকিট</strong>) · পৃথক <strong>Public Works Department (PWD)</strong>, <strong>GT Road</strong>, <strong>Ganges Canal (1854)</strong> ও <strong>Thomason College of Civil Engineering, Roorkee</strong>-র উন্নয়ন (স্থাপিত 1847 — বর্তমান <em>IIT Roorkee</em>, ভারতের প্রাচীনতম ইঞ্জিনিয়ারিং কলেজ)</li>
+        <li><strong>সমাজ সংস্কার:</strong> <strong>Widow Remarriage Act (1856)</strong>-এর খসড়া (<strong>ঈশ্বরচন্দ্র বিদ্যাসাগর</strong>; কার্যকর করেন <em>Lord Canning</em>)</li>
+        <li><strong>প্রশাসন ও সামরিক:</strong> <strong>সিমলা</strong> গ্রীষ্মকালীন রাজধানী ও Army HQ · <strong>গোর্খা রেজিমেন্ট</strong> · <em>Charter Act 1853</em> · <strong>সাঁওতাল বিদ্রোহ (1855–56)</strong> (<em>সিধু ও কানু</em>)</li>
+      </ul>
+    </div>
+    <div class="hand-oval-green">
+      <strong>&ldquo;Father of ...&rdquo; উপাধি (Dalhousie)</strong>
+      &#x2713; <mark>ভারতীয় রেলপথের জনক</mark> (1853)<br />
+      &#x2713; <mark class="hand-blue">ভারতীয় টেলিগ্রাফের জনক</mark> (1853–54)<br />
+      &#x2713; <mark class="hand-green">ভারতীয় ডাক ব্যবস্থার জনক</mark> (1854)<br />
+      &#x2713; ভারতের <b>PWD-র জনক</b> (1854)
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">Doctrine of Lapse (1848–1856) — নিয়ম, তালিকা ও ট্র্যাপ</h3>
+      <ul class="hand-list">
+        <li><strong>মূল নিয়ম:</strong> আশ্রিত/অধীনস্থ রাজ্যের শাসকের <strong>নিজস্ব পুত্র না থাকলে</strong> রাজ্য EIC-র অধীনে যাবে; দত্তক পুত্র কেবল <em>ব্যক্তিগত সম্পত্তি</em> পাবে, ব্রিটিশ অনুমতি ছাড়া সিংহাসন নয়</li>
+        <li><strong>3 ধরনের রাজ্য:</strong> <em>ব্রিটিশ সৃষ্ট</em> (দত্তক নিষিদ্ধ) · <em>অধীনস্থ</em> (অনুমতি আবশ্যক) · <em>স্বাধীন</em> (দত্তকে মুক্ত)</li>
+        <li><strong>Exam Trap:</strong> <strong>Karauli (1852)</strong>-র প্রস্তাব <strong>COD বাতিল করে</strong> · <strong>Awadh (1856, Wajid Ali Shah)</strong> = <em>কুশাসন</em>, <strong>Lapse নয়!</strong></li>
+        <li><strong>বিলুপ্তি:</strong> <strong>Lord Canning</strong> (<em>মহারানি ভিক্টোরিয়ার ঘোষণা, 1858</em>) · <strong>1857 বিদ্রোহের</strong> প্রত্যক্ষ রাজনৈতিক কারণ</li>
+      </ul>
+    </div>
+    <table class="hand-table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>State (S–J/S–B–U–J–N)</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1848</strong></td><td><strong>Satara</strong></td><td><strong>প্রথম</strong> দখল</td></tr>
+        <tr><td><strong>1849</strong></td><td>Jaitpur ও Sambalpur</td><td>বুন্দেলখণ্ড ও ওড়িশা</td></tr>
+        <tr><td><strong>1850</strong></td><td>Baghat</td><td>হিমাচল (পরে ফেরত)</td></tr>
+        <tr><td><strong>1852</strong></td><td>Udaipur</td><td>ছত্তিশগড় (মেওয়ার <em>নয়</em>)</td></tr>
+        <tr><td><strong>1853</strong></td><td><strong>Jhansi</strong></td><td>রানি লক্ষ্মীবাঈ</td></tr>
+        <tr><td><strong>1854</strong></td><td><strong>Nagpur</strong></td><td>ভোঁসলে রাজ্য</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">Wood's Despatch (1854) — Sir Charles Wood</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>প্রণেতা:</strong> <strong>Sir Charles Wood</strong> (President, <strong>Board of Control</strong>) — Lord Dalhousie-কে <em>প্রেরিত</em> (July 1854); Dalhousie লেখেননি!</li>
+        <li><strong>উপাধি:</strong> <em>&ldquo;Magna Carta of English Education in India&rdquo;</em> — Macaulay-র <em>Downward Filtration Theory</em> বাতিল</li>
+        <li><strong>3-স্তরীয় শিক্ষা:</strong> <strong>মাতৃভাষা</strong> (প্রাথমিক) &rarr; <strong>Anglo-Vernacular</strong> (উচ্চবিদ্যালয়) &rarr; <strong>ইংরেজি</strong> (কলেজ ও বিশ্ববিদ্যালয়)</li>
+        <li><strong>বিশ্ববিদ্যালয় (1857):</strong> লন্ডন বিশ্ববিদ্যালয়ের আদলে <strong>Calcutta, Bombay ও Madras</strong> (চালু হয় <strong>Lord Canning</strong>-এর আমলে)</li>
+        <li><strong>অন্যান্য স্তম্ভ:</strong> প্রাদেশিক <strong>DPI</strong>, <strong>Grants-in-aid</strong>, শিক্ষক প্রশিক্ষণ, বৃত্তিমূলক ও <strong>নারী শিক্ষা</strong>, ধর্মনিরপেক্ষ শিক্ষা (<em>বিস্তারিত Ch. 7</em>)</li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Exam Trap!</strong>
+      <b>প্রণেতা (1854):</b> Sir Charles Wood (BOC)<br />
+      <b>জারির সময় GG (1854):</b> Lord Dalhousie<br />
+      <b>বিশ্ববিদ্যালয় চালুর GG (1857):</b> Lord Canning
+    </div>
+  </div>
+
+  <h2 class="hand-sec">11. Detailed Notes: All 4 Charter Acts (1793, 1813, 1833 &amp; 1853)</h2>
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Charter Act of 1793 (Sir John Shore)</h3>
+      <ul class="hand-list">
+        <li>ভারতে EIC-এর একচেটিয়া বাণিজ্য আরও <strong>20 বছর</strong> বৃদ্ধি</li>
+        <li><strong>Board of Control (BOC)</strong> সদস্যদের বেতন <strong>ভারতের রাজস্ব থেকে</strong> দেওয়ার নিয়ম (1919 পর্যন্ত চলে)</li>
+        <li>GG-র <strong>overriding ক্ষমতা</strong> (1786 সালে Cornwallis-কে দেওয়া) ভবিষ্যতের সব GG ও গভর্নরের জন্য বহাল</li>
+        <li>বিনা অনুমতিতে পদস্থ কর্মকর্তাদের ভারত ত্যাগ নিষিদ্ধ (ইস্তফা হিসেবে গণ্য)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Charter Act of 1813 (Lord Minto I)</h3>
+      <ul class="hand-list">
+        <li>ভারতে <strong>EIC-এর একচেটিয়া বাণিজ্য শেষ</strong> — <strong>কেবল চা ও চীন বাণিজ্য বাদে</strong></li>
+        <li>ভারতের ব্রিটিশ অঞ্চলে <strong>British Crown-এর সার্বভৌমত্ব</strong> ঘোষণা</li>
+        <li>শিক্ষা বিস্তারে <mark>₹1 লক্ষ/বছর</mark> বরাদ্দ</li>
+        <li><strong>খ্রিস্টান মিশনারিদের</strong> ভারতে ধর্মপ্রচারের অনুমতি</li>
+        <li>স্থানীয় সরকারকে কর আরোপ ও শাস্তির ক্ষমতা প্রদান</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Charter Act of 1833 (Lord William Bentinck)</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>কেন্দ্রীকরণের শীর্ষ:</strong> <strong>GG of Bengal &rarr; Governor-General of India</strong> (<em>Bentinck</em>, 1ম)</li>
+        <li><strong>Bombay ও Madras</strong>-এর আইন প্রণয়ন ক্ষমতা কেড়ে নেওয়া হয়</li>
+        <li><strong>সব EIC বাণিজ্য বন্ধ</strong> (চা ও চীনসহ) — সম্পূর্ণ <strong>প্রশাসনিক সংস্থায়</strong> পরিণত</li>
+        <li><strong>4র্থ (Law) Member</strong> (<strong>Lord Macaulay</strong>) যুক্ত · আইন সংকলনে <strong>Law Commission (1834)</strong></li>
+        <li><strong>Section 87:</strong> ধর্ম, জন্মস্থান বা বর্ণভেদে চাকরিতে বৈষম্য নিষিদ্ধ করার চেষ্টা (COD বাধা দেয়)</li>
+        <li><strong>দাসপ্রথা বিলুপ্তির</strong> নির্দেশ (1843 সালে Ellenborough সম্পন্ন করেন)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Charter Act of 1853 (Lord Dalhousie — শেষ Charter Act!)</h3>
+      <ul class="hand-list hand-arrow">
+        <li><strong>কোনো 20 বছরের নবায়ন নয়:</strong> ব্রিটিশ পার্লামেন্ট যেকোনো সময় কোম্পানির শাসন শেষ করতে পারবে</li>
+        <li>GG-র কাউন্সিলে প্রথমবার <strong>আইন প্রণয়ন ও নির্বাহী</strong> কাজ পৃথক</li>
+        <li>পৃথক <strong>Central Legislative Council</strong> — <strong>6 জন নতুন সদস্য</strong> (<strong>4 জন স্থানীয়</strong>: <em>Madras, Bombay, Bengal ও Agra</em>)</li>
+        <li><mark class="hand-green">ICS-এ উন্মুক্ত প্রতিযোগিতামূলক পরীক্ষা</mark> চালু — <strong>Macaulay Committee (1854)</strong></li>
+        <li><strong>Court of Directors</strong> সদস্য <strong>24 &rarr; 18</strong> (6 জন Crown মনোনীত)</li>
+        <li><strong>4র্থ (Law) Member</strong>-কে <strong>পূর্ণ ভোটাধিকার</strong> দেওয়া হয়</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="hand-sec">12. Summary Matrix: Key Company Acts (1773–1853)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Act</th>
+        <th>GG / Key Figure</th>
+        <th>High-Yield Provisions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Regulating Act, 1773</strong></td><td>Warren Hastings</td><td>1ম GG Bengal; কলকাতায় SC (1774, CJ <strong>Elijah Impey</strong> + 3); ব্যক্তিগত ব্যবসা ও ঘুষ নিষিদ্ধ</td></tr>
+      <tr><td><strong>Pitt's India Act, 1784</strong></td><td>William Pitt</td><td><strong>Double Govt:</strong> Court of Directors (বাণিজ্যিক) + Board of Control (রাজনৈতিক)</td></tr>
+      <tr><td><strong>Charter Act, 1793</strong></td><td>Sir John Shore</td><td>একচেটিয়া 20 বছর বৃদ্ধি; <strong>BOC বেতন ভারতের রাজস্ব থেকে</strong>; overriding ক্ষমতা বহাল</td></tr>
+      <tr><td><strong>Charter Act, 1813</strong></td><td>Lord Minto I</td><td>শিক্ষায় <mark>₹1 লক্ষ/বছর</mark>; মিশনারি অনুমোদন; একচেটিয়া বাণিজ্য শেষ <em>(চা ও চীন বাদে)</em></td></tr>
+      <tr><td><strong>Charter Act, 1833</strong></td><td>William Bentinck</td><td>1ম GG of India; <strong>সব বাণিজ্য বন্ধ</strong>; 4র্থ <strong>Law Member</strong> (<em>Macaulay</em>); Law Commission</td></tr>
+      <tr><td><strong>Charter Act, 1853</strong></td><td>Lord Dalhousie</td><td>Leg. ও Exec. বিভাজন; <strong>6 Leg. Councillor</strong> (4 স্থানীয়); <strong>উন্মুক্ত ICS পরীক্ষা</strong> (Macaulay Comm. 1854); COD 24&rarr;18</td></tr>
+    </tbody>
+  </table>
 </div>
 
 [[visual:history-timeline-1740-1856]]
@@ -1009,16 +1262,16 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>1813 Act:</strong> শিক্ষায় ₹1L; চা+চীন বহাল</div>
-      <div>&#x2713; <strong>1833 Act:</strong> 1ম Law Member (Macaulay)</div>
-      <div>&#x2713; <strong>1st SA state:</strong> Hyderabad (1798)</div>
-      <div>&#x2713; <strong>1st Lapse:</strong> Satara (1848)</div>
-      <div>&#x2713; <strong>Awadh (1856):</strong> কুশাসন (Misgovernance)</div>
-      <div>&#x2713; <strong>Wood's (1854):</strong> Magna Carta of Edu</div>
+      <div>&#x2713; <strong>1773 / 1784 Acts:</strong> SC কলকাতা / Double Govt</div>
+      <div>&#x2713; <strong>Hastings &rarr; Cornwallis:</strong> Ijaradari &rarr; Perm. Settl.</div>
+      <div>&#x2713; <strong>1813 Act:</strong> শিক্ষায় ₹1L; চা+চীন বহাল; Minto I</div>
+      <div>&#x2713; <strong>1816 / 1817 / 1820:</strong> Sugauli / Hindu Coll. / Ryotwari</div>
+      <div>&#x2713; <strong>Bentinck (1833):</strong> 1ম GG ভারত; সতীদাহ; মেডিকেল কলেজ</div>
+      <div>&#x2713; <strong>1835–48:</strong> Metcalfe, Auckland, Ellenborough, Hardinge I</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">13. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> Lord Dalhousie 1856 সালে Doctrine of Lapse ব্যবহার করে Awadh দখল করেন।</p>
@@ -1038,10 +1291,13 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   </div>
 </div>`,
     keyTakeaways: [
-      "Regulating Act 1773 Warren Hastings-কে 1ম GG Bengal করে; Pitt's Act 1784 Double Government চালু করে।",
-      "Wellesley ('Bengal Tiger') Subsidiary Alliance চালু করেন — 1ম রাজ্য Hyderabad (1798)।",
-      "Charter Act 1813 শিক্ষায় ₹1 লক্ষ দেয় (চা ও চীন বাণিজ্য বহাল); 1833 Act Bentinck-কে 1ম GG India করে ও সব বাণিজ্য বন্ধ করে।",
-      "Dalhousie (36 বছর, সর্বকনিষ্ঠ GG) Doctrine of Lapse (Satara 1ম, 1848), রেলপথ (1853) ও Wood's Despatch (1854) আনেন।",
+      "Regulating Act 1773 Warren Hastings-কে 1ম GG Bengal করে ও SC কলকাতা (1 CJ + 3) স্থাপন করে; Pitt's Act 1784 (1786 নয়) Double Govt চালু করে।",
+      "Cornwallis (1786–93) চিরস্থায়ী বন্দোবস্ত (1793), Civil Services, Daroga (1792), 4টি সার্কিট কোর্ট ও Sanskrit College (1791) আনেন।",
+      "Wellesley (1798–1805) Subsidiary Alliance ও Fort William College (1800) আনেন; Barlow (1805–07) আমলে Vellore বিদ্রোহ (1806) ঘটে।",
+      "Minto I (1807–13) Amritsar চুক্তি (1809) ও Charter Act 1813 (চা ও চীন বাদে একচেটিয়া শেষ, ₹1L শিক্ষা, মিশনারি — Morley–Minto 1909 নয়!) করেন।",
+      "Francis Hastings (1813–23) Sugauli চুক্তি (1816), পিণ্ডারি দমন, Ryotwari (1820) ও Hindu College (1817) দেখেন; Amherst (1823–28) Yandabo চুক্তি (1826) করেন।",
+      "William Bentinck (1828–35) বাংলার শেষ GG ও ভারতের 1ম GG (Charter Act 1833 — সব বাণিজ্য শেষ, Macaulay); সতীদাহ (1829), মেডিকেল কলেজ (1835), Mahalwari (1833), বেতন ও ডাবল bhatta ছাঁটাই।",
+      "1835–48: Metcalfe (সংবাদপত্র মুক্তি), Auckland (1st Afghan), Ellenborough (সিন্ধু ও দাসপ্রথা 1843), Hardinge I (1st Sikh ও নরবলি বন্ধ); এরপর Dalhousie (1848–56)।",
     ],
     quiz: [
       {

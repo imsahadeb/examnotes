@@ -26,7 +26,18 @@ export function extractChapterHeadings(html: string): {
   const htmlWithIds = html.replace(
     /<h2([^>]*)>([\s\S]*?)<\/h2>/gi,
     (full, attrs: string, inner: string) => {
-      const text = inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
+      const text = inner
+        .replace(/<[^>]+>/g, "")
+        .replace(/&amp;/g, "&")
+        .replace(/&ldquo;/g, "“")
+        .replace(/&rdquo;/g, "”")
+        .replace(/&lsquo;/g, "‘")
+        .replace(/&rsquo;/g, "’")
+        .replace(/&ndash;/g, "–")
+        .replace(/&mdash;/g, "—")
+        .replace(/&rarr;/g, "→")
+        .replace(/&nbsp;/g, " ")
+        .trim();
       if (!text) return full;
       let id = slugifyHeading(text) || `sec-${headings.length + 1}`;
       let n = 2;

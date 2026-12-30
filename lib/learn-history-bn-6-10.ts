@@ -22,9 +22,28 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
       <tr><td><strong>1813</strong></td><td><strong>Charter Act 1813</strong></td><td>আধুনিক শিক্ষায় <mark>₹1 লক্ষ/বছর</mark> বরাদ্দ</td></tr>
       <tr><td><strong>1817</strong></td><td><strong>Hindu College, Calcutta</strong></td><td><strong>Raja Ram Mohan Roy, David Hare ও Edward Hyde East</strong></td></tr>
       <tr><td><strong>1835</strong></td><td><strong>Macaulay's Minute</strong></td><td><strong>Bentinck</strong>-এর অধীনে ইংরেজি মাধ্যম; <em>Downward Filtration Theory</em></td></tr>
-      <tr><td><strong>1854</strong></td><td><strong>Wood's Despatch</strong></td><td><mark class="hand-green">Magna Carta of English Education</mark> — Cal, Bom, Mad Univ. (1857)</td></tr>
+      <tr><td><strong>1854</strong></td><td><strong>Wood's Despatch</strong></td><td><strong>Sir Charles Wood</strong> (Pres., BOC) — <mark class="hand-green">Magna Carta of English Education</mark> — Cal, Bom, Mad Univ. (1857)</td></tr>
     </tbody>
   </table>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Wood's Despatch (1854) — মূল সুপারিশ</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>প্রণেতা:</strong> <strong>Sir Charles Wood</strong> (President, <strong>Board of Control</strong>) — <strong>Lord Dalhousie</strong>-কে প্রেরিত (July 1854); Macaulay-র <em>Downward Filtration Theory</em> বাতিল</li>
+        <li><strong>3-স্তরীয় শিক্ষা:</strong> <strong>মাতৃভাষা</strong> (প্রাথমিক) &rarr; <strong>Anglo-Vernacular</strong> (উচ্চবিদ্যালয়) &rarr; <strong>ইংরেজি</strong> (কলেজ ও বিশ্ববিদ্যালয়)</li>
+        <li><strong>বিশ্ববিদ্যালয় (1857):</strong> লন্ডন বিশ্ববিদ্যালয়ের আদলে <strong>Calcutta, Bombay ও Madras</strong> (চালু হয় <em>Lord Canning</em>-এর আমলে)</li>
+        <li><strong>প্রশাসন ও অনুদান:</strong> প্রতিটি প্রদেশে <strong>Dept. of Public Instruction (DPI)</strong> · বেসরকারি প্রতিষ্ঠানে <strong>Grants-in-aid</strong></li>
+        <li><strong>ব্যাপ্তি:</strong> <strong>নারী শিক্ষা</strong>, শিক্ষক প্রশিক্ষণ, বৃত্তিমূলক শিক্ষা ও <strong>ধর্মনিরপেক্ষ</strong> সরকারি শিক্ষা</li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Exam Trap!</strong>
+      <b>প্রণেতা (1854):</b> Sir Charles Wood (BOC)<br />
+      <b>জারির সময় GG (1854):</b> Lord Dalhousie<br />
+      <b>বিশ্ববিদ্যালয় চালুর GG (1857):</b> Lord Canning
+    </div>
+  </div>
 
   <h2 class="hand-sec">2. Later Education Commissions (1882–1944)</h2>
   <div class="hand-row">
@@ -143,37 +162,277 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   </table>
 </div>
 
-[[visual:history-reforms-matrix]]
-
 <div class="hand-sheet">
+  <h2 class="hand-sec">2. Part A — Societies &amp; Movements (All 10 Organisations)</h2>
+
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Raja Ram Mohan Roy vs Dayanand Saraswati</h2>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">2.1 Brahmo Samaj (1828, কলকাতা) ও এর শাখা</h3>
       <ul class="hand-list hand-check">
-        <li><strong>Raja Ram Mohan Roy:</strong> <em>Father of Indian Renaissance</em> · প্রাচ্য ও পাশ্চাত্যের মেলবন্ধন · প্রতিষ্ঠা: <strong>Atmiya Sabha (1815)</strong>, <strong>Hindu College (1817)</strong>, <strong>Vedanta College (1825)</strong>, <strong>Brahmo Samaj (1828)</strong> · সতীদাহ নিষিদ্ধ (<strong>1829</strong>)</li>
-        <li><strong>Dayanand Saraswati:</strong> পাশ্চাত্য সংস্কার ও মূর্তিপূজার বিরোধী · বেদই সর্বোচ্চ প্রমাণ · বই: <strong>Satyarth Prakash (হিন্দি)</strong>, <strong>Ved Bhashya Bhumika</strong> ও <strong>Ved Bhashya (সংস্কৃত)</strong></li>
+        <li><strong>পূর্বসূরি — Atmiya Sabha (1815, কলকাতা):</strong> মূর্তিপূজা, জাতিভেদ ও কুসংস্কারের বিরুদ্ধে দার্শনিক সভা — ব্রাহ্ম আন্দোলনের ভিত্তি</li>
+        <li><strong>Brahmo Sabha (20 Aug 1828) &rarr; Brahmo Samaj:</strong> নিরাকার এক ঈশ্বরের (<em>ব্রহ্ম</em>) উপাসনা — কোনো মূর্তি, বলিদান বা পুরোহিততন্ত্র নেই। <strong>একেশ্বরবাদ</strong>, যুক্তিবাদ, বিধবা বিবাহ ও নারীর অধিকারের প্রচার</li>
+        <li><strong>Tattvabodhini Sabha (1839, কলকাতা):</strong> ব্রাহ্ম আদর্শ পুনরুজ্জীবন; পত্রিকা <strong><em>তত্ত্ববোধিনী পত্রিকা</em></strong> (1843); 1843-এ ব্রাহ্মসমাজে যুক্ত</li>
+        <li><strong>1866 বিভাজন:</strong> পৈতা ও সামাজিক সংস্কার নিয়ে দুভাগে বিভক্ত:<br />
+          &bull; <strong>Adi Brahmo Samaj (1866):</strong> হিন্দু উপনিষদকেন্দ্রিক ও মধ্যপন্থী ধারা<br />
+          &bull; <strong>Brahmo Samaj of India (1866):</strong> প্রগতিশীল ও সর্বজনীন ধারা — <strong>Native / Civil Marriage Act (1872)</strong> প্রণয়নে ভূমিকা</li>
+        <li><strong>1878 বিভাজন:</strong> কোচবিহারের নাবালিকা বিয়ের প্রতিবাদে গণতান্ত্রিক সংবিধানসহ <strong>Sadharan Brahmo Samaj (1878)</strong> গঠন</li>
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>Bhagavad Gita Fact!</strong>
-      ইংরেজিতে গীতার <strong>প্রথম</strong> অনুবাদ (1785) কে করেন?<br />
-      <mark class="hand-green">Charles Wilkins</mark> (Annie Besant নন!)।
+      <strong>ব্রাহ্মসমাজ কালানুক্রম</strong>
+      <b>1815:</b> আত্মীয় সভা<br />
+      <b>1828:</b> ব্রাহ্মসমাজ<br />
+      <b>1839:</b> তত্ত্ববোধিনী সভা<br />
+      <b>1866:</b> আদি বনাম ভারতের ব্রাহ্মসমাজ<br />
+      <b>1878:</b> সাধারণ ব্রাহ্মসমাজ<br />
+      <small><b>1872:</b> Native Marriage Act</small>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.2 Young Bengal Movement (1820s–30s, কলকাতা)</h3>
+      <ul class="hand-list">
+        <li><strong>হিন্দু কলেজের</strong> মেধাবী ছাত্রদের আন্দোলন; অনুগামীরা <strong>ডিরোজিয়ান</strong> নামে পরিচিত</li>
+        <li><strong>সংগঠন:</strong> <strong>Academic Association (1828)</strong> ও <em>Society for the Acquisition of General Knowledge (1838)</em></li>
+        <li><strong>লক্ষ্য:</strong> ফরাসি বিপ্লবের সাম্য ও স্বাধীনতা, যুক্তিবাদ, সংবাদপত্রের স্বাধীনতা, রায়তদের সুরক্ষা ও নারী শিক্ষা</li>
+        <li><strong>সীমাবদ্ধতা:</strong> কলকাতার ইংরেজি-শিক্ষিত যুবকদের মধ্যেই সীমাবদ্ধ ছিল</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.3 Prarthana Samaj (1867, বোম্বে) — &ldquo;Society of God&rdquo;</h3>
+      <ul class="hand-list">
+        <li><strong>পটভূমি:</strong> পূর্ববর্তী <em>পরমহংস সভা (1849)</em>-এর ধারাবাহিকতা — মহারাষ্ট্রে ব্রাহ্মসমাজের সমান্তরাল আন্দোলন</li>
+        <li><strong>4 দফা লক্ষ্য:</strong> (1) জাতিভেদ বিরোধিতা · (2) বিধবা বিবাহ · (3) নারী শিক্ষা · (4) বিবাহের বয়স বৃদ্ধি</li>
+        <li><strong>পদ্ধতি:</strong> ভক্তি সন্তদের (<em>তুকারাম, নামদেব</em>) আদর্শ নিয়ে হিন্দু সমাজের <em>ভেতরেই</em> সংস্কার; নৈশ বিদ্যালয় ও অনাথাশ্রম স্থাপন</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.4 Satyashodhak Samaj (1873, পুনে)</h3>
+      <ul class="hand-list">
+        <li><strong>অর্থ:</strong> <em>&ldquo;সত্যশোধক সমাজ&rdquo;</em> — <strong>24 Sept 1873</strong> সালে পুনেতে প্রতিষ্ঠিত</li>
+        <li><strong>লক্ষ্য:</strong> ব্রাহ্মণ্য আধিপত্যের অবসান; শূদ্র, দলিত ও নারীদের শিক্ষা ও সমানাধিকার</li>
+        <li><strong>বিশেষত্ব:</strong> কম খরচে <strong>পুরোহিতবিহীন বিবাহের</strong> প্রচলন ও গ্রামীণ বিদ্যালয় স্থাপন</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.5 Arya Samaj (1875, বোম্বে) — &ldquo;Society of Nobles&rdquo;</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>প্রতিষ্ঠা ও সদর দপ্তর:</strong> <strong>10 April 1875, বোম্বে</strong>; সদর দপ্তর <strong>লাহোর (1877)</strong> — পাঞ্জাব ও উত্তর ভারতে ব্যাপক প্রভাব</li>
+        <li><strong>স্লোগান ও নীতি:</strong> <mark>&ldquo;Go Back to the Vedas&rdquo;</mark> ও <strong>&ldquo;India for Indians&rdquo;</strong>; বেদ অভ্রান্ত, নিরাকার এক ঈশ্বর; মূর্তিপূজা, জন্মগত জাতিভেদ ও অস্পৃশ্যতা বিরোধী</li>
+        <li><strong>কর্মসূচি:</strong> <strong>শুদ্ধি আন্দোলন</strong> (পুনঃধর্মান্তরণ), বিধবা বিবাহ, দুর্ভিক্ষ ত্রাণ ও <em>গৌরক্ষিণী সভা</em></li>
+        <li><strong>শিক্ষা বিভাজন (1893):</strong> <strong>DAV কলেজ (লাহোর, 1886)</strong> (আধুনিক + বৈদিক) বনাম <strong>গুরুকুল কাংড়ি (হরিদ্বার, 1902)</strong> (প্রাচীন বৈদিক)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.6 Theosophical Society (1875 NY / 1882 আদিয়ার)</h3>
+      <ul class="hand-list">
+        <li><strong>প্রতিষ্ঠা:</strong> <strong>নিউ ইয়র্কে (1875)</strong>; ভারতের সদর দপ্তর <strong>আদিয়ার, মাদ্রাজ (1882)</strong></li>
+        <li><strong>3টি উদ্দেশ্য:</strong> বিশ্বভ্রাতৃত্ব, ধর্ম-দর্শন-বিজ্ঞানের তুলনামূলক চর্চা এবং প্রকৃতির অজানা শক্তির অনুসন্ধান</li>
+        <li><strong>ভারতে প্রভাব:</strong> হিন্দু, বৌদ্ধ ও পারসি ঐতিহ্যের পুনরুজ্জীবন; <strong>সেন্ট্রাল হিন্দু কলেজ, বারাণসী (1898)</strong> — পরে <strong>BHU (1916)</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.7 Ramakrishna Mission (1 May 1897, বেলুড় মঠ)</h3>
+      <ul class="hand-list">
+        <li><strong>কাঠামো:</strong> দুটি শাখা — <strong>রামকৃষ্ণ মঠ</strong> (সন্ন্যাসী সংঘ) ও <strong>রামকৃষ্ণ মিশন</strong> (সেবামূলক সংস্থা); সদর দপ্তর <strong>বেলুড় মঠ (হাওড়া)</strong></li>
+        <li><strong>দর্শন:</strong> <strong>নব্য-বেদান্ত</strong> ও <strong><em>দরিদ্র নারায়ণ</em></strong> — সব ধর্মই একই ঈশ্বরের পথ</li>
+        <li><strong>কাজ:</strong> <em>জীবপ্রেমই ঈশ্বরসেবা</em> — স্কুল, কলেজ, হাসপাতাল ও দুর্যোগে ত্রাণকার্য</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.8 Rahnumai Mazdayasnan Sabha (1851, বোম্বে)</h3>
+      <ul class="hand-list">
+        <li><strong>অর্থ:</strong> <em>&ldquo;ধর্মীয় সংস্কার সমিতি&rdquo;</em> — <strong>পারসি (জরথুস্ট্রিয়ান)</strong> সমাজের আধুনিকীকরণ</li>
+        <li><strong>মুখপত্র:</strong> সাপ্তাহিক <mark class="hand-blue">Rast Goftar</mark> (<em>&ldquo;সত্যের কণ্ঠস্বর&rdquo;</em>)</li>
+        <li><strong>সংস্কার:</strong> বাল্যবিবাহ ও পর্দা প্রথা রোধ, নারী শিক্ষা এবং <em>Parsi Marriage and Divorce Act (1865)</em></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.9 Wahabi Movement (1820s–70s, উত্তর ভারত)</h3>
+      <ul class="hand-list">
+        <li><strong>প্রকৃতি:</strong> <em>শাহ ওয়ালিউল্লাহ</em> ও আরবের ওয়াহাবিবাদে অনুপ্রাণিত — <strong><em>Dar-ul-Harb</em></strong>-কে <strong><em>Dar-ul-Islam</em></strong> করার আন্দোলন</li>
+        <li><strong>নেটওয়ার্ক:</strong> প্রধান কেন্দ্র <strong>পাটনা (বিহার)</strong> ও সীমান্ত ঘাঁটি <strong>সিতানা</strong></li>
+        <li><strong>অবসান:</strong> প্রথমে শিখ ও পরে ব্রিটিশ বিরোধী লড়াই; <strong>আম্বালা (1863–64) ও পাটনা মামলায়</strong> দমন</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.10 Justice Party / South Indian Liberal Federation (1916–17, মাদ্রাজ)</h3>
+  <ul class="hand-list">
+    <li><strong>উৎপত্তি:</strong> <strong>South Indian Liberal Federation (SILF)</strong> — <strong>অ-ব্রাহ্মণ ইস্তেহার (Dec 1916)</strong> প্রকাশ</li>
+    <li><strong>সাফল্য:</strong> <strong>1920 মাদ্রাজ নির্বাচনে</strong> জয়ী (NCM বিরোধী); <strong>Communal G.O. (1921/22)</strong>-র মাধ্যমে সংরক্ষণ, <strong>Staff Selection Board (1924)</strong> ও <em>Hindu Religious Endowments Act (1925)</em></li>
+    <li><strong>পরিণতি:</strong> <em>পেরিয়ার</em>-এর নেতৃত্বে পরে <strong>দ্রাবিড় কাজগম (1944)</strong>-এ রূপান্তরিত</li>
+  </ul>
+</div>
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">3. Part B — Key Founders &amp; Reformers (Individual Profiles)</h2>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">3.1 Raja Ram Mohan Roy (1772–1833)</h3>
+      <ul class="hand-list hand-arrow">
+        <li><strong>জন্ম ও বহুভাষাবিদ (Polyglot):</strong> <strong>1772</strong>, রাধানগর (হুগলি) · <strong>10টিরও বেশি ভাষা</strong> জানতেন (<em>বাংলা, সংস্কৃত, ফারসি, আরবি, ইংরেজি, ফরাসি, গ্রিক, লাতিন, হিব্রু</em>)</li>
+        <li><strong>উপাধি:</strong> সম্রাট <strong>Akbar II (1830)</strong> প্রদত্ত <strong>&ldquo;Raja&rdquo;</strong> · <em>Father of Indian Renaissance</em> · <em>Father of Modern India</em> · <em>Father of Indian Nationalism</em></li>
+        <li><strong>প্রধান সংস্কার:</strong> সতীদাহ বিরোধী আন্দোলন &rarr; <strong>Regulation XVII (1829)</strong> (<em>Lord William Bentinck</em>) · সংবাদপত্রের স্বাধীনতার পক্ষে <em>Mirat-ul-Akhbar</em> বন্ধ (1823)</li>
+        <li><strong>শিক্ষা:</strong> <strong>Hindu College (1817)</strong>, <strong>Anglo-Hindu School (1822)</strong> ও <strong>Vedanta College (1825, কলকাতা)</strong> (বেদান্ত + পাশ্চাত্য বিজ্ঞান) · <strong>1823 সালে Lord Amherst-কে চিঠি</strong></li>
+        <li><strong>বাংলা অনুবাদ:</strong> <strong>বেদ ও 5টি উপনিষদ</strong> (<em>কেন, ঈশ, কঠ, মুণ্ডক, মাণ্ডুক্য</em>) ও <em>বেদান্ত সূত্র</em></li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">ইংল্যান্ড সফর ও মৃত্যু</span>
+      <strong>Akbar II</strong>-এর দূত হিসেবে <strong>1830</strong> সালে ইংল্যান্ড যান (1ম শিক্ষিত ভারতীয়)।<br />
+      &#x2713; রাজা <strong>King William IV</strong>-এর অভিষেকে উপস্থিত (<em>Jeremy Bentham</em>-এর সাথে দেখা)<br />
+      &#x2713; <strong>Bristol, England</strong>-এ <mark class="hand-pink">27 Sept 1833</mark> সালে মৃত্যু (<em>Arnos Vale Cemetery</em>)
+    </div>
+  </div>
+
+  <table class="hand-table" style="margin-top:6px;">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Raja Ram Mohan Roy-এর রচনা</th>
+        <th>Year &amp; Language</th>
+        <th>Focus</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>বই</strong></td><td><strong><em>Tuhfat-ul-Muwahhidin</em></strong></td><td>1809 · ফারসি</td><td><em>&ldquo;একেশ্বরবাদীদের প্রতি উপহার&rdquo;</em></td></tr>
+      <tr><td><strong>বই</strong></td><td><strong><em>Precepts of Jesus</em></strong> ও <em>Guide to Peace</em></td><td>1820 · ইংরেজি</td><td>যিশুর নৈতিক শিক্ষা</td></tr>
+      <tr><td><strong>পুস্তিকা</strong></td><td><strong><em>Modern Encroachments on Ancient Rights of Females</em></strong></td><td>1822 · ইংরেজি</td><td>নারীর সম্পত্তির অধিকার</td></tr>
+      <tr><td><strong>সাপ্তাহিক</strong></td><td><strong><em>Sambad Kaumudi</em></strong></td><td>1821 · <strong>বাংলা</strong></td><td>সতীদাহ বিরোধী প্রচারণা</td></tr>
+      <tr><td><strong>সাপ্তাহিক</strong></td><td><strong><em>Mirat-ul-Akhbar</em></strong></td><td>1822 · <strong>ফারসি</strong></td><td><em>1823 Licensing Act</em>-এর প্রতিবাদে বন্ধ</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.2 দেবেন্দ্রনাথ ঠাকুর (1817–1905)</h3>
+      <ul class="hand-list">
+        <li><em>দ্বারকানাথ ঠাকুরের</em> পুত্র ও <strong>রবীন্দ্রনাথ ঠাকুরের</strong> পিতা; উপাধি <strong>&ldquo;মহর্ষি&rdquo;</strong></li>
+        <li><strong>Tattvabodhini Sabha (1839)</strong> প্রতিষ্ঠা ও <em>তত্ত্ববোধিনী পত্রিকা</em> (সম্পাদক: <strong>অক্ষয়কুমার দত্ত</strong>)</li>
+        <li>1843-এ ব্রাহ্মসমাজ পুনরুজ্জীবন; 1866-এর বিভাজনে <strong>Adi Brahmo Samaj</strong>-এর নেতৃত্ব দেন</li>
+        <li><strong>শান্তিনিকেতন (1863)</strong> আশ্রম প্রতিষ্ঠা (পরে <em>বিশ্বভারতী বিশ্ববিদ্যালয়</em>)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.3 কেশবচন্দ্র সেন (1838–1884)</h3>
+      <ul class="hand-list">
+        <li>1857-এ ব্রাহ্মসমাজে যোগ দিয়ে সর্বভারতীয় আন্দোলনে রূপ দেন (তাঁর সফরেই <strong>Prarthana Samaj</strong> ও <strong>Veda Samaj</strong> অনুপ্রাণিত হয়)</li>
+        <li><strong>Brahmo Samaj of India (1866)</strong>-র নেতৃত্ব · পত্রিকা <strong><em>Indian Mirror</em> (1861)</strong> ও <em>Indian Reform Association (1870)</em></li>
+        <li><strong>Civil / Native Marriage Act (1872)</strong> ও <strong><em>নববিধান (1880)</em></strong> প্রবর্তন</li>
+        <li><strong>1878 বিতর্ক:</strong> কোচবিহারের নাবালিকা বিয়ের ফলে <em>সাধারণ ব্রাহ্মসমাজ</em> বিভক্ত হয়</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.4 হেনরি ভিভিয়ান ডিরোজিও (1809–1831)</h3>
+      <ul class="hand-list">
+        <li>মাত্র <strong>17 বছর</strong> বয়সে কলকাতার <strong>হিন্দু কলেজের</strong> শিক্ষক হন</li>
+        <li><strong>Academic Association (1828)</strong> প্রতিষ্ঠা · পত্রিকা <strong><em>The East Indian</em></strong> · কাব্য <strong><em>The Fakeer of Jungheera</em></strong></li>
+        <li><em>&ldquo;আধুনিক ভারতের প্রথম জাতীয়তাবাদী কবি&rdquo;</em>; বিশিষ্ট ডিরোজিয়ান: <em>রামগোপাল ঘোষ, প্যারীচাঁদ মিত্র, কৃষ্ণমোহন বন্দ্যোপাধ্যায়</em></li>
+        <li>1831-এ বরখাস্ত হন এবং <strong>26 Dec 1831</strong> সালে মাত্র <strong>22 বছর</strong> বয়সে কলেরায় মারা যান</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.5 আত্মারাম পাণ্ডুরঙ্গ (1823–98) ও এম. জি. রানাডে (1842–1901)</h3>
+      <ul class="hand-list">
+        <li><strong>ডাঃ আত্মারাম পাণ্ডুরঙ্গ:</strong> বোম্বের বিশিষ্ট চিকিৎসক ও <strong>Prarthana Samaj (1867)</strong>-এর প্রতিষ্ঠাতা</li>
+        <li><strong>বিচারপতি এম. জি. রানাডে:</strong> <strong>&ldquo;মহারাষ্ট্রের সক্রেটিস&rdquo;</strong>; <strong>Widow Remarriage Assoc. (1861)</strong>, <strong>Poona Sarvajanik Sabha (1870)</strong>, <strong>Deccan Education Society (1884)</strong> ও <strong>Indian National Social Conference (1887)</strong></li>
+        <li>বই: <strong><em>Essays on Indian Economics</em></strong> ও <em>Rise of the Maratha Power</em>; গোখলের রাজনৈতিক গুরু</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.6 জ্যোতিরাও ফুলে (1827–90) ও সাবিত্রীবাঈ ফুলে (1831–97)</h3>
+      <ul class="hand-list">
+        <li>1888 সালে মুম্বইবাসী তাঁকে <strong>&ldquo;মহাত্মা&rdquo;</strong> উপাধি দেন</li>
+        <li><strong>সাবিত্রীবাঈ ফুলে</strong> (ভারতের <strong>1ম মহিলা শিক্ষিকা</strong>)-কে নিয়ে <strong>পুনেতে 1ম বালিকা বিদ্যালয় (1848)</strong>, দলিত স্কুল (<strong>1851</strong>) ও <em>বালহত্যা প্রতিবন্ধক গৃহ</em> প্রতিষ্ঠা</li>
+        <li><strong>Satyashodhak Samaj (1873)</strong> প্রতিষ্ঠাতা · বই: <strong><em>গুলামগিরি</em> (1873)</strong>, <strong><em>শেৎকর্যাচা আসুড়</em></strong> ও <strong><em>সার্বজনিক সত্যধর্ম</em></strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.7 স্বামী দয়ানন্দ সরস্বতী (1824–1883)</h3>
+      <ul class="hand-list">
+        <li>আসল নাম: <strong>মূল শংকর</strong> (টংকারা, গুজরাট) · গুরু: <strong>স্বামী বিরজানন্দ</strong> (মথুরা)</li>
+        <li><strong>Arya Samaj (1875, বোম্বে)</strong> প্রতিষ্ঠাতা; প্রথম <strong><em>Swaraj</em></strong> শব্দটি ব্যবহার করেন ও <strong>&ldquo;India for Indians&rdquo;</strong> ডাক দেন</li>
+        <li>বই: <strong><em>সত্যার্থ প্রকাশ</em> (1875, হিন্দি)</strong>, <strong><em>ঋগ্বেদাদি ভাষ্য ভূমিকা</em></strong> ও <strong><em>বেদ ভাষ্য</em></strong> (সংস্কৃত)</li>
+        <li><strong>30 Oct 1883</strong> সালে আজমীরে মৃত্যু (কথিত বিষপ্রয়োগে)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.8 ব্লাভাটস্কি, অলকট ও অ্যানি বেসান্ত (1847–1933)</h3>
+      <ul class="hand-list">
+        <li><strong>ব্লাভাটস্কি (1831–91):</strong> রুশ সাধিকা; বই <em>The Secret Doctrine</em> ও <em>Isis Unveiled</em></li>
+        <li><strong>কর্নেল অলকট (1832–1907):</strong> আমেরিকান 1ম সভাপতি; শ্রীলঙ্কায় বৌদ্ধ পুনরুজ্জীবন ও আদিয়ার সদর দপ্তর (1882)</li>
+        <li><strong>অ্যানি বেসান্ত (1847–1933):</strong> 1893-এ ভারতে আগমন; সভাপতি (<strong>1907</strong>); <strong>সেন্ট্রাল হিন্দু কলেজ (1898)</strong>; পত্রিকা <strong><em>Commonweal</em> ও <em>New India</em></strong>; <strong>হোম রুল লিগ (1916)</strong>; <strong>INC-র 1ম মহিলা সভাপতি (1917, কলকাতা)</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.9 স্বামী বিবেকানন্দ (1863–1902)</h3>
+      <ul class="hand-list">
+        <li>আসল নাম: <strong>নরেন্দ্রনাথ দত্ত</strong> (<strong>12 Jan 1863</strong>, কলকাতা — <strong>জাতীয় যুব দিবস</strong>) · গুরু: <strong>রামকৃষ্ণ পরমহংসদেব</strong></li>
+        <li><strong>&ldquo;বিবেকানন্দ&rdquo;</strong> নাম দেন <strong>খেত্রির মহারাজা অজিত সিং</strong>; <strong>কন্যাকুমারী শিলায় (Dec 1892)</strong> ধ্যান</li>
+        <li><strong>শিকাগো ভাষণ (11 Sept 1893)</strong> · 2য় পাশ্চাত্য সফর (<strong>1899–1900</strong>)</li>
+        <li>পত্রিকা: <em>প্রবুদ্ধ ভারত</em> (EN), <em>উদ্বোধন</em> (BN) · বই: <em>রাজযোগ, কর্মযোগ, জ্ঞানযোগ, ভক্তিযোগ</em> ও <em>Colombo to Almora</em> · মৃত্যু <strong>4 July 1902</strong> (বয়স <strong>39</strong>)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.10 দাদাভাই নওরোজি (1825–1917)</h3>
+      <ul class="hand-list">
+        <li><strong>&ldquo;ভারতের গ্র্যান্ড ওল্ড ম্যান&rdquo;</strong>; <strong><em>Rast Goftar</em></strong> সম্পাদক ও পারসি সংস্কারের অন্যতম স্থপতি</li>
+        <li><strong>East India Association (1866, লন্ডন)</strong> · বই <strong><em>Poverty and Un-British Rule in India</em> (1901)</strong> — <strong>Drain Theory</strong></li>
+        <li><strong>3 বার INC সভাপতি</strong> (<em>1886, 1893, 1906 — স্বরাজের ডাক</em>); ব্রিটিশ পার্লামেন্টে <strong>1ম ভারতীয় সাংসদ (1892)</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.11 সৈয়দ আহমদ বেরেলভি ও 3.12 নায়ার / চেট্টি</h3>
+      <ul class="hand-list">
+        <li><strong>সৈয়দ আহমদ বেরেলভি (1786–1831):</strong> রায়বেরেলিতে জন্ম; মক্কা সফর (1821–23); পাটনা–সীমান্ত নেটওয়ার্ক; <strong>বালাকোটের যুদ্ধে (May 1831)</strong> শিখ বাহিনীর হাতে নিহত</li>
+        <li><strong>ডাঃ টি. এম. নায়ার (1868–1919) ও স্যার পি. থিয়াগারায় চেট্টি (1852–1925):</strong> <strong>অ-ব্রাহ্মণ ইস্তেহার (1916)</strong>; দৈনিক <strong><em>Justice</em> (ইংরেজি)</strong> ও <strong><em>Dravidian</em> (তামিল)</strong></li>
+      </ul>
     </div>
   </div>
 
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>Brahmo (1828):</strong> Raja Ram Mohan Roy</div>
-      <div>&#x2713; <strong>Satyashodhak (1873):</strong> Phule (Gulamgiri)</div>
-      <div>&#x2713; <strong>Arya (1875):</strong> Dayanand (Back to Vedas)</div>
-      <div>&#x2713; <strong>Rast Goftar:</strong> পারসি সংস্কার (Naoroji)</div>
-      <div>&#x2713; <strong>Justice Party:</strong> T. M. Nair ও Chetty</div>
-      <div>&#x2713; <strong>CHC 1898 &rarr; BHU:</strong> Annie Besant</div>
+      <div>&#x2713; <strong>Raja উপাধি (1830):</strong> Akbar II &rarr; রামমোহন রায়</div>
+      <div>&#x2713; <strong>রামমোহনের পত্রিকা:</strong> <em>Sambad Kaumudi</em> (BN), <em>Mirat</em> (FA)</div>
+      <div>&#x2713; <strong>মৃত্যু (ইংল্যান্ড):</strong> Bristol (27 Sept 1833), William IV</div>
+      <div>&#x2713; <strong>ব্রাহ্ম বিভাজন:</strong> 1839 (তত্ত্ববোধিনী), 1866, 1878</div>
+      <div>&#x2713; <strong>Young Bengal (1828):</strong> ডিরোজিও (<em>Fakeer</em>)</div>
+      <div>&#x2713; <strong>Prarthana (Society of God):</strong> আত্মারাম ও রানাডে</div>
+      <div>&#x2713; <strong>Satyashodhak (1873):</strong> ফুলে (<em>গুলামগিরি</em>, 1848 স্কুল)</div>
+      <div>&#x2713; <strong>Arya (Society of Nobles):</strong> দয়ানন্দ (<em>সত্যার্থ প্রকাশ</em>)</div>
+      <div>&#x2713; <strong>Theosophical (1882 আদিয়ার):</strong> বেসান্ত (CHC &rarr; BHU)</div>
+      <div>&#x2713; <strong>RK Mission (1897, বেলুড়):</strong> বিবেকানন্দ (শিকাগো 1893)</div>
+      <div>&#x2713; <strong>পারসি / ওয়াহাবি:</strong> <em>Rast Goftar</em> (নওরোজি) / বেরেলভি</div>
+      <div>&#x2713; <strong>Justice Party (1916):</strong> নায়ার ও চেট্টি (সংরক্ষণ)</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> Col. Olcott-এর মৃত্যুর পর 1907 সালে Annie Besant Theosophical Society-র সভাপতি হন।</p>
@@ -193,10 +452,16 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   </div>
 </div>`,
     keyTakeaways: [
-      "Brahmo Samaj (1828, Raja Ram Mohan Roy) একেশ্বরবাদ ও সতীদাহ বিলোপের (1829) পক্ষে লড়ে।",
-      "Arya Samaj (1875, Dayanand Saraswati) 'Go Back to the Vedas' স্লোগান দেয় এবং Satyarth Prakash (হিন্দি) লেখে।",
-      "Satyashodhak Samaj (1873, Jyotirao Phule) ও Justice Party (1916–17, T. M. Nair ও Chetty) বর্ণবৈষম্যের বিরুদ্ধে লড়ে।",
-      "Rast Goftar (পারসি সংস্কার) চালু করেন Dadabhai Naoroji; ইংরেজিতে গীতার প্রথম অনুবাদ করেন Charles Wilkins (1785)।",
+      "রাজা রামমোহন রায় (1772–1833) — 10+ ভাষা জানা বহুভাষাবিদ; মোগল সম্রাট Akbar II তাঁকে 'Raja' উপাধি (1830) দেন। প্রতিষ্ঠা: Atmiya Sabha (1815), Hindu College (1817), Anglo-Hindu School (1822), Vedanta College (1825) ও Brahmo Samaj (20 Aug 1828)।",
+      "সতীদাহ নিষিদ্ধ (1829, Bentinck), বেদ ও 5টি উপনিষদের বাংলা অনুবাদ, Tuhfat-ul-Muwahhidin (1809, ফারসি), Precepts of Jesus (1820), Sambad Kaumudi (1821, বাংলা) ও Mirat-ul-Akhbar (1822, ফারসি); ইংল্যান্ডে King William IV-এর সাথে দেখা (1830) ও Bristol-এ মৃত্যু (27 Sept 1833)।",
+      "ব্রাহ্মসমাজ বিভাজন: দেবেন্দ্রনাথ ঠাকুর Tattvabodhini Sabha (1839) ও Adi Brahmo Samaj (1866); কেশবচন্দ্র সেন Brahmo Samaj of India (1866, Civil Marriage Act 1872); 1878-এ Sadharan Brahmo Samaj।",
+      "Young Bengal Movement (1820s–30s): নেতা হেনরি ভিভিয়ান ডিরোজিও (17 বছরে হিন্দু কলেজের শিক্ষক, Academic Association 1828, Fakeer of Jungheera, 22 বছরে মৃত্যু)।",
+      "Prarthana Samaj (1867, বোম্বে — 'Society of God'): প্রতিষ্ঠাতা আত্মারাম পাণ্ডুরঙ্গ; প্রধান নেতা এম. জি. রানাডে ('মহারাষ্ট্রের সক্রেটিস'), আর. জি. ভাণ্ডারকর ও চন্দাভারকর।",
+      "Satyashodhak Samaj (1873, পুনে): মহাত্মা জ্যোতিরাও ফুলে (গুলামগিরি 1873, শেৎকর্যাচা আসুড়); সাবিত্রীবাঈ ফুলে-কে নিয়ে পুনেতে 1ম বালিকা বিদ্যালয় (1848) ও দলিত স্কুল (1851) খোলেন।",
+      "Arya Samaj (1875, বোম্বে; লাহোর HQ 1877 — 'Society of Nobles'): স্বামী দয়ানন্দ সরস্বতী (মূল শংকর)। স্লোগান: 'Go Back to the Vedas' ও 'India for Indians' (প্রথম Swaraj শব্দ); সত্যার্থ প্রকাশ (হিন্দি); DAV (1886) বনাম গুরুকুল কাংড়ি (1902)।",
+      "Theosophical Society (1875 NY / 1882 আদিয়ার): ব্লাভাটস্কি ও অলকট; অ্যানি বেসান্ত সভাপতি (1907), সেন্ট্রাল হিন্দু কলেজ (1898 → BHU 1916), হোম রুল লিগ (1916) ও INC-র 1ম মহিলা সভাপতি (1917)।",
+      "স্বামী বিবেকানন্দ (নরেন্দ্রনাথ দত্ত, জন্ম 12 Jan 1863 — জাতীয় যুব দিবস; গুরু রামকৃষ্ণ; উপাধি খেত্রির মহারাজা): শিকাগো ভাষণ (11 Sept 1893), রামকৃষ্ণ মিশন (1 May 1897, বেলুড় মঠ), পত্রিকা প্রবুদ্ধ ভারত ও উদ্বোধন।",
+      "Rahnumai Mazdayasnan Sabha (1851, দাদাভাই নওরোজি): পারসি সংস্কার ও Rast Goftar; Wahabi Movement (সৈয়দ আহমদ বেরেলভি, পাটনা/বালাকোট 1831); Justice Party / SILF (1916–17, নায়ার ও চেট্টি → দ্রাবিড় কাজগম 1944)।",
     ],
     quiz: [],
   },

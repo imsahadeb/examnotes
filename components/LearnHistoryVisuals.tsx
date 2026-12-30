@@ -869,50 +869,89 @@ function ExpansionMap() {
 
 function Timeline1740To1856() {
   const events = [
-    { year: "1740–48", label: "1st Carnatic War", sub: "Treaty of Aix-la-Chapelle (1748)", color: "#1e3a8a" },
-    { year: "1757", label: "Battle of Plassey", sub: "Clive defeats Siraj-ud-Daulah", color: "#b91c1c" },
-    { year: "1760", label: "Battle of Wandiwash", sub: "Eyre Coote defeats Lally (French end)", color: "#b91c1c" },
-    { year: "1764–65", label: "Buxar & Allahabad", sub: "Diwani rights + Dual System of Bengal", color: "#047857" },
-    { year: "1773", label: "Regulating Act", sub: "1st GG Bengal (Hastings) + SC Calcutta", color: "#1e3a8a" },
-    { year: "1784", label: "Pitt's India Act", sub: "Board of Control (Double Government)", color: "#1e3a8a" },
-    { year: "1793", label: "Permanent Settlement", sub: "Cornwallis — Zamindari (Sunset Law)", color: "#ca8a04" },
-    { year: "1798–99", label: "Wellesley Expansion", sub: "Subsidiary Alliance; Tipu killed (1799)", color: "#b91c1c" },
-    { year: "1813–33", label: "Charter Acts", sub: "₹1L education; Bentinck 1st GG India", color: "#047857" },
-    { year: "1848–56", label: "Dalhousie Era", sub: "Lapse, Railways (1853), Wood's (1854)", color: "#b91c1c" },
+    { year: "1740–48", label: "1st Carnatic War", sub: "Treaty of Aix-la-Chapelle (1748)", era: "Rivalry", accent: "#1e3a8a" },
+    { year: "1757", label: "Battle of Plassey", sub: "Robert Clive defeats Siraj-ud-Daulah (23 June 1757)", era: "Company", accent: "#b91c1c" },
+    { year: "1760", label: "Battle of Wandiwash", sub: "Sir Eyre Coote defeats Count de Lally (French end)", era: "Company", accent: "#b91c1c" },
+    { year: "1764–65", label: "Buxar & Allahabad", sub: "Diwani rights (B-B-O) + Dual System of Bengal", era: "Company", accent: "#047857" },
+    { year: "1772–85", label: "Warren Hastings", sub: "Abolished Dual Govt & Dastak · Ijaradari · Madrasa (1781) · Asiatic Society (1784)", era: "GG", accent: "#1e3a8a" },
+    { year: "1773", label: "Regulating Act", sub: "1st GG of Bengal (Hastings) + Supreme Court Calcutta (1774)", era: "Act", accent: "#b91c1c" },
+    { year: "1784", label: "Pitt's India Act", sub: "Double Govt (COD + 6-member Crown BOC) · Council 4→3", era: "Act", accent: "#b91c1c" },
+    { year: "1786–93", label: "Lord Cornwallis", sub: "Civil Services · Daroga (1792) · Permanent Settlement (1793)", era: "GG", accent: "#047857" },
+    { year: "1793–98", label: "Sir John Shore", sub: "Non-intervention policy · Charter Act of 1793", era: "GG", accent: "#475569" },
+    { year: "1798–05", label: "Lord Wellesley", sub: "Subsidiary Alliance (Hyderabad 1st) · Fort William (1800) · Madras Pres. (1801)", era: "GG", accent: "#1e3a8a" },
+    { year: "1805–07", label: "Sir George Barlow", sub: "Vellore Mutiny (10 July 1806) · Rajpurghat Treaty", era: "GG", accent: "#475569" },
+    { year: "1807–13", label: "Lord Minto I & Act 1813", sub: "Treaty of Amritsar (1809) · ₹1L edu · missionaries · monopoly cut (tea/China kept)", era: "Act", accent: "#b91c1c" },
+    { year: "1813–23", label: "Lord Francis Hastings", sub: "Sugauli (1816) · Hindu College (1817) · Pindaris (1818) · Ryotwari (1820)", era: "GG", accent: "#047857" },
+    { year: "1823–28", label: "Lord Amherst", sub: "1st Anglo-Burmese War · Treaty of Yandabo (1826)", era: "GG", accent: "#475569" },
+    { year: "1828–35", label: "Bentinck & Charter Act 1833", sub: "1st GG India · all trade ended · Sati (1829) · Medical College & Macaulay (1835)", era: "Act", accent: "#b91c1c" },
+    { year: "1835–36", label: "Sir Charles Metcalfe", sub: "“Liberator of the Indian Press” — Press Act of 1835", era: "GG", accent: "#475569" },
+    { year: "1836–42", label: "Lord Auckland", sub: "1st Anglo-Afghan War (1839–42) · Kabul retreat", era: "GG", accent: "#475569" },
+    { year: "1842–44", label: "Lord Ellenborough", sub: "Sindh annexed (1843) · Slavery abolished (1843)", era: "GG", accent: "#475569" },
+    { year: "1844–48", label: "Lord Hardinge I", sub: "1st Anglo-Sikh War (1845–46) · Khond Meriah human sacrifice ended", era: "GG", accent: "#475569" },
+    { year: "1848–56", label: "Lord Dalhousie Era", sub: "Doctrine of Lapse (Satara 1st) · Railways (1853) · Wood's Despatch (1854)", era: "GG", accent: "#1e3a8a" },
   ];
-
-  const rowH = 40;
-  const startY = 30;
-  const H = startY + events.length * rowH + 22;
 
   return (
     <HistoryFigureFrame
-      title="Chronology 4.1 · Expansion & Constitutional Acts (1740–1856)"
-      caption="Vertical scan-friendly chronology covering major battles, treaties, annexations, and Company Acts before 1857."
+      title="Chronology 5.1 · Complete Year-by-Year Timeline (1740–1856)"
+      caption="Directional timeline covering every Governor-General, major battle, treaty, and Company Act before 1857."
     >
-      <svg viewBox={`0 0 600 ${H}`} className="mx-auto block w-full max-w-[590px]" role="img" aria-label="Vertical timeline 1740 to 1856">
-        <line x1="128" y1="20" x2="128" y2={H - 18} stroke="#1e3a8a" strokeWidth="2.5" strokeDasharray="4 2" />
+      <div className="border-t-2 border-[#1e3a8a] bg-white">
         {events.map((e, i) => {
-          const y = startY + i * rowH;
+          const isLast = i === events.length - 1;
           return (
-            <g key={e.year}>
-              <rect x="14" y={y - 11} width="96" height="24" rx="4" fill={e.color} />
-              <text x="62" y={y + 5} textAnchor="middle" fontSize="11" fontWeight="700" fill="#ffffff">
+            <div
+              key={`${e.year}-${e.label}`}
+              className={`relative grid grid-cols-[100px_28px_1fr] gap-2 px-2 py-2.5 sm:grid-cols-[108px_32px_210px_1fr] sm:items-center sm:gap-3 sm:px-3 ${
+                i % 2 === 1 ? "bg-[#f8fafc]" : "bg-white"
+              } ${isLast ? "" : "border-b border-[#e5e7eb]"}`}
+            >
+              {/* Year */}
+              <div className="pt-0.5 text-[13px] font-bold tabular-nums text-[#111827] sm:pt-0 sm:text-right">
                 {e.year}
-              </text>
-              <circle cx="128" cy={y + 1} r="5.5" fill="#ffffff" stroke={e.color} strokeWidth="2.5" />
-              <line x1="134" y1={y + 1} x2="154" y2={y + 1} stroke={e.color} strokeWidth="1.6" />
-              <rect x="154" y={y - 14} width="430" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
-              <text x="166" y={y + 5} fontSize="11.5" fontWeight="700" fill="#172e6e">
-                {e.label}
-              </text>
-              <text x="330" y={y + 5} fontSize="10.2" fill="#475569">
+              </div>
+
+              {/* Directional Arrow Spine */}
+              <div className="relative flex h-full flex-col items-center justify-center">
+                <span
+                  className="z-10 inline-flex h-3 w-3 shrink-0 rounded-full border-2 border-white"
+                  style={{ backgroundColor: e.accent, boxShadow: `0 0 0 1.5px ${e.accent}` }}
+                  aria-hidden="true"
+                />
+                {!isLast && (
+                  <span
+                    className="pointer-events-none absolute top-[55%] flex flex-col items-center leading-none text-[#1e3a8a]"
+                    style={{ height: "calc(100% + 4px)" }}
+                    aria-hidden="true"
+                  >
+                    <span className="h-full w-[2px] bg-[#1e3a8a]/35" />
+                    <span className="-mt-[6px] text-[12px] font-bold text-[#1e3a8a]">↓</span>
+                  </span>
+                )}
+              </div>
+
+              {/* Event Label + Detail */}
+              <div className="col-start-3 sm:col-auto">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[14px] font-semibold leading-snug text-[#1e3a8a]">
+                    {e.label}
+                  </span>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.05em] text-[#64748b]">
+                    · {e.era}
+                  </span>
+                </div>
+                <div className="mt-0.5 text-[13px] leading-snug text-[#334155] sm:hidden">
+                  {e.sub}
+                </div>
+              </div>
+
+              <div className="hidden text-[13.5px] leading-snug text-[#334155] sm:block">
                 {e.sub}
-              </text>
-            </g>
+              </div>
+            </div>
           );
         })}
-      </svg>
+      </div>
     </HistoryFigureFrame>
   );
 }
@@ -1091,59 +1130,141 @@ function Revolt1857Map() {
   );
 }
 
-function ReformsMindMap() {
-  const clusters = [
-    {
-      title: "Hindu Reform",
-      bg: "#fef9c3",
-      c: "#854d0e",
-      items: ["Brahmo Samaj (1828) — Raja Ram Mohan Roy", "Arya Samaj (1875) — Dayanand Saraswati", "Prarthana Samaj (1867) — Atmaram Pandurang", "Ramakrishna Mission (1897) — Vivekananda"],
-    },
-    {
-      title: "Anti-Caste & South",
-      bg: "#dcfce7",
-      c: "#14532d",
-      items: ["Satyashodhak (1873) — Jyotirao Phule", "Justice Party (1917) — T. M. Nair & Chetty", "Self-Respect (1925) — Periyar", "SNDP — Sri Narayana Guru"],
-    },
-    {
-      title: "Muslim Reform",
-      bg: "#dbeafe",
-      c: "#1e3a8a",
-      items: ["Aligarh Movement — Sir Syed Ahmad Khan", "Deoband (1866) — Revivalist seminary", "Wahabi Movement — Syed Ahmad Barelvi", "Faraizi — Haji Shariatullah (Bengal)"],
-    },
-    {
-      title: "Parsi & Theosophical",
-      bg: "#fce7f3",
-      c: "#9d174d",
-      items: ["Rahnumai Mazdayasnan (1851) — Naoroji", "Paper: Rast Goftar (Voice of Truth)", "Theosophical (1875 NY / 1882 Adyar)", "Annie Besant — Central Hindu College (1898)"],
-    },
-  ];
+function ReformsMindMap({ lang = "en" }: { lang?: "en" | "bn" }) {
+  const isBn = lang === "bn";
+  const clusters = isBn
+    ? [
+        {
+          num: "01",
+          title: "হিন্দু সংস্কার (Hindu Reform)",
+          items: [
+            "ব্রাহ্মসমাজ (Brahmo Samaj, 1828) — রাজা রামমোহন রায়",
+            "আর্য সমাজ (Arya Samaj, 1875) — দয়ানন্দ সরস্বতী",
+            "প্রার্থনা সমাজ (Prarthana Samaj, 1867) — আত্মারাম পাণ্ডুরঙ্গ",
+            "রামকৃষ্ণ মিশন (Ramakrishna Mission, 1897) — স্বামী বিবেকানন্দ",
+          ],
+        },
+        {
+          num: "02",
+          title: "জাতিভেদ বিরোধী ও দক্ষিণ ভারত",
+          items: [
+            "সত্যশোধক সমাজ (Satyashodhak, 1873) — জ্যোতিরাও ফুলে",
+            "জাস্টিস পার্টি (Justice Party, 1917) — টি. এম. নায়ার ও চেট্টি",
+            "আত্মসম্মান আন্দোলন (Self-Respect, 1925) — পেরিয়ার",
+            "SNDP আন্দোলন — শ্রী নারায়ণ গুরু",
+          ],
+        },
+        {
+          num: "03",
+          title: "মুসলিম সংস্কার (Muslim Reform)",
+          items: [
+            "আলিগড় আন্দোলন (Aligarh Movement) — স্যার সৈয়দ আহমদ খান",
+            "দেওবন্দ আন্দোলন (Deoband, 1866) — পুনরুজ্জীবনবাদী মাদ্রাসা",
+            "ওয়াহাবি আন্দোলন (Wahabi Movement) — সৈয়দ আহমদ বেরেলভি",
+            "ফরাজি আন্দোলন (Faraizi, বাংলা) — হাজি শরিয়তউল্লাহ",
+          ],
+        },
+        {
+          num: "04",
+          title: "পারসি ও থিওসফিক্যাল",
+          items: [
+            "রহনুমাই মজদায়াসনান (1851) — দাদাভাই নওরোজি",
+            "পত্রিকা: রাস্ট গোফতার (Rast Goftar — সত্যের কণ্ঠস্বর)",
+            "থিওসফিক্যাল সোসাইটি (1875 NY / 1882 আদিয়ার)",
+            "অ্যানি বেসান্ত — সেন্ট্রাল হিন্দু কলেজ (1898)",
+          ],
+        },
+      ]
+    : [
+        {
+          num: "01",
+          title: "Hindu Reform",
+          items: [
+            "Brahmo Samaj (1828) — Raja Ram Mohan Roy",
+            "Arya Samaj (1875) — Dayanand Saraswati",
+            "Prarthana Samaj (1867) — Atmaram Pandurang",
+            "Ramakrishna Mission (1897) — Swami Vivekananda",
+          ],
+        },
+        {
+          num: "02",
+          title: "Anti-Caste & South",
+          items: [
+            "Satyashodhak Samaj (1873) — Jyotirao Phule",
+            "Justice Party (1917) — T. M. Nair & Chetty",
+            "Self-Respect Movement (1925) — Periyar",
+            "SNDP Movement — Sri Narayana Guru",
+          ],
+        },
+        {
+          num: "03",
+          title: "Muslim Reform",
+          items: [
+            "Aligarh Movement — Sir Syed Ahmad Khan",
+            "Deoband (1866) — Revivalist seminary",
+            "Wahabi Movement — Syed Ahmad Barelvi",
+            "Faraizi Movement — Haji Shariatullah (Bengal)",
+          ],
+        },
+        {
+          num: "04",
+          title: "Parsi & Theosophical",
+          items: [
+            "Rahnumai Mazdayasnan (1851) — Dadabhai Naoroji",
+            "Paper: Rast Goftar (Voice of Truth)",
+            "Theosophical Society (1875 NY / 1882 Adyar)",
+            "Annie Besant — Central Hindu College (1898)",
+          ],
+        },
+      ];
 
   return (
     <HistoryFigureFrame
-      title="Figure 7.1 · Socio-Religious Reform Movements Mind Map"
-      caption="Quick cluster view of 19th-century Hindu, Anti-Caste, Muslim, Parsi, and Theosophical movements."
+      title={
+        isBn
+          ? "Figure 8.1 · সামাজিক-ধর্মীয় সংস্কার আন্দোলনের সংক্ষিপ্ত তালিকা"
+          : "Figure 8.1 · Socio-Religious Reform Movements Overview"
+      }
+      caption={
+        isBn
+          ? "19 শতকের হিন্দু, জাতিভেদ বিরোধী, মুসলিম, পারসি ও থিওসফিক্যাল আন্দোলনগুলোর এক নজরে শ্রেণিবিন্যাস।"
+          : "Quick cluster view of 19th-century Hindu, Anti-Caste, Muslim, Parsi, and Theosophical movements."
+      }
     >
-      <svg viewBox="0 0 640 288" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Socio-Religious Reform Movements Mind Map">
-        {clusters.map((cl, i) => {
-          const x = (i % 2) * 316 + 10;
-          const y = Math.floor(i / 2) * 140 + 10;
-          return (
-            <g key={cl.title}>
-              <rect x={x} y={y} width="302" height="126" rx="6" fill={cl.bg} stroke={cl.c} strokeWidth="1.8" />
-              <rect x={x} y={y} width="302" height="26" rx="5" fill={cl.c} />
-              <text x={x + 151} y={y + 17} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#ffffff">
+      <div
+        className="grid grid-cols-1 border-t-2 border-[#1e3a8a] bg-white sm:grid-cols-2"
+        style={
+          isBn ? { fontFamily: "var(--font-bengali), sans-serif" } : undefined
+        }
+      >
+        {clusters.map((cl, i) => (
+          <div
+            key={cl.title}
+            className={`p-4 ${
+              i % 2 === 0 ? "sm:border-r sm:border-[#e5e7eb]" : ""
+            } ${i < 2 ? "border-b border-[#e5e7eb]" : i === 2 ? "border-b border-[#e5e7eb] sm:border-b-0" : ""}`}
+          >
+            <div className="mb-2.5 flex items-baseline gap-2 border-b border-[#e5e7eb] pb-1.5">
+              <span className="text-[12px] font-bold tabular-nums text-[#b91c1c]">
+                {cl.num}
+              </span>
+              <h4 className="text-[15px] font-bold tracking-[0.01em] text-[#1e3a8a]">
                 {cl.title}
-              </text>
-              {cl.items.map((it, j) => (
-                <text key={j} x={x + 12} y={y + 48 + j * 21} fontSize="10.2" fontWeight="600" fill="#172e6e">
-                  • {it}
-                </text>
+              </h4>
+            </div>
+            <ul className="space-y-1.5 text-[14px] leading-relaxed text-[#1f2937]">
+              {cl.items.map((it) => (
+                <li key={it} className="flex items-baseline gap-2">
+                  <span className="text-[#94a3b8]" aria-hidden="true">
+                    •
+                  </span>
+                  <span>{it}</span>
+                </li>
               ))}
-            </g>
-          );
-        })}
-      </svg>
+            </ul>
+          </div>
+        ))}
+      </div>
     </HistoryFigureFrame>
   );
 }
@@ -1524,7 +1645,10 @@ function Timeline1927To1947() {
   );
 }
 
-export function renderHistoryVisual(id: string): ReactNode | null {
+export function renderHistoryVisual(
+  id: string,
+  lang: "en" | "bn" = "en"
+): ReactNode | null {
   switch (id) {
     case "history-european-chronology":
       return <EuropeanChronology />;
@@ -1555,7 +1679,7 @@ export function renderHistoryVisual(id: string): ReactNode | null {
     case "history-map-1857-revolt":
       return <Revolt1857Map />;
     case "history-reforms-matrix":
-      return <ReformsMindMap />;
+      return <ReformsMindMap lang={lang} />;
     case "history-timeline-1857-1909":
       return <Timeline1857To1909 />;
     case "history-map-revolutionary-centres":

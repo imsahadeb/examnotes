@@ -1606,6 +1606,6 @@ export function LearnVisualBlock({
     case "ch14-terp-example":
       return <TerpRightsIssueDiagram />;
     default:
-      return renderPolityVisual(id) ?? renderHistoryVisual(id);
+      return renderPolityVisual(id) ?? renderHistoryVisual(id, lang);
   }
 }

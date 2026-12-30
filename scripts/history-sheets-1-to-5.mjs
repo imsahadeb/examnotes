@@ -466,7 +466,7 @@ export const HISTORY_CH_1_TO_5 = [
         <li><strong>Diwani (Revenue &amp; civil justice):</strong> Controlled by <strong>EIC</strong> (via Indian Deputy Diwans — <em>Mohd. Reza Khan</em> in Bengal, <em>Raja Shitab Rai</em> in Bihar)</li>
         <li><strong>Nizamat (Police &amp; criminal justice):</strong> Left to the <strong>Nawab</strong> (for ₹53 lakh/yr), but real control stayed with EIC</li>
         <li><strong>Consequence:</strong> Terrible exploitation &rarr; <strong>Great Bengal Famine (1770)</strong> killed ~1/3 of Bengal's population</li>
-        <li><strong>Abolished:</strong> By <mark class="hand-green">Warren Hastings in 1772</mark> (direct Company rule began)</li>
+        <li><strong>Abolished:</strong> By <mark class="hand-green">Warren Hastings in 1772</mark> (direct Company rule began — see <strong>Ch. 5</strong> for his full reforms)</li>
       </ul>
     </div>
     <div class="hand-oval-green">
@@ -863,43 +863,107 @@ export const HISTORY_CH_1_TO_5 = [
     slug: "constitutional-acts-and-expansion-1773-1856",
     title: "Constitutional Acts & Expansion (1773–1856)",
     summary:
-      "Regulating Act 1773, Pitt's India Act 1784, Wellesley's Subsidiary Alliance, Charter Acts (1813, 1833, 1853), Lord Dalhousie's Doctrine of Lapse & reforms, and Wood's Despatch (1854).",
-    readTimeMinutes: 8,
+      "Complete year-by-year guide from 1772 to 1856 — Warren Hastings, Regulating Act 1773, Pitt's Act 1784, Cornwallis, John Shore, Wellesley, Barlow, Minto I (Charter Act 1813), Francis Hastings, Amherst, Bentinck (Charter Act 1833), Metcalfe, Auckland, Ellenborough, Hardinge I, and Dalhousie.",
+    readTimeMinutes: 15,
     keyTakeaways: [
-      "Regulating Act 1773 made Warren Hastings the 1st GG of Bengal and set up SC at Calcutta (1774, CJ Sir Elijah Impey); Pitt's Act 1784 created Double Government.",
-      "Lord Wellesley (1798–1805, 'Bengal Tiger') introduced Subsidiary Alliance (1st state: Hyderabad, 1798) and founded Fort William College (1800).",
-      "Charter Act 1813 gave ₹1 lakh/yr for education, allowed Christian missionaries, and ended EIC monopoly except tea & China trade; Charter Act 1833 made Bentinck 1st GG of India and ended all EIC trade.",
-      "Charter Act 1853 separated legislative/executive functions, added 6 Legislative Councillors (4 local), and opened ICS to competitive exams.",
-      "Lord Dalhousie (1848–56, youngest GG at 36) brought Doctrine of Lapse (Satara 1st, 1848; Awadh 1856 on misgovernance), Railways (1853), Telegraph, Postal system, and Wood's Despatch (1854).",
+      "Regulating Act 1773 (Lord North Committee) made Warren Hastings the 1st GG of Bengal, set up SC at Calcutta (1774, 1 CJ Elijah Impey + 3 judges), banned private trade, extended Court of Directors term (1 → 4 yrs), and subordinated Bombay & Madras.",
+      "Pitt's India Act 1784 (NOT 1786 — separate Act of 1786 gave Cornwallis veto power) created Double Government (COD + 6-member Crown-appointed BOC) and cut GG's council from 4 → 3.",
+      "Warren Hastings (1772–85) abolished Dual Govt & Dastaks, shifted Treasury Murshidabad → Calcutta, set up Ijaradari (1772), Board of Revenue, Calcutta Madrasa (1781), Asiatic Society (1784, William Jones) & Charles Wilkins' Gita (1785); Cornwallis (1786–93) brought Permanent Settlement (1793), Civil Services, Daroga System (1792), 4 Circuit Courts & Sanskrit College (1791).",
+      "Wellesley (1798–1805) brought Subsidiary Alliance (Hyderabad 1st, 1798) & Fort William College (1800); Barlow (1805–07) saw Vellore Mutiny (1806); Minto I (1807–13) signed Treaty of Amritsar (1809) & Charter Act 1813 (monopoly ended except tea & China, ₹1L edu, missionaries — NOT Morley–Minto 1909!).",
+      "Francis Hastings (1813–23) oversaw Gorkha War / Treaty of Sugauli (1816), Pindaris, Ryotwari (1820, Thomas Munro) & Hindu College (1817); Amherst (1823–28) fought 1st Anglo-Burmese War (Treaty of Yandabo, 1826).",
+      "William Bentinck (1828–35) became Last GG of Bengal & 1st GG of India (Charter Act 1833 — all trade ended, 4th Law Member Macaulay); abolished Sati (1829), curbed Thuggee/human sacrifice, cut double bhatta & salaries, revised Mahalwari (1833), opened Calcutta Medical College (1835) & Macaulay Minute (1835).",
+      "1835–48 bridge: Metcalfe (1835–36, Liberator of Indian Press), Auckland (1836–42, 1st Afghan War), Ellenborough (1842–44, Sindh 1843 & Slavery abolished 1843), Hardinge I (1844–48, 1st Sikh War & Khond Meriah ended); followed by Dalhousie (1848–56, Lapse, Railways 1853, Wood's Despatch 1854).",
     ],
     contentHtml: `<div class="hand-sheet">
-  <h2 class="hand-sec">1. Key Company Acts (1773–1853) — Master Matrix</h2>
-  <table class="hand-table">
-    <thead>
-      <tr>
-        <th>Act</th>
-        <th>GG / Key Figure</th>
-        <th>High-Yield Provisions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Regulating Act, 1773</strong></td><td>Warren Hastings</td><td>1st GG Bengal; SC at Calcutta (1774, CJ <strong>Elijah Impey</strong> + 3); banned private trade &amp; gifts</td></tr>
-      <tr><td><strong>Pitt's India Act, 1784</strong></td><td>William Pitt</td><td><strong>Double Govt:</strong> Court of Directors (commercial) + Board of Control (political); &ldquo;British possessions&rdquo;</td></tr>
-      <tr><td><strong>Charter Act, 1813</strong></td><td>Lord Minto I</td><td><mark>₹1 lakh/yr</mark> education; Christian missionaries allowed; monopoly ended <em>(except tea &amp; China trade)</em></td></tr>
-      <tr><td><strong>Charter Act, 1833</strong></td><td>William Bentinck</td><td>1st GG of India; <strong>all trade ended</strong>; 4th <strong>Law Member</strong> (<em>Macaulay</em>); Law Commission; centralisation peak</td></tr>
-      <tr><td><strong>Charter Act, 1853</strong></td><td>Lord Dalhousie</td><td>Leg. &amp; Exec. split; <strong>6 Leg. Councillors</strong> (4 local); <strong>open ICS exam</strong> (Macaulay Comm. 1854); no 20-yr renewal</td></tr>
-    </tbody>
-  </table>
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">1. Warren Hastings (1772–1785) — 10 Key Reforms</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>1. Abolished Dual Govt System (1772):</strong> Ended <em>Robert Clive's</em> 1765 system (continues right from <strong>Ch. 3</strong>!)</li>
+        <li><strong>2. Abolished <em>Dastak</em> (1773):</strong> Stopped free trade pass misuse</li>
+        <li><strong>3. Strong Foundation:</strong> Set up structured administration (<em>Diwani &amp; Faujdari Adalats</em>)</li>
+        <li><strong>4. Treasury to Calcutta (1772):</strong> Shifted from <strong>Murshidabad &rarr; Calcutta</strong></li>
+        <li><strong>5. Ijaradari System (1772):</strong> 5-year land revenue <strong>auction</strong> to highest bidder (annual from 1777)</li>
+        <li><strong>6. Board of Revenue (1772):</strong> Set up in Calcutta to supervise revenue</li>
+        <li><strong>7. Asiatic Society of Bengal (1784):</strong> Founded by <strong>Sir William Jones</strong> in Calcutta</li>
+        <li><strong>8. Charles Wilkins (1785):</strong> First <strong>English translation of the <em>Bhagavad Gita</em></strong></li>
+        <li><strong>9. First Educational Inst.:</strong> <strong>Calcutta Madrasa (1781)</strong> for Arabic, Persian &amp; Islamic law</li>
+        <li><strong>10. Wars:</strong> <strong>1st Anglo-Maratha (1775–82)</strong> &amp; <strong>2nd Anglo-Mysore (1780–84)</strong></li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">Impeachment (1788–1795)!</span>
+      Impeached in British Parliament (led by <strong>Edmund Burke</strong>) over 3 charges — <em>later acquitted</em>:<br />
+      &#x2713; <strong>Rohilla War (1774)</strong><br />
+      &#x2713; <strong>Nandakumar Case (1775)</strong> <em>(judicial murder)</em><br />
+      &#x2713; <strong>Pressure / Extortion</strong> on <em>Chait Singh</em> (Banaras) &amp; <em>Begums of Awadh</em>
+    </div>
+  </div>
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Lord Wellesley (1798–1805) — &ldquo;Bengal Tiger&rdquo;</h2>
+      <h2 class="hand-sec">2. Regulating Act (1773) — Passed Under Hastings</h2>
       <ul class="hand-list hand-arrow">
-        <li>Goal: Turn <em>&ldquo;British Empire in India&rdquo;</em> into <strong>&ldquo;British Empire of India&rdquo;</strong></li>
-        <li><strong>Subsidiary Alliance:</strong> Indian ruler accepted British troops, paid subsidy (or ceded territory), hosted British <strong>Resident</strong>, &amp; gave up foreign policy</li>
-        <li><strong>Order Trick (H–M–T–A–P):</strong> <mark>Hyderabad (1798, 1st)</mark> &rarr; Mysore (1799) &rarr; Tanjore (1799) &rarr; Awadh (1801) &rarr; Peshwa (1802)</li>
+        <li><strong>Reason:</strong> Failure of <strong>Dual Govt</strong> + rampant EIC corruption (reviewed by <strong>Lord North Committee</strong>)</li>
+        <li><strong>1. Title upgrade:</strong> Governor of Bengal &rarr; <mark>Governor-General of Bengal</mark> (<em>Warren Hastings</em>)</li>
+        <li><strong>2. Supreme Court (Calcutta, 1774):</strong> <strong>1 CJ + 3 Judges</strong> — CJ <strong>Sir Elijah Impey</strong></li>
+        <li><strong>3. Private Trade:</strong> Banned private trade &amp; gifts/bribes for Company servants</li>
+        <li><strong>4. Court of Directors:</strong> Term extended from <strong>1 year &rarr; 4 years</strong></li>
+        <li><strong>5. Presidencies:</strong> <strong>Bombay &amp; Madras</strong> subordinated to Bengal</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="hand-sec">3. Pitt's India Act (1784) — Double Govt</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>By:</strong> British PM <strong>William Pitt the Younger</strong></li>
+        <li><strong>1. Double Govt:</strong> Commercial &rarr; <strong>Court/Board of Directors (COD/BOD)</strong> &middot; Political &rarr; <strong>Board of Control (BOC)</strong></li>
+        <li><strong>2. War &amp; Peace:</strong> Bengal GG given supreme authority over Bombay/Madras to declare war &amp; sign peace</li>
+        <li><strong>3. GG's Council:</strong> Reduced from <strong>4 &rarr; 3 members</strong></li>
+        <li><strong>4. Board of Control:</strong> <strong>6 members</strong> appointed by the <strong>British Crown</strong></li>
+      </ul>
+      <div class="hand-oval" style="margin-top:8px;">
+        <strong>Year Trap! 1784 vs. 1786</strong>
+        Pitt's India Act = <strong>1784</strong> (Double Govt).<br />
+        <strong>Act of 1786</strong> = Separate act giving <em>Cornwallis</em> veto power &amp; making him Commander-in-Chief!
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">4. Lord Cornwallis (1786–1793) — 10 Key Reforms</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>1. Permanent Settlement of Bengal (1793):</strong> Zamindari System — replaced <em>Ijaradari</em> (see Ch. 6!)</li>
+        <li><strong>2. Father of Civil Services in India</strong> (strict separation of trade &amp; administration)</li>
+        <li><strong>3. Judicial Reform:</strong> <em>Cornwallis Code (1793)</em> — separated revenue &amp; judicial powers</li>
+        <li><strong>4. Police Reform:</strong> Removed policing from Zamindars; built modern <em>thanas</em></li>
+        <li><strong>5. Sanskrit College (1791, Banaras):</strong> Founded by <strong>Jonathan Duncan</strong></li>
+        <li><strong>6. Daroga System (1792):</strong> Each <em>thana</em> placed under a <strong>Daroga</strong> reporting to Magistrate</li>
+        <li><strong>7. 3rd Anglo-Mysore War (1790–92):</strong> <em>Treaty of Seringapatam</em></li>
+        <li><strong>8. 4 Provincial Circuit Courts:</strong> <strong>Calcutta, Patna, Dhaka &amp; Murshidabad</strong></li>
+        <li><strong>9. District Judge:</strong> Created post to head district civil &amp; criminal courts</li>
+        <li><strong>10. Salaries Raised:</strong> Hiked Company servant salaries to eliminate corruption &amp; private trade</li>
+      </ul>
+    </div>
+    <div class="hand-oval-green">
+      <strong>Hastings &rarr; Cornwallis Shift</strong>
+      <b>Land:</b> Ijaradari (1772) &rarr; <strong>Permanent Settlement (1793)</strong><br />
+      <b>Education:</b> Calcutta Madrasa (1781) &rarr; <strong>Sanskrit College (1791)</strong><br />
+      <b>Police:</b> Faujdar/Zamindar &rarr; <strong>Daroga System (1792)</strong>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">5. Sir John Shore (1793–1798) &amp; Lord Wellesley (1798–1805)</h2>
+      <p style="font-size:13px;margin:0 0 8px;color:#334155;"><strong>Bridge — Sir John Shore (1793–1798):</strong> Followed <em>Policy of Non-Intervention</em>; passed <strong>Charter Act of 1793</strong> (extended EIC monopoly by 20 yrs).</p>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Lord Wellesley (1798–1805) — &ldquo;Bengal Tiger / Lion of Bengal&rdquo;</h3>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Forward Policy:</strong> Turn <em>&ldquo;British Empire in India&rdquo;</em> into <strong>&ldquo;British Empire of India&rdquo;</strong></li>
+        <li><strong>Subsidiary Alliance:</strong> Promised to protect Indian states from external aggression — in <strong>reality</strong>, rulers could NOT <strong>employ foreigners</strong>, maintain independent armies, or hold <strong>diplomatic relations</strong> without British permission (hosted a British <strong>Resident</strong>)</li>
+        <li><strong>Order Trick (H–M–T–A–P):</strong> <mark>Hyderabad (1798, 1st — Nizam)</mark> &rarr; Mysore (1799) &rarr; Tanjore (1799) &rarr; Awadh (1801) &rarr; Peshwa (1802)</li>
         <li>Opened <strong>Fort William College (1800)</strong> at Calcutta to train civil servants (closed 1802)</li>
-        <li>Major events: 4th Mysore War (1799), 2nd Maratha War (1803–05), Treaty of Bassein (1802)</li>
+        <li><strong>Madras Presidency formed (1801)</strong> · 4th Mysore War (1799), 2nd Maratha War (1803–05), Treaty of Bassein (1802)</li>
       </ul>
     </div>
     <div class="hand-sticky">
@@ -911,25 +975,216 @@ export const HISTORY_CH_1_TO_5 = [
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Lord Dalhousie (1848–1856) — &ldquo;Maker of Modern India&rdquo;</h2>
+      <h2 class="hand-sec">6. Sir George Barlow (1805–1807) &amp; Lord Minto I (1807–1813)</h2>
       <ul class="hand-list hand-check">
-        <li><strong>Youngest Governor-General</strong> ever (assumed office at age <strong>36</strong>)</li>
-        <li><mark class="hand-pink">Doctrine of Lapse:</mark> Adopted heirs barred from throne without British approval<br />
-          Order: <strong>Satara (1848, 1st)</strong> &rarr; Jaitpur &amp; Sambalpur (1849) &rarr; Baghat (1850) &rarr; Udaipur (1852) &rarr; Jhansi (1853) &rarr; Nagpur (1854)</li>
-        <li><strong>Awadh (1856):</strong> Annexed on ground of <strong>alleged misgovernance</strong> (NOT Lapse!)</li>
-        <li><strong>Railways (1853):</strong> Bombay to Thane (34 km) · <strong>Telegraph</strong> (Calcutta–Agra) · <strong>Post Office Act (1854)</strong> · <strong>PWD</strong></li>
-        <li><strong>Widow Remarriage Act (1856)</strong> drafted · <strong>2nd Anglo-Sikh War (1848–49)</strong> annexed Punjab</li>
+        <li><strong>Sir George Barlow (1805–1807):</strong> Acting GG; pursued strict non-intervention after Wellesley; signed <em>Treaty of Rajpurghat (1805)</em> with Holkar; <mark class="hand-pink">Vellore Mutiny (10 July 1806)</mark> — first major sepoy mutiny against dress/religious orders (precursor to 1857)</li>
+        <li><strong>Lord Minto I (1807–1813):</strong> Signed <mark>Treaty of Amritsar (1809)</mark> with <strong>Maharaja Ranjit Singh</strong> (via <em>Charles Metcalfe</em>) — <strong>River Sutlej</strong> became British–Sikh boundary</li>
+        <li><strong>Charter Act of 1813:</strong> Ended <strong>EIC trade monopoly</strong> in India <em>(<strong>EXCEPT</strong> tea &amp; China trade!)</em> &middot; granted <strong>₹1 lakh/year</strong> for education &middot; allowed <strong>Christian missionaries</strong> to enter &amp; preach in India</li>
+      </ul>
+    </div>
+    <div class="hand-oval">
+      <strong>Exam Trap! Minto I &ne; Minto II</strong>
+      <b>Lord Minto I (1807–13):</b> Treaty of Amritsar (1809) &amp; <strong>Charter Act 1813</strong>.<br />
+      <b>Lord Minto II (1905–10):</b> <strong>Morley–Minto Reforms (1909)</strong> — separate electorates for Muslims (<em>see Ch. 12!</em>).
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">7. Lord Francis Hastings (1813–1823) &amp; Lord Amherst (1823–1828)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Gorkha / Anglo-Nepalese War (1814–16):</strong> Ended by <mark>Treaty of Sugauli (1816)</mark> — EIC gained Kumaon, Garhwal, Shimla, Mussoorie &amp; Darjeeling tracts</li>
+        <li><strong>Pindaris &amp; 3rd Maratha War (1817–18):</strong> Crushed Pindaris, abolished Peshwaship &amp; established <em>Policy of Paramountcy</em></li>
+        <li><strong>Ryotwari System (1820):</strong> Introduced in <strong>Madras Presidency</strong> by <strong>Sir Thomas Munro</strong> (direct settlement with peasant/ryot — see Ch. 6!)</li>
+        <li><strong>Hindu College, Calcutta (1817):</strong> Founded by <strong>Raja Ram Mohan Roy &amp; David Hare</strong> (later Presidency College / University)</li>
+        <li><strong>Lord Amherst (1823–1828):</strong> <strong>1st Anglo-Burmese War (1824–26)</strong> &rarr; <strong>Treaty of Yandabo (1826)</strong> (Arakan, Tenasserim, Assam/Cachar); Barrackpore Mutiny (1824)</li>
       </ul>
     </div>
     <div class="hand-oval-green">
-      <strong>Wood's Despatch (1854)</strong>
-      <em>&ldquo;Magna Carta of English Education&rdquo;</em><br />
-      &#x2713; Vernacular primary schools<br />
-      &#x2713; Anglo-vernacular high schools<br />
-      &#x2713; Universities: <strong>Cal, Bom, Mad (1857)</strong><br />
-      &#x2713; Grants-in-aid &amp; female education
+      <strong>Key 1813–28 Landmarks</strong>
+      &#x2713; <strong>1816:</strong> Treaty of Sugauli (Gorkhas)<br />
+      &#x2713; <strong>1817:</strong> Hindu College (Calcutta)<br />
+      &#x2713; <strong>1820:</strong> Ryotwari System (Munro)<br />
+      &#x2713; <strong>1826:</strong> Treaty of Yandabo (Burma)
     </div>
   </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">8. Lord William Bentinck (1828–1835) &amp; Charter Act of 1833</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>Title Milestone:</strong> <mark>Last GG of Bengal</mark> &rarr; <mark class="hand-blue">First GG of India</mark> (<strong>Charter Act of 1833</strong>)</li>
+        <li><strong>Charter Act of 1833:</strong> Ended <strong>ALL EIC commercial trade</strong> (incl. tea &amp; China — pure admin body) &middot; added <strong>4th Law Member (Lord Macaulay)</strong> &amp; Law Commission</li>
+        <li><strong>Sati Abolished (1829):</strong> Regulation XVII (with <strong>Raja Ram Mohan Roy</strong>) &middot; suppressed <strong>Thuggee</strong> (<em>Col. Sleeman</em>), female infanticide &amp; began curbing <strong>human sacrifice</strong></li>
+        <li><strong>Education &amp; Health:</strong> <strong>Macaulay Committee / Minute (1835)</strong> (English education) &middot; <mark class="hand-green">First Medical College (Calcutta, 1835)</mark></li>
+        <li><strong>Economy &amp; Army:</strong> Reduced <strong>EIC employee salaries</strong> &amp; abolished double <strong><em>bhatta</em></strong> (field allowance) &middot; revised <strong>Mahalwari System (1833)</strong> (<em>R. M. Bird</em>; orig. <em>Holt Mackenzie 1822</em> — see Ch. 6!)</li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Title Evolution Master Note!</strong>
+      <b>1st Gov. of Bengal:</b> Robert Clive (1757/65)<br />
+      <b>Last Gov. / 1st GG Bengal:</b> Warren Hastings (1772/73)<br />
+      <b>Last GG Bengal / 1st GG India:</b> William Bentinck (1828/33)<br />
+      <b>Last GG India / 1st Viceroy:</b> Lord Canning (1856/58)<br />
+      <b>Last Viceroy / 1st GG Free India:</b> Mountbatten (1947)<br />
+      <b>1st &amp; Last Indian GG:</b> C. Rajagopalachari (1948–50)
+    </div>
+  </div>
+
+  <h2 class="hand-sec">9. Governor-Generals (1835–1848)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Years</th>
+        <th>Governor-General</th>
+        <th>High-Yield Exam Events</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1835–1836</strong></td><td><strong>Sir Charles Metcalfe</strong></td><td><strong>&ldquo;Liberator of the Indian Press&rdquo;</strong> — repealed licensing rules (<em>Press Act of 1835</em>)</td></tr>
+      <tr><td><strong>1836–1842</strong></td><td><strong>Lord Auckland</strong></td><td><strong>1st Anglo-Afghan War (1839–42)</strong> · Tripartite Treaty (1838) · Kabul retreat disaster (1842)</td></tr>
+      <tr><td><strong>1842–1844</strong></td><td><strong>Lord Ellenborough</strong></td><td><strong>Annexation of Sindh (1843)</strong> (<em>Sir Charles Napier</em>) · <strong>Abolished Slavery (Indian Slavery Act V, 1843)</strong></td></tr>
+      <tr><td><strong>1844–1848</strong></td><td><strong>Lord Hardinge I</strong></td><td><strong>1st Anglo-Sikh War (1845–46)</strong> (<em>Lahore &amp; Bhairowal</em>) · fully ended <strong>Khond <em>Meriah</em> human sacrifice</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">10. Lord Dalhousie (1848–1856) — &ldquo;Maker of Modern India&rdquo;</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>Youngest Governor-General</strong> ever (assumed office at age <strong>36</strong>)</li>
+        <li><mark class="hand-pink">Doctrine of Lapse:</mark> Adopted heirs barred from throne without British sanction — Order: <strong>Satara (1848, 1st)</strong> &rarr; Jaitpur &amp; Sambalpur (1849) &rarr; Baghat (1850) &rarr; Udaipur (1852) &rarr; Jhansi (1853) &rarr; Nagpur (1854)</li>
+        <li><strong>War &amp; Conquest:</strong> <strong>2nd Anglo-Sikh War (1848–49)</strong> annexed <strong>Punjab</strong> (<em>Koh-i-Noor</em> taken) &middot; <strong>2nd Anglo-Burmese War (1852–53)</strong> annexed <strong>Lower Burma (Pegu)</strong></li>
+        <li><strong>Misgovernance &amp; Arrears:</strong> <strong>Awadh (1856)</strong> annexed from <em>Wajid Ali Shah</em> (alleged misgovernance, <strong>NOT</strong> Lapse!) &middot; <strong>Berar (1853)</strong> taken from Nizam of Hyderabad for unpaid troop arrears</li>
+        <li><strong>Railways (&ldquo;Father of Indian Railways&rdquo;):</strong> <strong>1st (16 Apr 1853):</strong> Bombay (Bori Bunder) &rarr; Thane (34 km, GIPR) &middot; <strong>2nd (15 Aug 1854):</strong> Howrah (Calcutta) &rarr; Hooghly (~39 km, EIR; 1st in East India) &middot; <em>Railway Minute (1853)</em></li>
+        <li><strong>Telegraph (1853–54):</strong> <strong>Calcutta &rarr; Agra</strong> line (<em>O'Shaughnessy</em>) — vital in 1857 Revolt</li>
+        <li><strong>Postal &amp; PWD (1854):</strong> <strong>Post Office Act (1854)</strong> (uniform <strong>&frac12;-anna stamp</strong>) &middot; separate <strong>Public Works Department (PWD)</strong>, <strong>GT Road</strong>, <strong>Ganges Canal (1854)</strong> &amp; upgraded <strong>Thomason College of Civil Engineering, Roorkee</strong> (est. 1847 — now <em>IIT Roorkee</em>, oldest engineering college in India)</li>
+        <li><strong>Social Reform:</strong> <strong>Widow Remarriage Act (1856)</strong> <em>drafted</em> (championed by <strong>Ishwar Chandra Vidyasagar</strong>; enacted under <em>Lord Canning</em>)</li>
+        <li><strong>Admin &amp; Military:</strong> Made <strong>Shimla</strong> summer capital &amp; Army HQ &middot; raised <strong>Gurkha regiments</strong> &middot; <em>Charter Act 1853</em> passed (see Sec. 11) &middot; <strong>Santhal Rebellion (1855–56)</strong> (<em>Sidhu &amp; Kanhu</em>)</li>
+      </ul>
+    </div>
+    <div class="hand-oval-green">
+      <strong>&ldquo;Father of ...&rdquo; Titles (Dalhousie)</strong>
+      &#x2713; <mark>Father of Indian Railways</mark> (1853)<br />
+      &#x2713; <mark class="hand-blue">Father of Indian Telegraph</mark> (1853–54)<br />
+      &#x2713; <mark class="hand-green">Father of Indian Postal System</mark> (1854)<br />
+      &#x2713; <b>Father of PWD</b> in India (1854)
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">Doctrine of Lapse (1848–1856) — Rule, Table &amp; Traps</h3>
+      <ul class="hand-list">
+        <li><strong>Core Rule:</strong> Dependent/protected state without a <strong>natural male heir</strong> &ldquo;lapsed&rdquo; to EIC; adopted heirs could inherit <em>private property</em>, <strong>NOT</strong> the throne without British approval</li>
+        <li><strong>3 State Types:</strong> <em>Created by British</em> (no adoption) &middot; <em>Dependent</em> (needs approval) &middot; <em>Independent</em> (free to adopt)</li>
+        <li><strong>Exam Traps:</strong> <strong>Karauli (1852)</strong> was proposed by Dalhousie but <strong>rejected by COD</strong> &middot; <strong>Awadh (1856, Wajid Ali Shah)</strong> = <em>misgovernance</em>, <strong>NOT</strong> Lapse!</li>
+        <li><strong>Abolished by:</strong> <strong>Lord Canning</strong> (<em>Queen Victoria's Proclamation, 1858</em>) &middot; direct political cause of the <strong>Revolt of 1857</strong></li>
+      </ul>
+    </div>
+    <table class="hand-table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>State (S–J/S–B–U–J–N)</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1848</strong></td><td><strong>Satara</strong></td><td><strong>FIRST</strong> annexed</td></tr>
+        <tr><td><strong>1849</strong></td><td>Jaitpur &amp; Sambalpur</td><td>Bundelkhand &amp; Odisha</td></tr>
+        <tr><td><strong>1850</strong></td><td>Baghat</td><td>Himachal (later restored)</td></tr>
+        <tr><td><strong>1852</strong></td><td>Udaipur</td><td>Chhattisgarh (<em>not</em> Mewar)</td></tr>
+        <tr><td><strong>1853</strong></td><td><strong>Jhansi</strong></td><td>Rani Lakshmibai</td></tr>
+        <tr><td><strong>1854</strong></td><td><strong>Nagpur</strong></td><td>Bhonsle state</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">Wood's Despatch (1854) — Sir Charles Wood</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>Author:</strong> <strong>Sir Charles Wood</strong> (President, <strong>Board of Control</strong>) — sent <em>to</em> Lord Dalhousie (July 1854); <strong>NOT</strong> written by Dalhousie!</li>
+        <li><strong>Nickname:</strong> <em>&ldquo;Magna Carta of English Education in India&rdquo;</em> — rejected Macaulay's Downward Filtration Theory</li>
+        <li><strong>3-Tier Ladder:</strong> <strong>Vernacular</strong> (primary) &rarr; <strong>Anglo-Vernacular</strong> (high school) &rarr; <strong>English</strong> (colleges &amp; universities)</li>
+        <li><strong>Universities (1857):</strong> Modeled on London University at <strong>Calcutta, Bombay &amp; Madras</strong> (opened under <strong>Lord Canning</strong>)</li>
+        <li><strong>Other Pillars:</strong> Provincial <strong>DPI</strong>, <strong>grants-in-aid</strong>, teacher training, vocational &amp; <strong>female education</strong>, secular govt schooling (<em>full detail in Ch. 7</em>)</li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Exam Trap!</strong>
+      <b>Author (1854):</b> Sir Charles Wood (BOC)<br />
+      <b>GG when issued (1854):</b> Lord Dalhousie<br />
+      <b>GG when univ. opened (1857):</b> Lord Canning
+    </div>
+  </div>
+
+  <h2 class="hand-sec">11. Detailed Notes: All 4 Charter Acts (1793, 1813, 1833 &amp; 1853)</h2>
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Charter Act of 1793 (Sir John Shore)</h3>
+      <ul class="hand-list">
+        <li>Extended EIC's trade monopoly in India for <strong>20 more years</strong></li>
+        <li>Salaries of <strong>Board of Control (BOC)</strong> members &amp; staff paid from <strong>Indian revenues</strong> (remained until 1919!)</li>
+        <li>Extended GG's <strong>overriding power</strong> over his council (originally given to Cornwallis in 1786) to all future GGs &amp; Governors</li>
+        <li>Senior officials barred from leaving India without permission (treated as resignation)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Charter Act of 1813 (Lord Minto I)</h3>
+      <ul class="hand-list">
+        <li>Ended <strong>EIC trade monopoly</strong> in India — <strong>EXCEPT</strong> <strong>tea trade</strong> &amp; <strong>trade with China</strong> (opened to all British merchants)</li>
+        <li>Asserted <strong>British Crown's sovereignty</strong> over Company territories in India</li>
+        <li>Allocated <mark>₹1 lakh/year</mark> for education &amp; learning in India</li>
+        <li>Allowed <strong>Christian missionaries</strong> to enter &amp; preach in India</li>
+        <li>Empowered local governments to impose taxes &amp; punish defaulters</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Charter Act of 1833 (Lord William Bentinck)</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>Peak of centralization:</strong> <strong>GG of Bengal &rarr; Governor-General of India</strong> (<em>Bentinck</em>, 1st)</li>
+        <li>Stripped <strong>Bombay &amp; Madras</strong> governors of legislative powers (all law-making vested in GG of India)</li>
+        <li>Ended <strong>ALL EIC commercial trade</strong> (incl. tea &amp; China) — pure <strong>administrative body</strong></li>
+        <li>Added <strong>4th (Law) Member</strong> (<strong>Lord Macaulay</strong>) — non-voting in 1833 &middot; set up <strong>Law Commission (1834)</strong> to codify laws</li>
+        <li><strong>Section 87:</strong> Banned discrimination by religion, birth, descent or colour in Company jobs (open exam attempt blocked by COD)</li>
+        <li>Directed GG to work toward <strong>abolition of slavery</strong> (completed in <strong>1843</strong> under Ellenborough)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Charter Act of 1853 (Lord Dalhousie — Last Charter Act!)</h3>
+      <ul class="hand-list hand-arrow">
+        <li><strong>No 20-year renewal:</strong> Kept Company rule open-ended — British Parliament could end it anytime!</li>
+        <li><strong>First separation</strong> of <strong>legislative &amp; executive</strong> functions of the GG's Council</li>
+        <li>Created separate <strong>Indian (Central) Legislative Council</strong> — added <strong>6 new Legislative Councillors</strong> (<strong>4 local representatives</strong> from <em>Madras, Bombay, Bengal &amp; Agra</em>)</li>
+        <li>Introduced <mark class="hand-green">open competitive exam for ICS</mark> (Indian Civil Service) — <strong>Macaulay Committee (1854)</strong>; opened to Indians</li>
+        <li>Reduced <strong>Court of Directors</strong> from <strong>24 &rarr; 18</strong> (6 nominated by the Crown)</li>
+        <li><strong>4th (Law) Member</strong> given <strong>full voting rights</strong> on the Council</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="hand-sec">12. Summary Matrix: Key Company Acts (1773–1853)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Act</th>
+        <th>GG / Key Figure</th>
+        <th>High-Yield Provisions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Regulating Act, 1773</strong></td><td>Warren Hastings</td><td>1st GG Bengal; SC at Calcutta (1774, CJ <strong>Elijah Impey</strong> + 3); banned private trade &amp; gifts</td></tr>
+      <tr><td><strong>Pitt's India Act, 1784</strong></td><td>William Pitt</td><td><strong>Double Govt:</strong> Court of Directors (commercial) + Board of Control (political); &ldquo;British possessions&rdquo;</td></tr>
+      <tr><td><strong>Charter Act, 1793</strong></td><td>Sir John Shore</td><td>Monopoly extended 20 yrs; <strong>BOC salaries from Indian revenue</strong>; overriding power confirmed</td></tr>
+      <tr><td><strong>Charter Act, 1813</strong></td><td>Lord Minto I</td><td><mark>₹1 lakh/yr</mark> education; Christian missionaries allowed; monopoly ended <em>(except tea &amp; China trade)</em></td></tr>
+      <tr><td><strong>Charter Act, 1833</strong></td><td>William Bentinck</td><td>1st GG of India; <strong>all trade ended</strong>; 4th <strong>Law Member</strong> (<em>Macaulay</em>); Law Commission; centralisation peak</td></tr>
+      <tr><td><strong>Charter Act, 1853</strong></td><td>Lord Dalhousie</td><td>Leg. &amp; Exec. split; <strong>6 Leg. Councillors</strong> (4 local); <strong>open ICS exam</strong> (Macaulay Comm. 1854); COD 24&rarr;18; no 20-yr renewal</td></tr>
+    </tbody>
+  </table>
 </div>
 
 [[visual:history-timeline-1740-1856]]
@@ -938,16 +1193,16 @@ export const HISTORY_CH_1_TO_5 = [
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>1813 Act:</strong> ₹1L edu; tea+China kept</div>
-      <div>&#x2713; <strong>1833 Act:</strong> 1st Law Member (Macaulay)</div>
-      <div>&#x2713; <strong>1st SA state:</strong> Hyderabad (1798)</div>
-      <div>&#x2713; <strong>1st Lapse:</strong> Satara (1848)</div>
-      <div>&#x2713; <strong>Awadh (1856):</strong> Misgovernance</div>
-      <div>&#x2713; <strong>Wood's (1854):</strong> Magna Carta of Edu</div>
+      <div>&#x2713; <strong>1773 / 1784 Acts:</strong> SC Calcutta / Double Govt</div>
+      <div>&#x2713; <strong>Hastings &rarr; Cornwallis:</strong> Ijaradari &rarr; Perm. Settl.</div>
+      <div>&#x2713; <strong>1813 Act:</strong> ₹1L edu; tea+China kept; Minto I</div>
+      <div>&#x2713; <strong>1816 / 1817 / 1820:</strong> Sugauli / Hindu Coll. / Ryotwari</div>
+      <div>&#x2713; <strong>Bentinck (1833):</strong> 1st GG India; Sati; Med. Coll.</div>
+      <div>&#x2713; <strong>1835–48:</strong> Metcalfe, Auckland, Ellenborough, Hardinge I</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">13. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> Awadh was annexed by Lord Dalhousie in 1856 under the Doctrine of Lapse.</p>
