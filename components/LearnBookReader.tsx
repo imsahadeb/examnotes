@@ -1261,16 +1261,8 @@ function BookReaderOverlay({
 
     if (page.kind === "takeaways") {
       return (
-        <div
-          className="border-t-2 pt-3"
-          style={{ borderColor: "var(--ir-accent)" }}
-        >
-          <div
-            className="mb-3 text-[11px] font-bold uppercase tracking-[0.08em]"
-            style={{ color: "var(--ir-accent)" }}
-          >
-            Key Takeaways
-          </div>
+        <div>
+          <h2 className="hand-sec" style={{ marginTop: 0, marginBottom: "0.75rem" }}>Key Takeaways</h2>
           <ol className="ir-nb-takeaways divide-y" style={{ borderColor: "var(--ir-rule)" }}>
             {page.chapterTakeaways.map((pt, i) => (
               <li
@@ -1282,7 +1274,7 @@ function BookReaderOverlay({
                 }}
               >
                 <span
-                  className="min-w-[22px] shrink-0 font-serif text-[13px] font-bold tabular-nums"
+                  className="min-w-[24px] shrink-0 text-[0.95em] font-bold tabular-nums"
                   style={{ color: "var(--ir-accent)" }}
                 >
                   {String(i + 1).padStart(2, "0")}

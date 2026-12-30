@@ -1023,7 +1023,9 @@ body {
 }
 
 .rich-prose h2.hand-sec,
-.ir-book-prose h2.hand-sec {
+.ir-book-prose h2.hand-sec,
+.ir-stf-page .hand-sec,
+.ir-nb-article .hand-sec {
   display: inline-block;
   margin: 0.72rem 0 0.36rem !important;
   padding: 0.1rem 0.62rem;
@@ -1038,7 +1040,9 @@ body {
 }
 
 .rich-prose h2.hand-sec::after,
-.ir-book-prose h2.hand-sec::after {
+.ir-book-prose h2.hand-sec::after,
+.ir-stf-page .hand-sec::after,
+.ir-nb-article .hand-sec::after {
   display: none !important;
 }
 

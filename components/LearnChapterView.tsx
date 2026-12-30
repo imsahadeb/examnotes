@@ -237,9 +237,7 @@ export function LearnChapterView({
               id="key-takeaways"
               className="mt-8 scroll-mt-24 border-t-2 border-[#1e3a8a] border-b border-b-[#cbd5e1] bg-[#fef9c3]/60 px-5 py-4"
             >
-              <h2 className="text-[15px] font-bold uppercase tracking-[0.04em] text-[#b91c1c]">
-                Key Takeaways
-              </h2>
+              <h2 className="hand-sec" style={{ marginTop: 0, marginBottom: "0.65rem" }}>Key Takeaways</h2>
               <ol className="mt-2.5 divide-y divide-[#e2e8f0]">
                 {activeTakeaways.map((pt, i) => (
                   <li
