@@ -534,13 +534,45 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   },
 
   "anglo-mysore-and-anglo-maratha-wars": {
-    title: "Anglo-Mysore & Anglo-Maratha Wars",
+    title: "Anglo-Mysore, Maratha, Burmese, Afghan & Sikh Wars (1767–1919)",
     summary:
-      "Wodeyar বংশ থেকে Hyder Ali ও Tipu Sultan-এর উত্থান, 4টি Anglo-Mysore War (জোট, মানচিত্র, চুক্তি ও 1799 রাজ্য ভাগ), 3টি Anglo-Maratha War (Salbai, Bassein, Pindari War) এবং পতনের কারণ।",
+      "কালানুক্রমে ব্রিটিশদের 5টি প্রধান আঞ্চলিক যুদ্ধ — Mysore (1767–99), Maratha (1775–1818), Burmese (1824–85), Afghan (1839–1919) ও Sikh (1845–49) — Company বনাম Crown শাসন, জোট, চুক্তি, মানচিত্র ও ফলাফল।",
     contentHtml: `<div class="hand-sheet">
+  <h2 class="hand-sec">Master Chronology — All 15 Regional Wars (Company vs. Crown Rule)</h2>
+  <p style="font-size:13px;margin:0 0 8px;color:#334155;"><em>প্রসঙ্গ:</em> অধ্যায় 3-এ বাংলা (Plassey 1757, Buxar 1764, Dual System 1765–72) ও অধ্যায় 5-এ Company Acts (1773–1853) আছে। <strong>1858</strong> সালে <strong>Company Rule (1757–1858)</strong> শেষ হয়ে <strong>Crown Rule (1858–1947)</strong> শুরু হয়।</p>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Years</th>
+        <th>War</th>
+        <th>GG / Viceroy</th>
+        <th>Treaty / Ending Result</th>
+        <th>Rule Era</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1767–69</strong></td><td>1st Anglo-Mysore</td><td>Verelst (Madras)</td><td>Treaty of Madras (1769)</td><td>Company</td></tr>
+      <tr><td><strong>1775–82</strong></td><td>1st Anglo-Maratha</td><td>Warren Hastings</td><td>Treaty of Salbai (1782)</td><td>Company</td></tr>
+      <tr><td><strong>1780–84</strong></td><td>2nd Anglo-Mysore</td><td>Warren Hastings</td><td>Treaty of Mangalore (1784)</td><td>Company</td></tr>
+      <tr><td><strong>1790–92</strong></td><td>3rd Anglo-Mysore</td><td>Lord Cornwallis</td><td>Treaty of Seringapatam (1792)</td><td>Company</td></tr>
+      <tr><td><strong>1799</strong></td><td>4th Anglo-Mysore</td><td>Lord Wellesley</td><td>Tipu নিহত; Wodeyar (SA)</td><td>Company</td></tr>
+      <tr><td><strong>1803–05</strong></td><td>2nd Anglo-Maratha</td><td>Lord Wellesley</td><td>Bassein, Deogaon, Surji-Anjangaon, Rajpurghat</td><td>Company</td></tr>
+      <tr><td><strong>1817–18</strong></td><td>3rd Anglo-Maratha</td><td>Lord Hastings</td><td>Peshwaship বিলুপ্ত; Satara গঠিত</td><td>Company</td></tr>
+      <tr><td><strong>1824–26</strong></td><td>1st Anglo-Burmese</td><td>Lord Amherst</td><td>Treaty of Yandabo (1826)</td><td>Company</td></tr>
+      <tr><td><strong>1839–42</strong></td><td>1st Anglo-Afghan</td><td>Lord Auckland</td><td>Kabul বিপর্যয়; Dost Mohammad পুনর্বহাল</td><td>Company</td></tr>
+      <tr><td><strong>1845–46</strong></td><td>1st Anglo-Sikh</td><td>Lord Hardinge I</td><td>Lahore ও Bhairowal চুক্তি (1846)</td><td>Company</td></tr>
+      <tr><td><strong>1848–49</strong></td><td>2nd Anglo-Sikh</td><td>Lord Dalhousie</td><td>পাঞ্জাব দখল (1849)</td><td>Company</td></tr>
+      <tr><td><strong>1852–53</strong></td><td>2nd Anglo-Burmese</td><td>Lord Dalhousie</td><td>Lower Burma (Pegu) দখল</td><td>Company</td></tr>
+      <tr><td colspan="5" style="text-align:center;font-weight:700;color:#b91c1c;background:#fef2f2;">1857–58 সন্ধিক্ষণ: সিপাহী বিদ্রোহ &rarr; GoI Act 1858 (Company শাসন শেষ, Crown শাসন শুরু)</td></tr>
+      <tr><td><strong>1878–80</strong></td><td>2nd Anglo-Afghan</td><td>Lord Lytton (Viceroy)</td><td>Treaty of Gandamak (1879)</td><td><strong>Crown</strong></td></tr>
+      <tr><td><strong>1885</strong></td><td>3rd Anglo-Burmese</td><td>Lord Dufferin (Viceroy)</td><td>Upper Burma দখল (1 Jan 1886)</td><td><strong>Crown</strong></td></tr>
+      <tr><td><strong>1919</strong></td><td>3rd Anglo-Afghan</td><td>Lord Chelmsford (Viceroy)</td><td>Treaty of Rawalpindi (1919)</td><td><strong>Crown</strong></td></tr>
+    </tbody>
+  </table>
+
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Mysore Empire Background (Wodeyars &rarr; Hyder Ali &rarr; Tipu)</h2>
+      <h2 class="hand-sec">1. Anglo-Mysore Wars (1767–1799) — Empire Background</h2>
       <ul class="hand-list hand-arrow">
         <li>হিন্দু <strong>Wodeyar রাজবংশের</strong> শাসন · রাজধানী: <strong>Seringapatam (Srirangapatna)</strong></li>
         <li><strong>Hyder Ali (1761–1782):</strong> সাধারণ সৈনিক থেকে <strong>1761</strong> সালে প্রকৃত শাসক হন; ফরাসিদের সহায়তায় <strong>Dindigul (TN)</strong>-এ আধুনিক অস্ত্র কারখানা গড়েন</li>
@@ -557,7 +589,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">2. Four Anglo-Mysore Wars (1767–1799) — Alliances, Treaties &amp; Results</h2>
+  <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Four Anglo-Mysore Wars (1767–1799) — Alliances, Treaties &amp; Results</h3>
   <table class="hand-table">
     <thead>
       <tr>
@@ -616,57 +648,207 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 [[visual:history-map-anglo-mysore]]
 
 <div class="hand-sheet">
-  <h2 class="hand-sec">3. Three Anglo-Maratha Wars (1775–1818)</h2>
-  <table class="hand-table">
-    <thead>
-      <tr>
-        <th>War</th>
-        <th>Years</th>
-        <th>Trigger &amp; Key Events</th>
-        <th>Treaty &amp; Impact</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>1st War</strong></td><td>1775–82</td><td>উত্তরাধিকার লড়াই: <em>Raghunath Rao</em> বোম্বের সাথে <strong>Treaty of Surat (1775)</strong> করেন</td><td><strong>Treaty of Salbai (1782)</strong> — <strong>20 বছরের শান্তি</strong>; Madhavrao II পেশোয়া থাকেন</td></tr>
-      <tr><td><strong>2nd War</strong></td><td>1803–05</td><td>পেশোয়া <strong>Baji Rao II</strong> <mark>Treaty of Bassein (1802)</mark>-এ Subsidiary Alliance মানেন</td><td>Scindia, Bhonsle ও Holkar পরাজিত — মারাঠা ঐক্য ভেঙে যায়</td></tr>
-      <tr><td><strong>3rd War</strong><br /><em>(Pindari War)</em></td><td>1817–18</td><td><strong>Lord Hastings</strong> পিণ্ডারি ও বিদ্রোহী মারাঠাদের দমন করেন</td><td><mark class="hand-pink">Peshwaship বিলুপ্ত!</mark> Baji Rao II-কে <strong>Bithoor</strong>-এ পাঠানো হয়; <strong>Satara</strong> পান Pratap Singh</td></tr>
-    </tbody>
-  </table>
-
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">4. Why the Marathas Lost (4 Root Causes)</h2>
+      <h2 class="hand-sec">2. Anglo-Maratha Wars (1775–1818) — Confederacy &amp; Background</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>দুর্বল অর্থনীতি:</strong> স্থায়ী শিল্পের বদলে <em>chauth</em> ও <em>sardeshmukhi</em>-র ওপর নির্ভরতা</li>
-        <li><strong>অন্তর্দ্বন্দ্ব:</strong> Nana Phadnavis-এর মৃত্যুর পর Scindia, Holkar, Bhonsle ও Gaekwad নিজেদের মধ্যে লড়াই করে</li>
-        <li><strong>দুর্বল নেতৃত্ব:</strong> Baji Rao II Bassein-এ সার্বভৌমত্ব জলাঞ্জলি দেন</li>
-        <li><strong>সামরিক ঘাটতি:</strong> আধুনিক কামানের বদলে গেরিলা যুদ্ধের ওপর অতিরিক্ত নির্ভরতা</li>
+        <li>শিবাজির পর আসল ক্ষমতা ছিল <strong>Peshwa (Pune)</strong>-দের হাতে — <strong>5 শক্তির Confederacy</strong></li>
+        <li><strong>5টি কেন্দ্র:</strong> <strong>Peshwa</strong> (Pune) · <strong>Scindia</strong> (Gwalior) · <strong>Holkar</strong> (Indore) · <strong>Bhonsle</strong> (Nagpur) · <strong>Gaekwad</strong> (Baroda)</li>
+        <li><strong>আগাম ধাক্কা:</strong> <em>Panipat-এর 3য় যুদ্ধ (1761)</em> মারাঠা ঐক্য দুর্বল করেছিল</li>
       </ul>
     </div>
     <div class="hand-oval-green">
       <strong>Order Trick: S – B – P</strong>
       <b>S</b>albai (1782) &rarr; <b>B</b>assein (1802) &rarr; <b>P</b>eshwa শেষ (1818)<br />
-      <small>উল্লেখ্য: Panipat III (1761)-এ Abdali-র কাছে হার আগে থেকেই দুর্বল করেছিল!</small>
+      <small>Surat (1775) 1ম যুদ্ধ <em>শুরু</em> করে, Salbai <em>শেষ</em> করে!</small>
+    </div>
+  </div>
+
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>War &amp; Years</th>
+        <th>Alliance / Sides</th>
+        <th>Trigger &amp; Key Battles</th>
+        <th>Treaty, Terms &amp; Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1st War</strong><br /><em>(1775–82)</em></td>
+        <td><strong>Raghunath Rao + বোম্বে EIC</strong> বনাম <strong>Nana Phadnavis ও Confederacy</strong></td>
+        <td><strong>Treaty of Surat (1775)</strong> &rarr; Purandar (1776) &rarr; <strong>Wadgaon (1779, ইংরেজদের হার!)</strong></td>
+        <td><mark>Treaty of Salbai (1782)</mark> — <strong>20 বছরের শান্তি</strong>; Madhavrao II পেশোয়া থাকেন; ইংরেজরা <strong>Salsette</strong> পায়</td>
+      </tr>
+      <tr>
+        <td><strong>2nd War</strong><br /><em>(1803–05)</em></td>
+        <td><strong>Baji Rao II + Wellesley (EIC)</strong> বনাম <strong>Scindia, Bhonsle ও Holkar</strong> <em>(বিভক্ত!)</em></td>
+        <td><mark class="hand-blue">Treaty of Bassein (31 Dec 1802)</mark> (SA) · <strong>Battle of Assaye (1803)</strong></td>
+        <td><strong>3টি পৃথক চুক্তি:</strong> <em>Deogaon (Bhonsle)</em>, <em>Surji-Anjangaon (Scindia)</em>, <em>Rajpurghat (Holkar)</em> — দিল্লি, আগ্রা ও ওড়িশা উপকূল ইংরেজদের হাতে</td>
+      </tr>
+      <tr>
+        <td><strong>3rd War</strong><br /><em>(Pindari War, 1817–18)</em></td>
+        <td><strong>Lord Hastings (EIC)</strong> বনাম <strong>পিণ্ডারি</strong> + Baji Rao II, Bhonsle ও Holkar</td>
+        <td>পিণ্ডারি দমনকে ঘিরে শেষ বিদ্রোহ (Khadki, Sitabuldi, Mahidpur)</td>
+        <td><strong>Poona, Gwalior, Mandasor চুক্তি</strong> &rarr; <mark class="hand-pink">Peshwaship বিলুপ্ত!</mark> Baji Rao II <strong>Bithoor</strong>-এ; <strong>Satara</strong> পান <strong>Pratap Singh</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">মারাঠাদের পতনের 4টি মূল কারণ</h3>
+      <ul class="hand-list">
+        <li><strong>দুর্বল অর্থনীতি:</strong> স্থায়ী শিল্পের বদলে <em>chauth</em> ও <em>sardeshmukhi</em>-র ওপর নির্ভরতা</li>
+        <li><strong>অন্তর্দ্বন্দ্ব:</strong> Nana Phadnavis-এর মৃত্যুর পর নিজেদের মধ্যে লড়াই</li>
+        <li><strong>দুর্বল নেতৃত্ব:</strong> Baji Rao II Bassein-এ সার্বভৌমত্ব হারান</li>
+        <li><strong>সামরিক ঘাটতি:</strong> আধুনিক কামানের বদলে গেরিলা যুদ্ধের ওপর নির্ভরতা</li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>2nd War পৃথক চুক্তি</strong>
+      <b>Deogaon (1803):</b> Bhonsle (Nagpur)<br />
+      <b>Surji-Anjangaon (1803):</b> Scindia (Gwalior)<br />
+      <b>Rajpurghat (1805):</b> Holkar (Indore)
     </div>
   </div>
 </div>
 
+[[visual:history-map-anglo-maratha]]
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">3. Anglo-Burmese Wars (1824–1885) — North-East Frontier</h2>
+  <p style="font-size:13px;margin:0 0 8px;color:#334155;"><strong>সাম্রাজ্য প্রসঙ্গ:</strong> বার্মার <strong>Konbaung রাজবংশ</strong> (রাজধানী: <strong>Ava &rarr; Mandalay</strong>) <strong>Arakan, Manipur, Assam ও Cachar</strong>-এ বিস্তার ঘটালে ব্রিটিশ বাংলার সাথে সংঘাত বাধে।</p>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>War &amp; Rule</th>
+        <th>GG / Viceroy &amp; Sides</th>
+        <th>Trigger &amp; Key Events</th>
+        <th>Treaty, Terms &amp; Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1st War</strong><br /><em>(1824–26 · Company)</em></td>
+        <td><strong>Lord Amherst</strong> বনাম <strong>King Bagyidaw</strong> (<em>Maha Bandula</em>)</td>
+        <td><strong>Shahpuri দ্বীপ (Chittagong)</strong> ও আসাম/মণিপুরে বার্মার আগ্রাসন</td>
+        <td><mark>Treaty of Yandabo (24 Feb 1826)</mark> — <strong>Arakan ও Tenasserim</strong> হস্তান্তর, <strong>Assam, Cachar ও Jaintia</strong> ত্যাগ, <strong>₹1 Cr ক্ষতিপূরণ</strong> ও Ava-তে Resident</td>
+      </tr>
+      <tr>
+        <td><strong>2nd War</strong><br /><em>(1852–53 · Company)</em></td>
+        <td><strong>Lord Dalhousie</strong> বনাম <strong>King Pagan Min</strong></td>
+        <td><strong>Rangoon</strong>-এ বাণিজ্য বিরোধ (<em>Commodore Lambert</em>)</td>
+        <td><strong>কোনো চুক্তি নেই</strong> — <strong>Lower Burma (Pegu, Rangoon)</strong> সরাসরি দখল</td>
+      </tr>
+      <tr>
+        <td><strong>3rd War</strong><br /><em>(1885 · <strong>Crown</strong>)</em></td>
+        <td><strong>Lord Dufferin</strong> বনাম <strong>King Thibaw Min</strong></td>
+        <td>Thibaw-এর <strong>ফরাসি যোগাযোগ</strong> ও <em>Bombay-Burmah Co.</em>-র ওপর জরিমানা</td>
+        <td><strong>কোনো চুক্তি নেই</strong> — Thibaw <strong>Ratnagiri</strong>-তে নির্বাসিত; <mark class="hand-pink">Upper Burma (Mandalay) দখল (1 Jan 1886)</mark>। পরে <strong>1937 সালে ভারত থেকে পৃথক</strong> (GoI Act 1935)</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hand-sticky" style="margin-top:8px;">
+    <span class="hand-sticky-title">Burma GG Trick: A – D – D</span>
+    <strong>1824: A</strong>mherst (Yandabo 1826) · <strong>1852: D</strong>alhousie (Lower Burma) · <strong>1885: D</strong>ufferin (Upper Burma)
+  </div>
+</div>
+
+[[visual:history-map-anglo-burma]]
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">4. Anglo-Afghan Wars (1839–1919) — The Great Game vs. Russia</h2>
+  <p style="font-size:13px;margin:0 0 8px;color:#334155;"><strong>প্রসঙ্গ:</strong> মধ্য এশিয়ায় রাশিয়ার অগ্রগতি ঠেকাতে আফগানিস্তানকে (<strong>Kabul</strong>) বাফার রাষ্ট্র বানাতে চাওয়াই ছিল <strong>&ldquo;Great Game&rdquo;</strong>।</p>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>War &amp; Rule</th>
+        <th>GG / Viceroy &amp; Sides</th>
+        <th>Trigger &amp; Key Events</th>
+        <th>Treaty, Terms &amp; Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1st War</strong><br /><em>(1839–42 · Company)</em></td>
+        <td><strong>Lord Auckland</strong> + <em>Ranjit Singh + Shah Shuja</em> (<strong>Tripartite 1838</strong>) বনাম <strong>Dost Mohammad</strong></td>
+        <td>Kabul-এ রুশ দূত; Auckland-এর <em>Forward Policy</em></td>
+        <td><strong>1842 Kabul বিপর্যয়</strong> — ব্রিটিশ বাহিনীর শোচনীয় পশ্চাদপসরণ; Dost Mohammad ক্ষমতায় ফেরেন</td>
+      </tr>
+      <tr>
+        <td><strong>2nd War</strong><br /><em>(1878–80 · <strong>Crown</strong>)</em></td>
+        <td><strong>Lord Lytton</strong> বনাম <strong>Sher Ali</strong> (পরে <em>Yakub ও Ayub Khan</em>)</td>
+        <td>রুশ দূত গ্রহণ কিন্তু ব্রিটিশ দূত প্রত্যাখ্যান · <strong>Maiwand (1880)</strong></td>
+        <td><mark class="hand-blue">Treaty of Gandamak (1879)</mark> — পররাষ্ট্রনীতি ইংরেজদের হাতে, Quetta/Khyber/Pishin দখল। <strong>1893 সালে Durand Line</strong> (<em>Lord Lansdowne</em>)</td>
+      </tr>
+      <tr>
+        <td><strong>3rd War</strong><br /><em>(1919 · <strong>Crown</strong>)</em></td>
+        <td><strong>Lord Chelmsford</strong> বনাম <strong>Amanullah Khan</strong></td>
+        <td>পূর্ণ সার্বভৌমত্বের দাবিতে সীমান্ত আক্রমণ</td>
+        <td><mark class="hand-green">Treaty of Rawalpindi (1919)</mark> — আফগানিস্তান <strong>পূর্ণ পররাষ্ট্র স্বাধীনতা</strong> লাভ করে</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">5. Anglo-Sikh Wars (1845–1849) — Fall of Punjab</h2>
+  <p style="font-size:13px;margin:0 0 8px;color:#334155;"><strong>প্রসঙ্গ:</strong> <strong>মহারাজা Ranjit Singh</strong> (<em>Sukerchakia Misl</em>) 12টি মিসল ঐক্যবদ্ধ করেন, রাজধানী <strong>Lahore</strong> (ধর্মীয়: <strong>Amritsar</strong>) এবং <strong>Treaty of Amritsar (1809)</strong> অনুযায়ী <strong>Sutlej নদী</strong> সীমা নির্ধারণ করেন। 1839-এ তাঁর মৃত্যুর পর নাবালক <strong>Duleep Singh</strong> ও <strong>Rani Jindan</strong>-কে ঘিরে বিশৃঙ্খলা বাধে।</p>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>War &amp; Rule</th>
+        <th>GG &amp; Commanders</th>
+        <th>Trigger &amp; Key Battles</th>
+        <th>Treaty, Terms &amp; Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1st War</strong><br /><em>(1845–46 · Company)</em></td>
+        <td><strong>Lord Hardinge I</strong> বনাম খালসা সেনা (<em>Lal Singh, Tej Singh</em>)</td>
+        <td>Sutlej অতিক্রম · যুদ্ধ (<strong>M–F–A–S</strong>): <strong>Mudki, Ferozeshah, Aliwal, Sobraon (1846)</strong></td>
+        <td><mark>Treaty of Lahore (1846)</mark> — <strong>Jalandhar Doab</strong> হস্তান্তর, ₹1.5 Cr ক্ষতিপূরণ (<strong>কাশ্মীর Gulab Singh-কে বিক্রি</strong>), <strong>Bhairowal চুক্তি (1846)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>2nd War</strong><br /><em>(1848–49 · Company)</em></td>
+        <td><strong>Lord Dalhousie</strong> বনাম <strong>Mulraj (Multan)</strong> ও <strong>Sher Singh</strong></td>
+        <td>মুলতান বিদ্রোহ · <strong>Ramnagar</strong>, <strong>Chillianwala</strong>, <strong>Gujrat (1849, &ldquo;Battle of Guns&rdquo;)</strong></td>
+        <td><strong>কোনো চুক্তি নেই</strong> — <mark class="hand-pink">পাঞ্জাব দখল (1849)</mark>; Duleep Singh বিলেতে নির্বাসিত (<strong>Koh-i-Noor</strong> হস্তান্তর)</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hand-row">
+    <div class="hand-oval">
+      <strong>Afghan GG Trick: A – L – C</strong>
+      <b>1839: A</b>uckland (Kabul বিপর্যয়)<br />
+      <b>1878: L</b>ytton (Gandamak 1879)<br />
+      <b>1919: C</b>helmsford (Rawalpindi 1919)
+    </div>
+    <div class="hand-oval-green">
+      <strong>Sikh Tricks: H–D &amp; M–F–A–S</strong>
+      <b>GG: H</b>ardinge I (1845) &rarr; <b>D</b>alhousie (1848)<br />
+      <b>1st War: M</b>udki &rarr; <b>F</b>erozeshah &rarr; <b>A</b>liwal &rarr; <b>S</b>obraon
+    </div>
+  </div>
+</div>
+
+[[visual:history-map-afghan-sikh]]
 [[visual:history-map-expansion]]
 
 <div class="hand-sheet">
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>Mysore treaties:</strong> M – M – S – Dead</div>
-      <div>&#x2713; <strong>20 yrs peace:</strong> Treaty of Salbai (1782)</div>
-      <div>&#x2713; <strong>Bassein (1802):</strong> Baji Rao II + SA</div>
-      <div>&#x2713; <strong>Pindari War:</strong> 3rd Maratha (1817–18)</div>
-      <div>&#x2713; <strong>Satara given to:</strong> Pratap Singh</div>
-      <div>&#x2713; <strong>GG in 1818:</strong> Lord Hastings</div>
+      <div>&#x2713; <strong>ক্রম:</strong> Mysore &rarr; Maratha &rarr; Burma &rarr; Afghan &rarr; Sikh</div>
+      <div>&#x2713; <strong>Mysore:</strong> M – M – S – Dead (1769–99)</div>
+      <div>&#x2713; <strong>Maratha:</strong> S – B – P (1782, 1802, 1818)</div>
+      <div>&#x2713; <strong>Burma (A–D–D):</strong> Yandabo 1826, Pegu 1852, Mandalay 1886</div>
+      <div>&#x2713; <strong>Afghan (A–L–C):</strong> Kabul 1842, Gandamak 1879, Rawalpindi 1919</div>
+      <div>&#x2713; <strong>Sikh (H–D):</strong> Lahore 1846, Gujrat / দখল 1849</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">6. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> Third Anglo-Maratha War (1817–18) Pindari War নামেও পরিচিত।</p>
@@ -681,18 +863,17 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     </div>
     <div class="hand-oval-blue">
       <strong>Exam Trap Check!</strong>
-      <strong>Treaty of Surat (1775)</strong> ও <strong>Treaty of Salbai (1782)</strong> গুলিয়ে ফেলবেন না — Surat 1ম যুদ্ধ <em>শুরু</em> করে, Salbai <em>শেষ</em> করে!
+      15টি যুদ্ধের মধ্যে কেবল <strong>3টি</strong> হয়েছিল <strong>Crown Rule (1858-পরবর্তী)</strong>-এ: <em>2nd Afghan (1878–80), 3rd Burmese (1885) ও 3rd Afghan (1919)</em>!
     </div>
   </div>
 </div>`,
     keyTakeaways: [
-      "Wodeyar রাজবংশের অধীনে 1761 সালে Hyder Ali প্রকৃত শাসক হন (Dindigul অস্ত্র কারখানা); তাঁর উত্তরসূরি Tipu Sultan (1782–99, রাজধানী Seringapatam)।",
-      "4টি Anglo-Mysore War-এর চুক্তির ট্রিক: Madras (1769) → Mangalore (1784) → Seringapatam (1792, অর্ধেক রাজ্য + ₹3 Cr + 2 পুত্র জিম্মি) → Tipu নিহত (4 May 1799)।",
-      "জোটের পরিবর্তন: 2য় যুদ্ধে নিজাম ও মারাঠা Mysore-এর পক্ষে; 3য় যুদ্ধে ইংরেজদের পক্ষে; 4র্থ যুদ্ধে কেবল নিজাম ইংরেজদের পক্ষে (মারাঠারা নিরপেক্ষ)।",
-      "1799-এ Mysore রাজ্য ইংরেজ ও নিজামের মধ্যে ভাগ হয় এবং সংকুচিত রাজ্যটি Subsidiary Alliance-এ নাবালক Wodeyar (Krishnaraja III)-কে দেওয়া হয়।",
-      "Tipu Sultan Seringapatam-এ Tree of Liberty রোপণ করেন, Jacobin Club-এ যোগ দেন এবং লোহার রকেট ব্যবহার করেন।",
-      "3টি Anglo-Maratha War: Salbai (1782, 20 বছরের শান্তি), Bassein (1802, Baji Rao II SA মানেন), এবং 3rd War / Pindari War (1817–18, Peshwaship বিলুপ্ত)।",
-      "1818 সালে শিবাজির বংশধর Pratap Singh-কে Satara রাজ্য দেওয়া হয়।",
+      "কালানুক্রম (শুরুর বছর): Mysore (1767–99) → Maratha (1775–1818) → Burmese (1824–85) → Afghan (1839–1919) → Sikh (1845–49)। 1858-এ Company শাসন শেষ হয়ে Crown শাসন শুরু হয়।",
+      "Mysore (M–M–S–Dead): Madras (1769), Mangalore (1784), Seringapatam (1792, অর্ধেক রাজ্য + ₹3 Cr + 2 পুত্র জিম্মি), 1799 Tipu নিহত ও Wodeyar পুনর্বহাল।",
+      "Maratha (S–B–P): 5 কেন্দ্র (Pune, Gwalior, Indore, Nagpur, Baroda); Salbai (1782), Bassein (1802, SA), এবং 3rd/Pindari War (1817–18, Satara পান Pratap Singh)।",
+      "Burma (A–D–D): Yandabo (1826, Arakan/Tenasserim/Assam), Pegu দখল (1852), Mandalay দখল (1 Jan 1886; 1937 সালে ভারত থেকে পৃথক)।",
+      "Afghan (A–L–C): Kabul বিপর্যয় (1842), Gandamak (1879; Durand Line 1893), Rawalpindi (1919 — পূর্ণ স্বাধীনতা)।",
+      "Sikh (H–D): Ranjit Singh (Amritsar 1809); Lahore (1846, কাশ্মীর বিক্রি) ও 2nd War (Gujrat 1849, পাঞ্জাব দখল ও Koh-i-Noor হস্তান্তর)।",
     ],
     quiz: [
       {

@@ -565,6 +565,243 @@ function AngloMysoreMap() {
   );
 }
 
+function AngloMarathaMap() {
+  return (
+    <HistoryFigureFrame
+      title="Map · Maratha Confederacy Seats & Anglo-Maratha Wars (1775–1818)"
+      caption="The 5 Maratha Confederacy houses (Pune, Gwalior, Indore, Nagpur, Baroda) alongside decisive battle and treaty sites across Western and Central India."
+    >
+      <svg viewBox="0 0 650 370" className="mx-auto block w-full max-w-[640px]" role="img" aria-label="Map of Maratha Confederacy seats and Anglo-Maratha Wars">
+        <rect x="0" y="0" width="650" height="370" fill="#f8fafc" />
+        <g transform="translate(8,6)">
+          {/* Central/West India outline */}
+          <path
+            d="M36,36 L342,36 L326,186 L290,280 L236,348 L128,348 L88,284 L58,214 L40,152 Z"
+            fill="#ffffff"
+            stroke="#1e3a8a"
+            strokeWidth="2"
+          />
+          {/* Maratha Confederacy footprint */}
+          <ellipse cx="182" cy="192" rx="116" ry="96" fill="#fef3c7" fillOpacity="0.58" stroke="#d97706" strokeWidth="1.5" strokeDasharray="5 3" />
+          <text x="186" y="114" textAnchor="middle" fontSize="9.4" fontWeight="700" fill="#92400e">MARATHA CONFEDERACY</text>
+
+          {/* 5 Confederacy Seats */}
+          <MapPin x={196} y={136} label="Gwalior" dx={9} dy={-4} color="#b91c1c" sub="Scindia" />
+          <MapPin x={218} y={120} label="Salbai" dx={8} dy={-8} color="#047857" sub="Treaty 1782" />
+          <MapPin x={264} y={96} label="Bithoor" dx={-8} dy={-6} anchor="end" color="#475569" sub="Baji Rao II exile" />
+          <MapPin x={152} y={176} label="Indore" dx={-9} dy={-4} anchor="end" color="#b91c1c" sub="Holkar" />
+          <MapPin x={98} y={194} label="Baroda" dx={-9} dy={4} anchor="end" color="#b91c1c" sub="Gaekwad" />
+          <MapPin x={238} y={208} label="Nagpur" dx={9} dy={2} color="#b91c1c" sub="Bhonsle" />
+          <MapPin x={182} y={224} label="Assaye" dx={9} dy={4} color="#1e3a8a" sub="1803 Battle" />
+          <MapPin x={88} y={248} label="Bassein" dx={-8} dy={-2} anchor="end" color="#1e3a8a" sub="1802 (SA)" />
+          <MapPin x={112} y={266} label="Pune" dx={9} dy={-4} color="#b91c1c" sub="Peshwa HQ" />
+          <MapPin x={100} y={276} label="Wadgaon" dx={-8} dy={8} anchor="end" color="#475569" sub="1779" />
+          <MapPin x={118} y={294} label="Satara" dx={9} dy={8} color="#047857" sub="Pratap Singh 1818" />
+          <text x="34" y="294" fontSize="8.8" fill="#64748b" fontStyle="italic">Arabian</text>
+          <text x="40" y="305" fontSize="8.8" fill="#64748b" fontStyle="italic">Sea</text>
+        </g>
+
+        {/* Legend Card */}
+        <g transform="translate(372,20)">
+          <rect x="0" y="0" width="262" height="330" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.5" />
+          <rect x="0" y="0" width="262" height="28" fill="#1e3a8a" />
+          <text x="131" y="18" textAnchor="middle" fontSize="10.8" fontWeight="700" fill="#ffffff">
+            5 Maratha Houses &amp; Treaties
+          </text>
+
+          <text x="12" y="47" fontSize="9.8" fontWeight="700" fill="#b91c1c">5 Confederacy Seats</text>
+          <text x="12" y="61" fontSize="9.1" fill="#334155">• Peshwa — Pune (head)</text>
+          <text x="12" y="74" fontSize="9.1" fill="#334155">• Scindia — Gwalior</text>
+          <text x="12" y="87" fontSize="9.1" fill="#334155">• Holkar — Indore</text>
+          <text x="12" y="100" fontSize="9.1" fill="#334155">• Bhonsle — Nagpur</text>
+          <text x="12" y="113" fontSize="9.1" fill="#334155">• Gaekwad — Baroda</text>
+
+          <line x1="12" y1="126" x2="250" y2="126" stroke="#e5e7eb" />
+          <text x="12" y="143" fontSize="9.8" fontWeight="700" fill="#1e3a8a">Key Treaty Sequence (S–B–P)</text>
+          <text x="12" y="158" fontSize="9.1" fill="#334155">1st (1775–82): Surat → Salbai (20 yrs)</text>
+          <text x="12" y="172" fontSize="9.1" fill="#334155">2nd (1803–05): Bassein (1802, SA)</text>
+          <text x="12" y="186" fontSize="8.8" fill="#475569">  + Deogaon, Surji-Anjangaon, Rajpurghat</text>
+          <text x="12" y="201" fontSize="9.1" fill="#334155">3rd (1817–18): Pindari War</text>
+          <text x="12" y="215" fontSize="8.8" fill="#475569">  + Poona, Gwalior, Mandasor</text>
+
+          <line x1="12" y1="229" x2="250" y2="229" stroke="#e5e7eb" />
+          <rect x="12" y="241" width="238" height="74" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="22" y="259" fontSize="9.6" fontWeight="700" fill="#0f172a">Final Result (1818)</text>
+          <text x="22" y="274" fontSize="8.9" fill="#334155">• Peshwaship abolished (Lord Hastings)</text>
+          <text x="22" y="288" fontSize="8.9" fill="#334155">• Baji Rao II pensioned at Bithoor</text>
+          <text x="22" y="302" fontSize="8.9" fill="#334155">• Satara given to Pratap Singh</text>
+        </g>
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
+function AngloBurmaMap() {
+  return (
+    <HistoryFigureFrame
+      title="Map · Three Stages of British Annexation of Burma (1824–1886)"
+      caption="Konbaung Burma was absorbed in three steps: Arakan & Tenasserim (1826, Treaty of Yandabo), Lower Burma/Pegu (1852), and Upper Burma/Mandalay (1 Jan 1886). Burma was later separated from India in 1937."
+    >
+      <svg viewBox="0 0 650 365" className="mx-auto block w-full max-w-[640px]" role="img" aria-label="Map of Anglo-Burmese Wars and 3-stage annexation">
+        <rect x="0" y="0" width="650" height="365" fill="#f8fafc" />
+        <g transform="translate(8,6)">
+          {/* NE India & Burma simplified shape */}
+          <rect x="18" y="22" width="336" height="320" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.5" />
+          {/* Assam / NE India */}
+          <path d="M26,38 L184,38 L174,108 L112,138 L46,120 L26,90 Z" fill="#e2e8f0" fillOpacity="0.65" stroke="#475569" strokeWidth="1" />
+          <text x="86" y="74" fontSize="9.4" fontWeight="700" fill="#334155">ASSAM /</text>
+          <text x="82" y="86" fontSize="8.8" fill="#334155">NE INDIA</text>
+
+          {/* Upper Burma (1886) */}
+          <path d="M188,38 L296,38 L314,136 L278,186 L190,174 L178,112 Z" fill="#fee2e2" fillOpacity="0.72" stroke="#b91c1c" strokeWidth="1.5" strokeDasharray="4 2" />
+          <text x="242" y="96" textAnchor="middle" fontSize="9.4" fontWeight="700" fill="#991b1b">UPPER BURMA</text>
+          <text x="242" y="109" textAnchor="middle" fontSize="8.4" fill="#991b1b">3rd War · 1886</text>
+
+          {/* Arakan (1826) */}
+          <path d="M126,142 L176,136 L186,214 L154,230 Z" fill="#dcfce7" fillOpacity="0.82" stroke="#047857" strokeWidth="1.3" />
+          <text x="150" y="186" textAnchor="middle" fontSize="7.8" fontWeight="700" fill="#065f46">ARAKAN</text>
+          <text x="150" y="196" textAnchor="middle" fontSize="7" fill="#065f46">1826</text>
+
+          {/* Lower Burma / Pegu (1852) */}
+          <path d="M188,176 L278,188 L266,248 L192,254 L184,218 Z" fill="#dbeafe" fillOpacity="0.8" stroke="#1e3a8a" strokeWidth="1.3" />
+          <text x="234" y="216" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#1e3a8a">LOWER BURMA</text>
+          <text x="234" y="227" textAnchor="middle" fontSize="7.8" fill="#1e3a8a">Pegu · 1852</text>
+
+          {/* Tenasserim (1826) */}
+          <path d="M254,250 L282,248 L302,332 L276,336 Z" fill="#dcfce7" fillOpacity="0.82" stroke="#047857" strokeWidth="1.3" />
+          <text x="292" y="302" fontSize="7.5" fontWeight="700" fill="#065f46" transform="rotate(75,292,302)">TENASSERIM 1826</text>
+
+          <text x="58" y="256" fontSize="9.2" fill="#64748b" fontStyle="italic">Bay of</text>
+          <text x="56" y="268" fontSize="9.2" fill="#64748b" fontStyle="italic">Bengal</text>
+
+          {/* Pins */}
+          <MapPin x={144} y={96} label="Manipur" dx={-8} dy={-4} anchor="end" color="#475569" sub="Buffer" />
+          <MapPin x={108} y={128} label="Chittagong" dx={-8} dy={6} anchor="end" color="#475569" sub="Shahpuri Is." />
+          <MapPin x={236} y={126} label="Mandalay / Ava" dx={9} dy={-2} color="#b91c1c" sub="Royal Capital" />
+          <MapPin x={208} y={152} label="Yandabo" dx={-8} dy={4} anchor="end" color="#047857" sub="Treaty 1826" />
+          <MapPin x={236} y={244} label="Rangoon" dx={-9} dy={8} anchor="end" color="#1e3a8a" sub="1852 Port" />
+        </g>
+
+        {/* Legend Card */}
+        <g transform="translate(372,20)">
+          <rect x="0" y="0" width="262" height="324" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.5" />
+          <rect x="0" y="0" width="262" height="28" fill="#b91c1c" />
+          <text x="131" y="18" textAnchor="middle" fontSize="10.8" fontWeight="700" fill="#ffffff">
+            Burma Wars Key (GG: A – D – D)
+          </text>
+
+          <rect x="14" y="42" width="12" height="12" fill="#dcfce7" stroke="#047857" strokeWidth="1" />
+          <text x="32" y="52" fontSize="9.8" fontWeight="700" fill="#065f46">1st War (1824–26 · Company)</text>
+          <text x="32" y="66" fontSize="8.9" fill="#334155">GG: Lord Amherst</text>
+          <text x="32" y="79" fontSize="8.9" fill="#334155">Treaty of Yandabo (24 Feb 1826):</text>
+          <text x="32" y="92" fontSize="8.7" fill="#475569">Arakan, Tenasserim, Assam &amp; ₹1 Cr</text>
+
+          <line x1="12" y1="106" x2="250" y2="106" stroke="#e5e7eb" />
+          <rect x="14" y="120" width="12" height="12" fill="#dbeafe" stroke="#1e3a8a" strokeWidth="1" />
+          <text x="32" y="130" fontSize="9.8" fontWeight="700" fill="#1e3a8a">2nd War (1852–53 · Company)</text>
+          <text x="32" y="144" fontSize="8.9" fill="#334155">GG: Lord Dalhousie (no treaty)</text>
+          <text x="32" y="157" fontSize="8.9" fill="#475569">Annexed Lower Burma / Pegu &amp; Rangoon</text>
+
+          <line x1="12" y1="172" x2="250" y2="172" stroke="#e5e7eb" />
+          <rect x="14" y="186" width="12" height="12" fill="#fee2e2" stroke="#b91c1c" strokeWidth="1" />
+          <text x="32" y="196" fontSize="9.8" fontWeight="700" fill="#b91c1c">3rd War (1885 · Crown Rule)</text>
+          <text x="32" y="210" fontSize="8.9" fill="#334155">Viceroy: Lord Dufferin (no treaty)</text>
+          <text x="32" y="223" fontSize="8.9" fill="#475569">Upper Burma annexed (1 Jan 1886)</text>
+          <text x="32" y="236" fontSize="8.9" fill="#475569">King Thibaw exiled to Ratnagiri</text>
+
+          <line x1="12" y1="252" x2="250" y2="252" stroke="#cbd5e1" />
+          <rect x="14" y="264" width="234" height="44" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="24" y="282" fontSize="9.2" fontWeight="700" fill="#0f172a">GoI Act 1935 Connection</text>
+          <text x="24" y="297" fontSize="8.7" fill="#334155">Burma separated from India in 1937.</text>
+        </g>
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
+function AfghanSikhMap() {
+  return (
+    <HistoryFigureFrame
+      title="Map · North-West Frontier: Anglo-Afghan & Anglo-Sikh Wars (1839–1919)"
+      caption="Shows Afghanistan (buffer against Russia, Durand Line 1893) and the Sikh Kingdom of Punjab along the River Sutlej boundary (Treaty of Amritsar, 1809)."
+    >
+      <svg viewBox="0 0 650 365" className="mx-auto block w-full max-w-[640px]" role="img" aria-label="Map of Anglo-Afghan and Anglo-Sikh Wars on the North-West Frontier">
+        <rect x="0" y="0" width="650" height="365" fill="#f8fafc" />
+        <g transform="translate(8,6)">
+          <rect x="18" y="22" width="336" height="320" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.5" />
+          {/* Afghanistan */}
+          <path d="M26,48 L174,48 L184,126 L146,196 L108,242 L28,236 Z" fill="#fef3c7" fillOpacity="0.68" stroke="#d97706" strokeWidth="1.4" />
+          <text x="96" y="136" textAnchor="middle" fontSize="9.6" fontWeight="700" fill="#92400e">AFGHANISTAN</text>
+          <text x="96" y="148" textAnchor="middle" fontSize="8.2" fill="#92400e">Great Game Buffer</text>
+
+          {/* Punjab / Sikh Empire */}
+          <path d="M186,66 L326,66 L316,214 L240,264 L162,216 L184,126 Z" fill="#dbeafe" fillOpacity="0.72" stroke="#1e3a8a" strokeWidth="1.4" />
+          <text x="260" y="160" textAnchor="middle" fontSize="9.6" fontWeight="700" fill="#1e3a8a">SIKH EMPIRE</text>
+          <text x="260" y="172" textAnchor="middle" fontSize="8.2" fill="#1e3a8a">Ranjit Singh → 1849</text>
+
+          {/* Durand Line 1893 */}
+          <path d="M174,48 L184,126 L146,196 L108,242" fill="none" stroke="#b91c1c" strokeWidth="2" strokeDasharray="5 3" />
+          <text x="150" y="180" fontSize="7.8" fontWeight="700" fill="#b91c1c" transform="rotate(-55,150,180)">Durand Line 1893</text>
+
+          {/* River Sutlej (1809 boundary) */}
+          <path d="M184,264 Q246,232 324,200" fill="none" stroke="#047857" strokeWidth="2" />
+          <text x="258" y="250" fontSize="7.8" fontWeight="700" fill="#065f46">River Sutlej (1809)</text>
+
+          {/* Kashmir */}
+          <ellipse cx="268" cy="84" rx="44" ry="20" fill="#dcfce7" fillOpacity="0.82" stroke="#047857" strokeWidth="1" />
+          <text x="268" y="87" textAnchor="middle" fontSize="8" fontWeight="700" fill="#065f46">Kashmir (sold 1846)</text>
+
+          {/* Afghan Pins */}
+          <MapPin x={112} y={98} label="Kabul" dx={-8} dy={-4} anchor="end" color="#b91c1c" sub="1842 Retreat" />
+          <MapPin x={136} y={108} label="Gandamak" dx={-8} dy={10} anchor="end" color="#1e3a8a" sub="1879 Treaty" />
+          <MapPin x={170} y={120} label="Khyber Pass" dx={9} dy={-6} color="#475569" />
+          <MapPin x={68} y={208} label="Maiwand" dx={0} dy={13} anchor="middle" color="#b91c1c" sub="1880" />
+
+          {/* Sikh Pins */}
+          <MapPin x={208} y={118} label="Rawalpindi" dx={9} dy={-4} color="#047857" sub="Treaty 1919" />
+          <MapPin x={228} y={142} label="Gujrat" dx={9} dy={2} color="#b91c1c" sub="1849 (Guns)" />
+          <MapPin x={218} y={154} label="Chillianwala" dx={-8} dy={6} anchor="end" color="#475569" sub="1849" />
+          <MapPin x={244} y={182} label="Lahore" dx={9} dy={-2} color="#1e3a8a" sub="Capital · 1846" />
+          <MapPin x={274} y={196} label="Amritsar" dx={9} dy={4} color="#1e3a8a" sub="1809 Treaty" />
+          <MapPin x={276} y={222} label="Sobraon" dx={9} dy={6} color="#b91c1c" sub="1846" />
+          <MapPin x={198} y={226} label="Multan" dx={-8} dy={8} anchor="end" color="#b91c1c" sub="1848 revolt" />
+        </g>
+
+        {/* Legend Card */}
+        <g transform="translate(372,20)">
+          <rect x="0" y="0" width="262" height="324" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.5" />
+          <rect x="0" y="0" width="262" height="28" fill="#1e3a8a" />
+          <text x="131" y="18" textAnchor="middle" fontSize="10.8" fontWeight="700" fill="#ffffff">
+            NW Frontier Treaties &amp; Tricks
+          </text>
+
+          <text x="12" y="47" fontSize="9.8" fontWeight="700" fill="#92400e">Anglo-Afghan (A – L – C)</text>
+          <text x="12" y="61" fontSize="8.9" fill="#334155">1st (1839–42): Auckland · Kabul loss</text>
+          <text x="12" y="74" fontSize="8.9" fill="#334155">2nd (1878–80): Lytton · Gandamak 1879</text>
+          <text x="12" y="87" fontSize="8.7" fill="#475569">  Durand Line drawn 1893 (Lansdowne)</text>
+          <text x="12" y="100" fontSize="8.9" fill="#334155">3rd (1919): Chelmsford · Rawalpindi</text>
+          <text x="12" y="113" fontSize="8.7" fill="#475569">  Full Afghan foreign-policy freedom</text>
+
+          <line x1="12" y1="128" x2="250" y2="128" stroke="#e5e7eb" />
+          <text x="12" y="145" fontSize="9.8" fontWeight="700" fill="#1e3a8a">Anglo-Sikh (H – D)</text>
+          <text x="12" y="159" fontSize="8.9" fill="#334155">1809: Amritsar Treaty (Sutlej line)</text>
+          <text x="12" y="172" fontSize="8.9" fill="#334155">1st (1845–46): Hardinge I</text>
+          <text x="12" y="185" fontSize="8.7" fill="#475569">  Battles: M – F – A – S</text>
+          <text x="12" y="198" fontSize="8.7" fill="#475569">  Lahore (1846) &amp; Bhairowal (1846)</text>
+          <text x="12" y="211" fontSize="8.9" fill="#334155">2nd (1848–49): Dalhousie</text>
+          <text x="12" y="224" fontSize="8.7" fill="#475569">  Gujrat (1849) → Punjab annexed</text>
+
+          <line x1="12" y1="242" x2="250" y2="242" stroke="#cbd5e1" />
+          <rect x="12" y="254" width="238" height="56" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="22" y="272" fontSize="9.2" fontWeight="700" fill="#b91c1c">Company vs. Crown Reminder</text>
+          <text x="22" y="287" fontSize="8.6" fill="#334155">Company: 1st Afghan + both Sikh wars</text>
+          <text x="22" y="300" fontSize="8.6" fill="#334155">Crown: 2nd &amp; 3rd Afghan wars</text>
+        </g>
+      </svg>
+    </HistoryFigureFrame>
+  );
+}
+
 function ExpansionMap() {
   return (
     <HistoryFigureFrame
@@ -1301,6 +1538,12 @@ export function renderHistoryVisual(id: string): ReactNode | null {
       return <DualSystemBengalFlow />;
     case "history-map-anglo-mysore":
       return <AngloMysoreMap />;
+    case "history-map-anglo-maratha":
+      return <AngloMarathaMap />;
+    case "history-map-anglo-burma":
+      return <AngloBurmaMap />;
+    case "history-map-afghan-sikh":
+      return <AfghanSikhMap />;
     case "history-map-expansion":
       return <ExpansionMap />;
     case "history-timeline-1740-1856":

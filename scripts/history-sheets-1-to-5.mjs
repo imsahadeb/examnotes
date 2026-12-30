@@ -490,22 +490,54 @@ export const HISTORY_CH_1_TO_5 = [
   {
     chapterNumber: 3,
     slug: "anglo-mysore-and-anglo-maratha-wars",
-    title: "Anglo-Mysore & Anglo-Maratha Wars",
+    title: "Anglo-Mysore, Maratha, Burmese, Afghan & Sikh Wars (1767–1919)",
     summary:
-      "Rise of Mysore under Hyder Ali & Tipu Sultan, all 4 Anglo-Mysore Wars (alliances, map, treaties, partition & Wodeyar restoration), all 3 Anglo-Maratha Wars (Salbai, Bassein, Pindari War), and why Indian powers fell.",
-    readTimeMinutes: 8,
+      "All 5 major British regional wars in strict chronological order — Mysore (1767–99), Maratha (1775–1818), Burmese (1824–85), Afghan (1839–1919) & Sikh (1845–49) — with Company vs. Crown Rule split, alliances, treaties, maps, and results.",
+    readTimeMinutes: 12,
     keyTakeaways: [
-      "Hyder Ali rose to power in 1761 under the Wodeyar dynasty of Mysore (arms factory at Dindigul with French help) and was succeeded by Tipu Sultan (1782–99, capital Seringapatam).",
-      "Four Anglo-Mysore Wars (1767–99) treaty trick (M–M–S–Dead): Madras (1769) → Mangalore (1784) → Seringapatam (1792, half kingdom + ₹3 Cr indemnity + 2 sons as hostages) → Tipu killed at Seringapatam (4 May 1799).",
-      "Shifting alliances: 1st War — Hyder broke EIC–Nizam–Maratha link; 2nd War — Hyder/Tipu + Nizam + Marathas vs EIC; 3rd War — EIC + Nizam + Marathas vs Tipu; 4th War — EIC + Nizam vs Tipu (Marathas neutral).",
-      "After 1799, Mysore was partitioned among the British and Nizam (Marathas declined their share), and the shrunk kingdom returned to minor Wodeyar prince Krishnaraja III under Subsidiary Alliance.",
-      "Tipu Sultan planted the 'Tree of Liberty' at Seringapatam, joined the Jacobin Club, and pioneered iron-cased Mysorean rockets.",
-      "Three Anglo-Maratha Wars (1775–1818): Salbai (1782) gave 20 years of peace; Bassein (1802) placed Peshwa Baji Rao II under Subsidiary Alliance; 3rd War (1817–18, Pindari War) abolished Peshwaship and created Satara for Pratap Singh.",
+      "Chronological start order: Mysore (1767–99) → Maratha (1775–1818) → Burmese (1824–85) → Afghan (1839–1919) → Sikh (1845–49). Company Rule (1757–1858) ended with the Revolt of 1857 / GoI Act 1858; later frontier wars (2nd Afghan, 3rd Burmese, 3rd Afghan) occurred under Crown Rule.",
+      "Anglo-Mysore (M–M–S–Dead): Madras (1769), Mangalore (1784, equal terms), Seringapatam (1792, ½ kingdom + ₹3 Cr + 2 sons hostage), and 4th War (1799, Tipu killed, Wodeyar Krishnaraja III restored under SA).",
+      "Anglo-Maratha (S–B–P): 5 confederacy seats (Pune, Gwalior, Indore, Nagpur, Baroda). Salbai (1782, 20 yrs peace), Bassein (1802, SA), separate treaties Deogaon/Surji-Anjangaon/Rajpurghat, and 3rd War / Pindari War (1817–18, Peshwaship abolished, Satara to Pratap Singh).",
+      "Anglo-Burmese (GG trick A–D–D): 1st (Amherst, Treaty of Yandabo 1826 — Arakan, Tenasserim, Assam/Cachar, ₹1 Cr), 2nd (Dalhousie, Lower Burma/Pegu annexed 1852), 3rd (Dufferin, Upper Burma/Mandalay annexed 1 Jan 1886; separated from India in 1937).",
+      "Anglo-Afghan (GG trick A–L–C): 1st (Auckland, 1839–42 Kabul retreat), 2nd (Lytton, Treaty of Gandamak 1879; Durand Line 1893 under Lansdowne), 3rd (Chelmsford, Treaty of Rawalpindi 1919 — full Afghan foreign-policy independence).",
+      "Anglo-Sikh (GG trick H–D): Ranjit Singh signed Treaty of Amritsar (1809, River Sutlej). 1st War (Hardinge I, M–F–A–S, Treaty of Lahore 1846 & Kashmir sold to Gulab Singh), 2nd War (Dalhousie, Gujrat 1849 'Battle of Guns', Punjab annexed & Koh-i-Noor taken).",
     ],
     contentHtml: `<div class="hand-sheet">
+  <h2 class="hand-sec">Master Chronology — All 15 Regional Wars (Company vs. Crown Rule)</h2>
+  <p style="font-size:13px;margin:0 0 8px;color:#334155;"><em>Context:</em> Chapter 3 covers Bengal (Plassey 1757, Buxar 1764, Dual System 1765–72). Chapter 5 covers Company Acts (1773–1853) &amp; Dalhousie. Notice the sharp divider at <strong>1858</strong> when <strong>Company Rule (1757–1858)</strong> turned into <strong>Crown Rule (1858–1947)</strong>.</p>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Years</th>
+        <th>War</th>
+        <th>GG / Viceroy</th>
+        <th>Treaty / Ending Result</th>
+        <th>Rule Era</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1767–69</strong></td><td>1st Anglo-Mysore</td><td>Verelst (Madras Council)</td><td>Treaty of Madras (1769)</td><td>Company</td></tr>
+      <tr><td><strong>1775–82</strong></td><td>1st Anglo-Maratha</td><td>Warren Hastings</td><td>Treaty of Salbai (1782)</td><td>Company</td></tr>
+      <tr><td><strong>1780–84</strong></td><td>2nd Anglo-Mysore</td><td>Warren Hastings</td><td>Treaty of Mangalore (1784)</td><td>Company</td></tr>
+      <tr><td><strong>1790–92</strong></td><td>3rd Anglo-Mysore</td><td>Lord Cornwallis</td><td>Treaty of Seringapatam (1792)</td><td>Company</td></tr>
+      <tr><td><strong>1799</strong></td><td>4th Anglo-Mysore</td><td>Lord Wellesley</td><td>Tipu killed; Wodeyar restored (SA)</td><td>Company</td></tr>
+      <tr><td><strong>1803–05</strong></td><td>2nd Anglo-Maratha</td><td>Lord Wellesley</td><td>Bassein, Deogaon, Surji-Anjangaon, Rajpurghat</td><td>Company</td></tr>
+      <tr><td><strong>1817–18</strong></td><td>3rd Anglo-Maratha</td><td>Lord Hastings</td><td>Peshwaship abolished; Satara created</td><td>Company</td></tr>
+      <tr><td><strong>1824–26</strong></td><td>1st Anglo-Burmese</td><td>Lord Amherst</td><td>Treaty of Yandabo (1826)</td><td>Company</td></tr>
+      <tr><td><strong>1839–42</strong></td><td>1st Anglo-Afghan</td><td>Lord Auckland</td><td>Kabul retreat; Dost Mohammad restored</td><td>Company</td></tr>
+      <tr><td><strong>1845–46</strong></td><td>1st Anglo-Sikh</td><td>Lord Hardinge I</td><td>Treaty of Lahore &amp; Bhairowal (1846)</td><td>Company</td></tr>
+      <tr><td><strong>1848–49</strong></td><td>2nd Anglo-Sikh</td><td>Lord Dalhousie</td><td>Punjab annexed (1849)</td><td>Company</td></tr>
+      <tr><td><strong>1852–53</strong></td><td>2nd Anglo-Burmese</td><td>Lord Dalhousie</td><td>Lower Burma (Pegu) annexed</td><td>Company</td></tr>
+      <tr><td colspan="5" style="text-align:center;font-weight:700;color:#b91c1c;background:#fef2f2;">1857–58 Turning Point: Revolt of 1857 &rarr; GoI Act 1858 ended Company Rule (Crown Rule began)</td></tr>
+      <tr><td><strong>1878–80</strong></td><td>2nd Anglo-Afghan</td><td>Lord Lytton (Viceroy)</td><td>Treaty of Gandamak (1879)</td><td><strong>Crown</strong></td></tr>
+      <tr><td><strong>1885</strong></td><td>3rd Anglo-Burmese</td><td>Lord Dufferin (Viceroy)</td><td>Upper Burma annexed (1 Jan 1886)</td><td><strong>Crown</strong></td></tr>
+      <tr><td><strong>1919</strong></td><td>3rd Anglo-Afghan</td><td>Lord Chelmsford (Viceroy)</td><td>Treaty of Rawalpindi (1919)</td><td><strong>Crown</strong></td></tr>
+    </tbody>
+  </table>
+
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Mysore Empire Background (Wodeyars &rarr; Hyder Ali &rarr; Tipu)</h2>
+      <h2 class="hand-sec">1. Anglo-Mysore Wars (1767–1799) — Empire Background</h2>
       <ul class="hand-list hand-arrow">
         <li>Ruled by the Hindu <strong>Wodeyar dynasty</strong> (after Vijayanagara declined) &middot; capital: <strong>Seringapatam (Srirangapatna)</strong></li>
         <li><strong>Hyder Ali (1761–1782):</strong> Started as a soldier, became <em>de facto</em> ruler in <strong>1761</strong>; built a modern arms factory at <strong>Dindigul (TN)</strong> with <strong>French</strong> help</li>
@@ -522,7 +554,7 @@ export const HISTORY_CH_1_TO_5 = [
     </div>
   </div>
 
-  <h2 class="hand-sec">2. Four Anglo-Mysore Wars (1767–1799) — Alliances, Treaties &amp; Results</h2>
+  <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Four Anglo-Mysore Wars (1767–1799) — Alliances, Treaties &amp; Results</h3>
   <table class="hand-table">
     <thead>
       <tr>
@@ -581,57 +613,207 @@ export const HISTORY_CH_1_TO_5 = [
 [[visual:history-map-anglo-mysore]]
 
 <div class="hand-sheet">
-  <h2 class="hand-sec">3. Three Anglo-Maratha Wars (1775–1818)</h2>
-  <table class="hand-table">
-    <thead>
-      <tr>
-        <th>War</th>
-        <th>Years</th>
-        <th>Trigger &amp; Key Events</th>
-        <th>Treaty &amp; Impact</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>1st War</strong></td><td>1775–82</td><td>Succession fight: <em>Raghunath Rao</em> signed <strong>Treaty of Surat (1775)</strong> with Bombay</td><td><strong>Treaty of Salbai (1782)</strong> — <strong>20 years of peace</strong>; Madhavrao II kept Peshwa</td></tr>
-      <tr><td><strong>2nd War</strong></td><td>1803–05</td><td>Peshwa <strong>Baji Rao II</strong> signed <mark>Treaty of Bassein (1802)</mark> accepting Subsidiary Alliance (<em>Wellesley</em>)</td><td>Defeated Scindia, Bhonsle &amp; Holkar — separate treaties broke Confederacy unity</td></tr>
-      <tr><td><strong>3rd War</strong><br /><em>(Pindari War)</em></td><td>1817–18</td><td><strong>Lord Hastings</strong> crushed Pindaris &amp; rebellious Maratha chiefs</td><td><mark class="hand-pink">Peshwaship abolished!</mark> Baji Rao II sent to <strong>Bithoor</strong>; <strong>Satara</strong> given to Pratap Singh</td></tr>
-    </tbody>
-  </table>
-
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">4. Why the Marathas Lost (4 Root Causes)</h2>
+      <h2 class="hand-sec">2. Anglo-Maratha Wars (1775–1818) — Confederacy &amp; Background</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>Weak economic base:</strong> Over-reliance on <em>chauth</em>, <em>sardeshmukhi</em> &amp; raids instead of stable industry</li>
-        <li><strong>Internal infighting:</strong> Scindia, Holkar, Bhonsle &amp; Gaekwad fought each other after Nana Phadnavis's death</li>
-        <li><strong>Poor leadership:</strong> Peshwa Baji Rao II lacked vision &amp; signed away sovereignty at Bassein</li>
-        <li><strong>Military gap:</strong> Clung to guerrilla tactics instead of modern artillery &amp; disciplined infantry</li>
+        <li>After Chhatrapati Shivaji, real power passed to the <strong>Peshwas (Pune)</strong> heading a <strong>5-house Confederacy</strong></li>
+        <li><strong>5 Seats:</strong> <strong>Peshwa</strong> (Pune) &middot; <strong>Scindia</strong> (Gwalior) &middot; <strong>Holkar</strong> (Indore) &middot; <strong>Bhonsle</strong> (Nagpur) &middot; <strong>Gaekwad</strong> (Baroda)</li>
+        <li><strong>Early blow:</strong> <em>3rd Battle of Panipat (1761)</em> vs Ahmad Shah Abdali shattered Maratha unity &amp; paved the way for British entry</li>
       </ul>
     </div>
     <div class="hand-oval-green">
       <strong>Order Trick: S – B – P</strong>
       <b>S</b>albai (1782) &rarr; <b>B</b>assein (1802) &rarr; <b>P</b>eshwa ended (1818)<br />
-      <small>Note: Panipat III (1761) vs Ahmad Shah Abdali weakened them earlier!</small>
+      <small>Surat (1775) <em>started</em> 1st War; Salbai <em>ended</em> it!</small>
+    </div>
+  </div>
+
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>War &amp; Years</th>
+        <th>Alliance / Sides</th>
+        <th>Trigger &amp; Key Battles</th>
+        <th>Treaty, Terms &amp; Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1st War</strong><br /><em>(1775–82)</em></td>
+        <td><strong>Raghunath Rao + Bombay EIC</strong> vs <strong>Nana Phadnavis &amp; Confederacy</strong> (<em>Warren Hastings</em>)</td>
+        <td>Succession dispute: <strong>Treaty of Surat (1775)</strong> &rarr; Purandar (1776) &rarr; <strong>Wadgaon (1779, British defeated!)</strong></td>
+        <td><mark>Treaty of Salbai (1782)</mark> — <strong>20 years of peace</strong>; Madhavrao II kept Peshwa; EIC kept <strong>Salsette</strong></td>
+      </tr>
+      <tr>
+        <td><strong>2nd War</strong><br /><em>(1803–05)</em></td>
+        <td><strong>Peshwa Baji Rao II + Wellesley (EIC)</strong> vs <strong>Scindia, Bhonsle &amp; Holkar</strong> <em>(disunited!)</em></td>
+        <td>Peshwa fled Holkar &amp; signed <mark class="hand-blue">Treaty of Bassein (31 Dec 1802)</mark> (SA) · <strong>Battle of Assaye (1803, Arthur Wellesley)</strong></td>
+        <td><strong>3 separate treaties:</strong> <em>Deogaon (1803, Bhonsle)</em>, <em>Surji-Anjangaon (1803, Scindia)</em>, <em>Rajpurghat (1805, Holkar)</em> — EIC got Delhi, Agra, Doab &amp; Orissa coast</td>
+      </tr>
+      <tr>
+        <td><strong>3rd War</strong><br /><em>(Pindari War, 1817–18)</em></td>
+        <td><strong>Lord Hastings (EIC)</strong> vs <strong>Pindaris</strong> + Baji Rao II, Appa Sahib (Bhonsle) &amp; Holkar</td>
+        <td>British crackdown on Pindari raiders triggered final Confederacy revolt (Khadki, Sitabuldi, Mahidpur)</td>
+        <td><strong>Treaties of Poona (1817), Gwalior (1817), Mandasor (1818)</strong> &rarr; <mark class="hand-pink">Peshwaship abolished!</mark> Baji Rao II sent to <strong>Bithoor</strong>; <strong>Satara</strong> given to <strong>Pratap Singh</strong> (Shivaji's descendant)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Why the Marathas Lost (4 Root Causes)</h3>
+      <ul class="hand-list">
+        <li><strong>Weak economy:</strong> Relied on <em>chauth</em> &amp; <em>sardeshmukhi</em> rather than stable trade/taxation</li>
+        <li><strong>Infighting:</strong> Scindia, Holkar, Bhonsle &amp; Gaekwad fought each other after Nana Phadnavis's death</li>
+        <li><strong>Poor leadership:</strong> Peshwa Baji Rao II signed away sovereignty at Bassein (1802)</li>
+        <li><strong>Military gap:</strong> Guerrilla tactics failed against disciplined European artillery &amp; infantry</li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>2nd War Separate Treaties</strong>
+      <b>Deogaon (1803):</b> Bhonsle (Nagpur)<br />
+      <b>Surji-Anjangaon (1803):</b> Scindia (Gwalior)<br />
+      <b>Rajpurghat (1805):</b> Holkar (Indore)
     </div>
   </div>
 </div>
 
+[[visual:history-map-anglo-maratha]]
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">3. Anglo-Burmese Wars (1824–1885) — North-East Frontier</h2>
+  <p style="font-size:13px;margin:0 0 8px;color:#334155;"><strong>Empire Background:</strong> Burma's <strong>Konbaung Dynasty</strong> (capital: <strong>Ava &rarr; Mandalay</strong>) expanded west into <strong>Arakan, Manipur, Assam &amp; Cachar</strong>, colliding directly with British Bengal's eastern frontier.</p>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>War &amp; Rule</th>
+        <th>GG / Viceroy &amp; Sides</th>
+        <th>Trigger &amp; Key Events</th>
+        <th>Treaty, Terms &amp; Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1st War</strong><br /><em>(1824–26 · Company)</em></td>
+        <td><strong>Lord Amherst</strong> (EIC + NE states) vs <strong>King Bagyidaw</strong> (<em>Gen. Maha Bandula</em>)</td>
+        <td>Burma seized <strong>Shahpuri Island (Chittagong)</strong> &amp; entered Assam/Manipur</td>
+        <td><mark>Treaty of Yandabo (24 Feb 1826)</mark> — Ceded <strong>Arakan &amp; Tenasserim</strong>, gave up <strong>Assam, Cachar &amp; Jaintia</strong>, Manipur buffer, <strong>₹1 Cr indemnity</strong> &amp; British Resident at Ava</td>
+      </tr>
+      <tr>
+        <td><strong>2nd War</strong><br /><em>(1852–53 · Company)</em></td>
+        <td><strong>Lord Dalhousie</strong> (<em>Gen. Godwin</em>) vs <strong>King Pagan Min</strong></td>
+        <td>Commercial dispute at <strong>Rangoon</strong>; aggressive forward move (<em>Commodore Lambert</em>)</td>
+        <td><strong>No formal treaty</strong> — <strong>Lower Burma (Pegu, Rangoon, Martaban)</strong> annexed by proclamation; Burma cut off from the sea!</td>
+      </tr>
+      <tr>
+        <td><strong>3rd War</strong><br /><em>(1885 · <strong>Crown</strong>)</em></td>
+        <td><strong>Lord Dufferin</strong> vs <strong>King Thibaw Min</strong></td>
+        <td>Thibaw's <strong>French talks</strong> &amp; heavy fine on <em>Bombay-Burmah Trading Corporation</em></td>
+        <td><strong>No treaty</strong> — Thibaw exiled to <strong>Ratnagiri</strong>; <mark class="hand-pink">Upper Burma (Mandalay) annexed (1 Jan 1886)</mark>. Later <strong>separated from India in 1937</strong> (GoI Act 1935)</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hand-sticky" style="margin-top:8px;">
+    <span class="hand-sticky-title">Burma GG Trick: A – D – D</span>
+    <strong>1824: A</strong>mherst (Yandabo 1826) &middot; <strong>1852: D</strong>alhousie (Lower Burma / Pegu) &middot; <strong>1885: D</strong>ufferin (Upper Burma / Mandalay)
+  </div>
+</div>
+
+[[visual:history-map-anglo-burma]]
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">4. Anglo-Afghan Wars (1839–1919) — The Great Game vs. Russia</h2>
+  <p style="font-size:13px;margin:0 0 8px;color:#334155;"><strong>Empire Background:</strong> Britain wanted Afghanistan (<strong>Kabul</strong>) as a friendly buffer against Tsarist Russia's southward advance across Central Asia — known as the <strong>&ldquo;Great Game&rdquo;</strong>.</p>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>War &amp; Rule</th>
+        <th>GG / Viceroy &amp; Sides</th>
+        <th>Trigger &amp; Key Events</th>
+        <th>Treaty, Terms &amp; Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1st War</strong><br /><em>(1839–42 · Company)</em></td>
+        <td><strong>Lord Auckland</strong> + <em>Ranjit Singh + Shah Shuja</em> (<strong>Tripartite Treaty, 1838</strong>) vs <strong>Dost Mohammad Khan</strong></td>
+        <td>Russian envoy at Kabul; Auckland's <em>&ldquo;Forward Policy&rdquo;</em> replaced Dost Mohammad with Shah Shuja</td>
+        <td><strong>Disastrous British retreat from Kabul (1842)</strong> — <em>Dr. Brydon</em> lone survivor legend; Dost Mohammad regained throne (independent!)</td>
+      </tr>
+      <tr>
+        <td><strong>2nd War</strong><br /><em>(1878–80 · <strong>Crown</strong>)</em></td>
+        <td><strong>Lord Lytton</strong> vs <strong>Sher Ali Khan</strong> (later <em>Yakub Khan &amp; Ayub Khan</em>)</td>
+        <td>Sher Ali received Russian envoy, refused British one · Battle of <strong>Maiwand (1880)</strong></td>
+        <td><mark class="hand-blue">Treaty of Gandamak (1879)</mark> — British controlled Afghan foreign policy, got Quetta/Khyber/Kurram/Pishin &amp; Resident at Kabul. <strong>Abdur Rahman Khan</strong> made Emir; <strong>Durand Line (1893)</strong> drawn under <em>Lord Lansdowne</em></td>
+      </tr>
+      <tr>
+        <td><strong>3rd War</strong><br /><em>(1919 · <strong>Crown</strong>)</em></td>
+        <td><strong>Lord Chelmsford</strong> vs <strong>Emir Amanullah Khan</strong></td>
+        <td>Amanullah attacked frontier posts demanding full sovereignty after WWI</td>
+        <td><mark class="hand-green">Treaty of Rawalpindi (Aug 1919)</mark> — Afghanistan won <strong>full independent control of its foreign policy</strong> (kept Durand Line border)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">5. Anglo-Sikh Wars (1845–1849) — Fall of Punjab</h2>
+  <p style="font-size:13px;margin:0 0 8px;color:#334155;"><strong>Empire Background:</strong> <strong>Maharaja Ranjit Singh</strong> (<em>Sukerchakia Misl</em>, &ldquo;Lion of Punjab&rdquo;) united the 12 Sikh misls, built the modern army <em>Fauj-i-Khas</em> (with French officers), capital: <strong>Lahore</strong> (religious: <strong>Amritsar</strong>), and signed the <strong>Treaty of Amritsar (1809)</strong> making <strong>River Sutlej</strong> the British–Sikh boundary. After his death (<strong>1839</strong>), chaos broke out around minor <strong>Maharaja Duleep Singh</strong> &amp; <strong>Rani Jindan</strong>.</p>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>War &amp; Rule</th>
+        <th>GG &amp; Commanders</th>
+        <th>Trigger &amp; Key Battles</th>
+        <th>Treaty, Terms &amp; Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1st War</strong><br /><em>(1845–46 · Company)</em></td>
+        <td><strong>Lord Hardinge I</strong> (<em>Sir Hugh Gough</em>) vs Khalsa army (<em>Lal Singh &amp; Tej Singh</em>)</td>
+        <td>Khalsa crossed River Sutlej &middot; Battles (<strong>M–F–A–S</strong>): <strong>Mudki, Ferozeshah, Aliwal, Sobraon (1846)</strong></td>
+        <td><mark>Treaty of Lahore (9 Mar 1846)</mark> — Ceded <strong>Jalandhar Doab</strong>, ₹1.5 Cr indemnity (<strong>Kashmir sold to Gulab Singh</strong> for ₹75 lakh, <em>Amritsar 1846</em>), Resident <em>Henry Lawrence</em>. <strong>Treaty of Bhairowal (Dec 1846)</strong> set Regency Council under British Resident</td>
+      </tr>
+      <tr>
+        <td><strong>2nd War</strong><br /><em>(1848–49 · Company)</em></td>
+        <td><strong>Lord Dalhousie</strong> (<em>Sir Hugh Gough</em>) vs <strong>Mulraj (Multan)</strong> &amp; <strong>Sher Singh</strong></td>
+        <td>Revolt at Multan &middot; <strong>Ramnagar (1848)</strong>, <strong>Chillianwala (1849)</strong>, <strong>Gujrat (Feb 1849, &ldquo;Battle of Guns&rdquo;)</strong></td>
+        <td><strong>No treaty</strong> — <mark class="hand-pink">Punjab annexed (March 1849)</mark>; Duleep Singh pensioned to England (<strong>Koh-i-Noor</strong> surrendered to Queen Victoria); <em>Board of Administration</em> (Lawrence brothers)</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hand-row">
+    <div class="hand-oval">
+      <strong>Afghan GG Trick: A – L – C</strong>
+      <b>1839: A</b>uckland (Kabul disaster)<br />
+      <b>1878: L</b>ytton (Gandamak 1879)<br />
+      <b>1919: C</b>helmsford (Rawalpindi 1919)
+    </div>
+    <div class="hand-oval-green">
+      <strong>Sikh Tricks: H–D &amp; M–F–A–S</strong>
+      <b>GG: H</b>ardinge I (1845) &rarr; <b>D</b>alhousie (1848)<br />
+      <b>1st War Battles: M</b>udki &rarr; <b>F</b>erozeshah &rarr; <b>A</b>liwal &rarr; <b>S</b>obraon
+    </div>
+  </div>
+</div>
+
+[[visual:history-map-afghan-sikh]]
 [[visual:history-map-expansion]]
 
 <div class="hand-sheet">
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>Mysore treaties:</strong> M – M – S – Dead</div>
-      <div>&#x2713; <strong>20 yrs peace:</strong> Treaty of Salbai (1782)</div>
-      <div>&#x2713; <strong>Bassein (1802):</strong> Baji Rao II + SA</div>
-      <div>&#x2713; <strong>Pindari War:</strong> 3rd Maratha (1817–18)</div>
-      <div>&#x2713; <strong>Satara given to:</strong> Pratap Singh</div>
-      <div>&#x2713; <strong>GG in 1818:</strong> Lord Hastings</div>
+      <div>&#x2713; <strong>Chronology:</strong> Mysore &rarr; Maratha &rarr; Burma &rarr; Afghan &rarr; Sikh</div>
+      <div>&#x2713; <strong>Mysore:</strong> M – M – S – Dead (1769–99)</div>
+      <div>&#x2713; <strong>Maratha:</strong> S – B – P (1782, 1802, 1818)</div>
+      <div>&#x2713; <strong>Burma (A–D–D):</strong> Yandabo 1826, Pegu 1852, Mandalay 1886</div>
+      <div>&#x2713; <strong>Afghan (A–L–C):</strong> Kabul 1842, Gandamak 1879, Rawalpindi 1919</div>
+      <div>&#x2713; <strong>Sikh (H–D):</strong> Lahore 1846, Gujrat / Annexed 1849</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">6. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> The Third Anglo-Maratha War (1817–18) is also known as the Pindari War.</p>
@@ -646,7 +828,7 @@ export const HISTORY_CH_1_TO_5 = [
     </div>
     <div class="hand-oval-blue">
       <strong>Exam Trap Check!</strong>
-      Don't confuse <strong>Treaty of Surat (1775)</strong> with <strong>Treaty of Salbai (1782)</strong> — Surat <em>started</em> the 1st War, Salbai <em>ended</em> it!
+      Only <strong>3 of the 15 wars</strong> took place under <strong>Crown Rule (post-1858)</strong>: <em>2nd Afghan (1878–80), 3rd Burmese (1885), and 3rd Afghan (1919)</em>! The rest were under <strong>Company Rule</strong>!
     </div>
   </div>
 </div>`,
