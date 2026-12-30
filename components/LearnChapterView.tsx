@@ -116,7 +116,7 @@ export function LearnChapterView({
       ? [
           {
             id: "key-takeaways",
-            label: usingBn ? "মূল পয়েন্ট (Key Takeaways)" : "Key Takeaways",
+            label: "Key Takeaways",
             group: "footer" as const,
           },
         ]
@@ -125,9 +125,7 @@ export function LearnChapterView({
       ? [
           {
             id: "quick-quiz",
-            label: usingBn
-              ? `কুইজ (Quick Check · ${activeQuiz.length})`
-              : `Quick Check Quiz (${activeQuiz.length})`,
+            label: `Quick Check Quiz (${activeQuiz.length})`,
             group: "footer" as const,
           },
         ]
@@ -240,7 +238,7 @@ export function LearnChapterView({
               className="mt-8 scroll-mt-24 border-t-2 border-[#1e3a8a] border-b border-b-[#cbd5e1] bg-[#fef9c3]/60 px-5 py-4"
             >
               <h2 className="text-[15px] font-bold uppercase tracking-[0.04em] text-[#b91c1c]">
-                {usingBn ? "মূল পয়েন্ট (Key Takeaways)" : "Key Takeaways"}
+                Key Takeaways
               </h2>
               <ol className="mt-2.5 divide-y divide-[#e2e8f0]">
                 {activeTakeaways.map((pt, i) => (

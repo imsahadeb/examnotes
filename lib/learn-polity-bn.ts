@@ -1,4 +1,5 @@
 import type { LearnQuizItem } from "./types";
+import { POLITY_BN_6_10 } from "./learn-polity-bn-6-10";
 
 export interface BengaliChapterOverlay {
   title: string;
@@ -10,13 +11,13 @@ export interface BengaliChapterOverlay {
 
 export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   "company-rule-1773-1858": {
-    title: "কোম্পানি শাসন (Company Rule: 1773–1858)",
+    title: "Company Rule (1773–1858)",
     summary:
       "Regulating Act 1773, Act of Settlement 1781, Pitt's India Act 1784 এবং Charter Acts (1833 ও 1853) — ব্রিটিশ পার্লামেন্ট কীভাবে ভারতে শাসন নিয়ন্ত্রণ শুরু করল।",
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. পটভূমি ও পার্লামেন্টের হস্তক্ষেপ</h2>
+      <h2 class="hand-sec">1. Background &amp; Why Parliament Stepped In</h2>
       <ul class="hand-list hand-arrow">
         <li><mark>পলাশী (1757)</mark> ও <mark>বক্সারের যুদ্ধ (1764)</mark>-এর পর EIC বাংলা, বিহার ও ওড়িশার কর (Diwani) আদায় শুরু করে</li>
         <li>কোম্পানির কর্মচারীরা ধনী হলো, কিন্তু EIC দেউলিয়া হওয়ার পথে &rarr; ব্রিটিশ পার্লামেন্টের কাছে ঋণ চাইল</li>
@@ -24,7 +25,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>ক্ষমতার পরিবর্তন (1773–1858)</strong>
+      <strong>How Power Moved (1773–1858)</strong>
       1773-এর আগে: 3টি আলাদা Presidency<br />
       1773: বাংলা শীর্ষে (GG Bengal)<br />
       1833: সমগ্র ভারতের 1 প্রধান (GG India)<br />
@@ -34,7 +35,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. রেগুলেটিং অ্যাক্ট (Regulating Act, 1773)</h2>
+      <h2 class="hand-sec">2. Regulating Act, 1773</h2>
       <ul class="hand-list">
         <li>ভারতে EIC-কে নিয়ন্ত্রণ করার জন্য ব্রিটিশ পার্লামেন্টের <strong>প্রথম পদক্ষেপ</strong></li>
         <li>বাংলার গভর্নর &rarr; <mark>Governor-General of Bengal</mark> (<strong>1ম: Lord Warren Hastings</strong>)</li>
@@ -53,7 +54,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">3. পিটস ইন্ডিয়া অ্যাক্ট (Pitt's India Act, 1784)</h2>
+  <h2 class="hand-sec">3. Pitt's India Act, 1784</h2>
   <div class="hand-row">
     <div>
       <ul class="hand-list">
@@ -80,7 +81,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">4. চার্টার অ্যাক্ট (Charter Act, 1833)</h2>
+      <h2 class="hand-sec">4. Charter Act, 1833</h2>
       <ul class="hand-list">
         <li>GG of Bengal &rarr; <mark>Governor-General of India</mark> (<strong>1ম: Lord William Bentinck</strong>)</li>
         <li>সমস্ত বেসামরিক ও সামরিক ক্ষমতা GG of India-র হাতে কেন্দ্রীভূত</li>
@@ -91,14 +92,14 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </ul>
     </div>
     <div class="hand-oval-green">
-      <strong>চূড়ান্ত কেন্দ্রীকরণ &#x2713;</strong>
+      <strong>Peak Centralisation &#x2713;</strong>
       1833 = ব্রিটিশ ভারতে আইন প্রণয়নের ক্ষমতার পূর্ণ কেন্দ্রীকরণের শেষ ধাপ।
     </div>
   </div>
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">5. চার্টার অ্যাক্ট (Charter Act, 1853)</h2>
+      <h2 class="hand-sec">5. Charter Act, 1853</h2>
       <ul class="hand-list hand-check">
         <li><strong>20 বছরের নির্দিষ্ট মেয়াদ বাড়ানো হয়নি</strong> &rarr; পার্লামেন্ট যেকোনো সময় EIC শাসন শেষ করতে পারত</li>
         <li>GG-এর Council-এ <mark>আইন প্রণয়ন (Legislative)</mark> ও <mark class="hand-blue">প্রশাসনিক (Executive)</mark> কাজ আলাদা হলো</li>
@@ -108,14 +109,14 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>মনে রাখার সূত্র: H &ndash; B</strong>
+      <strong>Mnemonic: H &ndash; B</strong>
       <b>H</b>astings &rarr; GG Bengal (1773)<br />
       <b>B</b>entinck &rarr; GG India (1833)<br />
       <small>1853 প্রদেশ: M &ndash; B &ndash; B &ndash; A</small>
     </div>
   </div>
 
-  <h2 class="hand-sec">6. দ্রুত তুলনা ছক (1773–1853)</h2>
+  <h2 class="hand-sec">6. Quick Comparison Table (1773–1853)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -149,7 +150,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 [[visual:polity-timeline-1773-1950]]
 
 <div class="hand-sheet">
-  <h2 class="hand-sec">7. Assertion–Reason অনুশীলন</h2>
+  <h2 class="hand-sec">7. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> Charter Act, 1853 কোম্পানির শাসন 20 বছরের জন্য নির্দিষ্ট করেনি।</p>
@@ -199,13 +200,13 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   },
 
   "crown-rule-1858-1947": {
-    title: "ক্রাউন শাসন (The Crown Rule: 1858–1947)",
+    title: "The Crown Rule (1858–1947)",
     summary:
       "GoI Act 1858, Indian Councils Acts (1861, 1892, 1909), Montagu–Chelmsford (1919), GoI Act 1935 ও Indian Independence Act 1947।",
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. পটভূমি ও মূল ধারা</h2>
+      <h2 class="hand-sec">1. Background &amp; Core Trend</h2>
       <ul class="hand-list hand-arrow">
         <li><mark>সিপাহি বিদ্রোহ (1857)</mark>-এর পর ভারতে East India Company-র শাসন শেষ হলো</li>
         <li>সরাসরি ক্ষমতা গেল <mark class="hand-blue">ব্রিটিশ রাজমুকুট (British Crown)</mark>-এর হাতে (1858–1947)</li>
@@ -213,7 +214,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>ক্ষমতার পরিবর্তন (1858–1947)</strong>
+      <strong>How Power Moved (1858–1947)</strong>
       1858: লন্ডন থেকে Crown-এর সরাসরি শাসন<br />
       1861–1919: প্রদেশগুলিতে ক্ষমতা ফেরত<br />
       1935: প্রাদেশিক স্বায়ত্তশাসন (Autonomy)<br />
@@ -234,7 +235,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </ul>
     </div>
     <div class="hand-sticky">
-      <span class="hand-sticky-title">মনে রাখুন</span>
+      <span class="hand-sticky-title">Remember</span>
       1858 আইন কেবল <em>লন্ডনের তদারকি</em> বদলেছিল — ভারতীয়দের গণতান্ত্রিক অধিকার দেয়নি।<br />
       &#x2713; ১ম Viceroy = <strong>Lord Canning</strong>
     </div>
@@ -270,7 +271,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>গুরুত্বপূর্ণ উপাধি</strong>
+      <strong>Famous Titles</strong>
       <b>Lord Minto</b> = Father of Communal Electorate<br />
       <small>(সাম্প্রদায়িক নির্বাচনের জনক)</small>
     </div>
@@ -316,7 +317,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </ul>
     </div>
     <div class="hand-sticky">
-      <span class="hand-sticky-title">1935 আইনের পটভূমি</span>
+      <span class="hand-sticky-title">Background to 1935 Act</span>
       &rarr; Simon Commission (1927)<br />
       &rarr; লবণ সত্যাগ্রহ (1930)<br />
       &rarr; 3টি গোলটেবিল বৈঠক (1930–32)<br />
@@ -336,13 +337,13 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </ul>
     </div>
     <div class="hand-oval-blue">
-      <strong>1947-এর প্রধান নাম</strong>
+      <strong>Key 1947 Names</strong>
       <b>Mountbatten:</b> শেষ ব্রিটিশ / স্বাধীন ভারতের 1ম GG<br />
       <b>C. Rajagopalachari:</b> 1ম ও একমাত্র ভারতীয় GG
     </div>
   </div>
 
-  <h2 class="hand-sec">8. দ্রুত তুলনা ছক (1858–1947)</h2>
+  <h2 class="hand-sec">8. Quick Comparison Table (1858–1947)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -374,7 +375,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">9. Assertion–Reason অনুশীলন</h2>
+  <h2 class="hand-sec">9. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> GoI Act, 1935 ভারতের 1950 সংবিধানের সবচেয়ে বড় কাঠামোগত উৎস।</p>
@@ -425,13 +426,13 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   },
 
   "making-of-the-constitution": {
-    title: "সংবিধান প্রণয়ন (Making of the Constitution)",
+    title: "Making of the Constitution",
     summary:
       "গণপরিষদের (Constituent Assembly) দাবি, Cabinet Mission-এর 389 আসনের গঠন, প্রধান কমিটি এবং 26 জানুয়ারি 1950 পর্যন্ত মূল মাইলফলক।",
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. গণপরিষদের (Constituent Assembly) দাবি</h2>
+      <h2 class="hand-sec">1. Demand for a Constituent Assembly</h2>
       <ul class="hand-list hand-arrow">
         <li><mark>1934:</mark> প্রথম প্রস্তাব দেন <strong>M. N. Roy</strong></li>
         <li><mark>1935:</mark> <strong>INC</strong> আনুষ্ঠানিকভাবে গণপরিষদের দাবি জানায়</li>
@@ -441,13 +442,13 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>মোট সময় লেগেছিল</strong>
+      <strong>Total Time Taken</strong>
       2 বছর, 11 মাস, 18 দিন<br />
       <small>11টি অধিবেশন · 165 দিন বৈঠক</small>
     </div>
   </div>
 
-  <h2 class="hand-sec">2. আসন বণ্টন (Cabinet Mission, 1946)</h2>
+  <h2 class="hand-sec">2. Seat Allocation (Cabinet Mission, 1946)</h2>
   <div class="hand-row">
     <table class="hand-table">
       <thead>
@@ -465,7 +466,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </tbody>
     </table>
     <div class="hand-sticky">
-      <span class="hand-sticky-title">অনুপাত ও বিভাগ (296)</span>
+      <span class="hand-sticky-title">Ratio &amp; Split (296)</span>
       &#x2713; প্রতি <strong>10 লক্ষে ~1 আসন</strong><br />
       &#x2713; <strong>213</strong> General<br />
       &#x2713; <strong>79</strong> Muslim · <strong>4</strong> Sikh<br />
@@ -473,7 +474,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">3. প্রধান নেতৃত্ব ও কমিটিসমূহ</h2>
+  <h2 class="hand-sec">3. Key Leaders &amp; Committees</h2>
   <div class="hand-row">
     <table class="hand-table">
       <thead>
@@ -494,7 +495,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </tbody>
     </table>
     <div class="hand-oval-green">
-      <strong>Drafting-এর 7 সদস্য</strong>
+      <strong>7 Drafting Members</strong>
       1. B. R. Ambedkar (Chair)<br />
       2. N. Gopalaswami Ayyangar<br />
       3. Alladi Krishnaswami Ayyar<br />
@@ -505,7 +506,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">4. মূল তারিখসমূহ (1946–1950)</h2>
+  <h2 class="hand-sec">4. Key Dates Timeline (1946–1950)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -543,7 +544,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 [[visual:polity-assembly-art]]
 
 <div class="hand-sheet">
-  <h2 class="hand-sec">5. Assertion–Reason অনুশীলন</h2>
+  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> সংবিধান 26 নভেম্বর 1949-এ গৃহীত হলেও 26 জানুয়ারি 1950-এ কার্যকর করা হয়।</p>
@@ -592,13 +593,13 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   },
 
   "salient-features": {
-    title: "সংবিধানের প্রধান বৈশিষ্ট্য (Salient Features)",
+    title: "Salient Features of the Constitution",
     summary:
       "ভারতীয় সংবিধানের 16টি মূল বৈশিষ্ট্য এবং আধুনিক কাঠামো গঠনে প্রধান সংশোধনীসমূহ।",
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. পাঁচটি প্রধান সংশোধনী (Amendments)</h2>
+      <h2 class="hand-sec">1. Five Major Amendments</h2>
       <table class="hand-table">
         <thead>
           <tr>
@@ -617,14 +618,14 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </table>
     </div>
     <div class="hand-oval">
-      <strong>মূল তথ্য</strong>
+      <strong>Key Fact</strong>
       1950: 395 Art. + 8 Sch.<br />
       বর্তমান: 440+ Art. + <mark>12 Sch.</mark><br />
       <small>61st Amd. (1988): ভোট বয়স 21 &rarr; 18</small>
     </div>
   </div>
 
-  <h2 class="hand-sec">2. প্রধান বৈশিষ্ট্যসমূহ (1–8)</h2>
+  <h2 class="hand-sec">2. Salient Features (1–8)</h2>
   <ul class="hand-list">
     <li><strong>1. দীর্ঘতম লিখিত সংবিধান:</strong> কেন্দ্র ও রাজ্যের জন্য একটাই সংবিধান + বৈচিত্র্য + আইনজ্ঞদের ভূমিকা</li>
     <li><strong>2. বিভিন্ন উৎস থেকে গৃহীত:</strong> কাঠামো <mark>GoI Act 1935</mark> থেকে; অধিকার ও প্রতিষ্ঠান বিশ্ব সংবিধান থেকে</li>
@@ -638,7 +639,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. প্রধান বৈশিষ্ট্যসমূহ (9–16)</h2>
+      <h2 class="hand-sec">3. Salient Features (9–16)</h2>
       <ul class="hand-list hand-check">
         <li><strong>9. মৌলিক কর্তব্য (Fundamental Duties — Part IVA):</strong> Art. 51A (এখন <strong>11টি</strong>)</li>
         <li><strong>10. DPSP (Part IV):</strong> Art. 36–51 &rarr; <mark class="hand-green">কল্যাণকামী রাষ্ট্র (Welfare State)</mark></li>
@@ -651,7 +652,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </ul>
     </div>
     <div class="hand-sticky">
-      <span class="hand-sticky-title">Positive বনাম Negative ধর্মনিরপেক্ষতা</span>
+      <span class="hand-sticky-title">Positive vs Negative Secularism</span>
       <strong>পাশ্চাত্য (Negative):</strong> রাষ্ট্র ও ধর্মের কঠোর বিচ্ছেদ।<br />
       <strong>ভারতীয় (Positive):</strong> সব ধর্মকে সমান মর্যাদা ও সংস্কারের সুযোগ (যেমন Art. 17)।
     </div>
@@ -669,7 +670,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason অনুশীলন</h2>
+  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> ভারত একটি অনন্য ত্রি-স্তরীয় যুক্তরাষ্ট্রীয় রাষ্ট্র।</p>
@@ -719,13 +720,13 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   },
 
   "sources-of-constitution": {
-    title: "সংবিধানের প্রধান উৎস (Sources of Constitution)",
+    title: "Important Sources of Indian Constitution",
     summary:
       "GoI Act 1935, USA, UK, Ireland, Canada, USSR, Australia, Germany ও South Africa থেকে গৃহীত মূল বৈশিষ্ট্যসমূহ।",
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. গ্রহণের মূল নীতি</h2>
+      <h2 class="hand-sec">1. Core Borrowing Principle</h2>
       <ul class="hand-list hand-arrow">
         <li>অন্ধ অনুকরণ নয় — প্রতিটি বৈশিষ্ট্য <strong>ভারতের প্রয়োজন অনুযায়ী পরিবর্তন করা হয়েছে</strong></li>
         <li>মূল প্রশাসনিক কাঠামো এসেছে <mark>GoI Act, 1935</mark> থেকে</li>
@@ -733,13 +734,13 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>মূল উক্তি</strong>
+      <strong>Key Quote</strong>
       &ldquo;গণতান্ত্রিক সংবিধানের মৌলিক ধারণার ওপর কারও একচেটিয়া পেটেন্ট নেই।&rdquo;<br />
       <small>— Dr. B. R. Ambedkar</small>
     </div>
   </div>
 
-  <h2 class="hand-sec">2. দ্রুত তুলনা: গৃহীত বৈশিষ্ট্যসমূহ</h2>
+  <h2 class="hand-sec">2. Quick Comparison Table: Borrowed Features</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -764,7 +765,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div class="hand-sticky">
-      <span class="hand-sticky-title">মনে রাখার সূত্র</span>
+      <span class="hand-sticky-title">Memory Hook</span>
       &#x2713; <strong>USA:</strong> Rights + Review + Impeachment<br />
       &#x2713; <strong>Ireland:</strong> DPSP + Presidential election<br />
       &#x2713; <strong>Canada:</strong> শক্তিশালী কেন্দ্র + Residuary<br />
@@ -773,7 +774,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       &#x2713; <strong>South Africa:</strong> Amendment পদ্ধতি
     </div>
     <div class="hand-oval-green">
-      <strong>UK বনাম Canada Trap!</strong>
+      <strong>UK vs Canada Trap!</strong>
       <b>UK</b> = Parliamentary privileges, Writs, একক নাগরিকত্ব।<br />
       <b>Canada</b> = শক্তিশালী কেন্দ্র, Residuary powers, Governor নিয়োগ!
     </div>
@@ -791,7 +792,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Assertion–Reason অনুশীলন</h2>
+  <h2 class="hand-sec">3. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> জাতীয় জরুরি অবস্থায় ভারত মৌলিক অধিকার স্থগিত করতে পারে।</p>
@@ -805,7 +806,7 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       <span class="hand-ans">উত্তর: (b)</span>
     </div>
     <div class="hand-oval-blue">
-      <strong>মনে রাখুন!</strong>
+      <strong>Remember!</strong>
       জরুরি অবস্থায় FR স্থগিতের ধারণা <strong>Germany</strong> থেকে — আর <strong>Art. 20 ও 21</strong> সুরক্ষা যোগ হয় <strong>44th সংশোধনী (1978)</strong>-এ!
     </div>
   </div>
@@ -838,4 +839,5 @@ export const POLITY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       },
     ],
   },
+  ...POLITY_BN_6_10,
 };

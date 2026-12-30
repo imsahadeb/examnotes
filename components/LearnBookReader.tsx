@@ -1198,9 +1198,7 @@ function BookReaderOverlay({
                     className="mb-2.5 text-[0.78em] font-bold uppercase tracking-[0.1em]"
                     style={{ color: "var(--nb-red)" }}
                   >
-                    {lang === "bn" && isPolityModule && POLITY_BN_CHAPTERS[page.chapterSlug]
-                      ? "এই অধ্যায়ে (In This Chapter)"
-                      : "In This Chapter"}
+                    In This Chapter
                   </div>
                   <ol className="space-y-1.5">
                     {headings.map((h, i) => (
@@ -1262,8 +1260,6 @@ function BookReaderOverlay({
     }
 
     if (page.kind === "takeaways") {
-      const useBnLabel =
-        lang === "bn" && isPolityModule && Boolean(POLITY_BN_CHAPTERS[page.chapterSlug]);
       return (
         <div
           className="border-t-2 pt-3"
@@ -1273,7 +1269,7 @@ function BookReaderOverlay({
             className="mb-3 text-[11px] font-bold uppercase tracking-[0.08em]"
             style={{ color: "var(--ir-accent)" }}
           >
-            {useBnLabel ? "মূল পয়েন্ট (Key Takeaways)" : "Key Takeaways"}
+            Key Takeaways
           </div>
           <ol className="ir-nb-takeaways divide-y" style={{ borderColor: "var(--ir-rule)" }}>
             {page.chapterTakeaways.map((pt, i) => (
