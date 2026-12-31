@@ -436,12 +436,16 @@ export function LearnHubClient({
             {status !== "authenticated" && (
               <p className="mt-3 rounded border border-[#bfdbfe] bg-[#eff6ff] px-3 py-2 text-[12px] text-[#1e3a8a]">
                 Saved in this browser.{" "}
-                <Link
-                  href="/login?callbackUrl=/progress"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModalMod(null);
+                    window.dispatchEvent(new Event("ir-open-signin"));
+                  }}
                   className="font-bold underline"
                 >
                   Sign in
-                </Link>{" "}
+                </button>{" "}
                 to sync across devices.
               </p>
             )}

@@ -580,9 +580,13 @@ function BookReaderOverlay({
       measurer.style.top = "0";
       measurer.style.width = `${innerW}px`;
       measurer.style.setProperty("--nb-fs", `${fontSize}px`);
-      measurer.style.fontSize = `${fontSize}px`;
+      measurer.style.fontSize =
+        lang === "en" && fontEn === "caveat"
+          ? `${(fontSize * 1.14).toFixed(2)}px`
+          : `${fontSize}px`;
       measurer.style.fontFamily = "var(--nb-font)";
-      measurer.style.lineHeight = lang === "bn" ? "1.58" : "1.46";
+      measurer.style.lineHeight =
+        lang === "bn" ? "1.58" : fontEn === "caveat" ? "1.42" : "1.46";
       measurer.style.visibility = "hidden";
       measurer.style.pointerEvents = "none";
       measurer.style.boxSizing = "border-box";
@@ -1678,7 +1682,7 @@ function BookReaderOverlay({
               <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.07em] text-[#64748b]">
                 English Font
               </div>
-              <div className="grid grid-cols-3 gap-1">
+              <div className="grid grid-cols-2 gap-1.5">
                 {EN_FONT_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
@@ -1686,13 +1690,13 @@ function BookReaderOverlay({
                     onClick={() => setFontEn(opt.id)}
                     style={{ fontFamily: opt.cssFamily }}
                     className={cn(
-                      "rounded-[3px] border px-1.5 py-1.5 text-[11px] leading-tight transition",
+                      "rounded-[3px] border px-2 py-1.5 text-[12px] leading-tight transition",
                       fontEn === opt.id
                         ? "border-[#b91c1c] bg-[#fef2f2] font-bold text-[#b91c1c]"
                         : "border-[#cbd5e1] bg-white font-medium text-[#334155] hover:border-[#1e3a8a]"
                     )}
                   >
-                    {opt.id === "kalam" ? "Hand" : opt.id === "inter" ? "Sans" : "Serif"}
+                    {opt.label}
                   </button>
                 ))}
               </div>
@@ -1715,7 +1719,7 @@ function BookReaderOverlay({
                         : "border-[#cbd5e1] bg-white font-medium text-[#334155] hover:border-[#1e3a8a]"
                     )}
                   >
-                    {opt.id === "hind" ? "Hind" : opt.id === "noto-sans" ? "Noto Sans" : "Noto Serif"}
+                    {opt.shortLabel}
                   </button>
                 ))}
               </div>

@@ -14,6 +14,7 @@ import {
 } from "@/components/LearnBookReader";
 import { LearnCompleteButton } from "@/components/LearnCompleteButton";
 import { markLearnChapterComplete } from "@/lib/learn-tracking";
+import { LearnFontButton } from "@/components/LearnFontButton";
 import { LearnLangToggle, useLearnLanguage } from "@/components/LearnLanguage";
 import { LearnQuiz } from "@/components/LearnQuiz";
 import { LearnShareButtons } from "@/components/LearnShareButtons";
@@ -215,6 +216,7 @@ export function LearnChapterView({
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {supportsBn && <LearnLangToggle />}
+              <LearnFontButton />
               <LearnBookReaderTrigger
                 moduleId={mod.id}
                 moduleSlug={mod.slug}

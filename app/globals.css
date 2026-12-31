@@ -562,6 +562,24 @@ body {
 }
 
 /* Reader Font Preferences (Page Mode, Dashboard Reader & Book Mode) */
+html[data-font-en="patrick"] {
+  --nb-font-en: var(--font-patrick-hand), "Segoe Print", cursive;
+}
+
+html[data-font-en="caveat"] {
+  --nb-font-en: var(--font-caveat), "Segoe Print", cursive;
+}
+
+html[data-font-en="caveat"] .ir-nb-article,
+html[data-font-en="caveat"] .ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) {
+  font-size: calc(var(--nb-fs) * 1.14);
+  line-height: 1.42;
+}
+
+html[data-font-en="handlee"] {
+  --nb-font-en: var(--font-handlee), "Segoe Print", cursive;
+}
+
 html[data-font-en="inter"] {
   --nb-font-en: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }

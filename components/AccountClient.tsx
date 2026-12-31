@@ -189,10 +189,10 @@ export function AccountClient({
         <div className="mt-4 space-y-4">
           <div>
             <div className="mb-2 text-[12px] font-semibold text-[#334155]">
-              English font
+              English font &middot; Handwritten
             </div>
-            <div className="grid gap-2 sm:grid-cols-3">
-              {EN_FONT_OPTIONS.map((opt) => {
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              {EN_FONT_OPTIONS.filter((o) => o.group === "handwritten").map((opt) => {
                 const active = fontEn === opt.id;
                 return (
                   <button
@@ -207,7 +207,42 @@ export function AccountClient({
                     }`}
                   >
                     <div
-                      className={`text-[13px] font-semibold ${
+                      className={`text-[12.5px] font-semibold ${
+                        active ? "text-[#b91c1c]" : "text-[#111827]"
+                      }`}
+                    >
+                      {opt.label}
+                    </div>
+                    <div
+                      style={{ fontFamily: opt.cssFamily }}
+                      className="mt-1 text-[15px] leading-snug text-[#172e6e]"
+                    >
+                      {opt.preview}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mb-2 mt-3.5 text-[12px] font-semibold text-[#334155]">
+              English font &middot; Standard
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {EN_FONT_OPTIONS.filter((o) => o.group === "standard").map((opt) => {
+                const active = fontEn === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setFontEn(opt.id)}
+                    aria-pressed={active}
+                    className={`rounded-[3px] border px-3 py-2.5 text-left transition ${
+                      active
+                        ? "border-[#b91c1c] bg-[#fef2f2]"
+                        : "border-[#cbd5e1] bg-white hover:border-[#1e3a8a]"
+                    }`}
+                  >
+                    <div
+                      className={`text-[12.5px] font-semibold ${
                         active ? "text-[#b91c1c]" : "text-[#111827]"
                       }`}
                     >

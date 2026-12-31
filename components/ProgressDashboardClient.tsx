@@ -649,12 +649,13 @@ export function ProgressDashboardClient({
             </div>
           </div>
           {status !== "authenticated" && (
-            <Link
-              href="/login?callbackUrl=/progress"
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("ir-open-signin"))}
               className="inline-flex h-8 items-center rounded-[3px] border border-[#1e3a8a] bg-white px-3 text-[12px] font-semibold text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white"
             >
               Sign in to sync across devices
-            </Link>
+            </button>
           )}
         </div>
 

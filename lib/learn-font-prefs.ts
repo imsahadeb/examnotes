@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-export type EnFontKey = "kalam" | "inter" | "serif";
+export type EnFontKey =
+  | "kalam"
+  | "patrick"
+  | "caveat"
+  | "handlee"
+  | "inter"
+  | "serif";
 export type BnFontKey = "hind" | "noto-sans" | "noto-serif";
 
 export const EN_FONT_STORAGE_KEY = "ir_learn_font_en_v1";
@@ -12,6 +18,8 @@ const FONT_EVENT = "ir-learn-font-change";
 export interface FontOption<T extends string> {
   id: T;
   label: string;
+  shortLabel: string;
+  group?: "handwritten" | "standard";
   preview: string;
   cssFamily: string;
 }
@@ -19,20 +27,50 @@ export interface FontOption<T extends string> {
 export const EN_FONT_OPTIONS: FontOption<EnFontKey>[] = [
   {
     id: "kalam",
-    label: "Handwritten",
-    preview: "Kalam — Classic notebook ink",
+    label: "Kalam",
+    shortLabel: "Kalam",
+    group: "handwritten",
+    preview: "Classic notebook pen ink",
     cssFamily: 'var(--font-kalam), "Segoe Print", cursive',
+  },
+  {
+    id: "patrick",
+    label: "Patrick Hand",
+    shortLabel: "Patrick",
+    group: "handwritten",
+    preview: "Neat student print notes",
+    cssFamily: 'var(--font-patrick-hand), "Segoe Print", cursive',
+  },
+  {
+    id: "caveat",
+    label: "Caveat",
+    shortLabel: "Caveat",
+    group: "handwritten",
+    preview: "Natural flowing cursive",
+    cssFamily: 'var(--font-caveat), "Segoe Print", cursive',
+  },
+  {
+    id: "handlee",
+    label: "Handlee",
+    shortLabel: "Handlee",
+    group: "handwritten",
+    preview: "Soft rounded handwriting",
+    cssFamily: 'var(--font-handlee), "Segoe Print", cursive',
   },
   {
     id: "inter",
     label: "Clean Sans",
-    preview: "Inter — Crisp editorial reading",
+    shortLabel: "Sans",
+    group: "standard",
+    preview: "Inter — crisp digital reading",
     cssFamily: "var(--font-inter), ui-sans-serif, system-ui, sans-serif",
   },
   {
     id: "serif",
     label: "Book Serif",
-    preview: "Source Serif — Printed textbook",
+    shortLabel: "Serif",
+    group: "standard",
+    preview: "Source Serif — printed textbook",
     cssFamily: "var(--font-source-serif), Georgia, serif",
   },
 ];
@@ -41,25 +79,35 @@ export const BN_FONT_OPTIONS: FontOption<BnFontKey>[] = [
   {
     id: "hind",
     label: "Hind Siliguri",
-    preview: "হিন্দ শিলিগুড়ি — সহজ ও স্পষ্ট পাঠ",
+    shortLabel: "Hind",
+    preview: "সহজ ও স্পষ্ট পাঠ",
     cssFamily: "var(--font-bengali), sans-serif",
   },
   {
     id: "noto-sans",
     label: "Noto Sans",
-    preview: "নোটো স্যান্স — আধুনিক ও পরিচ্ছন্ন",
+    shortLabel: "Noto Sans",
+    preview: "আধুনিক ও পরিচ্ছন্ন",
     cssFamily: "var(--font-bn-sans), var(--font-bengali), sans-serif",
   },
   {
     id: "noto-serif",
     label: "Noto Serif",
-    preview: "নোটো সেরিফ — বইয়ের মতো ছাপা",
+    shortLabel: "Noto Serif",
+    preview: "বইয়ের মতো ছাপা",
     cssFamily: "var(--font-bn-serif), var(--font-bengali), serif",
   },
 ];
 
 function isEnFont(v: string | null): v is EnFontKey {
-  return v === "kalam" || v === "inter" || v === "serif";
+  return (
+    v === "kalam" ||
+    v === "patrick" ||
+    v === "caveat" ||
+    v === "handlee" ||
+    v === "inter" ||
+    v === "serif"
+  );
 }
 
 function isBnFont(v: string | null): v is BnFontKey {

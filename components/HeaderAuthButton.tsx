@@ -1,22 +1,39 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { signOut, useSession } from "next-auth/react";
-import { BarChart3, LogIn, LogOut, Settings, Shield, User } from "lucide-react";
+import { BarChart3, Loader2, LogIn, LogOut, Settings, Shield, User, X } from "lucide-react";
+import { LoginCardClient } from "@/components/LoginCardClient";
+
+type ProviderId = "google" | "github" | "twitter" | "facebook";
+let cachedProviders: ProviderId[] | null = null;
 
 export function HeaderAuthButton() {
   const { data: session, status } = useSession();
   const [open, setOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [providers, setProviders] = useState<ProviderId[]>(cachedProviders ?? []);
+  const [loadingProviders, setLoadingProviders] = useState(false);
+  const [callbackUrl, setCallbackUrl] = useState("/learn");
+  const [mounted, setMounted] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!open) return;
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!open && !loginOpen) return;
     const onDocClick = (e: MouseEvent) => {
-      if (!menuRef.current?.contains(e.target as Node)) setOpen(false);
+      if (open && !menuRef.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        setLoginOpen(false);
+      }
     };
     document.addEventListener("mousedown", onDocClick);
     window.addEventListener("keydown", onKey);
@@ -24,17 +41,106 @@ export function HeaderAuthButton() {
       document.removeEventListener("mousedown", onDocClick);
       window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, loginOpen]);
+
+  useEffect(() => {
+    if (!loginOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [loginOpen]);
+
+  function openSignInModal() {
+    if (typeof window !== "undefined") {
+      setCallbackUrl(window.location.pathname + window.location.search);
+    }
+    setLoginOpen(true);
+    if (cachedProviders !== null) {
+      setProviders(cachedProviders);
+      return;
+    }
+    setLoadingProviders(true);
+    void fetch("/api/auth/providers-enabled", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d: { providers?: ProviderId[] }) => {
+        const list = Array.isArray(d.providers) ? d.providers : [];
+        cachedProviders = list;
+        setProviders(list);
+      })
+      .catch(() => {
+        setProviders([]);
+      })
+      .finally(() => setLoadingProviders(false));
+  }
+
+  useEffect(() => {
+    const onTrigger = () => openSignInModal();
+    window.addEventListener("ir-open-signin", onTrigger);
+    return () => window.removeEventListener("ir-open-signin", onTrigger);
+  }, []);
 
   if (status !== "authenticated" || !session?.user) {
     return (
-      <Link
-        href="/login"
-        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] border border-[#cbd5e1] bg-white px-2.5 text-[12px] font-semibold text-[#1e3a8a] transition hover:border-[#1e3a8a] hover:bg-[#eff6ff] sm:px-3"
-      >
-        <LogIn className="h-3.5 w-3.5" />
-        <span className="hidden sm:inline">Sign In</span>
-      </Link>
+      <>
+        <button
+          type="button"
+          onClick={openSignInModal}
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] border border-[#cbd5e1] bg-white px-2.5 text-[12px] font-semibold text-[#1e3a8a] transition hover:border-[#1e3a8a] hover:bg-[#eff6ff] sm:px-3"
+        >
+          <LogIn className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Sign In</span>
+        </button>
+
+        {mounted &&
+          loginOpen &&
+          createPortal(
+            <div
+              className="fixed inset-0 z-[120] flex items-center justify-center bg-[#0f172a]/50 p-4 backdrop-blur-[1px]"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Sign in to ExamNotes"
+              onClick={() => setLoginOpen(false)}
+            >
+              <div
+                className="relative w-full max-w-[420px] border border-[#cbd5e1] border-t-2 border-t-[#1e3a8a] bg-white px-6 py-6 shadow-2xl sm:px-7 sm:py-7"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  onClick={() => setLoginOpen(false)}
+                  aria-label="Close sign in dialog"
+                  className="absolute right-3.5 top-3.5 inline-flex h-8 w-8 items-center justify-center rounded-[3px] text-[#64748b] transition hover:bg-[#f1f5f9] hover:text-[#111827]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+                <h2 className="pr-8 text-[20px] font-bold tracking-[-0.01em] text-[#111827]">
+                  ExamNotes Account
+                </h2>
+                <p className="mt-1 text-[12.5px] text-[#64748b]">
+                  Save chapter progress and quiz scores across devices.
+                </p>
+
+                <div className="mt-5">
+                  {loadingProviders ? (
+                    <div className="flex h-[200px] items-center justify-center">
+                      <Loader2 className="h-5 w-5 animate-spin text-[#1e3a8a]" />
+                    </div>
+                  ) : (
+                    <LoginCardClient
+                      enabledProviders={providers}
+                      callbackUrl={callbackUrl}
+                      onSuccess={() => setLoginOpen(false)}
+                      onNavigate={() => setLoginOpen(false)}
+                    />
+                  )}
+                </div>
+              </div>
+            </div>,
+            document.body
+          )}
+      </>
     );
   }
 

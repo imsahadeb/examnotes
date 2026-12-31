@@ -66,9 +66,13 @@ function ProviderIcon({ id }: { id: ProviderId }) {
 export function LoginCardClient({
   enabledProviders,
   callbackUrl = "/learn",
+  onSuccess,
+  onNavigate,
 }: {
   enabledProviders: ProviderId[];
   callbackUrl?: string;
+  onSuccess?: () => void;
+  onNavigate?: () => void;
 }) {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("signin");
@@ -129,8 +133,13 @@ export function LoginCardClient({
         return;
       }
 
-      router.push(callbackUrl);
-      router.refresh();
+      if (onSuccess) {
+        onSuccess();
+        router.refresh();
+      } else {
+        router.push(callbackUrl);
+        router.refresh();
+      }
     } catch {
       setError("Something went wrong. Please try again.");
       setSubmitting(false);
@@ -218,6 +227,7 @@ export function LoginCardClient({
             {mode === "signin" && (
               <Link
                 href="/forgot-password"
+                onClick={() => onNavigate?.()}
                 className="text-[11.5px] font-medium text-[#1e3a8a] hover:underline"
               >
                 Forgot password?
