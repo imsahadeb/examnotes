@@ -3,11 +3,15 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { ProgressDashboardClient } from "@/components/ProgressDashboardClient";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getTestAttemptCountsByTestId } from "@/lib/learn-progress-db";
 import {
   getCachedLearningChapters,
   getCachedLearningModules,
 } from "@/lib/public-cache";
-import { buildTestSeriesCatalog } from "@/lib/test-series-catalog";
+import {
+  buildTestSeriesCatalog,
+  buildTestSeriesCollections,
+} from "@/lib/test-series-catalog";
 
 export const metadata: Metadata = {
   title: "Study Dashboard — ExamNotes",
@@ -18,9 +22,10 @@ export const metadata: Metadata = {
 
 async function ProgressContent() {
   await connection();
-  const [modules, chapters] = await Promise.all([
+  const [modules, chapters, testCounts] = await Promise.all([
     getCachedLearningModules(),
     getCachedLearningChapters(),
+    getTestAttemptCountsByTestId(),
   ]);
 
   const lightweightModules = modules.map((m) => ({
@@ -45,6 +50,10 @@ async function ProgressContent() {
     lightweightModules,
     lightweightChapters
   );
+  const testSeries = buildTestSeriesCollections(
+    lightweightModules,
+    lightweightChapters
+  );
 
   return (
     <ProgressDashboardClient
@@ -52,6 +61,8 @@ async function ProgressContent() {
       chapters={lightweightChapters}
       subjectTests={subjectTests}
       fullLengthTests={fullLengthTests}
+      testSeries={testSeries}
+      testCounts={testCounts}
     />
   );
 }

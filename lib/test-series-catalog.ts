@@ -166,3 +166,153 @@ export function buildTestSeriesCatalog(
 
   return { subjectTests, fullLengthTests };
 }
+
+export type SeriesTestMode = "mock" | "pyp";
+export type SeriesTestCategory =
+  | "Chapter Test"
+  | "Subject Test"
+  | "Full Test"
+  | "PYQ"
+  | "PYST";
+
+export interface SeriesTestEntry {
+  id: string;
+  mode: SeriesTestMode;
+  category: SeriesTestCategory;
+  title: string;
+  questionCount: number;
+  maxMarks: number;
+  durationMinutes: number;
+  languages: string[];
+  free: boolean;
+  locked?: boolean;
+  availableAt?: string;
+  launchable: boolean;
+}
+
+export interface TestSeriesCollection {
+  id: string;
+  kind: "subject" | "full_length";
+  moduleId?: string;
+  abbr: string;
+  title: string;
+  updatedLabel: string;
+  languages: string[];
+  counts: {
+    chapter: number;
+    subject: number;
+    full: number;
+    pyq: number;
+    pyst: number;
+  };
+  subjectBreakdown: { name: string; count: number }[];
+  tests: SeriesTestEntry[];
+}
+
+function makeAbbr(title: string): string {
+  const words = title
+    .replace(/&/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 0 && !/^(of|and|the|in)$/i.test(w));
+  if (words.length >= 2) return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  return title.slice(0, 2).toUpperCase();
+}
+
+export function buildTestSeriesCollections(
+  modules: ModuleSummary[],
+  chapters: ChapterSummary[]
+): TestSeriesCollection[] {
+  const { subjectTests, fullLengthTests } = buildTestSeriesCatalog(modules, chapters);
+  const updatedLabel = new Date().toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
+  const collections: TestSeriesCollection[] = [];
+
+  for (const mod of modules) {
+    const modTests = subjectTests.filter((t) =>
+      t.sections.some((s) => s.moduleId === mod.id)
+    );
+    if (modTests.length === 0) continue;
+
+    const entries: SeriesTestEntry[] = modTests.map((t) => ({
+      id: t.id,
+      mode: "mock",
+      category: "Subject Test",
+      title: t.title,
+      questionCount: t.questionCount,
+      maxMarks: t.maxMarks,
+      durationMinutes: t.durationMinutes,
+      languages: ["English", "বাংলা"],
+      free: true,
+      launchable: true,
+    }));
+
+    const subjCount = entries.length;
+    collections.push({
+      id: `series-${mod.slug}`,
+      kind: "subject",
+      moduleId: mod.id,
+      abbr: makeAbbr(mod.title),
+      title: `${mod.title} Test Series`,
+      updatedLabel,
+      languages: ["English", "বাংলা"],
+      counts: {
+        chapter: 0,
+        subject: subjCount,
+        full: 0,
+        pyq: 0,
+        pyst: 0,
+      },
+      subjectBreakdown: [{ name: mod.title, count: subjCount }],
+      tests: entries,
+    });
+  }
+
+  if (fullLengthTests.length > 0) {
+    const entries: SeriesTestEntry[] = fullLengthTests.map((t) => ({
+      id: t.id,
+      mode: "mock",
+      category: "Full Test",
+      title: t.title,
+      questionCount: t.questionCount,
+      maxMarks: t.maxMarks,
+      durationMinutes: t.durationMinutes,
+      languages: ["English", "বাংলা"],
+      free: true,
+      launchable: true,
+    }));
+
+    const bySubject = new Map<string, number>();
+    for (const t of fullLengthTests) {
+      for (const sec of t.sections) {
+        bySubject.set(sec.name, (bySubject.get(sec.name) ?? 0) + 1);
+      }
+    }
+
+    collections.push({
+      id: "series-full-gs",
+      kind: "full_length",
+      abbr: "GS",
+      title: "UPSC / State PSC / SSC Full Mock Series",
+      updatedLabel,
+      languages: ["English", "বাংলা"],
+      counts: {
+        chapter: 0,
+        subject: 0,
+        full: entries.length,
+        pyq: 0,
+        pyst: 0,
+      },
+      subjectBreakdown: Array.from(bySubject.entries()).map(([name, count]) => ({
+        name,
+        count,
+      })),
+      tests: entries,
+    });
+  }
+
+  return collections;
+}

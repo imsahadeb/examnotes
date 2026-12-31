@@ -25,12 +25,19 @@ import {
 } from "lucide-react";
 import { DashboardChapterReader } from "@/components/DashboardChapterReader";
 import {
+  TestSeriesSection,
+  type TestCountsMap,
+} from "@/components/TestSeriesSection";
+import {
   mergeLocalProgressWithServer,
   PROGRESS_EVENT,
   readLearnCompletedIds,
   useLearnQuizStats,
 } from "@/lib/learn-tracking";
-import type { TestSeriesCatalogItem } from "@/lib/test-series-catalog";
+import type {
+  TestSeriesCatalogItem,
+  TestSeriesCollection,
+} from "@/lib/test-series-catalog";
 
 export interface ProgressModuleItem {
   id: string;
@@ -59,8 +66,7 @@ type PrefsMap = Record<string, SubjectPref>;
 type SidebarTab =
   | "overview"
   | "subjects"
-  | "subject_tests"
-  | "full_tests"
+  | "test_series"
   | "weak_topics"
   | "history";
 type ChapterFilter = "all" | "weak" | "strong" | "completed" | "unread";
@@ -94,11 +100,15 @@ export function ProgressDashboardClient({
   chapters,
   subjectTests,
   fullLengthTests,
+  testSeries = [],
+  testCounts = {},
 }: {
   modules: ProgressModuleItem[];
   chapters: ProgressChapterItem[];
   subjectTests: TestSeriesCatalogItem[];
   fullLengthTests: TestSeriesCatalogItem[];
+  testSeries?: TestSeriesCollection[];
+  testCounts?: TestCountsMap;
 }) {
   const { status } = useSession();
   const quizStats = useLearnQuizStats();
@@ -403,21 +413,15 @@ export function ProgressDashboardClient({
       ],
     },
     {
-      heading: "Mock Tests",
+      heading: "Tests",
       items: [
         {
-          id: "subject_tests",
-          label: "Subject Tests",
-          icon: FileText,
-          count: subjectTests.length,
-        },
-        {
-          id: "full_tests",
-          label: "Full-Length Tests",
+          id: "test_series",
+          label: "Test Series",
           icon: ClipboardList,
-          count: fullLengthTests.length,
+          count: testSeries.length || undefined,
         },
-        { id: "history", label: "Test History", icon: History },
+        { id: "history", label: "Attempted Tests", icon: History },
       ],
     },
   ];
@@ -635,10 +639,8 @@ export function ProgressDashboardClient({
                 "Reading progress, quiz accuracy, enrolled subjects, and quick test launch."}
               {tab === "subjects" &&
                 "Enroll in subjects you are preparing for and star favorites for quick access."}
-              {tab === "subject_tests" &&
-                "Curated subject-wise mock tests built directly from your published chapter MCQs."}
-              {tab === "full_tests" &&
-                "Full-length multi-section exam simulations with negative marking and live question palette."}
+              {tab === "test_series" &&
+                "Browse subject-wise and full-length mock test series."}
               {tab === "weak_topics" &&
                 "Chapters where your quiz accuracy is below 60% — revise and retake."}
               {tab === "history" &&
@@ -732,10 +734,10 @@ export function ProgressDashboardClient({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setTab("full_tests")}
+                  onClick={() => setTab("test_series")}
                   className="mt-0.5 text-[11.5px] font-semibold text-[#b91c1c] hover:underline"
                 >
-                  View mock tests &rarr;
+                  View test series &rarr;
                 </button>
               </div>
             </div>
@@ -1112,11 +1114,19 @@ export function ProgressDashboardClient({
           </div>
         )}
 
-        {/* SUBJECT-WISE CURATED TESTS */}
-        {tab === "subject_tests" && <TestSeriesGrid items={subjectTests} />}
-
-        {/* FULL-LENGTH TEST SERIES */}
-        {tab === "full_tests" && <TestSeriesGrid items={fullLengthTests} />}
+        {/* UNIFIED TESTBOOK-STYLE TEST SERIES */}
+        {tab === "test_series" && (
+          <TestSeriesSection
+            seriesList={testSeries}
+            testCounts={testCounts}
+            enrolledModuleIds={
+              new Set(subjectRows.filter((s) => s.enrolled).map((s) => s.id))
+            }
+            onToggleEnroll={(moduleId, nextEnrolled) =>
+              updatePref(moduleId, { enrolled: nextEnrolled })
+            }
+          />
+        )}
 
         {/* WEAK TOPICS */}
         {tab === "weak_topics" && (
@@ -1188,10 +1198,10 @@ export function ProgressDashboardClient({
                 </p>
                 <button
                   type="button"
-                  onClick={() => setTab("full_tests")}
+                  onClick={() => setTab("test_series")}
                   className="mt-4 inline-flex h-8 items-center rounded-[3px] bg-[#1e3a8a] px-4 text-[12px] font-semibold text-white hover:bg-[#172e6e]"
                 >
-                  Browse Full-Length Tests
+                  Browse Test Series
                 </button>
               </div>
             ) : (

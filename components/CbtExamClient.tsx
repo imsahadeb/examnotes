@@ -247,7 +247,7 @@ function Ring({
 }
 
 const AVATAR_BG = [
-  "bg-[#dbeafe] text-[#1d4ed8]",
+  "bg-[#dbeafe] text-[#172e6e]",
   "bg-[#dcfce7] text-[#15803d]",
   "bg-[#fef3c7] text-[#b45309]",
   "bg-[#f3e8ff] text-[#7e22ce]",
@@ -690,11 +690,11 @@ export function CbtExamClient({ testId }: { testId: string }) {
   function statusClass(st: QStatus): string {
     switch (st) {
       case "answered":
-        return "bg-[#2563eb] text-white border-[#2563eb]";
+        return "bg-[#1e3a8a] text-white border-[#1e3a8a]";
       case "marked":
         return "bg-[#fbbf24] text-white border-[#f59e0b]";
       case "answered_marked":
-        return "bg-[#2563eb] text-white border-[#f59e0b] ring-1 ring-[#f59e0b]";
+        return "bg-[#1e3a8a] text-white border-[#f59e0b] ring-1 ring-[#f59e0b]";
       case "not_answered":
         return "bg-[#cbd5e1] text-white border-[#cbd5e1]";
       default:
@@ -727,7 +727,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#f8fafc]">
         <div className="text-center">
-          <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#2563eb]" />
+          <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#1e3a8a]" />
           <div className="mt-2 text-[13px] text-[#64748b]">Preparing exam paper...</div>
         </div>
       </div>
@@ -758,7 +758,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
   if (stage === "instructions") {
     return (
       <div className="flex min-h-screen flex-col bg-[#f8fafc]">
-        <header className="flex items-center justify-between border-b border-[#e5e7eb] bg-white px-6 py-3">
+        <header className="flex items-center justify-between border-b border-[#cbd5e1] bg-white px-6 py-3">
           <div className="text-[14.5px] font-bold text-[#111827]">
             {instStep === 1 ? "Instructions" : "Other Important Instructions"}
           </div>
@@ -767,7 +767,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
               type="button"
               onClick={toggleFullscreen}
               title={isFullscreen ? "Exit Fullscreen" : "Full Window"}
-              className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#d1d5db] bg-white text-[#334155] hover:border-[#2563eb]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#d1d5db] bg-white text-[#334155] hover:border-[#1e3a8a]"
             >
               {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
             </button>
@@ -805,7 +805,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 <button
                   type="button"
                   onClick={resumeSavedAttempt}
-                  className="h-8 rounded bg-[#2563eb] px-4 text-[12px] font-semibold text-white hover:bg-[#1d4ed8]"
+                  className="h-8 rounded bg-[#1e3a8a] px-4 text-[12px] font-semibold text-white hover:bg-[#172e6e]"
                 >
                   Resume Exam
                 </button>
@@ -813,9 +813,9 @@ export function CbtExamClient({ testId }: { testId: string }) {
             </div>
           )}
 
-          <div className="rounded-md border border-[#e5e7eb] bg-white shadow-sm">
+          <div className="rounded-md border border-[#cbd5e1] bg-white shadow-sm">
             {/* Title + Meta */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] px-6 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#cbd5e1] px-6 py-4">
               <div>
                 <h1 className="text-[17px] font-bold text-[#111827]">{meta.title}</h1>
                 <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[12.5px] text-[#475569]">
@@ -889,7 +889,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   <li>The Question Palette on the right shows the status of each question:</li>
                 </ol>
 
-                <div className="mt-3 divide-y divide-[#f1f5f9] rounded border border-[#e5e7eb] text-[12.5px]">
+                <div className="mt-3 divide-y divide-[#f1f5f9] rounded border border-[#cbd5e1] text-[12.5px]">
                   <div className="flex items-center gap-4 px-4 py-2.5">
                     <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#e2e8f0] bg-white text-[11px] text-[#475569]">1</span>
                     <span>You have not visited the question yet.</span>
@@ -899,7 +899,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                     <span>You have not answered the question.</span>
                   </div>
                   <div className="flex items-center gap-4 px-4 py-2.5">
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#2563eb] text-[11px] text-white">3</span>
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#1e3a8a] text-[11px] text-white">3</span>
                     <span>You have answered the question.</span>
                   </div>
                   <div className="flex items-center gap-4 bg-[#f8fafc] px-4 py-2.5">
@@ -907,7 +907,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                     <span>You have NOT answered the question, but have marked it for review.</span>
                   </div>
                   <div className="flex items-center gap-4 px-4 py-2.5">
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#2563eb] text-[11px] text-white ring-2 ring-[#f59e0b]">5</span>
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#1e3a8a] text-[11px] text-white ring-2 ring-[#f59e0b]">5</span>
                     <span>The question(s) &ldquo;Answered and Marked for Review&rdquo; will be considered for evaluation.</span>
                   </div>
                 </div>
@@ -947,22 +947,22 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   Please read the following instructions very carefully:
                 </h2>
                 <div className="mt-3 overflow-x-auto">
-                  <table className="w-full border-collapse border border-[#e5e7eb] text-left text-[12.5px]">
+                  <table className="w-full border-collapse border border-[#cbd5e1] text-left text-[12.5px]">
                     <thead className="bg-[#f8fafc] text-[#334155]">
                       <tr>
-                        <th className="border border-[#e5e7eb] px-3 py-2">#</th>
-                        <th className="border border-[#e5e7eb] px-3 py-2">Section</th>
-                        <th className="border border-[#e5e7eb] px-3 py-2 text-center">Questions</th>
-                        <th className="border border-[#e5e7eb] px-3 py-2 text-center">Marks</th>
+                        <th className="border border-[#cbd5e1] px-3 py-2">#</th>
+                        <th className="border border-[#cbd5e1] px-3 py-2">Section</th>
+                        <th className="border border-[#cbd5e1] px-3 py-2 text-center">Questions</th>
+                        <th className="border border-[#cbd5e1] px-3 py-2 text-center">Marks</th>
                       </tr>
                     </thead>
                     <tbody>
                       {sections.map((s, i) => (
                         <tr key={s.name}>
-                          <td className="border border-[#e5e7eb] px-3 py-2">{i + 1}</td>
-                          <td className="border border-[#e5e7eb] px-3 py-2 font-medium">{s.name}</td>
-                          <td className="border border-[#e5e7eb] px-3 py-2 text-center">{s.count}</td>
-                          <td className="border border-[#e5e7eb] px-3 py-2 text-center">{s.count * meta.positiveMark}</td>
+                          <td className="border border-[#cbd5e1] px-3 py-2">{i + 1}</td>
+                          <td className="border border-[#cbd5e1] px-3 py-2 font-medium">{s.name}</td>
+                          <td className="border border-[#cbd5e1] px-3 py-2 text-center">{s.count}</td>
+                          <td className="border border-[#cbd5e1] px-3 py-2 text-center">{s.count * meta.positiveMark}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -980,7 +980,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   <li>Do not click <strong>Submit Test</strong> before completing — a submitted attempt cannot be resumed.</li>
                 </ol>
 
-                <div className="mt-5 rounded border border-[#e5e7eb] bg-[#f8fafc] p-4">
+                <div className="mt-5 rounded border border-[#cbd5e1] bg-[#f8fafc] p-4">
                   <div className="flex flex-wrap items-center gap-3 text-[12.5px]">
                     <label className="font-semibold text-[#111827]">
                       Choose Your default Language:
@@ -1007,7 +1007,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                       type="checkbox"
                       checked={declared}
                       onChange={(e) => setDeclared(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-[#2563eb]"
+                      className="mt-0.5 h-4 w-4 accent-[#1e3a8a]"
                     />
                     <span>
                       I have read and understood the instructions and marking scheme. I am ready to begin this timed exam.
@@ -1018,7 +1018,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
             )}
 
             {/* Footer nav */}
-            <div className="flex items-center justify-between border-t border-[#e5e7eb] px-6 py-3.5">
+            <div className="flex items-center justify-between border-t border-[#cbd5e1] px-6 py-3.5">
               {instStep === 1 ? (
                 <Link
                   href="/progress"
@@ -1040,7 +1040,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 <button
                   type="button"
                   onClick={() => setInstStep(2)}
-                  className="h-9 rounded bg-[#f43f5e] px-6 text-[13px] font-semibold text-white hover:bg-[#e11d48]"
+                  className="h-9 rounded bg-[#b91c1c] px-6 text-[13px] font-semibold text-white hover:bg-[#991b1b]"
                 >
                   Next
                 </button>
@@ -1049,7 +1049,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   type="button"
                   disabled={!declared || !langChosen}
                   onClick={startExam}
-                  className="h-9 rounded bg-[#2563eb] px-6 text-[13px] font-semibold text-white transition hover:bg-[#1d4ed8] disabled:cursor-not-allowed disabled:bg-[#9ca3af]"
+                  className="h-9 rounded bg-[#1e3a8a] px-6 text-[13px] font-semibold text-white transition hover:bg-[#172e6e] disabled:cursor-not-allowed disabled:bg-[#9ca3af]"
                 >
                   I am ready to begin
                 </button>
@@ -1110,7 +1110,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
         )}
 
         {/* Top Header */}
-        <header className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-[#e5e7eb] bg-white px-5">
+        <header className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-[#cbd5e1] bg-white px-5">
           <div className="min-w-0 truncate text-[14.5px] font-bold text-[#111827]">
             {meta.title}
           </div>
@@ -1150,7 +1150,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
               type="button"
               onClick={toggleFullscreen}
               title={isFullscreen ? "Exit Fullscreen" : "Full Window"}
-              className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#d1d5db] bg-white text-[#334155] hover:border-[#2563eb] hover:text-[#2563eb]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#d1d5db] bg-white text-[#334155] hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
             >
               {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
             </button>
@@ -1173,7 +1173,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                     }}
                     className={`inline-flex shrink-0 items-center gap-1.5 rounded-md px-3.5 py-2 text-[12px] font-semibold transition ${
                       activeSecIdx === idx
-                        ? "bg-[#2563eb] text-white"
+                        ? "bg-[#1e3a8a] text-white"
                         : "bg-[#eff6ff] text-[#334155] hover:bg-[#dbeafe]"
                     }`}
                   >
@@ -1185,7 +1185,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
               <button
                 type="button"
                 onClick={() => setInstructionsModalOpen(true)}
-                className="hidden shrink-0 items-center gap-1 text-[12px] font-semibold text-[#111827] hover:text-[#2563eb] sm:inline-flex"
+                className="hidden shrink-0 items-center gap-1 text-[12px] font-semibold text-[#111827] hover:text-[#1e3a8a] sm:inline-flex"
               >
                 View Instructions
                 <Info className="h-3.5 w-3.5" />
@@ -1286,14 +1286,14 @@ export function CbtExamClient({ testId }: { testId: string }) {
                               : "text-[13.5px]"
                           } ${
                             selected
-                              ? "border-[#2563eb] bg-[#eff6ff] font-medium text-[#1e3a8a]"
-                              : "border-[#e5e7eb] bg-[#f9fafb] text-[#1f2937] hover:border-[#cbd5e1] hover:bg-[#f3f4f6]"
+                              ? "border-[#1e3a8a] bg-[#eff6ff] font-medium text-[#1e3a8a]"
+                              : "border-[#cbd5e1] bg-[#f9fafb] text-[#1f2937] hover:border-[#cbd5e1] hover:bg-[#f3f4f6]"
                           }`}
                         >
                           <span
                             className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                               selected
-                                ? "border-[#2563eb] bg-[#2563eb]"
+                                ? "border-[#1e3a8a] bg-[#1e3a8a]"
                                 : "border-[#9ca3af] bg-white"
                             }`}
                           >
@@ -1319,7 +1319,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
             </button>
 
             {/* Bottom Controls */}
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[#e5e7eb] bg-white px-5 py-2.5">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[#cbd5e1] bg-white px-5 py-2.5">
               <div className="flex flex-wrap items-center gap-2">
                 {!paperMode && (
                   <button
@@ -1340,7 +1340,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                       goToQuestion(currentIdx + 1);
                     }
                   }}
-                  className="inline-flex h-8 items-center rounded border border-[#93c5fd] bg-white px-3.5 text-[12px] font-semibold text-[#2563eb] hover:bg-[#eff6ff]"
+                  className="inline-flex h-8 items-center rounded border border-[#93c5fd] bg-white px-3.5 text-[12px] font-semibold text-[#1e3a8a] hover:bg-[#eff6ff]"
                 >
                   Mark for review and next
                 </button>
@@ -1359,7 +1359,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                     });
                     dirtyRef.current = true;
                   }}
-                  className="h-8 rounded border border-[#e5e7eb] bg-white px-3.5 text-[12px] font-medium text-[#64748b] hover:bg-[#f8fafc] hover:text-[#111827]"
+                  className="h-8 rounded border border-[#cbd5e1] bg-white px-3.5 text-[12px] font-medium text-[#64748b] hover:bg-[#f8fafc] hover:text-[#111827]"
                 >
                   Clear Response
                 </button>
@@ -1370,7 +1370,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   type="button"
                   onClick={() => handlePauseToggle(true)}
                   aria-label="Pause exam"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#fecaca] bg-[#fff1f2] text-[#e11d48] hover:bg-[#ffe4e6]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#fecaca] bg-[#fff1f2] text-[#991b1b] hover:bg-[#ffe4e6]"
                 >
                   <Pause className="h-3.5 w-3.5" />
                 </button>
@@ -1378,7 +1378,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   <button
                     type="button"
                     onClick={() => setPaperMode(false)}
-                    className="h-8 rounded bg-[#f43f5e] px-5 text-[12.5px] font-semibold text-white hover:bg-[#e11d48]"
+                    className="h-8 rounded bg-[#b91c1c] px-5 text-[12.5px] font-semibold text-white hover:bg-[#991b1b]"
                   >
                     Back
                   </button>
@@ -1389,7 +1389,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                       if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
                       else setSubmitModalOpen(true);
                     }}
-                    className="h-8 rounded bg-[#f43f5e] px-5 text-[12.5px] font-semibold text-white hover:bg-[#e11d48]"
+                    className="h-8 rounded bg-[#b91c1c] px-5 text-[12.5px] font-semibold text-white hover:bg-[#991b1b]"
                   >
                     Save and Next
                   </button>
@@ -1400,7 +1400,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
 
           {/* Right Question Palette */}
           {paletteOpen && (
-            <aside className="hidden w-[276px] shrink-0 flex-col border-l border-[#e5e7eb] bg-white md:flex">
+            <aside className="hidden w-[276px] shrink-0 flex-col border-l border-[#cbd5e1] bg-white md:flex">
               <div className="px-5 pb-3 pt-4">
                 <div className="text-[15px] font-semibold text-[#111827]">
                   {sections[activeSecIdx]?.name}
@@ -1434,7 +1434,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 </div>
               </div>
 
-              <div className="border-t border-[#e5e7eb] px-5 py-2">
+              <div className="border-t border-[#cbd5e1] px-5 py-2">
                 <button
                   type="button"
                   onClick={() => setQuestionInfoOpen((v) => !v)}
@@ -1446,7 +1446,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 {questionInfoOpen && (
                   <div className="grid grid-cols-2 gap-1.5 pb-2 pt-1 text-[11px] text-[#475569]">
                     <div className="flex items-center gap-1.5">
-                      <span className="inline-block h-3 w-3 rounded-sm bg-[#2563eb]" />
+                      <span className="inline-block h-3 w-3 rounded-sm bg-[#1e3a8a]" />
                       Answered ({secCounts.answered})
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -1465,12 +1465,12 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 )}
               </div>
 
-              <div className="space-y-2 border-t border-[#e5e7eb] px-4 py-3">
+              <div className="space-y-2 border-t border-[#cbd5e1] px-4 py-3">
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setPaperMode((v) => !v)}
-                    className="h-8 rounded border border-[#93c5fd] bg-white text-[11.5px] font-semibold text-[#2563eb] hover:bg-[#eff6ff]"
+                    className="h-8 rounded border border-[#93c5fd] bg-white text-[11.5px] font-semibold text-[#1e3a8a] hover:bg-[#eff6ff]"
                   >
                     {paperMode ? "Attempt Mode" : "Question Paper"}
                   </button>
@@ -1488,7 +1488,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                         setSubmitModalOpen(true);
                       }
                     }}
-                    className="h-8 rounded border border-[#93c5fd] bg-white text-[11.5px] font-semibold text-[#2563eb] hover:bg-[#eff6ff]"
+                    className="h-8 rounded border border-[#93c5fd] bg-white text-[11.5px] font-semibold text-[#1e3a8a] hover:bg-[#eff6ff]"
                   >
                     Submit Section
                   </button>
@@ -1496,7 +1496,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 <button
                   type="button"
                   onClick={() => setSubmitModalOpen(true)}
-                  className="h-9 w-full rounded bg-[#2563eb] text-[12.5px] font-semibold text-white hover:bg-[#1d4ed8]"
+                  className="h-9 w-full rounded bg-[#1e3a8a] text-[12.5px] font-semibold text-white hover:bg-[#172e6e]"
                 >
                   Submit Test
                 </button>
@@ -1525,7 +1525,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 <button
                   type="button"
                   onClick={() => handlePauseToggle(false)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded bg-[#2563eb] px-5 text-[13px] font-semibold text-white hover:bg-[#1d4ed8]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded bg-[#1e3a8a] px-5 text-[13px] font-semibold text-white hover:bg-[#172e6e]"
                 >
                   <Play className="h-3.5 w-3.5" /> Resume Test
                 </button>
@@ -1553,11 +1553,11 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 <p className="mt-2 text-[#dc2626]">Answered &amp; Marked for Review questions ARE evaluated.</p>
                 <p className="mt-2">Your progress is continuously saved in this browser and synced to your account when paused or exiting.</p>
               </div>
-              <div className="flex justify-end border-t border-[#e5e7eb] px-6 py-3">
+              <div className="flex justify-end border-t border-[#cbd5e1] px-6 py-3">
                 <button
                   type="button"
                   onClick={() => setInstructionsModalOpen(false)}
-                  className="h-8 rounded bg-[#f43f5e] px-5 text-[12.5px] font-semibold text-white"
+                  className="h-8 rounded bg-[#b91c1c] px-5 text-[12.5px] font-semibold text-white"
                 >
                   Close
                 </button>
@@ -1570,7 +1570,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
         {submitModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
             <div className="absolute inset-0 bg-black/45" onClick={() => setSubmitModalOpen(false)} />
-            <div className="relative z-10 w-full max-w-lg rounded-md border border-[#e5e7eb] bg-white p-5 shadow-xl">
+            <div className="relative z-10 w-full max-w-lg rounded-md border border-[#cbd5e1] bg-white p-5 shadow-xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-[16px] font-bold text-[#111827]">Test Summary</h2>
                 <button type="button" onClick={() => setSubmitModalOpen(false)} className="p-1 text-[#64748b]">
@@ -1593,7 +1593,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                     {sectionSummaryPreview.map((r) => (
                       <tr key={r.name}>
                         <td className="border border-[#e2e8f0] px-2.5 py-1.5 text-left font-medium">{r.name}</td>
-                        <td className="border border-[#e2e8f0] px-2 py-1.5 font-semibold text-[#2563eb]">{r.attempted}</td>
+                        <td className="border border-[#e2e8f0] px-2 py-1.5 font-semibold text-[#1e3a8a]">{r.attempted}</td>
                         <td className="border border-[#e2e8f0] px-2 py-1.5 text-[#dc2626]">{r.skipped}</td>
                         <td className="border border-[#e2e8f0] px-2 py-1.5 text-[#64748b]">{r.notVisited}</td>
                         <td className="border border-[#e2e8f0] px-2 py-1.5 font-bold">{r.total}</td>
@@ -1614,7 +1614,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   type="button"
                   disabled={submitting}
                   onClick={() => void submitTest()}
-                  className="inline-flex h-9 items-center gap-1.5 rounded bg-[#f43f5e] px-5 text-[12.5px] font-semibold text-white hover:bg-[#e11d48] disabled:opacity-60"
+                  className="inline-flex h-9 items-center gap-1.5 rounded bg-[#b91c1c] px-5 text-[12.5px] font-semibold text-white hover:bg-[#991b1b] disabled:opacity-60"
                 >
                   {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   Submit Test
@@ -1728,7 +1728,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
 
     return (
       <div className="min-h-screen bg-[#f8fafc] pb-12">
-        <header className="border-b border-[#e5e7eb] bg-white px-5 py-3.5">
+        <header className="border-b border-[#cbd5e1] bg-white px-5 py-3.5">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
             <div>
               <Link
@@ -1748,7 +1748,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 type="button"
                 onClick={toggleFullscreen}
                 title={isFullscreen ? "Exit Fullscreen" : "Full Window"}
-                className="inline-flex h-9 w-9 items-center justify-center rounded border border-[#cbd5e1] bg-white text-[#334155] hover:border-[#2563eb]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded border border-[#cbd5e1] bg-white text-[#334155] hover:border-[#1e3a8a]"
               >
                 {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
               </button>
@@ -1759,14 +1759,14 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   setSolExpanded(true);
                   setStage("solutions");
                 }}
-                className="h-9 rounded border border-[#2563eb] bg-white px-4 text-[12.5px] font-semibold text-[#2563eb] hover:bg-[#eff6ff]"
+                className="h-9 rounded border border-[#1e3a8a] bg-white px-4 text-[12.5px] font-semibold text-[#1e3a8a] hover:bg-[#eff6ff]"
               >
                 View Solutions
               </button>
               <button
                 type="button"
                 onClick={() => void startFreshReattempt()}
-                className="inline-flex h-9 items-center gap-1.5 rounded bg-[#f43f5e] px-4 text-[12.5px] font-semibold text-white hover:bg-[#e11d48]"
+                className="inline-flex h-9 items-center gap-1.5 rounded bg-[#b91c1c] px-4 text-[12.5px] font-semibold text-white hover:bg-[#991b1b]"
               >
                 <RotateCcw className="h-3.5 w-3.5" /> Re-Attempt
               </button>
@@ -1779,7 +1779,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
             {/* LEFT 2 COLUMNS */}
             <div className="space-y-5 lg:col-span-2">
               {/* Overall Performance Summary */}
-              <section className="rounded-lg border border-[#e5e7eb] bg-white p-5">
+              <section className="rounded-lg border border-[#cbd5e1] bg-white p-5">
                 <h2 className="text-[15px] font-bold text-[#111827]">
                   Overall Performance Summary
                 </h2>
@@ -1796,13 +1796,13 @@ export function CbtExamClient({ testId }: { testId: string }) {
                       <div className="text-[11.5px] text-[#475569]">Your Score</div>
                     </div>
                   </div>
-                  <span className="rounded bg-[#e11d48] px-3 py-1 text-[12px] font-bold text-white tabular-nums">
+                  <span className="rounded bg-[#991b1b] px-3 py-1 text-[12px] font-bold text-white tabular-nums">
                     Negative Marks: {result.negativeMarks}
                   </span>
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div className="rounded-lg bg-[#fffbeb] p-3.5">
+                  <div className="rounded border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
                     <Ring pct={rankPct} color="#f59e0b" track="#fde68a" size={38} />
                     <div className="mt-2 text-[17px] font-bold tabular-nums text-[#111827]">
                       {result.rank}{" "}
@@ -1812,22 +1812,22 @@ export function CbtExamClient({ testId }: { testId: string }) {
                     </div>
                     <div className="text-[11.5px] text-[#64748b]">Your Rank</div>
                   </div>
-                  <div className="rounded-lg bg-[#fef2f2] p-3.5">
-                    <Ring pct={result.percentile} color="#e11d48" track="#fecdd3" size={38} />
+                  <div className="rounded border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
+                    <Ring pct={result.percentile} color="#991b1b" track="#fecdd3" size={38} />
                     <div className="mt-2 text-[17px] font-bold tabular-nums text-[#111827]">
                       {result.percentile}%
                     </div>
                     <div className="text-[11.5px] text-[#64748b]">Percentile</div>
                   </div>
-                  <div className="rounded-lg bg-[#eff6ff] p-3.5">
-                    <Ring pct={result.accuracy} color="#2563eb" track="#bfdbfe" size={38} />
+                  <div className="rounded border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
+                    <Ring pct={result.accuracy} color="#1e3a8a" track="#bfdbfe" size={38} />
                     <div className="mt-2 text-[17px] font-bold tabular-nums text-[#111827]">
                       {result.accuracy}%
                     </div>
                     <div className="text-[11.5px] text-[#64748b]">Accuracy</div>
                   </div>
-                  <div className="rounded-lg bg-[#f5f3ff] p-3.5">
-                    <Ring pct={timePct} color="#7c3aed" track="#ddd6fe" size={38} />
+                  <div className="rounded border border-[#e2e8f0] bg-[#f8fafc] p-3.5">
+                    <Ring pct={timePct} color="#1e3a8a" track="#e2e8f0" size={38} />
                     <div className="mt-2 text-[15px] font-bold tabular-nums text-[#111827]">
                       {fmtClock(result.timeSpentSec)}
                     </div>
@@ -1838,9 +1838,9 @@ export function CbtExamClient({ testId }: { testId: string }) {
 
               {/* Sectional Summary */}
               {activeSec && (
-                <section className="rounded-lg border border-[#e5e7eb] bg-white p-5">
+                <section className="rounded-lg border border-[#cbd5e1] bg-white p-5">
                   <h2 className="text-[15px] font-bold text-[#111827]">Sectional Summary</h2>
-                  <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto border-b border-[#e5e7eb]">
+                  <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto border-b border-[#cbd5e1]">
                     {result.sectionSummary.map((s, idx) => (
                       <button
                         key={s.section}
@@ -1848,7 +1848,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                         onClick={() => setAnalysisSecIdx(idx)}
                         className={`shrink-0 border-b-2 px-3 py-2 text-[12.5px] font-semibold transition ${
                           analysisSecIdx === idx
-                            ? "border-[#e11d48] text-[#e11d48]"
+                            ? "border-[#991b1b] text-[#991b1b]"
                             : "border-transparent text-[#64748b] hover:text-[#111827]"
                         }`}
                       >
@@ -1874,7 +1874,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                         <div className="text-[11px] text-[#475569]">Section Score</div>
                       </div>
                     </div>
-                    <span className="rounded bg-[#e11d48] px-2.5 py-1 text-[11.5px] font-bold text-white">
+                    <span className="rounded bg-[#991b1b] px-2.5 py-1 text-[11.5px] font-bold text-white">
                       Negative Marks: {activeSec.negativeMarks}
                     </span>
                   </div>
@@ -1884,11 +1884,11 @@ export function CbtExamClient({ testId }: { testId: string }) {
                       <div className="text-[#64748b]">Correct</div>
                     </div>
                     <div className="rounded-lg bg-[#f8fafc] p-3">
-                      <div className="font-bold text-[#e11d48]">{activeSec.wrong}</div>
+                      <div className="font-bold text-[#991b1b]">{activeSec.wrong}</div>
                       <div className="text-[#64748b]">Incorrect</div>
                     </div>
                     <div className="rounded-lg bg-[#f8fafc] p-3">
-                      <div className="font-bold text-[#2563eb]">{activeSec.accuracy}%</div>
+                      <div className="font-bold text-[#1e3a8a]">{activeSec.accuracy}%</div>
                       <div className="text-[#64748b]">Accuracy</div>
                     </div>
                     <div className="rounded-lg bg-[#f8fafc] p-3">
@@ -1902,7 +1902,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
               )}
 
               {/* Comparison Chart: You vs Average vs Topper */}
-              <section className="rounded-lg border border-[#e5e7eb] bg-white p-5">
+              <section className="rounded-lg border border-[#cbd5e1] bg-white p-5">
                 <h2 className="text-[15px] font-bold text-[#111827]">Comparison Chart</h2>
                 <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
                   {(
@@ -1920,8 +1920,8 @@ export function CbtExamClient({ testId }: { testId: string }) {
                       onClick={() => setCompareMetric(key)}
                       className={`shrink-0 rounded-md px-3 py-1.5 text-[12px] font-semibold transition ${
                         compareMetric === key
-                          ? "bg-[#eff6ff] text-[#2563eb]"
-                          : "border border-[#e5e7eb] bg-white text-[#475569] hover:bg-[#f8fafc]"
+                          ? "bg-[#eff6ff] text-[#1e3a8a]"
+                          : "border border-[#cbd5e1] bg-white text-[#475569] hover:bg-[#f8fafc]"
                       }`}
                     >
                       {label}
@@ -1929,11 +1929,11 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   ))}
                 </div>
 
-                <div className="mt-6 grid grid-cols-3 items-end gap-6 border-b border-[#e5e7eb] px-6 pb-2 pt-4">
+                <div className="mt-6 grid grid-cols-3 items-end gap-6 border-b border-[#cbd5e1] px-6 pb-2 pt-4">
                   {[
-                    { label: "You", value: compareData.you, barColor: "bg-[#2563eb]" },
-                    { label: "Average", value: compareData.avg, barColor: "bg-[#60a5fa]" },
-                    { label: "Topper", value: compareData.top, barColor: "bg-[#1d4ed8]" },
+                    { label: "You", value: compareData.you, barColor: "bg-[#1e3a8a]" },
+                    { label: "Average", value: compareData.avg, barColor: "bg-[#64748b]" },
+                    { label: "Topper", value: compareData.top, barColor: "bg-[#172e6e]" },
                   ].map((col) => {
                     const heightPct = Math.max(
                       6,
@@ -1962,7 +1962,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
               </section>
 
               {/* Question Distribution */}
-              <section className="rounded-lg border border-[#e5e7eb] bg-white p-5">
+              <section className="rounded-lg border border-[#cbd5e1] bg-white p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-[15px] font-bold text-[#111827]">
                     Question Distribution
@@ -1987,24 +1987,24 @@ export function CbtExamClient({ testId }: { testId: string }) {
 
                 <div className="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-[#e5e7eb]">
                   <div
-                    className="h-full bg-[#2563eb] transition-all"
+                    className="h-full bg-[#1e3a8a] transition-all"
                     style={{ width: `${(distTarget.correct / distTarget.total) * 100}%` }}
                   />
                   <div
-                    className="h-full bg-[#f43f5e] transition-all"
+                    className="h-full bg-[#b91c1c] transition-all"
                     style={{ width: `${(distTarget.wrong / distTarget.total) * 100}%` }}
                   />
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[12.5px] font-medium text-[#334155]">
                   <span className="inline-flex items-center gap-2">
-                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#2563eb] text-[10.5px] font-bold text-white">
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#1e3a8a] text-[10.5px] font-bold text-white">
                       {distTarget.correct}
                     </span>
                     Correct
                   </span>
                   <span className="inline-flex items-center gap-2">
-                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#f43f5e] text-[10.5px] font-bold text-white">
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#b91c1c] text-[10.5px] font-bold text-white">
                       {distTarget.wrong}
                     </span>
                     Wrong
@@ -2022,7 +2022,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
             {/* RIGHT COLUMN: Rate This Test + Sticky Leaderboard */}
             <aside className="space-y-5 lg:sticky lg:top-6">
               {/* Rate This Test */}
-              <div className="rounded-lg border border-[#e5e7eb] bg-white p-5 text-center">
+              <div className="rounded-lg border border-[#cbd5e1] bg-white p-5 text-center">
                 <h2 className="text-[14.5px] font-bold text-[#111827]">Rate this test</h2>
                 <p className="mt-1 text-[12px] text-[#64748b]">
                   How was your experience with this mock paper?
@@ -2054,8 +2054,8 @@ export function CbtExamClient({ testId }: { testId: string }) {
               </div>
 
               {/* Leaderboard */}
-              <div className="rounded-lg border border-[#e5e7eb] bg-white">
-                <div className="flex items-center gap-2 border-b border-[#e5e7eb] px-5 py-3.5">
+              <div className="rounded-lg border border-[#cbd5e1] bg-white">
+                <div className="flex items-center gap-2 border-b border-[#cbd5e1] px-5 py-3.5">
                   <Trophy className="h-4 w-4 text-[#f59e0b]" />
                   <h2 className="text-[14.5px] font-bold text-[#111827]">Leaderboard</h2>
                 </div>
@@ -2067,7 +2067,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                       <div
                         key={`${row.rank}-${row.userName}-${idx}`}
                         className={`flex items-center justify-between gap-2 py-2.5 ${
-                          row.isCurrentUser ? "font-bold text-[#1d4ed8]" : "text-[#334155]"
+                          row.isCurrentUser ? "font-bold text-[#172e6e]" : "text-[#334155]"
                         }`}
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
@@ -2091,14 +2091,14 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 {/* Pinned Your Rank Card */}
                 <div className="flex items-center justify-between gap-2 rounded-b-lg border-t border-[#bfdbfe] bg-[#eff6ff] px-4 py-3 text-[12.5px]">
                   <div className="flex items-center gap-2.5">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#2563eb] text-[12px] font-bold text-white">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#1e3a8a] text-[12px] font-bold text-white">
                       {(currentLeaderboardEntry?.userName || "Y").charAt(0).toUpperCase()}
                     </span>
                     <div>
                       <div className="font-bold text-[#1e3a8a]">
                         {currentLeaderboardEntry?.userName || "You"}
                       </div>
-                      <div className="text-[11px] text-[#2563eb]">
+                      <div className="text-[11px] text-[#1e3a8a]">
                         {result.percentile >= 80
                           ? "Great score! Keep it up."
                           : "Way to go! Keep practicing."}
@@ -2178,7 +2178,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
 
     return (
       <div className="flex h-screen flex-col overflow-hidden bg-white">
-        <header className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-[#e5e7eb] bg-white px-5">
+        <header className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-[#cbd5e1] bg-white px-5">
           <div className="min-w-0 truncate text-[14.5px] font-bold text-[#111827]">
             {result.testTitle}
           </div>
@@ -2211,7 +2211,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
               type="button"
               onClick={toggleFullscreen}
               title={isFullscreen ? "Exit Fullscreen" : "Full Window"}
-              className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#d1d5db] bg-white text-[#334155] hover:border-[#2563eb]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#d1d5db] bg-white text-[#334155] hover:border-[#1e3a8a]"
             >
               {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
             </button>
@@ -2232,8 +2232,8 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   }}
                   className={`shrink-0 rounded-md border px-3.5 py-2 text-[12px] font-semibold transition ${
                     activeSecIdxSol === idx
-                      ? "border-[#bfdbfe] bg-[#eff6ff] text-[#2563eb]"
-                      : "border-[#e5e7eb] bg-white text-[#475569] hover:bg-[#f8fafc]"
+                      ? "border-[#bfdbfe] bg-[#eff6ff] text-[#1e3a8a]"
+                      : "border-[#cbd5e1] bg-white text-[#475569] hover:bg-[#f8fafc]"
                   }`}
                 >
                   {sec.section}
@@ -2285,13 +2285,13 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   const isUserWrong = !activeSol.isCorrect && oIdx === activeSol.selectedIndex;
                   const isPick = reattemptChoice === oIdx;
 
-                  let rowStyle = "border-[#e5e7eb] bg-[#f9fafb] text-[#1f2937]";
+                  let rowStyle = "border-[#cbd5e1] bg-[#f9fafb] text-[#1f2937]";
                   if (reattemptMode) {
                     rowStyle = isPick
                       ? isCorrectOpt
                         ? "border-[#22c55e] bg-[#dcfce7] text-[#14532d] font-medium"
                         : "border-[#ef4444] bg-[#fee2e2] text-[#7f1d1d]"
-                      : "border-[#e5e7eb] bg-[#f9fafb] text-[#1f2937] hover:bg-[#f3f4f6]";
+                      : "border-[#cbd5e1] bg-[#f9fafb] text-[#1f2937] hover:bg-[#f3f4f6]";
                   } else if (isCorrectOpt) {
                     rowStyle = "border-[#86efac] bg-[#dcfce7] text-[#14532d] font-medium";
                   } else if (isUserWrong) {
@@ -2357,7 +2357,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   <button
                     type="button"
                     onClick={() => setSolExpanded((v) => !v)}
-                    className="inline-flex items-center gap-1.5 rounded border border-[#bfdbfe] bg-[#eff6ff] px-3.5 py-2 text-[13px] font-semibold text-[#2563eb]"
+                    className="inline-flex items-center gap-1.5 rounded border border-[#bfdbfe] bg-[#eff6ff] px-3.5 py-2 text-[13px] font-semibold text-[#1e3a8a]"
                   >
                     <Eye className="h-4 w-4" />
                     View Solution
@@ -2365,7 +2365,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   </button>
 
                   {solExpanded && (
-                    <div className="mt-3.5 space-y-3 rounded-md border border-[#e5e7eb] bg-[#f8fafc] p-5 text-[14.5px] leading-relaxed text-[#1f2937]">
+                    <div className="mt-3.5 space-y-3 rounded-md border border-[#cbd5e1] bg-[#f8fafc] p-5 text-[14.5px] leading-relaxed text-[#1f2937]">
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2.5">
                         <div>
                           • Correct Answer:{" "}
@@ -2404,7 +2404,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
               {paletteOpen ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
             </button>
 
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[#e5e7eb] bg-white px-5 py-2.5">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[#cbd5e1] bg-white px-5 py-2.5">
               <div className="flex items-center gap-4">
                 <button
                   type="button"
@@ -2423,7 +2423,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                       setReattemptAnswers({});
                     }}
                     className={`relative h-5 w-9 rounded-full transition ${
-                      reattemptMode ? "bg-[#2563eb]" : "bg-[#cbd5e1]"
+                      reattemptMode ? "bg-[#1e3a8a]" : "bg-[#cbd5e1]"
                     }`}
                   >
                     <span
@@ -2439,14 +2439,14 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 <button
                   type="button"
                   onClick={() => setSolSummaryOpen(true)}
-                  className="h-8 rounded border border-[#93c5fd] bg-white px-3.5 text-[12px] font-semibold text-[#2563eb] hover:bg-[#eff6ff]"
+                  className="h-8 rounded border border-[#93c5fd] bg-white px-3.5 text-[12px] font-semibold text-[#1e3a8a] hover:bg-[#eff6ff]"
                 >
                   Test Summary
                 </button>
                 <button
                   type="button"
                   onClick={() => setStage("analysis")}
-                  className="h-8 rounded bg-[#f43f5e] px-4 text-[12.5px] font-semibold text-white hover:bg-[#e11d48]"
+                  className="h-8 rounded bg-[#b91c1c] px-4 text-[12.5px] font-semibold text-white hover:bg-[#991b1b]"
                 >
                   Go to Analysis
                 </button>
@@ -2455,7 +2455,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
           </div>
 
           {paletteOpen && (
-            <aside className="relative hidden w-[276px] shrink-0 flex-col border-l border-[#e5e7eb] bg-white md:flex">
+            <aside className="relative hidden w-[276px] shrink-0 flex-col border-l border-[#cbd5e1] bg-white md:flex">
               <div className="flex items-center justify-between px-5 pb-2 pt-4">
                 <div className="truncate text-[14.5px] font-semibold text-[#111827]">
                   {result.sectionSummary[activeSecIdxSol]?.section}
@@ -2470,7 +2470,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                     className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-bold uppercase text-[#334155] hover:bg-[#f1f5f9]"
                   >
                     FILTER
-                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#2563eb]" />
+                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#1e3a8a]" />
                     <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#ef4444] text-[9.5px] font-bold text-white">
                       {appliedFilters.size}
                     </span>
@@ -2480,7 +2480,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                       <div className="divide-y divide-[#f1f5f9] text-[12.5px]">
                         {(
                           [
-                            ["all", "All", "bg-[#2563eb]", Check],
+                            ["all", "All", "bg-[#1e3a8a]", Check],
                             ["answered", "Answered", "bg-[#94a3b8]", Check],
                             ["not_answered", "Not Answered", "bg-[#cbd5e1]", Check],
                             ["correct", "Correct", "bg-[#16a34a]", Check],
@@ -2498,7 +2498,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                               type="checkbox"
                               checked={pendingFilters.has(key)}
                               onChange={() => togglePendingFilter(key)}
-                              className="h-4 w-4 accent-[#2563eb]"
+                              className="h-4 w-4 accent-[#1e3a8a]"
                             />
                           </label>
                         ))}
@@ -2552,7 +2552,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 )}
               </div>
 
-              <div className="border-t border-[#e5e7eb] px-5 py-2">
+              <div className="border-t border-[#cbd5e1] px-5 py-2">
                 <button
                   type="button"
                   onClick={() => setSpeedOpen((v) => !v)}
@@ -2564,12 +2564,12 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 {speedOpen && (
                   <div className="flex items-center justify-between pb-2 pt-1 text-[11.5px] text-[#475569] tabular-nums">
                     <span>You: <strong className="text-[#111827]">{fmtShortTime(activeSol.timeSpentSec ?? 0)}</strong></span>
-                    <span>Avg: <strong className="text-[#2563eb]">{fmtShortTime(avgTimeSec)}</strong></span>
+                    <span>Avg: <strong className="text-[#1e3a8a]">{fmtShortTime(avgTimeSec)}</strong></span>
                   </div>
                 )}
               </div>
 
-              <div className="border-t border-[#e5e7eb] px-5 py-2">
+              <div className="border-t border-[#cbd5e1] px-5 py-2">
                 <button
                   type="button"
                   onClick={() => setQuestionInfoOpen((v) => !v)}
@@ -2587,12 +2587,12 @@ export function CbtExamClient({ testId }: { testId: string }) {
                 )}
               </div>
 
-              <div className="space-y-2 border-t border-[#e5e7eb] px-4 py-3">
+              <div className="space-y-2 border-t border-[#cbd5e1] px-4 py-3">
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setSolSummaryOpen(true)}
-                    className="h-8 rounded border border-[#93c5fd] bg-white text-[11.5px] font-semibold text-[#2563eb]"
+                    className="h-8 rounded border border-[#93c5fd] bg-white text-[11.5px] font-semibold text-[#1e3a8a]"
                   >
                     Question Paper
                   </button>
@@ -2600,7 +2600,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                     type="button"
                     disabled={solIdx <= 0}
                     onClick={() => setSolIdx((i) => Math.max(0, i - 1))}
-                    className="h-8 rounded border border-[#93c5fd] bg-white text-[11.5px] font-semibold text-[#2563eb] disabled:opacity-40"
+                    className="h-8 rounded border border-[#93c5fd] bg-white text-[11.5px] font-semibold text-[#1e3a8a] disabled:opacity-40"
                   >
                     Previous
                   </button>
@@ -2609,7 +2609,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                   type="button"
                   disabled={solIdx >= result.solutions.length - 1}
                   onClick={() => setSolIdx((i) => Math.min(result.solutions.length - 1, i + 1))}
-                  className="h-9 w-full rounded bg-[#2563eb] text-[12.5px] font-semibold text-white hover:bg-[#1d4ed8] disabled:opacity-50"
+                  className="h-9 w-full rounded bg-[#1e3a8a] text-[12.5px] font-semibold text-white hover:bg-[#172e6e] disabled:opacity-50"
                 >
                   Next
                 </button>
@@ -2621,7 +2621,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
         {solSummaryOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
             <div className="absolute inset-0 bg-black/45" onClick={() => setSolSummaryOpen(false)} />
-            <div className="relative z-10 w-full max-w-lg rounded-md border border-[#e5e7eb] bg-white p-5 shadow-xl">
+            <div className="relative z-10 w-full max-w-lg rounded-md border border-[#cbd5e1] bg-white p-5 shadow-xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-[16px] font-bold text-[#111827]">Test Summary</h2>
                 <button type="button" onClick={() => setSolSummaryOpen(false)} className="p-1 text-[#64748b]">

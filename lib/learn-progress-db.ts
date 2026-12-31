@@ -1986,3 +1986,37 @@ export async function deleteTestDraft(
     )
   );
 }
+
+export async function getTestAttemptCountsByTestId(): Promise<
+  Record<string, { totalAttempts: number; uniqueUsers: number }>
+> {
+  try {
+    await ensureLearnProgressSchema();
+    await ensureTestAttemptsTable();
+    const pool = getPool();
+    const res = await withDbRetry(() =>
+      pool.query<{
+        test_id: string;
+        total_attempts: number;
+        unique_users: number;
+      }>(
+        `SELECT
+           test_id,
+           COUNT(*)::int AS total_attempts,
+           COUNT(DISTINCT COALESCE(user_id, user_name))::int AS unique_users
+         FROM public.test_series_attempts
+         GROUP BY test_id`
+      )
+    );
+    const out: Record<string, { totalAttempts: number; uniqueUsers: number }> = {};
+    for (const r of res.rows) {
+      out[r.test_id] = {
+        totalAttempts: Number(r.total_attempts) || 0,
+        uniqueUsers: Number(r.unique_users) || 0,
+      };
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
