@@ -1413,3 +1413,84 @@ export async function revealSsoProviderSecret(provider: SsoProviderId): Promise<
   if (dbSecret) return dbSecret;
   return getEnvSsoCreds(provider).clientSecret;
 }
+
+// =========================================================================
+// User Subject Preferences (Enroll & Favorite)
+// =========================================================================
+
+export interface SubjectPreferenceItem {
+  moduleId: string;
+  enrolled: boolean;
+  favorite: boolean;
+}
+
+let prefsTableReady: Promise<void> | null = null;
+async function ensureSubjectPrefsTable(): Promise<void> {
+  if (!prefsTableReady) {
+    prefsTableReady = withDbRetry(async () => {
+      const pool = getPool();
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS public.user_subject_preferences (
+          user_id TEXT NOT NULL,
+          module_id TEXT NOT NULL,
+          enrolled BOOLEAN NOT NULL DEFAULT FALSE,
+          favorite BOOLEAN NOT NULL DEFAULT FALSE,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          PRIMARY KEY (user_id, module_id)
+        );
+      `);
+    }).catch((err) => {
+      prefsTableReady = null;
+      throw err;
+    });
+  }
+  await prefsTableReady;
+}
+
+export async function getUserSubjectPreferences(
+  userId: string
+): Promise<SubjectPreferenceItem[]> {
+  await ensureLearnProgressSchema();
+  await ensureSubjectPrefsTable();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query<{ module_id: string; enrolled: boolean; favorite: boolean }>(
+      `SELECT module_id, enrolled, favorite
+       FROM public.user_subject_preferences
+       WHERE user_id = $1`,
+      [userId]
+    )
+  );
+  return res.rows.map((r) => ({
+    moduleId: r.module_id,
+    enrolled: Boolean(r.enrolled),
+    favorite: Boolean(r.favorite),
+  }));
+}
+
+export async function upsertUserSubjectPreference(
+  userId: string,
+  input: SubjectPreferenceItem
+): Promise<void> {
+  await ensureLearnProgressSchema();
+  await ensureSubjectPrefsTable();
+  const pool = getPool();
+  await withDbRetry(async () => {
+    if (!input.enrolled && !input.favorite) {
+      await pool.query(
+        `DELETE FROM public.user_subject_preferences WHERE user_id = $1 AND module_id = $2`,
+        [userId, input.moduleId]
+      );
+      return;
+    }
+    await pool.query(
+      `INSERT INTO public.user_subject_preferences (user_id, module_id, enrolled, favorite, updated_at)
+       VALUES ($1, $2, $3, $4, NOW())
+       ON CONFLICT (user_id, module_id) DO UPDATE SET
+         enrolled = EXCLUDED.enrolled,
+         favorite = EXCLUDED.favorite,
+         updated_at = NOW()`,
+      [userId, input.moduleId, input.enrolled, input.favorite]
+    );
+  });
+}

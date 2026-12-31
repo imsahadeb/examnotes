@@ -54,12 +54,22 @@ export default function AccountPage() {
     <div className="flex min-h-screen flex-col bg-[#f8fafc]">
       <SiteHeader />
       <main className="mx-auto w-full max-w-[600px] flex-1 px-4 py-10">
-        <h1 className="text-[22px] font-bold tracking-[-0.01em] text-[#111827]">
-          Account &amp; Password
-        </h1>
-        <p className="mt-1 text-[13px] text-[#64748b]">
-          Manage your profile, email verification, and password.
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-[22px] font-bold tracking-[-0.01em] text-[#111827]">
+              Account &amp; Password
+            </h1>
+            <p className="mt-1 text-[13px] text-[#64748b]">
+              Manage your profile, email verification, and password.
+            </p>
+          </div>
+          <Link
+            href="/progress"
+            className="inline-flex h-8 items-center rounded border border-[#1e3a8a] bg-white px-3 text-[12px] font-semibold text-[#1e3a8a] transition hover:bg-[#1e3a8a] hover:text-white"
+          >
+            My Progress &rarr;
+          </Link>
+        </div>
         <div className="mt-6">
           <Suspense
             fallback={<div className="h-48 animate-pulse border border-[#cbd5e1] bg-white" />}

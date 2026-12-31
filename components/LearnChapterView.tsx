@@ -61,6 +61,9 @@ export interface LearnChapterViewProps {
   nextChapter: NavChapterRef | null;
   allModules: BookCatalogModule[];
   allChapters: BookCatalogChapter[];
+  /** Optional in-dashboard navigation callbacks (keeps reader inside /progress) */
+  onSelectChapter?: (chapterSlug: string) => void;
+  onBack?: () => void;
 }
 
 export function LearnChapterView({
@@ -75,6 +78,8 @@ export function LearnChapterView({
   nextChapter,
   allModules,
   allChapters,
+  onSelectChapter,
+  onBack,
 }: LearnChapterViewProps) {
   const { lang } = useLearnLanguage();
 
@@ -279,18 +284,48 @@ export function LearnChapterView({
         <div className="mt-8 border-t border-[#e5e7eb] px-3 pt-6 sm:mt-10 sm:px-0">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {prevChapter ? (
-              <Link
-                href={`/learn/${mod.slug}/${prevChapter.slug}`}
-                className="group flex h-full flex-col justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-left transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+              onSelectChapter ? (
+                <button
+                  type="button"
+                  onClick={() => onSelectChapter(prevChapter.slug)}
+                  className="group flex h-full w-full flex-col justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-left transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    {usingBn ? "আগের অধ্যায়" : "Previous Chapter"}
+                  </span>
+                  <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
+                    {prevChapter.chapterNumber}. {prevTitle}
+                  </span>
+                </button>
+              ) : (
+                <Link
+                  href={`/learn/${mod.slug}/${prevChapter.slug}`}
+                  className="group flex h-full flex-col justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-left transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    {usingBn ? "আগের অধ্যায়" : "Previous Chapter"}
+                  </span>
+                  <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
+                    {prevChapter.chapterNumber}. {prevTitle}
+                  </span>
+                </Link>
+              )
+            ) : onBack ? (
+              <button
+                type="button"
+                onClick={onBack}
+                className="group flex h-full w-full flex-col justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-left transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
               >
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
                   <ArrowLeft className="h-3.5 w-3.5" />
-                  {usingBn ? "আগের অধ্যায়" : "Previous Chapter"}
+                  Dashboard
                 </span>
                 <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
-                  {prevChapter.chapterNumber}. {prevTitle}
+                  Back to Dashboard
                 </span>
-              </Link>
+              </button>
             ) : (
               <Link
                 href={`/learn/${mod.slug}`}
@@ -307,18 +342,48 @@ export function LearnChapterView({
             )}
 
             {nextChapter ? (
-              <Link
-                href={`/learn/${mod.slug}/${nextChapter.slug}`}
-                className="group flex h-full flex-col items-end justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-right transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+              onSelectChapter ? (
+                <button
+                  type="button"
+                  onClick={() => onSelectChapter(nextChapter.slug)}
+                  className="group flex h-full w-full flex-col items-end justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-right transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
+                    {usingBn ? "পরের অধ্যায়" : "Next Chapter"}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
+                    {nextChapter.chapterNumber}. {nextTitle}
+                  </span>
+                </button>
+              ) : (
+                <Link
+                  href={`/learn/${mod.slug}/${nextChapter.slug}`}
+                  className="group flex h-full flex-col items-end justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-right transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
+                    {usingBn ? "পরের অধ্যায়" : "Next Chapter"}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
+                    {nextChapter.chapterNumber}. {nextTitle}
+                  </span>
+                </Link>
+              )
+            ) : onBack ? (
+              <button
+                type="button"
+                onClick={onBack}
+                className="group flex h-full w-full flex-col items-end justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-right transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
               >
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
-                  {usingBn ? "পরের অধ্যায়" : "Next Chapter"}
+                  Completed Subject
                   <ArrowRight className="h-3.5 w-3.5" />
                 </span>
                 <span className="mt-1.5 text-[14px] font-semibold leading-snug text-[#111827] group-hover:text-[#b91c1c]">
-                  {nextChapter.chapterNumber}. {nextTitle}
+                  Back to Dashboard
                 </span>
-              </Link>
+              </button>
             ) : (
               <Link
                 href="/"

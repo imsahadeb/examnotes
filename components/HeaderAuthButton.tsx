@@ -87,7 +87,7 @@ export function HeaderAuthButton() {
             )}
           </div>
           <Link
-            href="/learn"
+            href="/progress"
             onClick={() => setOpen(false)}
             className="flex items-center gap-2 px-3 py-2 text-[12.5px] font-medium text-[#334155] transition hover:bg-[#f8fafc] hover:text-[#1e3a8a]"
           >
