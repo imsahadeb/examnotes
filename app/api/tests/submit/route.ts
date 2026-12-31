@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
 import {
+  deleteTestDraft,
   getTestLeaderboardAndRank,
   saveTestAttempt,
   type TestSectionSummary,
@@ -11,6 +12,7 @@ import { buildExamPaperById } from "@/lib/test-paper-builder";
 
 const submitSchema = z.object({
   testId: z.string().min(1).max(200),
+  seed: z.string().max(120).optional(),
   answers: z.record(z.string(), z.number().int().min(0).max(10)),
   sectionTimes: z.record(z.string(), z.number().min(0)).optional(),
   questionTimes: z.record(z.string(), z.number().min(0)).optional(),
@@ -30,11 +32,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
   }
 
-  const { testId, answers, sectionTimes, questionTimes, timeSpentSec } = parsed.data;
+  const { testId, seed, answers, sectionTimes, questionTimes, timeSpentSec } = parsed.data;
 
   try {
     const [paper, session] = await Promise.all([
-      buildExamPaperById(testId),
+      buildExamPaperById(testId, seed),
       auth() as Promise<Session | null>,
     ]);
     if (!paper) {
@@ -158,6 +160,10 @@ export async function POST(req: Request) {
       timeSpentSec,
       attemptId
     );
+
+    if (userId) {
+      void deleteTestDraft(userId, paper.meta.id).catch(() => {});
+    }
 
     return NextResponse.json({
       attemptId,

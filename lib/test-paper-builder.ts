@@ -29,8 +29,39 @@ export interface BuiltExamPaper {
   questions: BuiltExamQuestion[];
 }
 
+function hashSeed(input: string): number {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffleWithSeed<T>(arr: T[], seedStr: string): T[] {
+  const out = [...arr];
+  const rand = mulberry32(hashSeed(seedStr));
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 export async function buildExamPaperById(
-  testId: string
+  testId: string,
+  seed?: string
 ): Promise<BuiltExamPaper | null> {
   const [modules, chapters] = await Promise.all([
     getCachedLearningModules(),
@@ -58,6 +89,7 @@ export async function buildExamPaperById(
   const questions: BuiltExamQuestion[] = [];
   const sectionCounts: { name: string; count: number }[] = [];
   let qNum = 1;
+  const cleanSeed = (seed || "").trim();
 
   meta.sections.forEach((sec, secIdx) => {
     const secChapters = chapters
@@ -93,26 +125,32 @@ export async function buildExamPaperById(
       }
     }
 
-    // Spread evenly across chapters for balanced coverage
-    const picked: BuiltExamQuestion[] = [];
+    // Spread evenly across chapters first, then deterministically shuffle if seeded
+    let picked: BuiltExamQuestion[] = [];
     const target = Math.min(sec.questions, pool.length);
     if (target > 0) {
-      const step = pool.length / target;
+      const workingPool = cleanSeed
+        ? shuffleWithSeed(pool, `${testId}:${cleanSeed}:${secIdx}:pool`)
+        : pool;
+      const step = workingPool.length / target;
       const used = new Set<number>();
       for (let i = 0; i < target; i++) {
-        const idx = Math.min(pool.length - 1, Math.floor(i * step));
+        const idx = Math.min(workingPool.length - 1, Math.floor(i * step));
         if (!used.has(idx)) {
           used.add(idx);
-          picked.push(pool[idx]);
+          picked.push(workingPool[idx]);
         }
       }
       if (picked.length < target) {
-        for (let i = 0; i < pool.length && picked.length < target; i++) {
+        for (let i = 0; i < workingPool.length && picked.length < target; i++) {
           if (!used.has(i)) {
             used.add(i);
-            picked.push(pool[i]);
+            picked.push(workingPool[i]);
           }
         }
+      }
+      if (cleanSeed) {
+        picked = shuffleWithSeed(picked, `${testId}:${cleanSeed}:${secIdx}:order`);
       }
     }
 

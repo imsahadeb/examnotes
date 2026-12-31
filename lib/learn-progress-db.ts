@@ -1639,6 +1639,19 @@ export async function saveTestAttempt(input: {
   return id;
 }
 
+export interface TestComparisonMetric {
+  score: number;
+  accuracy: number;
+  correct: number;
+  wrong: number;
+  timeSpentSec: number;
+}
+
+export interface TestComparisonStats {
+  average: TestComparisonMetric;
+  topper: TestComparisonMetric;
+}
+
 export async function getTestLeaderboardAndRank(
   testId: string,
   score: number,
@@ -1649,22 +1662,36 @@ export async function getTestLeaderboardAndRank(
   totalParticipants: number;
   percentile: number;
   leaderboard: TestLeaderboardEntry[];
+  comparison: TestComparisonStats;
 }> {
   await ensureLearnProgressSchema();
   await ensureTestAttemptsTable();
   const pool = getPool();
 
   return withDbRetry(async () => {
-    const [countRes, betterRes, topRes] = await Promise.all([
-      pool.query<{ cnt: number }>(
-        `SELECT COUNT(*)::int AS cnt FROM public.test_series_attempts WHERE test_id = $1`,
-        [testId]
-      ),
-      pool.query<{ cnt: number }>(
-        `SELECT COUNT(*)::int AS cnt
+    // 1 combined aggregate query for rank + average + topper stats (zero extra round-trips)
+    const [aggRes, topRes] = await Promise.all([
+      pool.query<{
+        total: number;
+        better: number;
+        avg_score: number | null;
+        avg_accuracy: number | null;
+        avg_correct: number | null;
+        avg_wrong: number | null;
+        avg_time: number | null;
+      }>(
+        `SELECT
+           COUNT(*)::int AS total,
+           COUNT(*) FILTER (
+             WHERE score > $2 OR (score = $2 AND time_spent_sec < $3)
+           )::int AS better,
+           AVG(score)::float AS avg_score,
+           AVG(accuracy)::float AS avg_accuracy,
+           AVG(correct)::float AS avg_correct,
+           AVG(wrong)::float AS avg_wrong,
+           AVG(time_spent_sec)::float AS avg_time
          FROM public.test_series_attempts
-         WHERE test_id = $1
-           AND (score > $2 OR (score = $2 AND time_spent_sec < $3))`,
+         WHERE test_id = $1`,
         [testId, score, timeSpentSec]
       ),
       pool.query<{
@@ -1673,9 +1700,11 @@ export async function getTestLeaderboardAndRank(
         score: number;
         max_marks: number;
         accuracy: number;
+        correct: number;
+        wrong: number;
         time_spent_sec: number;
       }>(
-        `SELECT id, user_name, score, max_marks, accuracy, time_spent_sec
+        `SELECT id, user_name, score, max_marks, accuracy, correct, wrong, time_spent_sec
          FROM public.test_series_attempts
          WHERE test_id = $1
          ORDER BY score DESC, time_spent_sec ASC
@@ -1684,8 +1713,9 @@ export async function getTestLeaderboardAndRank(
       ),
     ]);
 
-    const total = Math.max(1, countRes.rows[0]?.cnt ?? 1);
-    const rank = (betterRes.rows[0]?.cnt ?? 0) + 1;
+    const agg = aggRes.rows[0];
+    const total = Math.max(1, agg?.total ?? 1);
+    const rank = (agg?.better ?? 0) + 1;
     const percentile =
       total === 1
         ? 100
@@ -1701,7 +1731,33 @@ export async function getTestLeaderboardAndRank(
       isCurrentUser: r.id === currentAttemptId,
     }));
 
-    return { rank, totalParticipants: total, percentile, leaderboard };
+    const topperRow = topRes.rows[0];
+    const comparison: TestComparisonStats = {
+      average: {
+        score: Number((agg?.avg_score ?? score).toFixed(2)),
+        accuracy: Number((agg?.avg_accuracy ?? 0).toFixed(2)),
+        correct: Number((agg?.avg_correct ?? 0).toFixed(1)),
+        wrong: Number((agg?.avg_wrong ?? 0).toFixed(1)),
+        timeSpentSec: Math.round(agg?.avg_time ?? timeSpentSec),
+      },
+      topper: topperRow
+        ? {
+            score: Number(topperRow.score),
+            accuracy: Number(topperRow.accuracy),
+            correct: Number(topperRow.correct),
+            wrong: Number(topperRow.wrong),
+            timeSpentSec: Number(topperRow.time_spent_sec),
+          }
+        : {
+            score,
+            accuracy: 0,
+            correct: 0,
+            wrong: 0,
+            timeSpentSec,
+          },
+    };
+
+    return { rank, totalParticipants: total, percentile, leaderboard, comparison };
   });
 }
 
@@ -1761,4 +1817,172 @@ export async function listUserTestAttempts(
     sectionSummary: Array.isArray(r.section_summary_json) ? r.section_summary_json : [],
     submittedAt: String(r.submitted_at),
   }));
+}
+
+// =========================================================================
+// Cross-Device Checkpoint Draft Sync (low-load PK upserts)
+// =========================================================================
+
+export interface TestDraftRecord {
+  testId: string;
+  seed: string;
+  answers: Record<string, number>;
+  marked: Record<string, boolean>;
+  visited: Record<string, boolean>;
+  currentIdx: number;
+  timeLeftSec: number;
+  sectionTimes: Record<string, number>;
+  questionTimes: Record<string, number>;
+  paused: boolean;
+  lang: "en" | "bn";
+  updatedAt: number;
+}
+
+let testDraftsTableReady: Promise<void> | null = null;
+async function ensureTestDraftsTable(): Promise<void> {
+  if (!testDraftsTableReady) {
+    testDraftsTableReady = withDbRetry(async () => {
+      const pool = getPool();
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS public.test_series_drafts (
+          user_id TEXT NOT NULL,
+          test_id TEXT NOT NULL,
+          seed TEXT NOT NULL DEFAULT '',
+          answers_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+          marked_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+          visited_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+          current_idx INT NOT NULL DEFAULT 0,
+          time_left_sec INT NOT NULL DEFAULT 0,
+          section_times_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+          question_times_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+          paused BOOLEAN NOT NULL DEFAULT FALSE,
+          lang TEXT NOT NULL DEFAULT 'en',
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          PRIMARY KEY (user_id, test_id)
+        );
+      `);
+    }).catch((err) => {
+      testDraftsTableReady = null;
+      throw err;
+    });
+  }
+  await testDraftsTableReady;
+}
+
+export async function getTestDraft(
+  userId: string,
+  testId: string
+): Promise<TestDraftRecord | null> {
+  await ensureLearnProgressSchema();
+  await ensureTestDraftsTable();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query<{
+      test_id: string;
+      seed: string;
+      answers_json: Record<string, number>;
+      marked_json: Record<string, boolean>;
+      visited_json: Record<string, boolean>;
+      current_idx: number;
+      time_left_sec: number;
+      section_times_json: Record<string, number>;
+      question_times_json: Record<string, number>;
+      paused: boolean;
+      lang: string;
+      updated_at: Date | string;
+    }>(
+      `SELECT test_id, seed, answers_json, marked_json, visited_json,
+              current_idx, time_left_sec, section_times_json, question_times_json,
+              paused, lang, updated_at
+       FROM public.test_series_drafts
+       WHERE user_id = $1 AND test_id = $2
+       LIMIT 1`,
+      [userId, testId]
+    )
+  );
+  const r = res.rows[0];
+  if (!r) return null;
+  return {
+    testId: r.test_id,
+    seed: r.seed || "",
+    answers: r.answers_json && typeof r.answers_json === "object" ? r.answers_json : {},
+    marked: r.marked_json && typeof r.marked_json === "object" ? r.marked_json : {},
+    visited: r.visited_json && typeof r.visited_json === "object" ? r.visited_json : {},
+    currentIdx: Number(r.current_idx) || 0,
+    timeLeftSec: Number(r.time_left_sec) || 0,
+    sectionTimes:
+      r.section_times_json && typeof r.section_times_json === "object"
+        ? r.section_times_json
+        : {},
+    questionTimes:
+      r.question_times_json && typeof r.question_times_json === "object"
+        ? r.question_times_json
+        : {},
+    paused: Boolean(r.paused),
+    lang: r.lang === "bn" ? "bn" : "en",
+    updatedAt: new Date(r.updated_at).getTime() || Date.now(),
+  };
+}
+
+export async function upsertTestDraft(
+  userId: string,
+  draft: Omit<TestDraftRecord, "updatedAt">
+): Promise<void> {
+  await ensureLearnProgressSchema();
+  await ensureTestDraftsTable();
+  const pool = getPool();
+  await withDbRetry(() =>
+    pool.query(
+      `INSERT INTO public.test_series_drafts (
+         user_id, test_id, seed, answers_json, marked_json, visited_json,
+         current_idx, time_left_sec, section_times_json, question_times_json,
+         paused, lang, updated_at
+       ) VALUES (
+         $1, $2, $3, $4::jsonb, $5::jsonb, $6::jsonb,
+         $7, $8, $9::jsonb, $10::jsonb,
+         $11, $12, NOW()
+       )
+       ON CONFLICT (user_id, test_id) DO UPDATE SET
+         seed = EXCLUDED.seed,
+         answers_json = EXCLUDED.answers_json,
+         marked_json = EXCLUDED.marked_json,
+         visited_json = EXCLUDED.visited_json,
+         current_idx = EXCLUDED.current_idx,
+         time_left_sec = EXCLUDED.time_left_sec,
+         section_times_json = EXCLUDED.section_times_json,
+         question_times_json = EXCLUDED.question_times_json,
+         paused = EXCLUDED.paused,
+         lang = EXCLUDED.lang,
+         updated_at = NOW()`,
+      [
+        userId,
+        draft.testId,
+        draft.seed,
+        JSON.stringify(draft.answers),
+        JSON.stringify(draft.marked),
+        JSON.stringify(draft.visited),
+        draft.currentIdx,
+        draft.timeLeftSec,
+        JSON.stringify(draft.sectionTimes),
+        JSON.stringify(draft.questionTimes),
+        draft.paused,
+        draft.lang,
+      ]
+    )
+  );
+}
+
+export async function deleteTestDraft(
+  userId: string,
+  testId: string
+): Promise<void> {
+  await ensureLearnProgressSchema();
+  await ensureTestDraftsTable();
+  const pool = getPool();
+  await withDbRetry(() =>
+    pool.query(
+      `DELETE FROM public.test_series_drafts WHERE user_id = $1 AND test_id = $2`,
+      [userId, testId]
+    )
+  );
 }

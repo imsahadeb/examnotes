@@ -2,12 +2,15 @@ import { NextResponse } from "next/server";
 import { buildExamPaperById } from "@/lib/test-paper-builder";
 
 export async function GET(
-  _req: Request,
+  req: Request,
   context: { params: Promise<{ testId: string }> }
 ) {
   const { testId } = await context.params;
+  const url = new URL(req.url);
+  const seed = url.searchParams.get("seed") || undefined;
+
   try {
-    const paper = await buildExamPaperById(testId);
+    const paper = await buildExamPaperById(testId, seed);
     if (!paper) {
       return NextResponse.json({ error: "Test not found" }, { status: 404 });
     }
