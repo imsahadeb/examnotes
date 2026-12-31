@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronDown, Home, Loader2, Menu, Search, X } from "lucide-react";
 import { HeaderAuthButton } from "@/components/HeaderAuthButton";
+import { HeaderContactButton } from "@/components/HeaderContactButton";
 import {
   DrawerMetaSummary,
   HeaderMetaWidget,
@@ -738,13 +739,7 @@ export function SiteHeader({
             )}
           </button>
 
-          <Link
-            href="/"
-            className="hidden h-8 items-center gap-1.5 rounded-[4px] bg-[#b91c1c] px-3.5 text-[12px] font-semibold text-white transition hover:bg-[#991b1b] sm:inline-flex"
-          >
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>Study Notes</span>
-          </Link>
+          <HeaderContactButton />
 
           <HeaderAuthButton />
         </div>
