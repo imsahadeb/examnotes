@@ -8,6 +8,7 @@ import Twitter from "next-auth/providers/twitter";
 import { sendWelcomeEmail } from "@/lib/auth-email";
 import {
   getActiveSsoProviders,
+  getAuthSettingsResolved,
   getOrCreateAuthSecret,
   upsertAuthUser,
   verifyEmailPassword,
@@ -30,10 +31,13 @@ export async function getEnabledAuthProviders(): Promise<SupportedAuthProvider[]
 }
 
 async function buildDynamicConfig(): Promise<NextAuthConfig> {
-  const [activeSso, authSecret] = await Promise.all([
+  const [activeSso, authSecret, authSettings] = await Promise.all([
     getActiveSsoProviders(),
     getOrCreateAuthSecret(),
+    getAuthSettingsResolved(),
   ]);
+  const parsedDays = Math.floor(Number(authSettings.session_days));
+  const sessionDays = Number.isFinite(parsedDays) && parsedDays >= 7 ? Math.min(365, parsedDays) : 7;
   const providers: NextAuthConfig["providers"] = [
     Credentials({
       name: "Email and Password",
@@ -99,7 +103,8 @@ async function buildDynamicConfig(): Promise<NextAuthConfig> {
     secret: authSecret,
     session: {
       strategy: "jwt",
-      maxAge: 60 * 60 * 24 * 30,
+      maxAge: 60 * 60 * 24 * sessionDays,
+      updateAge: 60 * 60 * 24, // auto-renews session expiry every 24h on active visit
     },
     pages: {
       signIn: "/login",

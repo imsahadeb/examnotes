@@ -249,35 +249,48 @@ export function playQuizSound(kind: "correct" | "wrong"): void {
     const now = ctx.currentTime;
 
     if (kind === "correct") {
-      // Pleasant ascending two-note chime
+      // Clear ascending two-note chime (audible on laptop & mobile speakers)
       const notes = [523.25, 659.25]; // C5 -> E5
       notes.forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now + i * 0.085);
-        gain.gain.setValueAtTime(0.0001, now + i * 0.085);
-        gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.085 + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.085 + 0.22);
+        osc.frequency.setValueAtTime(freq, now + i * 0.09);
+        gain.gain.setValueAtTime(0.0001, now + i * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.52, now + i * 0.09 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.3);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start(now + i * 0.085);
-        osc.stop(now + i * 0.085 + 0.24);
+        osc.start(now + i * 0.09);
+        osc.stop(now + i * 0.09 + 0.32);
       });
     } else {
-      // Soft low descending tone
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.exponentialRampToValueAtTime(165, now + 0.18);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.1, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.24);
+      // Crisp two-pulse low-mid descending buzz (380 Hz -> 260 Hz, cuts through small speakers)
+      const pulses = [
+        { start: 0, from: 380, to: 320, dur: 0.12 },
+        { start: 0.13, from: 310, to: 255, dur: 0.18 },
+      ];
+      pulses.forEach((p) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(p.from, now + p.start);
+        osc.frequency.exponentialRampToValueAtTime(p.to, now + p.start + p.dur);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1400, now + p.start);
+
+        gain.gain.setValueAtTime(0.0001, now + p.start);
+        gain.gain.exponentialRampToValueAtTime(0.45, now + p.start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + p.start + p.dur);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + p.start);
+        osc.stop(now + p.start + p.dur + 0.02);
+      });
     }
   } catch {
     // Ignore audio errors on restricted devices

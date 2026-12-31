@@ -1,20 +1,34 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, ExternalLink, RotateCcw, Volume2, VolumeX, XCircle } from "lucide-react";
+import { CheckCircle2, ExternalLink, RotateCcw, XCircle } from "lucide-react";
+import { FormattedQuestionText } from "@/components/FormattedQuestionText";
 import {
-  isQuizSoundEnabled,
   playQuizSound,
   readLearnQuizStats,
-  resetLearnQuizAttempt,
   saveLearnQuizAttempt,
-  setQuizSoundEnabled,
   useLearnQuizStats,
 } from "@/lib/learn-tracking";
 import type { LearnQuizItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 type FilterMode = "all" | "pyq" | "practice";
+
+// In-memory live practice selections (never persists erasure of saved DB score).
+// Automatically cleared on page reload or when clicking "Clear Answers" / switching chapters.
+const SESSION_ANSWERS: Record<string, Record<number, number>> = {};
+const SESSION_EVENT = "ir-quiz-session-change";
+
+export function clearChapterSessionAnswers(chapterId?: string): void {
+  if (chapterId) {
+    delete SESSION_ANSWERS[chapterId];
+  } else {
+    for (const k of Object.keys(SESSION_ANSWERS)) delete SESSION_ANSWERS[k];
+  }
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(SESSION_EVENT));
+  }
+}
 
 export interface LearnQuizProps {
   items: LearnQuizItem[];
@@ -41,16 +55,23 @@ export function LearnQuiz({
   const quizStatsMap = useLearnQuizStats();
   const [localAnswers, setLocalAnswers] = useState<Record<number, number>>({});
   const [filter, setFilter] = useState<FilterMode>("all");
-  const [soundOn, setSoundOn] = useState(true);
 
+  // Auto-reset visible selections when chapter changes — NEVER deletes saved performance
   useEffect(() => {
-    setSoundOn(isQuizSoundEnabled());
-  }, []);
+    if (!chapterId) {
+      setLocalAnswers({});
+      return;
+    }
+    setLocalAnswers(SESSION_ANSWERS[chapterId] ? { ...SESSION_ANSWERS[chapterId] } : {});
+    const onSync = () => {
+      setLocalAnswers(SESSION_ANSWERS[chapterId] ? { ...SESSION_ANSWERS[chapterId] } : {});
+    };
+    window.addEventListener(SESSION_EVENT, onSync);
+    return () => window.removeEventListener(SESSION_EVENT, onSync);
+  }, [chapterId]);
 
   const savedAttempt = chapterId ? quizStatsMap[chapterId] : undefined;
-  const answers: Record<number, number> = chapterId
-    ? (savedAttempt?.answers ?? localAnswers)
-    : localAnswers;
+  const answers: Record<number, number> = localAnswers;
 
   const hasPyqTag = useMemo(
     () => items.some((q) => q.isPyq || q.examTag),
@@ -91,41 +112,48 @@ export function LearnQuiz({
     playQuizSound(isCorrect ? "correct" : "wrong");
 
     if (chapterId) {
-      const currentSaved = readLearnQuizStats()[chapterId]?.answers ?? {};
+      const currentSession = SESSION_ANSWERS[chapterId] ?? {};
       const nextAnswers: Record<number, number> = {
-        ...currentSaved,
+        ...currentSession,
         [globalIdx]: oIdx,
       };
+      SESSION_ANSWERS[chapterId] = nextAnswers;
+      setLocalAnswers(nextAnswers);
+      window.dispatchEvent(new Event(SESSION_EVENT));
+
       const nextAnswered = Object.keys(nextAnswers).length;
       const nextCorrect = scoringItems.reduce(
         (acc, item, idx) => (nextAnswers[idx] === item.correctIndex ? acc + 1 : acc),
         0
       );
-      setLocalAnswers(nextAnswers);
-      saveLearnQuizAttempt(chapterId, {
-        answers: nextAnswers,
-        correct: nextCorrect,
-        answered: nextAnswered,
-        total: displayTotal,
-        updatedAt: Date.now(),
-      });
+
+      // Preserve saved performance: only overwrite DB/localStorage when this attempt
+      // has at least as many answers (or improves score on equal count).
+      const prevSaved = readLearnQuizStats()[chapterId];
+      if (
+        !prevSaved ||
+        nextAnswered > prevSaved.answered ||
+        (nextAnswered === prevSaved.answered && nextCorrect >= prevSaved.correct)
+      ) {
+        saveLearnQuizAttempt(chapterId, {
+          answers: nextAnswers,
+          correct: nextCorrect,
+          answered: nextAnswered,
+          total: displayTotal,
+          updatedAt: Date.now(),
+        });
+      }
     } else {
       setLocalAnswers((prev) => ({ ...prev, [origIdx]: oIdx }));
     }
   }
 
-  function handleReset() {
+  function handleClearAnswers() {
+    // Clears ONLY the current on-screen selections — NEVER deletes saved overall score!
     setLocalAnswers({});
     if (chapterId) {
-      resetLearnQuizAttempt(chapterId);
+      clearChapterSessionAnswers(chapterId);
     }
-  }
-
-  function toggleSound() {
-    const next = !soundOn;
-    setSoundOn(next);
-    setQuizSoundEnabled(next);
-    if (next) playQuizSound("correct");
   }
 
   return (
@@ -149,39 +177,26 @@ export function LearnQuiz({
           </h2>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleSound}
-            title={soundOn ? "Mute quiz sounds" : "Enable quiz sounds"}
-            aria-label={soundOn ? "Mute quiz sounds" : "Enable quiz sounds"}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-[4px] border px-2 py-1 text-[11.5px] font-semibold transition",
-              soundOn
-                ? "border-[#cbd5e1] bg-white text-[#1e3a8a] hover:border-[#1e3a8a]"
-                : "border-[#e2e8f0] bg-[#f8fafc] text-[#94a3b8] hover:text-[#475569]"
-            )}
-          >
-            {soundOn ? (
-              <Volume2 className="h-3.5 w-3.5" />
-            ) : (
-              <VolumeX className="h-3.5 w-3.5" />
-            )}
-          </button>
-          {answeredCount > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          {!compact && savedAttempt && savedAttempt.answered > 0 && (
+            <span className="rounded-[4px] border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-1 text-[12px] font-bold tabular-nums text-[#166534]">
+              Best: {savedAttempt.correct} / {savedAttempt.answered}
+            </span>
+          )}
+          {!compact && answeredCount > 0 && (
             <span className="rounded-[4px] border border-[#1e3a8a]/30 bg-[#eff6ff] px-2.5 py-1 text-[12px] font-bold tabular-nums text-[#1e3a8a]">
-              Score: {score} / {answeredCount}
-              {!compact ? ` · ${accuracyPct}%` : ""}
+              Score: {score} / {answeredCount} · {accuracyPct}%
             </span>
           )}
           {answeredCount > 0 && !compact && (
             <button
               type="button"
-              onClick={handleReset}
+              onClick={handleClearAnswers}
+              title="Clear selected answers to reattempt without deleting your saved score"
               className="inline-flex items-center gap-1 rounded-[4px] border border-[#cbd5e1] bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#475569] transition hover:border-[#b91c1c] hover:text-[#b91c1c]"
             >
               <RotateCcw className="h-3 w-3" />
-              Reset
+              Clear Answers
             </button>
           )}
         </div>
@@ -213,7 +228,7 @@ export function LearnQuiz({
         </div>
       )}
 
-      <div className="divide-y divide-[#dbeafe]">
+      <div className={cn("divide-y", compact ? "divide-[#dbeafe]" : "divide-[#cbd5e1]")}>
         {visibleEntries.map(({ q, origIdx }) => {
           const globalIdx = startNumber - 1 + origIdx;
           const picked = chapterId ? answers[globalIdx] : answers[origIdx];
@@ -224,11 +239,11 @@ export function LearnQuiz({
           return (
             <div
               key={origIdx}
-              className={cn(compact ? "py-2.5" : "py-4", "first:pt-0 last:pb-0")}
+              className={cn(compact ? "py-3" : "py-6", "first:pt-0 last:pb-0")}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0 flex-1 font-bold leading-snug text-[#172e6e]">
-                  {num}. {q.question}
+                  <FormattedQuestionText text={q.question} prefix={`${num}.`} />
                 </div>
                 {q.examTag &&
                   (q.refUrl ? (
@@ -264,8 +279,7 @@ export function LearnQuiz({
 
               <div
                 className={cn(
-                  "mt-2 grid gap-1.5",
-                  compact ? "grid-cols-1 sm:grid-cols-2" : "sm:grid-cols-2 sm:gap-2"
+                  compact ? "mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2" : "mt-3 grid gap-2 sm:grid-cols-2"
                 )}
               >
                 {q.options.map((opt, oIdx) => {
@@ -276,7 +290,16 @@ export function LearnQuiz({
                       key={oIdx}
                       type="button"
                       disabled={isAnswered}
-                      onClick={() => handleSelect(origIdx, oIdx, q)}
+                      onMouseDown={(e) => e.stopPropagation()}
+                      onMouseUp={(e) => e.stopPropagation()}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onPointerUp={(e) => e.stopPropagation()}
+                      onTouchStart={(e) => e.stopPropagation()}
+                      onTouchEnd={(e) => e.stopPropagation()}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleSelect(origIdx, oIdx, q);
+                      }}
                       className={cn(
                         "flex items-center justify-between gap-2 rounded-md border text-left transition",
                         compact ? "px-2.5 py-1.5 text-[0.92em]" : "px-3 py-2",

@@ -6,6 +6,7 @@ import { Check, Copy, Eye, EyeOff, Loader2, RefreshCw } from "lucide-react";
 type SsoProviderId = "google" | "github" | "twitter" | "facebook";
 type CoreKeyId =
   | "auth_secret"
+  | "session_days"
   | "admin_api_key"
   | "cron_secret"
   | "resend_api_key"

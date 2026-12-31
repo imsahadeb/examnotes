@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Loader2, Volume2, VolumeX } from "lucide-react";
+import {
+  isQuizSoundEnabled,
+  playQuizSound,
+  setQuizSoundEnabled,
+} from "@/lib/learn-tracking";
 
 interface AccountClientProps {
   name: string | null;
@@ -26,6 +31,18 @@ export function AccountClient({
 
   const [resending, setResending] = useState(false);
   const [verifyMsg, setVerifyMsg] = useState<string | null>(null);
+  const [soundOn, setSoundOn] = useState(true);
+
+  useEffect(() => {
+    setSoundOn(isQuizSoundEnabled());
+  }, []);
+
+  function handleSoundToggle() {
+    const next = !soundOn;
+    setSoundOn(next);
+    setQuizSoundEnabled(next);
+    if (next) playQuizSound("correct");
+  }
 
   async function handleResend() {
     setVerifyMsg(null);
@@ -99,6 +116,32 @@ export function AccountClient({
             <dt className="text-[#64748b]">Sign-in method</dt>
             <dd className="capitalize font-medium text-[#111827]">
               {provider === "credentials" ? "Email & Password" : provider}
+            </dd>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 py-2.5">
+            <dt className="text-[#64748b]">Quiz sound effects</dt>
+            <dd>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={soundOn}
+                onClick={handleSoundToggle}
+                className={`inline-flex items-center gap-2 rounded-[3px] border px-3 py-1 text-[12px] font-semibold transition ${
+                  soundOn
+                    ? "border-[#1e3a8a] bg-[#eff6ff] text-[#1e3a8a]"
+                    : "border-[#cbd5e1] bg-[#f8fafc] text-[#64748b]"
+                }`}
+              >
+                {soundOn ? (
+                  <>
+                    <Volume2 className="h-3.5 w-3.5" /> On
+                  </>
+                ) : (
+                  <>
+                    <VolumeX className="h-3.5 w-3.5" /> Muted
+                  </>
+                )}
+              </button>
             </dd>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 py-2.5">

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { FormattedQuestionText } from "@/components/FormattedQuestionText";
 import {
   ArrowLeft,
   Check,
@@ -1262,7 +1263,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                         : "text-[15px]"
                     }`}
                   >
-                    {qText}
+                    <FormattedQuestionText text={qText} />
                   </div>
 
                   <div className="mt-5 space-y-2.5">
@@ -2275,8 +2276,7 @@ export function CbtExamClient({ testId }: { testId: string }) {
                     : "text-[16.5px]"
                 }`}
               >
-                <span className="font-semibold text-[#334155]">Question: </span>
-                {qText}
+                <FormattedQuestionText text={qText} prefix="Question:" />
               </div>
 
               <div className="mt-5 space-y-3">

@@ -1187,7 +1187,8 @@ export type AuthSettingKey =
   | "site_url"
   | "resend_api_key"
   | "email_from"
-  | "admin_emails";
+  | "admin_emails"
+  | "session_days";
 
 const AUTH_SETTING_KEYS: AuthSettingKey[] = [
   "auth_secret",
@@ -1195,6 +1196,7 @@ const AUTH_SETTING_KEYS: AuthSettingKey[] = [
   "resend_api_key",
   "email_from",
   "admin_emails",
+  "session_days",
 ];
 
 const AUTH_SECRET_KEYS = new Set<AuthSettingKey>(["auth_secret", "resend_api_key"]);
@@ -1211,6 +1213,8 @@ function getEnvAuthSetting(key: AuthSettingKey): string {
       return (process.env.EMAIL_FROM || "").trim().replace(/^['"]|['"]$/g, "");
     case "admin_emails":
       return (process.env.ADMIN_EMAILS || "").trim();
+    case "session_days":
+      return (process.env.AUTH_SESSION_DAYS || "7").trim();
   }
 }
 
@@ -1255,6 +1259,7 @@ export async function getAuthSettingsResolved(): Promise<Record<AuthSettingKey, 
     resend_api_key: getEnvAuthSetting("resend_api_key"),
     email_from: getEnvAuthSetting("email_from"),
     admin_emails: getEnvAuthSetting("admin_emails"),
+    session_days: getEnvAuthSetting("session_days"),
   };
 
   try {

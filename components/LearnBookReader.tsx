@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { LearnChapterBody } from "@/components/LearnChapterBody";
 import { LearnLangToggle, useLearnLanguage } from "@/components/LearnLanguage";
-import { LearnQuiz } from "@/components/LearnQuiz";
+import { LearnQuiz, clearChapterSessionAnswers } from "@/components/LearnQuiz";
 import { LearnChapterCoverGraphic } from "@/components/LearnVisuals";
 import {
   compileBlocksToPageHtml,
@@ -30,7 +30,7 @@ import {
   type BookFlowBlock,
 } from "@/lib/learn-book-pages";
 import { getBengaliChapter, hasBengaliSupport } from "@/lib/learn-bn";
-import { markLearnChapterComplete } from "@/lib/learn-tracking";
+import { markLearnChapterComplete, useLearnQuizStats } from "@/lib/learn-tracking";
 import type {
   LearnQuizItem,
   LearningChapterBnContent,
@@ -242,7 +242,7 @@ function calcInitialBookBox(dockedSidebar: boolean): { w: number; h: number } {
 
 function stopForInteractive(e: React.SyntheticEvent) {
   const target = e.target as HTMLElement | null;
-  if (target?.closest("button, a, input, label, select, textarea, table")) {
+  if (target?.closest("button, a, input, label, select, textarea, table, #quick-quiz, [data-quiz-interactive]")) {
     e.stopPropagation();
   }
 }
@@ -257,6 +257,19 @@ function BookReaderOverlay({
   const { lang } = useLearnLanguage();
   const hasCodeBn = hasBengaliSupport(props.moduleSlug);
   const prevLangRef = useRef(lang);
+  const bookQuizStats = useLearnQuizStats();
+  const activeBookChapterId = useMemo(() => {
+    const found = props.allChapters?.find((c) => c.slug === props.chapterSlug);
+    return found?.id;
+  }, [props.allChapters, props.chapterSlug]);
+  const activeBookAttempt = activeBookChapterId ? bookQuizStats[activeBookChapterId] : undefined;
+
+  // Auto-clear visual quiz selections when switching chapters in Book Mode (keeps saved score intact)
+  useEffect(() => {
+    if (activeBookChapterId) {
+      clearChapterSessionAnswers(activeBookChapterId);
+    }
+  }, [activeBookChapterId]);
 
   const [theme, setTheme] = useState<ReaderTheme>(() => {
     try {
@@ -1608,26 +1621,21 @@ function BookReaderOverlay({
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={toggleSound}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-[3px] border px-2.5 py-1 font-semibold transition",
-              soundOn
-                ? "border-[#1e3a8a] bg-[#eff6ff] text-[#1e3a8a]"
-                : "border-[#d1d5db] bg-white text-[#64748b]"
-            )}
-            title="Toggle page flip sound"
-          >
-            {soundOn ? (
-              <Volume2 className="h-3.5 w-3.5" />
-            ) : (
-              <VolumeX className="h-3.5 w-3.5" />
-            )}
-            <span className="hidden sm:inline">
-              {soundOn ? "Sound" : "Muted"}
+          {activeBookAttempt && activeBookAttempt.answered > 0 && (
+            <span className="inline-flex items-center gap-2">
+              <span className="inline-flex items-center rounded-[3px] border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-1 text-[11.5px] font-bold tabular-nums text-[#166534]">
+                Best: {activeBookAttempt.correct} / {activeBookAttempt.answered}
+              </span>
+              <button
+                type="button"
+                onClick={() => activeBookChapterId && clearChapterSessionAnswers(activeBookChapterId)}
+                title="Clear on-screen answers to practice again (keeps your saved score)"
+                className="inline-flex items-center rounded-[3px] border border-[#cbd5e1] bg-white px-2 py-1 text-[11px] font-semibold text-[#475569] hover:border-[#b91c1c] hover:text-[#b91c1c]"
+              >
+                Clear
+              </button>
             </span>
-          </button>
+          )}
 
           <button
             type="button"
@@ -2081,9 +2089,13 @@ function BookReaderOverlay({
                     {/* Clean zero-scroll book page body (overflow-hidden — content flows to next page!) */}
                     <div
                       className="ir-book-page-scroll min-h-0 flex-1 overflow-hidden select-text"
+                      onClick={stopForInteractive}
                       onMouseDown={stopForInteractive}
+                      onMouseUp={stopForInteractive}
                       onPointerDown={stopForInteractive}
+                      onPointerUp={stopForInteractive}
                       onTouchStart={stopForInteractive}
+                      onTouchEnd={stopForInteractive}
                     >
                       {renderPageContent(page)}
                     </div>

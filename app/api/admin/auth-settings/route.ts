@@ -12,6 +12,7 @@ import { getAllSecretsStatus, updateSecrets } from "@/lib/llm-store";
 
 export type CoreKeyId =
   | "auth_secret"
+  | "session_days"
   | "admin_api_key"
   | "cron_secret"
   | "resend_api_key"
@@ -41,6 +42,13 @@ const META: Record<
     help: "Signs Auth.js JWT cookies. Auto-generated in PostgreSQL if missing in .env.",
     isSecret: true,
     canRegenerate: true,
+  },
+  session_days: {
+    env: "AUTH_SESSION_DAYS",
+    label: "Login Session Duration (Days)",
+    help: "Default 7 days (minimum 7). Auto-renews every 24h on active visits.",
+    isSecret: false,
+    canRegenerate: false,
   },
   admin_api_key: {
     env: "ADMIN_API_KEY",
@@ -88,6 +96,7 @@ const META: Record<
 
 const ORDER: CoreKeyId[] = [
   "auth_secret",
+  "session_days",
   "admin_api_key",
   "cron_secret",
   "resend_api_key",
@@ -135,6 +144,7 @@ async function buildCoreKeys(): Promise<CoreKeyItem[]> {
 const putSchema = z.object({
   id: z.enum([
     "auth_secret",
+    "session_days",
     "admin_api_key",
     "cron_secret",
     "resend_api_key",
@@ -201,7 +211,16 @@ export async function PUT(req: Request) {
       if (!trimmed) {
         return NextResponse.json({ error: "Value cannot be empty" }, { status: 400 });
       }
-      if (id === "admin_api_key" || id === "cron_secret") {
+      if (id === "session_days") {
+        const n = Math.floor(Number(trimmed));
+        if (!Number.isFinite(n) || n < 7 || n > 365) {
+          return NextResponse.json(
+            { error: "Session duration must be between 7 and 365 days." },
+            { status: 400 }
+          );
+        }
+        await saveAuthSetting("session_days", String(n));
+      } else if (id === "admin_api_key" || id === "cron_secret") {
         await updateSecrets({ [id]: trimmed });
       } else {
         await saveAuthSetting(id as AuthSettingKey, trimmed);
