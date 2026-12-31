@@ -111,6 +111,19 @@ export function ProgressDashboardClient({
   const [notice, setNotice] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [testHistory, setTestHistory] = useState<
+    {
+      id: string;
+      testId: string;
+      testTitle: string;
+      score: number;
+      maxMarks: number;
+      negativeMarks: number;
+      accuracy: number;
+      timeSpentSec: number;
+      submittedAt: string;
+    }[]
+  >([]);
   const [activeReader, setActiveReader] = useState<{
     moduleId: string;
     moduleSlug: string;
@@ -171,6 +184,28 @@ export function ProgressDashboardClient({
         }
         setPrefs(next);
         writeLocalPrefs(next);
+      } catch {
+        // Silent background sync
+      }
+    })();
+    void (async () => {
+      try {
+        const res = await fetch("/api/tests/history");
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          attempts?: {
+            id: string;
+            testId: string;
+            testTitle: string;
+            score: number;
+            maxMarks: number;
+            negativeMarks: number;
+            accuracy: number;
+            timeSpentSec: number;
+            submittedAt: string;
+          }[];
+        };
+        if (Array.isArray(data.attempts)) setTestHistory(data.attempts);
       } catch {
         // Silent background sync
       }
@@ -1078,20 +1113,10 @@ export function ProgressDashboardClient({
         )}
 
         {/* SUBJECT-WISE CURATED TESTS */}
-        {tab === "subject_tests" && (
-          <TestSeriesGrid
-            items={subjectTests}
-            onStart={(item) => showComingSoonNotice(item.title)}
-          />
-        )}
+        {tab === "subject_tests" && <TestSeriesGrid items={subjectTests} />}
 
         {/* FULL-LENGTH TEST SERIES */}
-        {tab === "full_tests" && (
-          <TestSeriesGrid
-            items={fullLengthTests}
-            onStart={(item) => showComingSoonNotice(item.title)}
-          />
-        )}
+        {tab === "full_tests" && <TestSeriesGrid items={fullLengthTests} />}
 
         {/* WEAK TOPICS */}
         {tab === "weak_topics" && (
@@ -1151,21 +1176,75 @@ export function ProgressDashboardClient({
 
         {/* TEST HISTORY */}
         {tab === "history" && (
-          <section className="border border-[#cbd5e1] bg-white px-6 py-12 text-center">
-            <ClipboardList className="mx-auto h-7 w-7 text-[#64748b]" />
-            <div className="mt-2 text-[14px] font-bold text-[#111827]">
-              No mock test attempts yet
-            </div>
-            <p className="mt-1 text-[12.5px] text-[#64748b]">
-              Once you attempt a Subject Test or Full-Length Mock (Phase 2 CBT engine), your score, negative marks, rank, percentile, and solutions will be saved here.
-            </p>
-            <button
-              type="button"
-              onClick={() => setTab("full_tests")}
-              className="mt-4 inline-flex h-8 items-center rounded-[3px] bg-[#1e3a8a] px-4 text-[12px] font-semibold text-white hover:bg-[#172e6e]"
-            >
-              Browse Full-Length Tests
-            </button>
+          <section className="border border-[#cbd5e1] bg-white">
+            {testHistory.length === 0 ? (
+              <div className="px-6 py-12 text-center">
+                <ClipboardList className="mx-auto h-7 w-7 text-[#64748b]" />
+                <div className="mt-2 text-[14px] font-bold text-[#111827]">
+                  No mock test attempts yet
+                </div>
+                <p className="mt-1 text-[12.5px] text-[#64748b]">
+                  Attempt any Subject Test or Full-Length Mock to save your score, negative marks, accuracy, and rank here.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setTab("full_tests")}
+                  className="mt-4 inline-flex h-8 items-center rounded-[3px] bg-[#1e3a8a] px-4 text-[12px] font-semibold text-white hover:bg-[#172e6e]"
+                >
+                  Browse Full-Length Tests
+                </button>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left text-[12.5px]">
+                  <thead>
+                    <tr className="border-b border-[#e2e8f0] bg-[#f8fafc] text-[#64748b]">
+                      <th className="px-4 py-2.5 font-semibold">Test</th>
+                      <th className="px-4 py-2.5 font-semibold">Score</th>
+                      <th className="px-4 py-2.5 font-semibold">Neg. Marks</th>
+                      <th className="px-4 py-2.5 font-semibold">Accuracy</th>
+                      <th className="px-4 py-2.5 font-semibold">Date</th>
+                      <th className="px-4 py-2.5 text-right font-semibold">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#e2e8f0]">
+                    {testHistory.map((h) => (
+                      <tr key={h.id} className="hover:bg-[#f8fafc]">
+                        <td className="px-4 py-2.5 font-semibold text-[#111827]">
+                          {h.testTitle}
+                        </td>
+                        <td className="px-4 py-2.5 font-mono font-bold tabular-nums text-[#111827]">
+                          {h.score} / {h.maxMarks}
+                        </td>
+                        <td className="px-4 py-2.5 font-mono tabular-nums text-[#b91c1c]">
+                          -{h.negativeMarks}
+                        </td>
+                        <td className="px-4 py-2.5 font-mono tabular-nums text-[#1e3a8a]">
+                          {h.accuracy}%
+                        </td>
+                        <td className="px-4 py-2.5 text-[#64748b]">
+                          {new Date(h.submittedAt).toLocaleDateString("en-IN", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                          })}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-2.5 text-right">
+                          <Link
+                            href={`/tests/${h.testId}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-[3px] border border-[#1e3a8a] bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#1e3a8a] hover:bg-[#1e3a8a] hover:text-white"
+                          >
+                            Re-Attempt
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
         )}
         </>
@@ -1175,13 +1254,7 @@ export function ProgressDashboardClient({
   );
 }
 
-function TestSeriesGrid({
-  items,
-  onStart,
-}: {
-  items: TestSeriesCatalogItem[];
-  onStart: (item: TestSeriesCatalogItem) => void;
-}) {
+function TestSeriesGrid({ items }: { items: TestSeriesCatalogItem[] }) {
   if (items.length === 0) {
     return (
       <div className="border border-[#cbd5e1] bg-white px-6 py-12 text-center text-[13px] text-[#64748b]">
@@ -1258,9 +1331,10 @@ function TestSeriesGrid({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onStart(item)}
+          <Link
+            href={`/tests/${item.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`mt-4 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-[3px] text-[12px] font-semibold text-white transition ${
               item.kind === "full_length"
                 ? "bg-[#b91c1c] hover:bg-[#991b1b]"
@@ -1269,7 +1343,7 @@ function TestSeriesGrid({
           >
             Start Test
             <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+          </Link>
         </div>
       ))}
     </div>

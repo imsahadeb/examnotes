@@ -1494,3 +1494,271 @@ export async function upsertUserSubjectPreference(
     );
   });
 }
+
+// =========================================================================
+// CBT Test Series Attempts & Leaderboard
+// =========================================================================
+
+export interface TestSectionSummary {
+  section: string;
+  total: number;
+  attempted: number;
+  correct: number;
+  wrong: number;
+  score: number;
+  negativeMarks: number;
+  accuracy: number;
+  timeSpentSec: number;
+}
+
+export interface TestAttemptRecord {
+  id: string;
+  userId: string | null;
+  userName: string;
+  testId: string;
+  testTitle: string;
+  totalQuestions: number;
+  attempted: number;
+  correct: number;
+  wrong: number;
+  score: number;
+  negativeMarks: number;
+  maxMarks: number;
+  accuracy: number;
+  timeSpentSec: number;
+  durationSec: number;
+  sectionSummary: TestSectionSummary[];
+  submittedAt: string;
+}
+
+export interface TestLeaderboardEntry {
+  rank: number;
+  userName: string;
+  score: number;
+  maxMarks: number;
+  accuracy: number;
+  timeSpentSec: number;
+  isCurrentUser: boolean;
+}
+
+let testAttemptsTableReady: Promise<void> | null = null;
+async function ensureTestAttemptsTable(): Promise<void> {
+  if (!testAttemptsTableReady) {
+    testAttemptsTableReady = withDbRetry(async () => {
+      const pool = getPool();
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS public.test_series_attempts (
+          id TEXT PRIMARY KEY,
+          user_id TEXT,
+          user_name TEXT NOT NULL DEFAULT 'Learner',
+          test_id TEXT NOT NULL,
+          test_title TEXT NOT NULL,
+          total_questions INT NOT NULL DEFAULT 0,
+          attempted INT NOT NULL DEFAULT 0,
+          correct INT NOT NULL DEFAULT 0,
+          wrong INT NOT NULL DEFAULT 0,
+          score DOUBLE PRECISION NOT NULL DEFAULT 0,
+          negative_marks DOUBLE PRECISION NOT NULL DEFAULT 0,
+          max_marks DOUBLE PRECISION NOT NULL DEFAULT 0,
+          accuracy DOUBLE PRECISION NOT NULL DEFAULT 0,
+          time_spent_sec INT NOT NULL DEFAULT 0,
+          duration_sec INT NOT NULL DEFAULT 0,
+          section_summary_json JSONB NOT NULL DEFAULT '[]'::jsonb,
+          answers_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+          submitted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+        CREATE INDEX IF NOT EXISTS idx_test_attempts_test_score
+          ON public.test_series_attempts (test_id, score DESC, time_spent_sec ASC);
+        CREATE INDEX IF NOT EXISTS idx_test_attempts_user
+          ON public.test_series_attempts (user_id, submitted_at DESC);
+      `);
+    }).catch((err) => {
+      testAttemptsTableReady = null;
+      throw err;
+    });
+  }
+  await testAttemptsTableReady;
+}
+
+export async function saveTestAttempt(input: {
+  userId: string | null;
+  userName: string;
+  testId: string;
+  testTitle: string;
+  totalQuestions: number;
+  attempted: number;
+  correct: number;
+  wrong: number;
+  score: number;
+  negativeMarks: number;
+  maxMarks: number;
+  accuracy: number;
+  timeSpentSec: number;
+  durationSec: number;
+  sectionSummary: TestSectionSummary[];
+  answers: Record<string, number>;
+}): Promise<string> {
+  await ensureLearnProgressSchema();
+  await ensureTestAttemptsTable();
+  const id = `att_${crypto.randomBytes(10).toString("hex")}`;
+  const pool = getPool();
+  await withDbRetry(() =>
+    pool.query(
+      `INSERT INTO public.test_series_attempts (
+        id, user_id, user_name, test_id, test_title,
+        total_questions, attempted, correct, wrong,
+        score, negative_marks, max_marks, accuracy,
+        time_spent_sec, duration_sec, section_summary_json, answers_json
+      ) VALUES (
+        $1, $2, $3, $4, $5,
+        $6, $7, $8, $9,
+        $10, $11, $12, $13,
+        $14, $15, $16::jsonb, $17::jsonb
+      )`,
+      [
+        id,
+        input.userId,
+        input.userName.trim() || "Learner",
+        input.testId,
+        input.testTitle,
+        input.totalQuestions,
+        input.attempted,
+        input.correct,
+        input.wrong,
+        input.score,
+        input.negativeMarks,
+        input.maxMarks,
+        input.accuracy,
+        input.timeSpentSec,
+        input.durationSec,
+        JSON.stringify(input.sectionSummary),
+        JSON.stringify(input.answers),
+      ]
+    )
+  );
+  return id;
+}
+
+export async function getTestLeaderboardAndRank(
+  testId: string,
+  score: number,
+  timeSpentSec: number,
+  currentAttemptId: string
+): Promise<{
+  rank: number;
+  totalParticipants: number;
+  percentile: number;
+  leaderboard: TestLeaderboardEntry[];
+}> {
+  await ensureLearnProgressSchema();
+  await ensureTestAttemptsTable();
+  const pool = getPool();
+
+  return withDbRetry(async () => {
+    const [countRes, betterRes, topRes] = await Promise.all([
+      pool.query<{ cnt: number }>(
+        `SELECT COUNT(*)::int AS cnt FROM public.test_series_attempts WHERE test_id = $1`,
+        [testId]
+      ),
+      pool.query<{ cnt: number }>(
+        `SELECT COUNT(*)::int AS cnt
+         FROM public.test_series_attempts
+         WHERE test_id = $1
+           AND (score > $2 OR (score = $2 AND time_spent_sec < $3))`,
+        [testId, score, timeSpentSec]
+      ),
+      pool.query<{
+        id: string;
+        user_name: string;
+        score: number;
+        max_marks: number;
+        accuracy: number;
+        time_spent_sec: number;
+      }>(
+        `SELECT id, user_name, score, max_marks, accuracy, time_spent_sec
+         FROM public.test_series_attempts
+         WHERE test_id = $1
+         ORDER BY score DESC, time_spent_sec ASC
+         LIMIT 10`,
+        [testId]
+      ),
+    ]);
+
+    const total = Math.max(1, countRes.rows[0]?.cnt ?? 1);
+    const rank = (betterRes.rows[0]?.cnt ?? 0) + 1;
+    const percentile =
+      total === 1
+        ? 100
+        : Math.max(0, Math.min(100, Number((((total - rank) / (total - 1)) * 100).toFixed(2))));
+
+    const leaderboard: TestLeaderboardEntry[] = topRes.rows.map((r, i) => ({
+      rank: i + 1,
+      userName: r.user_name || "Learner",
+      score: Number(r.score),
+      maxMarks: Number(r.max_marks),
+      accuracy: Number(r.accuracy),
+      timeSpentSec: Number(r.time_spent_sec),
+      isCurrentUser: r.id === currentAttemptId,
+    }));
+
+    return { rank, totalParticipants: total, percentile, leaderboard };
+  });
+}
+
+export async function listUserTestAttempts(
+  userId: string
+): Promise<TestAttemptRecord[]> {
+  await ensureLearnProgressSchema();
+  await ensureTestAttemptsTable();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query<{
+      id: string;
+      user_id: string | null;
+      user_name: string;
+      test_id: string;
+      test_title: string;
+      total_questions: number;
+      attempted: number;
+      correct: number;
+      wrong: number;
+      score: number;
+      negative_marks: number;
+      max_marks: number;
+      accuracy: number;
+      time_spent_sec: number;
+      duration_sec: number;
+      section_summary_json: TestSectionSummary[];
+      submitted_at: Date | string;
+    }>(
+      `SELECT id, user_id, user_name, test_id, test_title,
+              total_questions, attempted, correct, wrong,
+              score, negative_marks, max_marks, accuracy,
+              time_spent_sec, duration_sec, section_summary_json, submitted_at
+       FROM public.test_series_attempts
+       WHERE user_id = $1
+       ORDER BY submitted_at DESC
+       LIMIT 50`,
+      [userId]
+    )
+  );
+  return res.rows.map((r) => ({
+    id: r.id,
+    userId: r.user_id,
+    userName: r.user_name,
+    testId: r.test_id,
+    testTitle: r.test_title,
+    totalQuestions: Number(r.total_questions),
+    attempted: Number(r.attempted),
+    correct: Number(r.correct),
+    wrong: Number(r.wrong),
+    score: Number(r.score),
+    negativeMarks: Number(r.negative_marks),
+    maxMarks: Number(r.max_marks),
+    accuracy: Number(r.accuracy),
+    timeSpentSec: Number(r.time_spent_sec),
+    durationSec: Number(r.duration_sec),
+    sectionSummary: Array.isArray(r.section_summary_json) ? r.section_summary_json : [],
+    submittedAt: String(r.submitted_at),
+  }));
+}
