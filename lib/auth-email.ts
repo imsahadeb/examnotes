@@ -1,3 +1,4 @@
+import { getAuthSettingsResolved } from "@/lib/learn-progress-db";
 import { getSiteUrl } from "@/lib/site-url";
 
 interface SendEmailInput {
@@ -8,8 +9,9 @@ interface SendEmailInput {
 }
 
 export async function sendAuthEmail(input: SendEmailInput): Promise<{ sent: boolean; devLogged?: boolean }> {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const rawFrom = (process.env.EMAIL_FROM || "").trim().replace(/^['"]|['"]$/g, "");
+  const settings = await getAuthSettingsResolved();
+  const apiKey = settings.resend_api_key.trim();
+  const rawFrom = settings.email_from.trim().replace(/^['"]|['"]$/g, "");
   const looksValidFrom = /^([^<>]+\s*<[^<>@\s]+@[^<>@\s]+\.[^<>@\s]+>|[^<>@\s]+@[^<>@\s]+\.[^<>@\s]+)$/.test(rawFrom);
   const from = looksValidFrom ? rawFrom : "ExamNotes <onboarding@resend.dev>";
 
@@ -45,10 +47,17 @@ export async function sendAuthEmail(input: SendEmailInput): Promise<{ sent: bool
   }
 }
 
-function getSupportEmailAddress(): string {
-  const raw = (process.env.EMAIL_FROM || "").trim().replace(/^['"]|['"]$/g, "");
+async function getSupportEmailAddress(): Promise<string> {
+  const settings = await getAuthSettingsResolved();
+  const raw = settings.email_from.trim().replace(/^['"]|['"]$/g, "");
   const match = raw.match(/<([^>]+)>/);
   return match?.[1] || (raw.includes("@") ? raw : "supports@notes.investingradar.in");
+}
+
+async function resolveBaseUrl(origin?: string): Promise<string> {
+  if (origin) return origin.replace(/\/$/, "");
+  const settings = await getAuthSettingsResolved();
+  return (settings.site_url || getSiteUrl()).replace(/\/$/, "");
 }
 
 function buildEmailFrame(opts: {
@@ -56,12 +65,13 @@ function buildEmailFrame(opts: {
   bodyHtml: string;
   ctaLabel: string;
   ctaUrl: string;
-  origin?: string;
+  base: string;
+  supportEmail: string;
   footerReason: string;
 }): string {
-  const base = (opts.origin || getSiteUrl()).replace(/\/$/, "");
+  const base = opts.base.replace(/\/$/, "");
   const logoUrl = `${base}/logo-examnotes-icon-120.png`;
-  const supportEmail = getSupportEmailAddress();
+  const supportEmail = opts.supportEmail;
   const year = new Date().getFullYear();
 
   return `<!doctype html>
@@ -122,7 +132,7 @@ function buildEmailFrame(opts: {
 }
 
 export async function sendVerificationEmail(to: string, rawToken: string, origin?: string) {
-  const base = (origin || getSiteUrl()).replace(/\/$/, "");
+  const [base, supportEmail] = await Promise.all([resolveBaseUrl(origin), getSupportEmailAddress()]);
   const url = `${base}/verify-email?token=${encodeURIComponent(rawToken)}`;
   return sendAuthEmail({
     to,
@@ -133,7 +143,8 @@ export async function sendVerificationEmail(to: string, rawToken: string, origin
         "Thank you for registering with ExamNotes. Please confirm your email address to activate your account and start syncing your study progress. This link expires in <strong>24 hours</strong>.",
       ctaLabel: "Verify Email Address",
       ctaUrl: url,
-      origin: base,
+      base,
+      supportEmail,
       footerReason: "You received this email because someone created an ExamNotes account using this address.",
     }),
     text: `Verify your ExamNotes email address (expires in 24 hours):\n${url}\n\nBest regards,\nThe ExamNotes Team`,
@@ -141,7 +152,7 @@ export async function sendVerificationEmail(to: string, rawToken: string, origin
 }
 
 export async function sendWelcomeEmail(to: string, name?: string | null, origin?: string) {
-  const base = (origin || getSiteUrl()).replace(/\/$/, "");
+  const [base, supportEmail] = await Promise.all([resolveBaseUrl(origin), getSupportEmailAddress()]);
   const learnUrl = `${base}/learn`;
   const greeting = name?.trim() ? `Hi ${name.trim().split(/\s+/)[0]},` : "Welcome!";
   return sendAuthEmail({
@@ -152,7 +163,8 @@ export async function sendWelcomeEmail(to: string, name?: string | null, origin?
       bodyHtml: `${greeting}<br /><br />Your email is verified and your account is now active. You can read chapter-wise notes in <strong>English &amp; Bengali</strong>, practice quizzes with live scoring, and keep all your progress synced across your devices.`,
       ctaLabel: "Start Studying",
       ctaUrl: learnUrl,
-      origin: base,
+      base,
+      supportEmail,
       footerReason: "You received this email because your ExamNotes account was just verified.",
     }),
     text: `${greeting}\n\nYour ExamNotes account is now verified and active!\nStart studying here: ${learnUrl}\n\nBest regards,\nThe ExamNotes Team`,
@@ -160,7 +172,7 @@ export async function sendWelcomeEmail(to: string, name?: string | null, origin?
 }
 
 export async function sendPasswordResetEmail(to: string, rawToken: string, origin?: string) {
-  const base = (origin || getSiteUrl()).replace(/\/$/, "");
+  const [base, supportEmail] = await Promise.all([resolveBaseUrl(origin), getSupportEmailAddress()]);
   const url = `${base}/reset-password?token=${encodeURIComponent(rawToken)}`;
   return sendAuthEmail({
     to,
@@ -171,7 +183,8 @@ export async function sendPasswordResetEmail(to: string, rawToken: string, origi
         "We received a request to reset your ExamNotes password. This link expires in <strong>1 hour</strong>. If you did not request a password reset, you can safely ignore this email.",
       ctaLabel: "Reset Password",
       ctaUrl: url,
-      origin: base,
+      base,
+      supportEmail,
       footerReason: "You received this email because a password reset was requested for your ExamNotes account.",
     }),
     text: `Reset your ExamNotes password (expires in 1 hour):\n${url}\n\nBest regards,\nThe ExamNotes Team`,

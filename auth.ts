@@ -8,6 +8,7 @@ import Twitter from "next-auth/providers/twitter";
 import { sendWelcomeEmail } from "@/lib/auth-email";
 import {
   getActiveSsoProviders,
+  getOrCreateAuthSecret,
   upsertAuthUser,
   verifyEmailPassword,
   type SsoProviderId,
@@ -29,7 +30,10 @@ export async function getEnabledAuthProviders(): Promise<SupportedAuthProvider[]
 }
 
 async function buildDynamicConfig(): Promise<NextAuthConfig> {
-  const activeSso = await getActiveSsoProviders();
+  const [activeSso, authSecret] = await Promise.all([
+    getActiveSsoProviders(),
+    getOrCreateAuthSecret(),
+  ]);
   const providers: NextAuthConfig["providers"] = [
     Credentials({
       name: "Email and Password",
@@ -92,7 +96,7 @@ async function buildDynamicConfig(): Promise<NextAuthConfig> {
 
   return {
     trustHost: true,
-    secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || undefined,
+    secret: authSecret,
     session: {
       strategy: "jwt",
       maxAge: 60 * 60 * 24 * 30,

@@ -1177,3 +1177,239 @@ export async function mergeUserLearnProgress(
   }
   return getUserLearnProgress(userId);
 }
+
+// =========================================================================
+// DB-Backed Auth, Email & Site Settings (optional .env fallback)
+// =========================================================================
+
+export type AuthSettingKey =
+  | "auth_secret"
+  | "site_url"
+  | "resend_api_key"
+  | "email_from"
+  | "admin_emails";
+
+const AUTH_SETTING_KEYS: AuthSettingKey[] = [
+  "auth_secret",
+  "site_url",
+  "resend_api_key",
+  "email_from",
+  "admin_emails",
+];
+
+const AUTH_SECRET_KEYS = new Set<AuthSettingKey>(["auth_secret", "resend_api_key"]);
+
+function getEnvAuthSetting(key: AuthSettingKey): string {
+  switch (key) {
+    case "auth_secret":
+      return (process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "").trim();
+    case "site_url":
+      return (process.env.NEXT_PUBLIC_SITE_URL || "").trim();
+    case "resend_api_key":
+      return (process.env.RESEND_API_KEY || "").trim();
+    case "email_from":
+      return (process.env.EMAIL_FROM || "").trim().replace(/^['"]|['"]$/g, "");
+    case "admin_emails":
+      return (process.env.ADMIN_EMAILS || "").trim();
+  }
+}
+
+let authSettingsTableReady: Promise<void> | null = null;
+async function ensureAuthSettingsTable(): Promise<void> {
+  if (!authSettingsTableReady) {
+    authSettingsTableReady = withDbRetry(async () => {
+      const pool = getPool();
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS public.app_auth_settings (
+          key TEXT PRIMARY KEY,
+          value TEXT NOT NULL DEFAULT '',
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+      `);
+    }).catch((err) => {
+      authSettingsTableReady = null;
+      throw err;
+    });
+  }
+  await authSettingsTableReady;
+}
+
+const AUTH_SETTINGS_CACHE_TTL_MS = 60_000;
+let authSettingsCache: {
+  data: Record<AuthSettingKey, string>;
+  fetchedAt: number;
+} | null = null;
+
+export function invalidateAuthSettingsCache(): void {
+  authSettingsCache = null;
+}
+
+export async function getAuthSettingsResolved(): Promise<Record<AuthSettingKey, string>> {
+  if (authSettingsCache && Date.now() - authSettingsCache.fetchedAt < AUTH_SETTINGS_CACHE_TTL_MS) {
+    return authSettingsCache.data;
+  }
+
+  const out: Record<AuthSettingKey, string> = {
+    auth_secret: getEnvAuthSetting("auth_secret"),
+    site_url: getEnvAuthSetting("site_url"),
+    resend_api_key: getEnvAuthSetting("resend_api_key"),
+    email_from: getEnvAuthSetting("email_from"),
+    admin_emails: getEnvAuthSetting("admin_emails"),
+  };
+
+  try {
+    await ensureLearnProgressSchema();
+    await ensureAuthSettingsTable();
+    const pool = getPool();
+    const res = await withDbRetry(() =>
+      pool.query<{ key: string; value: string }>(
+        `SELECT key, value FROM public.app_auth_settings`
+      )
+    );
+    for (const row of res.rows) {
+      const k = row.key as AuthSettingKey;
+      if (AUTH_SETTING_KEYS.includes(k) && row.value.trim()) {
+        out[k] = row.value.trim();
+      }
+    }
+    authSettingsCache = { data: out, fetchedAt: Date.now() };
+  } catch {
+    // Graceful fallback to env vars if DB is temporarily unavailable
+  }
+
+  return out;
+}
+
+export async function getOrCreateAuthSecret(): Promise<string> {
+  const settings = await getAuthSettingsResolved();
+  if (settings.auth_secret) {
+    return settings.auth_secret;
+  }
+
+  // Generate a strong random secret and persist it to PostgreSQL so Auth.js
+  // works cleanly in production even with zero auth environment variables set.
+  const generated = crypto.randomBytes(32).toString("base64url");
+  try {
+    await ensureLearnProgressSchema();
+    await ensureAuthSettingsTable();
+    const pool = getPool();
+    const res = await withDbRetry(() =>
+      pool.query<{ value: string }>(
+        `INSERT INTO public.app_auth_settings (key, value, updated_at)
+         VALUES ('auth_secret', $1, NOW())
+         ON CONFLICT (key) DO UPDATE SET
+           value = CASE WHEN public.app_auth_settings.value = '' THEN EXCLUDED.value ELSE public.app_auth_settings.value END,
+           updated_at = NOW()
+         RETURNING value`,
+        [generated]
+      )
+    );
+    const finalSecret = res.rows[0]?.value?.trim() || generated;
+    invalidateAuthSettingsCache();
+    return finalSecret;
+  } catch {
+    return generated;
+  }
+}
+
+export interface AuthSettingPublic {
+  key: AuthSettingKey;
+  configured: boolean;
+  displayValue: string;
+  source: "db" | "env" | "none";
+  isSecret: boolean;
+}
+
+export async function listAuthSettingsPublic(): Promise<AuthSettingPublic[]> {
+  await ensureLearnProgressSchema();
+  await ensureAuthSettingsTable();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query<{ key: string; value: string }>(
+      `SELECT key, value FROM public.app_auth_settings`
+    )
+  );
+  const dbMap = new Map(res.rows.map((r) => [r.key, r.value.trim()]));
+
+  return AUTH_SETTING_KEYS.map((key) => {
+    const isSecret = AUTH_SECRET_KEYS.has(key);
+    const dbVal = dbMap.get(key) || "";
+    if (dbVal) {
+      return {
+        key,
+        configured: true,
+        displayValue: isSecret ? maskSecret(dbVal) : dbVal,
+        source: "db" as const,
+        isSecret,
+      };
+    }
+    const envVal = getEnvAuthSetting(key);
+    if (envVal) {
+      return {
+        key,
+        configured: true,
+        displayValue: isSecret ? maskSecret(envVal) : envVal,
+        source: "env" as const,
+        isSecret,
+      };
+    }
+    return {
+      key,
+      configured: false,
+      displayValue: "",
+      source: "none" as const,
+      isSecret,
+    };
+  });
+}
+
+export async function saveAuthSetting(
+  key: AuthSettingKey,
+  value: string
+): Promise<void> {
+  await ensureLearnProgressSchema();
+  await ensureAuthSettingsTable();
+  const pool = getPool();
+  const trimmed = value.trim();
+  await withDbRetry(async () => {
+    if (!trimmed) {
+      await pool.query(`DELETE FROM public.app_auth_settings WHERE key = $1`, [key]);
+    } else {
+      await pool.query(
+        `INSERT INTO public.app_auth_settings (key, value, updated_at)
+         VALUES ($1, $2, NOW())
+         ON CONFLICT (key) DO UPDATE SET
+           value = EXCLUDED.value,
+           updated_at = NOW()`,
+        [key, trimmed]
+      );
+    }
+  });
+  invalidateAuthSettingsCache();
+}
+
+export async function regenerateAuthSecret(): Promise<string> {
+  const next = crypto.randomBytes(32).toString("base64url");
+  await saveAuthSetting("auth_secret", next);
+  return next;
+}
+
+export async function revealAuthSetting(key: AuthSettingKey): Promise<string> {
+  const resolved = await getAuthSettingsResolved();
+  return resolved[key] || "";
+}
+
+export async function revealSsoProviderSecret(provider: SsoProviderId): Promise<string> {
+  await ensureLearnProgressSchema();
+  await ensureSsoTable();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query<{ client_secret: string }>(
+      `SELECT client_secret FROM public.auth_provider_settings WHERE provider = $1 LIMIT 1`,
+      [provider]
+    )
+  );
+  const dbSecret = res.rows[0]?.client_secret?.trim();
+  if (dbSecret) return dbSecret;
+  return getEnvSsoCreds(provider).clientSecret;
+}
