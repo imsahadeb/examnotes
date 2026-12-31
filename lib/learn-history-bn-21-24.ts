@@ -10,10 +10,13 @@ export const HISTORY_BN_21_24: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. RIN Mutiny &amp; Cabinet Mission (Feb–May 1946)</h2>
+      <h2 class="hand-sec">1. RIN Mutiny (18 February 1946)</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>RIN Mutiny (18 Feb 1946):</strong> বোম্বেতে <em>HMIS Talwar</em> জাহাজে নৌবিদ্রোহ; <em>প্যাটেল ও জিন্নার</em> কথায় আত্মসমর্পণ</li>
-        <li><strong>Cabinet Mission (Mar 1946):</strong> 3 সদস্য — <mark>Lord Pethick-Lawrence</mark> (সভাপতি), <strong>Stafford Cripps</strong> ও <strong>A. V. Alexander</strong></li>
+        <li>বোম্বেতে <em>HMIS Talwar</em> জাহাজে নৌবিদ্রোহ; <em>প্যাটেল ও জিন্নার</em> কথায় আত্মসমর্পণ</li>
+      </ul>
+      <h2 class="hand-sec">2. Cabinet Mission (March 1946)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>সদস্য:</strong> <mark>Lord Pethick-Lawrence</mark> (সভাপতি), <strong>Stafford Cripps</strong> ও <strong>A. V. Alexander</strong></li>
         <li><strong>প্রস্তাব:</strong> <strong>পাকিস্তান দাবি প্রত্যাখ্যান</strong>; তিন-স্তরের যুক্তরাষ্ট্র (<strong>A, B, C</strong> গ্রুপ) ও গণপরিষদ (<strong>389 আসন</strong>)</li>
       </ul>
     </div>
@@ -27,21 +30,26 @@ export const HISTORY_BN_21_24: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Direct Action Day &amp; Interim Government (1946)</h2>
+      <h2 class="hand-sec">3. Direct Action Day (16 August 1946)</h2>
       <ul class="hand-list">
-        <li><strong>Direct Action Day (16 Aug 1946):</strong> মুসলিম লিগের ডাকে <mark class="hand-pink">Great Calcutta Killings</mark></li>
-        <li><strong>অন্তর্বর্তী সরকার (2 Sep 1946):</strong> সহ-সভাপতি <strong>নেহরু</strong>, স্বরাষ্ট্র <strong>প্যাটেল</strong>, অর্থ <em>লিয়াকত আলি খান</em>, খাদ্য <em>রাজেন্দ্র প্রসাদ</em></li>
+        <li>মুসলিম লিগের ডাকে <mark class="hand-pink">Great Calcutta Killings</mark> (নোয়াখালী, বিহার ও পাঞ্জাবে ছড়িয়ে পড়ে)</li>
+      </ul>
+      <h2 class="hand-sec">4. Interim Government (2 September 1946)</h2>
+      <ul class="hand-list">
+        <li>সহ-সভাপতি <strong>নেহরু</strong>, স্বরাষ্ট্র <strong>প্যাটেল</strong>, অর্থ <em>লিয়াকত আলি খান</em>, খাদ্য <em>রাজেন্দ্র প্রসাদ</em></li>
         <li><strong>গণপরিষদের প্রথম বৈঠক:</strong> <strong>9 Dec 1946</strong> (অস্থায়ী সভাপতি: <em>সচ্চিদানন্দ সিনহা</em>; স্থায়ী: <em>রাজেন্দ্র প্রসাদ</em>)</li>
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>Attlee's Statement</strong>
-      <em>20 February 1947</em><br />
-      PM Clement Attlee ঘোষণা করেন <strong>June 1948-এর মধ্যে</strong> ব্রিটিশরা ভারত ছাড়বে।
+      <strong>5. Attlee Declaration</strong>
+      <div style="line-height:1.58;">
+        <em>20 February 1947</em><br />
+        PM Clement Attlee ঘোষণা করেন <strong>June 1948-এর মধ্যে</strong> ব্রিটিশরা ভারত ছাড়বে।
+      </div>
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Mountbatten Plan &amp; Indian Independence Act (1947)</h2>
+  <h2 class="hand-sec">6. Plan Balkan, Mountbatten Plan &amp; Indian Independence Act (1947)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -50,19 +58,23 @@ export const HISTORY_BN_21_24: Record<string, BengaliChapterOverlay> = {
       </tr>
     </thead>
     <tbody>
+      <tr><td><strong>Plan Balkan</strong> (<em>Dickie Bird Plan</em>)</td><td><strong>Apr–May 1947:</strong> আলাদা আলাদা প্রদেশকে ক্ষমতা হস্তান্তরের প্রস্তাব (ভারতের <em>Balkanisation</em>); <strong>নেহরুর তীব্র বিরোধিতায়</strong> বাতিল!</td></tr>
       <tr><td><strong>Mountbatten Plan</strong> (<em>June 3 Plan</em>)</td><td><strong>3 June 1947:</strong> ভারত ও পাকিস্তান দুটি ডোমিনিয়ন; <strong>NWFP ও সিলেট</strong>-এ গণভোট</td></tr>
       <tr><td><strong>Radcliffe Commission</strong></td><td><strong>Sir Cyril Radcliffe</strong> সীমানা রেখা (<strong>Radcliffe Line</strong>) টানেন</td></tr>
       <tr><td><strong>Independence Act 1947</strong></td><td>রাজকীয় সম্মতি: <strong>18 July 1947</strong> &rarr; কার্যকর <mark class="hand-green">15 August 1947</mark></td></tr>
+      <tr><td><strong>Lord Mountbatten</strong> (<em>1947–48</em>)</td><td><strong>ব্রিটিশ ভারতের শেষ ভাইসরয়</strong> ও <strong>স্বাধীন ভারতের 1ম গভর্নর-জেনারেল</strong> (পরে <strong>C. Rajagopalachari</strong>, 1ম ও একমাত্র ভারতীয় GG)</td></tr>
     </tbody>
   </table>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>Feb 1946:</strong> RIN Mutiny (HMIS Talwar)</div>
-      <div>&#x2713; <strong>Mar 1946:</strong> Cabinet Mission</div>
+      <div>&#x2713; <strong>Mar 1946:</strong> Cabinet Mission (P–C–A)</div>
       <div>&#x2713; <strong>16 Aug 1946:</strong> Direct Action Day</div>
-      <div>&#x2713; <strong>3 Jun 1947:</strong> Mountbatten Plan</div>
+      <div>&#x2713; <strong>20 Feb 1947:</strong> Attlee ঘোষণা (June 1948)</div>
+      <div>&#x2713; <strong>Apr–May 1947:</strong> Plan Balkan (নেহরু বাতিল)</div>
+      <div>&#x2713; <strong>3 Jun 1947:</strong> Mountbatten Plan &rarr; 15 Aug</div>
     </div>
   </div>
 </div>`,

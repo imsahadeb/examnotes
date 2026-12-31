@@ -25,11 +25,14 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Nehru Report (1928) vs Jinnah's 14 Points (1929)</h2>
+      <h2 class="hand-sec">2. Nehru Report (1928)</h2>
       <ul class="hand-list">
         <li><strong>Nehru Committee (Aug 1928):</strong> সভাপতি <strong>Motilal Nehru</strong>; সম্পাদক <em>Jawaharlal Nehru</em></li>
         <li><strong>মূল দাবি:</strong> <mark>Dominion Status</mark>, <strong>Joint Electorates</strong>, 19টি Fundamental Rights, ভাষার ভিত্তিতে প্রদেশ</li>
-        <li><strong>Jinnah's 14 Points (Mar 1929):</strong> Joint Electorate প্রত্যাখ্যান; <strong>পৃথক নির্বাচন</strong> ও কেন্দ্রে 1/3 মুসলিম আসন দাবি</li>
+      </ul>
+      <h2 class="hand-sec">3. Jinnah&rsquo;s 14 Points (March 1929)</h2>
+      <ul class="hand-list">
+        <li>Joint Electorate প্রত্যাখ্যান; <strong>পৃথক নির্বাচন</strong>, প্রদেশগুলোর হাতে অবশিষ্ট ক্ষমতা, কেন্দ্রে <strong>1/3 মুসলিম আসন</strong> ও বোম্বে থেকে সিন্ধু পৃথক করার দাবি</li>
       </ul>
     </div>
     <div class="hand-oval">
@@ -38,7 +41,7 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Revolutionary Phase II: HSRA (1928–1931)</h2>
+  <h2 class="hand-sec">4. Revolutionary Phase II: HSRA (1928–1931)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -55,20 +58,23 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
     </tbody>
   </table>
 
-  <h2 class="hand-sec">4. Lahore INC Session (December 1929)</h2>
+  <h2 class="hand-sec">5. Lahore INC Session (December 1929)</h2>
   <ul class="hand-list hand-check">
     <li><strong>সভাপতি:</strong> <mark class="hand-green">Jawaharlal Nehru</mark> (<strong>রাবি নদীর</strong> তীরে)</li>
     <li><strong>ঐতিহাসিক প্রস্তাব:</strong> <strong>Purna Swaraj (পূর্ণ স্বাধীনতা)</strong> ঘোষণা</li>
     <li><strong>31 Dec 1929:</strong> তেরঙা উত্তোলন; <strong>26 January 1930</strong> প্রথম স্বাধীনতা দিবস হিসেবে পালন (1950-এ সংবিধান কার্যকরের তারিখ!)</li>
+    <li><strong>ভাইসরয় প্রেক্ষাপট:</strong> <strong>Lord Irwin (1926–1931)</strong>-এর <em>Deepavali Declaration (Oct 1929)</em> অস্পষ্ট হওয়ায় কংগ্রেস লাহোরে পূর্ণ স্বাধীনতার ডাক দেয়</li>
   </ul>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>1927–28:</strong> Simon Comm. (0 ভারতীয়)</div>
       <div>&#x2713; <strong>Aug 1928:</strong> Nehru Report (Dominion)</div>
       <div>&#x2713; <strong>Mar 1929:</strong> Jinnah's 14 Points</div>
-      <div>&#x2713; <strong>Dec 1929:</strong> Lahore — Purna Swaraj</div>
+      <div>&#x2713; <strong>Sept 1928:</strong> HSRA (আজাদ, ভগত সিং)</div>
+      <div>&#x2713; <strong>Dec 1929:</strong> Lahore — Purna Swaraj (নেহরু)</div>
+      <div>&#x2713; <strong>23 Mar 1931:</strong> ভগত সিং, সুখদেব, রাজগুরু</div>
     </div>
   </div>
 </div>`,
@@ -83,16 +89,16 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
   "civil-disobedience-round-table-and-poona-pact-1930-1934": {
     title: "Civil Disobedience, Round Table & Poona Pact (1930–1934)",
     summary:
-      "গান্ধীজির ডান্ডি মার্চ (1930), আঞ্চলিক লবণ সত্যাগ্রহ, Gandhi–Irwin Pact (1931), করাচি অধিবেশন, তিনটি Round Table Conference, Communal Award ও Poona Pact (1932)।",
+      "বিস্তারিত নোট: আইন অমান্য আন্দোলন, ডান্ডি মার্চ (1930), ১ম, ২য় ও ৩য় গোলটেবিল বৈঠক, Gandhi–Irwin Pact (1931), করাচি কংগ্রেস (1931), Communal Award (1932), Poona Pact (1932), Dr. B. R. Ambedkar ও Lord Willingdon (1931–36)।",
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Dandi March &amp; Civil Disobedience (1930)</h2>
+      <h2 class="hand-sec">1. Civil Disobedience Movement &amp; Dandi March (1930)</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>প্রেক্ষাপট:</strong> Viceroy Irwin গান্ধীজির <strong>11 দফা দাবি</strong> (লবণ কর বিলোপসহ) প্রত্যাখ্যান করেন</li>
-        <li><strong>ডান্ডি মার্চ:</strong> <mark>12 March – 6 April 1930</mark> (24 দিন, <strong>240 মাইল</strong>, <strong>78 জন অনুসারী</strong>) — সবরমতী থেকে ডান্ডি</li>
-        <li><strong>মূল লক্ষ্য:</strong> ব্রিটিশদের অন্যায় <strong>লবণ কর আইন</strong> ভঙ্গ করা &rarr; আইন অমান্য আন্দোলনের সূচনা</li>
-        <li><strong>ধরসানা অভিযান (May 1930):</strong> <em>সরোজিনী নাইডু</em>র নেতৃত্ব (বিশ্বজুড়ে প্রচার করেন সাংবাদিক <em>Webb Miller</em>)</li>
+        <li><strong>প্রেক্ষাপট (11 দফা দাবি):</strong> লাহোর <em>পূর্ণ স্বরাজ</em> প্রস্তাবের পর গান্ধীজি ভাইসরয় Irwin-কে <strong>11 দফা দাবি</strong> (লবণ কর বিলোপসহ) দেন। Irwin অগ্রাহ্য করায় শুরু হয় আইন অমান্য আন্দোলন</li>
+        <li><strong>ডান্ডি মার্চ (লবণ সত্যাগ্রহ):</strong> <mark>12 March – 6 April 1930</mark> (<strong>24 দিন</strong>, <strong>240 মাইল</strong>, <strong>78 জন অনুসারী</strong>) — সবরমতী আশ্রম থেকে ডান্ডি</li>
+        <li><strong>প্রতীকী কাজ:</strong> 6 April 1930 ডান্ডিতে লবণ তুলে অন্যায় ব্রিটিশ <strong>লবণ কর আইন</strong> ভঙ্গ করেন</li>
+        <li><strong>ধরসানা অভিযান (May 1930):</strong> <em>সরোজিনী নাইডু, ইমাম সাহেব ও মণিলাল গান্ধীর</em> নেতৃত্ব — বিশ্বজুড়ে প্রচার করেন সাংবাদিক <em>Webb Miller</em></li>
       </ul>
     </div>
     <div class="hand-sticky">
@@ -106,21 +112,57 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Gandhi–Irwin Pact &amp; Karachi Session (1931)</h2>
-      <ul class="hand-list">
-        <li><strong>Gandhi–Irwin Pact (5 March 1931):</strong> CDM স্থগিত করে গান্ধীজি 2nd RTC-তে যোগ দেবেন; ব্রিটিশরা রাজনৈতিক বন্দীদের মুক্তি দেবে</li>
-        <li><strong>Karachi INC (March 1931):</strong> সভাপতি <strong>সর্দার প্যাটেল</strong> — গৃহীত হয় <mark class="hand-green">Fundamental Rights ও অর্থনৈতিক কর্মসূচি</mark></li>
+      <h2 class="hand-sec">2. First Round Table Conference (Nov 1930–Jan 1931)</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>স্থান ও সভাপতি:</strong> লন্ডন · ব্রিটিশ PM <strong>Ramsay MacDonald</strong> (প্রথমবার ব্রিটিশ ও ভারতীয়রা সমান আসনে বসেন)</li>
+        <li><strong>INC বয়কট:</strong> শীর্ষ নেতারা জেলে থাকায় কংগ্রেস অংশ নেয়নি</li>
+        <li><strong>অংশগ্রহণকারী:</strong> <strong>Dr. B. R. Ambedkar</strong>, <strong>M. A. Jinnah</strong>, <strong>তেজবাহাদুর সপ্রু</strong> ও দেশীয় রাজন্যবর্গ</li>
+        <li><strong>ফল:</strong> All-India Federation-এর নীতিগত সম্মতি হয়, তবে কংগ্রেস ছাড়া চূড়ান্ত ঐকমত্য হয়নি</li>
       </ul>
     </div>
     <div class="hand-oval">
       <strong>Classic Exam Fact!</strong>
-      গান্ধীজি কেবল <strong>2nd RTC (1931)</strong>-এ যান। <strong>Dr. B. R. Ambedkar</strong> তিনটিতেই যোগ দেন!
+      <div style="line-height:1.58;">
+        গান্ধীজি কেবল <strong>২য় RTC (1931)</strong>-এ যান। <strong>Dr. B. R. Ambedkar</strong> ও <strong>তেজবাহাদুর সপ্রু</strong> তিনটিতেই যোগ দেন!
+      </div>
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Round Table Conferences &amp; Poona Pact (1930–1932)</h2>
-  [[visual:history-rtc-and-pacts-matrix]]
+  <h2 class="hand-sec">3. Gandhi–Irwin Pact (5 Mar 1931) &amp; Karachi Congress (Mar 1931)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Event &amp; Date</th>
+        <th>Key Terms &amp; Exam Significance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Gandhi–Irwin Pact</strong><br /><em>(দিল্লি চুক্তি, 5 March 1931)</em></td>
+        <td>
+          <strong>ব্রিটিশ শর্ত:</strong> অহিংস রাজনৈতিক বন্দী মুক্তি · অবিক্রীত বাজেয়াপ্ত জমি ফেরত · উপকূলে লবণ তৈরির অনুমতি<br />
+          <strong>গান্ধীজির শর্ত:</strong> CDM স্থগিত ও <strong>২য় গোলটেবিল বৈঠকে</strong> যোগদান<br />
+          <em>Exam Trap:</em> <strong>ভগত সিং, সুখদেব ও রাজগুরুর</strong> ফাঁসি (<strong>23 March 1931</strong>) রদ করা হয়নি
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Karachi INC Session</strong><br /><em>(29 March 1931)</em></td>
+        <td>
+          সভাপতি: <strong>সর্দার বল্লভভাই প্যাটেল</strong> · Gandhi–Irwin চুক্তি অনুমোদন<br />
+          গৃহীত হয় <mark class="hand-green">Fundamental Rights ও National Economic Programme</mark> (খসড়া: জওহরলাল নেহরু)
+        </td>
+      </tr>
+    </tbody>
+  </table>
 
+  <h2 class="hand-sec">4. Second &amp; Third Round Table Conferences (1931–1932)</h2>
+  [[visual:history-rtc-and-pacts-matrix]]
+  <ul class="hand-list hand-arrow">
+    <li><strong>২য় RTC (Sep–Dec 1931, লন্ডন):</strong> <em>SS Rajputana</em> জাহাজে গান্ধীজি <strong>কংগ্রেসের একমাত্র প্রতিনিধি</strong> হিসেবে যান (<em>সরোজিনী নাইডু</em> মহিলাদের প্রতিনিধি)। সংখ্যালঘু ও দলিতদের পৃথক নির্বাচন নিয়ে অচলাবস্থা তৈরি হওয়ায় দেশে ফিরে পুনরায় CDM শুরু করেন</li>
+    <li><strong>৩য় RTC (Nov–Dec 1932, লন্ডন):</strong> INC ও ব্রিটিশ লেবার পার্টি বয়কট করে (মাত্র 46 জন প্রতিনিধি)। <strong>Ambedkar</strong> ও <strong>সপ্রু</strong> যোগ দেন &rarr; এর ফলে <strong>White Paper (1933)</strong> ও <strong>GoI Act 1935</strong> প্রণীত হয়</li>
+  </ul>
+
+  <h2 class="hand-sec">5. Communal Award (Aug 1932) &amp; Poona Pact (24 Sep 1932)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -129,27 +171,75 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>Communal Award (Aug 1932)</strong></td><td>ব্রিটিশ PM <strong>Ramsay MacDonald</strong> ঘোষণা করেন — দলিতদের পৃথক নির্বাচন</td></tr>
-      <tr><td><strong>Poona Pact (24 Sep 1932)</strong></td><td><strong>ইয়েরাওয়াড়া জেলে</strong> <strong>Dr. B. R. Ambedkar</strong> ও গান্ধীর (মালব্য স্বাক্ষর) চুক্তি। পৃথক নির্বাচনের বদলে <mark class="hand-blue">যৌথ নির্বাচন</mark> ও প্রদেশে <strong>148 সংরক্ষিত আসন</strong></td></tr>
-      <tr><td><strong>Harijan Campaign (1932)</strong></td><td>গান্ধীজি <em>Harijan Sevak Sangh</em> ও <em>Harijan</em> পত্রিকা (1933) চালু করেন</td></tr>
+      <tr><td><strong>Communal Award</strong><br /><em>(16 Aug 1932)</em></td><td>ব্রিটিশ PM <strong>Ramsay MacDonald</strong> ঘোষণা করেন — দলিত শ্রেণিকেও <strong>পৃথক নির্বাচন</strong> দেওয়া হয়</td></tr>
+      <tr><td><strong>Poona Pact</strong><br /><em>(24 Sep 1932)</em></td><td><strong>ইয়েরাওয়াড়া জেলে</strong> গান্ধীজির আমরণ অনশনের পর <strong>Dr. B. R. Ambedkar</strong> ও গান্ধীর (মালব্য স্বাক্ষর) চুক্তি। পৃথক নির্বাচনের বদলে <mark class="hand-blue">যৌথ নির্বাচন</mark>; প্রদেশে আসন <strong>71 &rarr; 148</strong> (কেন্দ্রে <strong>18%</strong>)</td></tr>
+      <tr><td><strong>Harijan Campaign (1932–33)</strong></td><td>গান্ধীজি <em>Harijan Sevak Sangh</em> (1932) ও <strong><em>Harijan</em></strong> পত্রিকা (1933) চালু করেন</td></tr>
     </tbody>
   </table>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
-      <div>&#x2713; <strong>12 Mar–6 Apr 1930:</strong> ডান্ডি মার্চ (লবণ)</div>
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">6. Dr. B. R. Ambedkar — Key Contributions</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>প্রাথমিক আন্দোলন:</strong> <strong>Bahishkrit Hitakarini Sabha (1924)</strong> · <strong>মাহাদ সত্যাগ্রহ (1927)</strong> · <strong>কালারাম মন্দির প্রবেশ আন্দোলন (1930)</strong></li>
+        <li><strong>পত্রিকা:</strong> <strong><em>Mooknayak</em> (1920)</strong>, <strong><em>Bahishkrit Bharat</em> (1927)</strong> ও <em>Janata</em></li>
+        <li><strong>রাজনৈতিক ভূমিকা:</strong> <strong>তিনটি গোলটেবিল বৈঠকেই যোগদান</strong> · <strong>Poona Pact (1932)</strong> · <strong>Independent Labour Party (1936)</strong> ও <strong>Scheduled Castes Federation (1942)</strong></li>
+        <li><strong>সংবিধান প্রণেতা:</strong> <strong>Drafting Committee-র সভাপতি</strong> — <em>&ldquo;ভারতীয় সংবিধানের জনক&rdquo;</em> · স্বাধীন ভারতের ১ম আইনমন্ত্রী · <strong>ভারতরত্ন (1990)</strong></li>
+      </ul>
+    </div>
+    <div class="hand-oval-green">
+      <strong>Ambedkar Quick Facts</strong>
+      <div style="line-height:1.6;">
+        <b>1924:</b> Bahishkrit Hitakarini Sabha<br />
+        <b>1927:</b> মাহাদ সত্যাগ্রহ<br />
+        <b>1930–32:</b> ৩টি গোলটেবিল বৈঠক<br />
+        <b>1932:</b> Poona Pact (148 আসন)<br />
+        <b>1947:</b> Drafting Committee সভাপতি
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">7. Lord Willingdon (1931–1936) — Key Events</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>প্রধান ঘটনাবলি:</strong> <strong>২য় ও ৩য় গোলটেবিল বৈঠক</strong> (1931, 1932) · আইন অমান্যের পুনরায় সূচনা ও সমাপ্তি · <strong>Communal Award (Aug 1932)</strong> · <strong>Poona Pact (Sep 1932)</strong> · <strong>GoI Act 1935</strong> · বার্মা পৃথকীকরণের সিদ্ধান্ত</li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Viceroy Anchor: 1931–36</strong>
+      <div style="line-height:1.55;">
+        <b>Lord Willingdon</b>-এর সময় Communal Award, Poona Pact ও GoI Act 1935 পাস হয়।
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
+      <div>&#x2713; <strong>12 Mar–6 Apr 1930:</strong> ডান্ডি মার্চ (240 mi, 78)</div>
+      <div>&#x2713; <strong>১ম RTC (1930–31):</strong> INC বয়কট; MacDonald</div>
       <div>&#x2713; <strong>5 Mar 1931:</strong> Gandhi–Irwin Pact</div>
-      <div>&#x2713; <strong>1931 Karachi:</strong> প্যাটেল (Fund. Rights)</div>
-      <div>&#x2713; <strong>Sep 1932:</strong> Poona Pact (148 আসন)</div>
+      <div>&#x2713; <strong>29 Mar 1931:</strong> করাচি INC — প্যাটেল</div>
+      <div>&#x2713; <strong>২য় RTC (1931):</strong> কেবল এইটিতে গান্ধীজি</div>
+      <div>&#x2713; <strong>৩য় RTC (1932):</strong> White Paper &rarr; GoI Act 1935</div>
+      <div>&#x2713; <strong>16 Aug 1932:</strong> Communal Award</div>
+      <div>&#x2713; <strong>24 Sep 1932:</strong> Poona Pact (71&rarr;148 আসন)</div>
+      <div>&#x2713; <strong>Ambedkar (1927):</strong> মাহাদ সত্যাগ্রহ ও ৩টি RTC</div>
+      <div>&#x2713; <strong>Ambedkar দল:</strong> ILP (1936) ও SCF (1942)</div>
+      <div>&#x2713; <strong>Harijan (1932–33):</strong> Sevak Sangh ও পত্রিকা</div>
+      <div>&#x2713; <strong>Viceroy (1931–36):</strong> Lord Willingdon</div>
     </div>
   </div>
 </div>`,
     keyTakeaways: [
       "ডান্ডি মার্চ (12 Mar–6 Apr 1930; 240 মাইল, 78 অনুসারী) লবণ কর ভঙ্গ করে আইন অমান্য শুরু করে।",
-      "Gandhi–Irwin Pact (5 Mar 1931)-এর পর গান্ধীজি একমাত্র 2nd RTC-তে যোগ দেন; Ambedkar তিনটিতেই ছিলেন।",
-      "Communal Award (Aug 1932)-এর বিরুদ্ধে অনশনের পর Poona Pact (24 Sep 1932) যৌথ নির্বাচন ও 148 আসন দেয়।",
-      "1931 করাচি অধিবেশনে (সর্দার প্যাটেল) Fundamental Rights প্রস্তাব গৃহীত হয়।",
+      "আঞ্চলিক নায়ক: C. Rajagopalachari (তামিলনাড়ু), K. Kelappan (কেরালা), সীমান্ত গান্ধী (NWFP), রানি গাইদিনলিউ (নাগাল্যান্ড)।",
+      "১ম RTC (1930–31) কংগ্রেস বয়কট করে; Gandhi–Irwin Pact (5 Mar 1931)-এর পর গান্ধীজি একমাত্র ২য় RTC-তে যোগ দেন।",
+      "29 Mar 1931 করাচি অধিবেশনে (প্যাটেল) Fundamental Rights ও অর্থনৈতিক কর্মসূচি গৃহীত হয়।",
+      "Communal Award (Aug 1932)-এর পর Poona Pact (24 Sep 1932) যৌথ নির্বাচন ও প্রদেশে 148 আসন দেয়।",
+      "Dr. B. R. Ambedkar তিনটি RTC-তেই যোগ দেন, মাহাদ সত্যাগ্রহ (1927), ILP (1936), SCF (1942) ও Drafting Committee-র নেতৃত্ব দেন।",
+      "৩য় RTC (1932)-এর ফলেই White Paper (1933) ও GoI Act 1935 তৈরি হয়; ভাইসরয় ছিলেন Lord Willingdon (1931–36)।",
     ],
     quiz: [],
   },
@@ -199,13 +289,42 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
     <li><strong>পদত্যাগ (Oct–Nov 1939):</strong> পরামর্শ ছাড়াই ভারতকে WWII-তে টেনে নেওয়ায় পদত্যাগ &rarr; জিন্নার <mark class="hand-pink">&ldquo;Day of Deliverance&rdquo; (22 Dec 1939)</mark></li>
   </ul>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <h2 class="hand-sec">4. Pirpur Committee (1938)</h2>
+  <ul class="hand-list hand-check">
+    <li><strong>গঠনকারী:</strong> অল-ইন্ডিয়া মুসলিম লিগ (<strong>1938</strong>), সভাপতি <strong>Raja Syed Mohammad Mehdi</strong> (পিরপুর)</li>
+    <li><strong>উদ্দেশ্য:</strong> কংগ্রেস প্রাদেশিক মন্ত্রিসভার বিরুদ্ধে কথিত অভিযোগ নথিভুক্ত করে <em>Pirpur Report</em> পেশ করা (পরে বিহারে <em>Shareef Report</em> ও বাংলায় <em>Fazlul Huq Report</em>)</li>
+    <li><strong>প্রভাব:</strong> কংগ্রেস ও মুসলিম লিগের দূরত্ব বেড়ে যায় &rarr; <strong>Day of Deliverance (22 Dec 1939)</strong> ও <strong>পাকিস্তান প্রস্তাব (1940)</strong></li>
+  </ul>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">5. Demand for Pakistan &amp; Lahore Session of Muslim League (1940)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>1930 — মহম্মদ ইকবাল:</strong> এলাহাবাদ অধিবেশনে উত্তর-পশ্চিম ভারতে পৃথক মুসলিম রাষ্ট্রের ধারণা দেন</li>
+        <li><strong>1933 — চৌধুরী রহমত আলি:</strong> <em>&ldquo;Now or Never&rdquo;</em> পুস্তিকায় <strong>&ldquo;Pakistan&rdquo;</strong> নামটি দেন (P=Punjab, A=Afghania/NWFP, K=Kashmir, S=Sindh, TAN=Balochistan)</li>
+        <li><strong>23 March 1940 — লাহোর অধিবেশন (মুসলিম লিগ):</strong> ঐতিহাসিক <mark class="hand-pink">পাকিস্তান প্রস্তাব (Lahore Resolution)</mark> গৃহীত হয়। সভাপতি: <strong>M. A. Jinnah</strong>; প্রস্তাবক: <strong>A. K. Fazlul Huq</strong></li>
+      </ul>
+    </div>
+    <div class="hand-oval">
+      <strong>Pakistan Chronology</strong>
+      <div style="text-align:left;display:inline-block;line-height:1.58;">
+        <b>1930:</b> ইকবাল (এলাহাবাদ)<br />
+        <b>1933:</b> রহমত আলি (নামকরণ)<br />
+        <b>1938:</b> পিরপুর কমিটি<br />
+        <b>1940:</b> লাহোর প্রস্তাব
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>3 তালিকা:</strong> 59 / 54 / 36 (Viceroy অবশিষ্ট)</div>
       <div>&#x2713; <strong>1935/1937:</strong> RBI ও Federal Court</div>
       <div>&#x2713; <strong>1937 ভোট:</strong> 11টির 8টিতে কংগ্রেস</div>
+      <div>&#x2713; <strong>1938:</strong> পিরপুর কমিটি (মুসলিম লিগ)</div>
       <div>&#x2713; <strong>22 Dec 1939:</strong> Day of Deliverance</div>
+      <div>&#x2713; <strong>23 Mar 1940:</strong> লাহোর পাকিস্তান প্রস্তাব</div>
     </div>
   </div>
 </div>`,
@@ -222,13 +341,13 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
     summary:
       "August Offer (1940), ব্যক্তিগত সত্যাগ্রহ (বিনোবা ভাবে), Cripps Mission (1942), ভারত ছাড়ো আন্দোলন (8 Aug 1942, 'Do or Die'), গোপন রেডিও ও সমান্তরাল সরকার।",
     contentHtml: `<div class="hand-sheet">
-  <h2 class="hand-sec">1. August Offer (1940) &amp; Individual Satyagraha</h2>
+  <h2 class="hand-sec">1. August Offer (8 August 1940)</h2>
   <div class="hand-row">
     <div>
       <ul class="hand-list hand-arrow">
-        <li><strong>August Offer (8 Aug 1940, Linlithgow):</strong> প্রথমবার <mark>ভারতীয়দের নিজস্ব সংবিধান তৈরির অধিকার</mark> স্বীকৃত হয়</li>
-        <li><strong>লাহোর প্রস্তাব (Mar 1940):</strong> মুসলিম লিগ <strong>পাকিস্তান প্রস্তাব</strong> পাস করে</li>
-        <li><strong>Individual Satyagraha (Oct 1940):</strong> 1ম: <mark class="hand-green">আচার্য বিনোবা ভাবে</mark>, 2য়: <strong>জওহরলাল নেহরু</strong>, 3য়: ব্রহ্ম দত্ত</li>
+        <li><strong>ঘোষণাকারী:</strong> ভাইসরয় <strong>Lord Linlithgow</strong> (<strong>8 August 1940</strong>) — WWII-তে ভারতীয় সমর্থন পেতে</li>
+        <li><strong>মূল প্রস্তাব:</strong> যুদ্ধের পর <strong>Dominion Status</strong> · Viceroy Council সম্প্রসারণ · War Advisory Council · প্রথমবার <mark>ভারতীয়দের নিজস্ব সংবিধান তৈরির অধিকার</mark> স্বীকৃত হয়</li>
+        <li><strong>বাধা (Minority Veto):</strong> সংখ্যালঘুদের সম্মতি ছাড়া কোনো সংবিধান হবে না — ফলে কংগ্রেস ও লিগ উভয়েই এটি প্রত্যাখ্যান করে</li>
       </ul>
     </div>
     <div class="hand-sticky">
@@ -237,7 +356,14 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">2. Cripps Mission (March 1942)</h2>
+  <h2 class="hand-sec">2. Individual Satyagraha (October 1940 — Delhi Chalo)</h2>
+  <ul class="hand-list hand-check">
+    <li><strong>উদ্দেশ্য:</strong> ভারতের অমতে WWII-তে যোগদানের প্রতিবাদ ও <strong>বাকস্বাধীনতা</strong> প্রতিষ্ঠা (শান্তিপূর্ণ ব্যক্তিগত আন্দোলন)</li>
+    <li><strong>প্রথম তিনজন সত্যাগ্রহী:</strong> ১ম: <mark class="hand-green">আচার্য বিনোবা ভাবে</mark> · ২য়: <strong>জওহরলাল নেহরু</strong> · ৩য়: ব্রহ্ম দত্ত</li>
+    <li><strong>অন্য নাম:</strong> <strong>দিল্লি চলো আন্দোলন</strong></li>
+  </ul>
+
+  <h2 class="hand-sec">3. Cripps Mission (March 1942)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -255,7 +381,7 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Quit India Movement (August 1942)</h2>
+      <h2 class="hand-sec">4. Quit India Movement (8 August 1942) &amp; Parallel Governments</h2>
       <ul class="hand-list">
         <li><strong>তারিখ ও স্থান:</strong> <mark class="hand-pink">8 August 1942</mark>, <strong>Gowalia Tank Maidan</strong>, বোম্বে</li>
         <li><strong>স্লোগান:</strong> <strong>&ldquo;Do or Die&rdquo; (<em>করেঙ্গে ইয়া মরেঙ্গে</em>)</strong></li>
@@ -269,7 +395,6 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Parallel Governments (1942–1944)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -285,13 +410,31 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
     </tbody>
   </table>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">5. Lord Linlithgow (1936–1943) — Key Events</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>দীর্ঘতম মেয়াদের ভাইসরয়:</strong> <strong>7 বছরের বেশি (1936–1943)</strong></li>
+        <li><strong>প্রধান ঘটনাবলি:</strong> 1937 প্রাদেশিক নির্বাচন · WWII শুরু (1939) ও কংগ্রেস পদত্যাগ · <strong>লাহোর প্রস্তাব (1940)</strong> · <strong>August Offer (1940)</strong> · <strong>Cripps Mission (1942)</strong> · <strong>ভারত ছাড়ো আন্দোলন (1942)</strong> · <strong>1943 বাংলার দুর্ভিক্ষ</strong></li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Viceroy Anchor: 1936–43</strong>
+      <div style="line-height:1.55;">
+        <b>Lord Linlithgow</b> = দীর্ঘতম ভাইসরয় (WWII, August Offer, Cripps ও Quit India)।
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>1940:</strong> Aug Offer + বিনোবা ভাবে</div>
       <div>&#x2713; <strong>Mar 1942:</strong> Cripps Mission (ব্যর্থ)</div>
       <div>&#x2713; <strong>8 Aug 1942:</strong> Quit India (&ldquo;Do or Die&rdquo;)</div>
       <div>&#x2713; <strong>সমান্তরাল:</strong> বালিয়া, তমলুক, সাতারা</div>
+      <div>&#x2713; <strong>1944:</strong> C. R. Formula (গান্ধী–জিন্না বৈঠক)</div>
+      <div>&#x2713; <strong>Viceroy (1936–43):</strong> Lord Linlithgow</div>
     </div>
   </div>
 </div>`,
@@ -346,26 +489,39 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Wavell Plan (June 1945) &amp; INA Red Fort Trials</h2>
-      <ul class="hand-list">
+      <h2 class="hand-sec">3. C. Rajagopalachari Formula (1944)</h2>
+      <ul class="hand-list hand-arrow">
+        <li>মুসলিম সংখ্যাগরিষ্ঠ অঞ্চলে গণভোটের প্রস্তাব; <em>গান্ধী–জিন্না বৈঠক (Sep 1944)</em> ব্যর্থ হয়</li>
+      </ul>
+      <h2 class="hand-sec">4. Desai–Liaquat Pact (1945)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>ভুলাভাই দেশাই</strong> (কংগ্রেস) ও <strong>লিয়াকত আলি খান</strong> (লিগ)-এর মধ্যে অন্তর্বর্তী সরকারে সমান প্রতিনিধিত্বের প্রস্তাব; <em>উভয় দলই প্রত্যাখ্যান করে</em></li>
+      </ul>
+      <h2 class="hand-sec">5. Wavell Plan (June 1945) &amp; Red Fort INA Trials</h2>
+      <ul class="hand-list hand-arrow">
         <li><strong>Wavell Plan / Simla Conference (June 1945):</strong> জিন্না দাবি করেন <em>কেবল মুসলিম লিগই</em> মুসলিম সদস্য মনোনীত করবে &rarr; ব্যর্থ</li>
-        <li><strong>Red Fort Trials (Nov 1945):</strong> তিন অফিসার — <mark class="hand-blue">P. K. সেহগাল, G. S. ধিল্লন ও শাহ নওয়াজ খান</mark></li>
-        <li><strong>প্রতিরক্ষা কমিটি:</strong> <em>ভুলাভাই দেশাই</em> (প্রধান আইনজীবী), তেজবাহাদুর সপ্রু, নেহরু, কাটজু</li>
+        <li><strong>Red Fort Trials (Nov 1945):</strong> তিন অফিসার — <mark class="hand-blue">P. K. সেহগাল, G. S. ধিল্লন ও শাহ নওয়াজ খান</mark> · প্রধান আইনজীবী: <em>ভুলাভাই দেশাই</em></li>
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>Historical Impact</strong>
-      INA বিচার সারাদেশে ঐক্যের ঢেউ তোলে ও ভারতীয় সেনাবাহিনীতে ব্রিটিশ আস্থা ভেঙে দেয়।
+      <strong>6. Lord Wavell (1943–1947)</strong>
+      <div style="text-align:left;display:inline-block;line-height:1.58;">
+        <b>1944:</b> C. R. Formula<br />
+        <b>1945:</b> Desai–Liaquat, শিমলা বৈঠক ও INA বিচার<br />
+        <b>1946:</b> নৌবিদ্রোহ, Cabinet Mission ও অন্তর্বর্তী সরকার
+      </div>
     </div>
   </div>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>May 1939:</strong> Forward Bloc (বসু)</div>
       <div>&#x2713; <strong>1942 / 1943:</strong> মোহন সিং &rarr; বসু INA</div>
       <div>&#x2713; <strong>21 Oct 1943:</strong> আজাদ হিন্দ সরকার</div>
+      <div>&#x2713; <strong>1944 / 1945:</strong> C. R. Formula ও Desai–Liaquat</div>
       <div>&#x2713; <strong>Nov 1945:</strong> রেড ফোর্ট বিচার</div>
+      <div>&#x2713; <strong>Viceroy (1943–47):</strong> Lord Wavell</div>
     </div>
   </div>
 </div>`,

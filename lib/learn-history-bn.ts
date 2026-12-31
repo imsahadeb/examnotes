@@ -1337,7 +1337,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
   "british-policies-princely-states-land-revenue": {
     title: "British Policies: Princely States & Land Revenue Systems",
     summary:
-      "দেশীয় রাজ্যগুলির প্রতি ব্রিটিশ নীতির 5টি ধাপ (1740–1947) এবং Zamindari (Sunset Law), Ryotwari ও Mahalwari ব্যবস্থার তুলনা।",
+      "দেশীয় রাজ্যগুলির প্রতি ব্রিটিশ নীতির 5টি ধাপ (1740–1947), 6টি প্রধান বন্দোবস্ত ও নীতি (Subsidiary Alliance, Doctrine of Lapse, Ijaradari, Permanent, Ryotwari, Mahalwari) এবং অর্থনৈতিক প্রভাব।",
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Five Stages of Policy Toward Princely States</h2>
   <table class="hand-table">
@@ -1361,7 +1361,87 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 [[visual:history-princely-states-stages]]
 
 <div class="hand-sheet">
-  <h2 class="hand-sec">2. Quick Comparison Table: 3 Land Revenue Systems</h2>
+  <h2 class="hand-sec">2. Important Settlements &amp; Policies — Detailed Guide</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Settlement / Policy</th>
+        <th>Architect / GG</th>
+        <th>Year &amp; First / Area</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1</strong></td><td><strong>Subsidiary Alliance</strong></td><td>Lord Richard Wellesley</td><td><strong>1798</strong> — 1ম: <strong>নিজাম (Hyderabad)</strong></td></tr>
+      <tr><td><strong>2</strong></td><td><strong>Doctrine of Lapse</strong></td><td>Lord Dalhousie</td><td><strong>1848</strong> — 1ম: <strong>Satara</strong></td></tr>
+      <tr><td><strong>3</strong></td><td><strong>Ijaradari System</strong></td><td>Warren Hastings</td><td><strong>1772</strong> — জমি নিলাম (বাংলা)</td></tr>
+      <tr><td><strong>4</strong></td><td><strong>Permanent Settlement</strong></td><td>Lord Cornwallis</td><td><strong>1793</strong> — ~19% (বাংলা, বিহার, ওড়িশা)</td></tr>
+      <tr><td><strong>5</strong></td><td><strong>Ryotwari System</strong></td><td>Lord Francis Hastings (<em>Munro</em>)</td><td><strong>1820</strong> — ~51% (মাদ্রাজ, বোম্বে)</td></tr>
+      <tr><td><strong>6</strong></td><td><strong>Mahalwari System</strong></td><td>Holt Mackenzie ও Bentinck</td><td><strong>1822 / 1833</strong> — ~30% (NW, পাঞ্জাব)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.1 Subsidiary Alliance (1798) — Lord Richard Wellesley</h3>
+      <ul class="hand-list hand-check">
+        <li>বহিঃআক্রমণ থেকে রক্ষার প্রতিশ্রুতি; বাস্তবে দেশীয় রাজারা স্বতন্ত্র সেনা রাখতেন না, ব্রিটিশ <strong>Resident</strong> রাখতেন ও সেনার খরচ দিতেন</li>
+        <li>ব্রিটিশ অনুমতি ছাড়া বিদেশি নিয়োগ বা কূটনৈতিক সম্পর্ক রাখা নিষিদ্ধ ছিল</li>
+        <li><strong>ক্রম (H–M–T–A–P):</strong> <mark>Hyderabad (1798, 1ম — নিজাম)</mark> &rarr; Mysore (1799) &rarr; Tanjore (1799) &rarr; Awadh (1801) &rarr; Peshwa (1802)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.2 Doctrine of Lapse (1848–1856) — Lord Dalhousie</h3>
+      <ul class="hand-list hand-arrow">
+        <li>আশ্রিত রাজ্যের শাসকের <strong>নিজস্ব পুত্র না থাকলে</strong> রাজ্য EIC-র অধীনে যাবে; দত্তক পুত্র অনুমতি ছাড়া সিংহাসন পেত না</li>
+        <li><strong>ক্রম (S–J/S–B–U–J–N):</strong> <strong>Satara (1848, 1ম)</strong> &rarr; Jaitpur ও Sambalpur (1849) &rarr; Baghat (1850) &rarr; Udaipur (1852) &rarr; Jhansi (1853) &rarr; Nagpur (1854)</li>
+        <li><strong>ট্র্যাপ:</strong> <em>Karauli (1852)</em> COD বাতিল করে · <em>Awadh (1856)</em> = কুশাসন (Lapse নয়) · বাতিল করেন <strong>Lord Canning (1858)</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.3 Ijaradari System (1772) — Warren Hastings</h3>
+      <ul class="hand-list">
+        <li><strong>পদ্ধতি:</strong> সর্বোচ্চ ডাককারীকে (<em>ইজারাদার</em>) <strong>5 বছরের জন্য</strong> জমি নিলাম করা হতো (<strong>1777</strong> থেকে বার্ষিক)</li>
+        <li><strong>ব্যর্থতার কারণ:</strong> স্বল্পমেয়াদি নিলামে কৃষকদের ওপর চরম শোষণ &rarr; <strong>চিরস্থায়ী বন্দোবস্ত (1793)</strong> দ্বারা প্রতিস্থাপিত</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.4 Permanent Settlement / Zamindari / Jagirdari (1793) — Lord Cornwallis</h3>
+      <ul class="hand-list">
+        <li><strong>পরিকল্পক:</strong> <strong>Sir John Shore</strong> · এলাকা: <mark class="hand-pink">~19%</mark> (বাংলা, বিহার, ওড়িশা, UP/বারাণসী)</li>
+        <li><strong>শর্ত:</strong> জমিদাররা বংশানুক্রমিক মালিক; <strong>10/11 (&asymp;89%) EIC, 1/11 (&asymp;11%) জমিদার</strong>; <mark>Sunset Law</mark> (সূর্যাস্তের আগে কর না দিলে জমি নিলাম)</li>
+        <li><strong>ত্রুটি:</strong> কৃষকদের খাজনার সর্বোচ্চ সীমা ছিল না; অনুপস্থিত জমিদারি প্রথা বেড়ে ওঠে</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.5 Ryotwari System (1820) — Lord Francis Hastings</h3>
+      <ul class="hand-list">
+        <li><strong>প্রবর্তক:</strong> <strong>Sir Thomas Munro</strong> ও <em>Capt. Alexander Read</em> · এলাকা: <mark class="hand-blue">~51% (সর্বোচ্চ!)</mark> (মাদ্রাজ, বোম্বে, আসাম, কুর্গ)</li>
+        <li><strong>শর্ত:</strong> কোনো জমিদার ছাড়াই সরাসরি <strong>রায়ত (কৃষক)</strong> কর দিত; <strong>20–30 বছর</strong> পরপর পুনর্নির্ধারণ</li>
+        <li><strong>ত্রুটি:</strong> চড়া করের চাপে কৃষকরা মহাজনদের ঋণে জড়িয়ে পড়ে</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.6 Mahalwari System (1822 / 1833) — Mackenzie ও Bentinck</h3>
+      <ul class="hand-list">
+        <li><strong>প্রবর্তক:</strong> <strong>Holt Mackenzie (1822)</strong>; পুনর্গঠন করেন <strong>Lord William Bentinck (1833)</strong> ও <em>R. M. Bird</em> · এলাকা: <mark>~30%</mark></li>
+        <li><strong>অঞ্চল:</strong> গঙ্গা উপত্যকা, উত্তর-পশ্চিম প্রদেশ, মধ্য ভারত ও পাঞ্জাব</li>
+        <li><strong>শর্ত:</strong> <em>&ldquo;Mahal&rdquo;</em> = গ্রাম/এস্টেট; গ্রামপ্রধান (<strong>Lambardar / Sarpanch</strong>) <strong>যৌথভাবে</strong> কর জমা দিতেন</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+[[visual:history-settlement-pyramids]]
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">3. Quick Comparison Table: 3 Land Revenue Systems</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -1382,7 +1462,7 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Drawbacks &amp; Economic Impact</h2>
+      <h2 class="hand-sec">4. Drawbacks &amp; Economic Impact</h2>
       <ul class="hand-list hand-arrow">
         <li><strong>Zamindari ত্রুটি:</strong> কৃষকের কাছ থেকে জমিদারের আদায়ের <em>সর্বোচ্চ সীমা ছিল না</em> · অনুপস্থিত জমিদারি</li>
         <li><strong>শিল্প ধ্বংস (De-industrialisation):</strong> একতরফা মুক্ত বাণিজ্যে ভারতের তাঁত ও কুটিরশিল্প ধ্বংস</li>
@@ -1407,15 +1487,17 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
       <div>&#x2713; <strong>Princely trick:</strong> E – R – SI – SU – EF</div>
-      <div>&#x2713; <strong>Zamindari:</strong> 1793, Cornwallis (19%)</div>
-      <div>&#x2713; <strong>Sunset Law:</strong> Permanent Settlement</div>
-      <div>&#x2713; <strong>Ryotwari:</strong> 1820, Munro (51% সর্বোচ্চ)</div>
-      <div>&#x2713; <strong>Mahalwari:</strong> Lambardar (30%)</div>
-      <div>&#x2713; <strong>Drain Theory:</strong> Dadabhai Naoroji</div>
+      <div>&#x2713; <strong>Subsidiary Alliance:</strong> Wellesley (1798, নিজাম)</div>
+      <div>&#x2713; <strong>Doctrine of Lapse:</strong> Dalhousie (1848, Satara)</div>
+      <div>&#x2713; <strong>Ijaradari (1772):</strong> Hastings (জমি নিলাম)</div>
+      <div>&#x2713; <strong>Zamindari (1793):</strong> Cornwallis (19%, Sunset Law)</div>
+      <div>&#x2713; <strong>Ryotwari (1820):</strong> Munro / F. Hastings (51% সর্বোচ্চ)</div>
+      <div>&#x2713; <strong>Mahalwari (1822/33):</strong> Mackenzie / Bentinck (30%)</div>
+      <div>&#x2713; <strong>Drain Theory:</strong> দাদাভাই নওরোজি ও R. C. Dutt</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> Mahalwari ব্যবস্থায় জমির রাজস্ব গোটা গ্রাম থেকে যৌথভাবে আদায় করা হতো।</p>

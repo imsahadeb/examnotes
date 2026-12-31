@@ -956,6 +956,107 @@ function Timeline1740To1856() {
   );
 }
 
+function SettlementPyramids({ lang = "en" }: { lang?: "en" | "bn" }) {
+  const isBn = lang === "bn";
+  const cards = [
+    {
+      title: isBn ? "Permanent / Zamindari / Jagirdari" : "Permanent / Zamindari / Jagirdari",
+      meta: isBn ? "1793 · Cornwallis (John Shore)" : "1793 · Cornwallis (John Shore)",
+      area: "~19%",
+      note: isBn
+        ? "Sunset Law · 3-স্তর (মধ্যস্বত্বভোগী: জমিদার)"
+        : "Sunset Law · 3 tiers (middleman: Zamindar)",
+      layers: [
+        { label: isBn ? "EIC (89% / 10/11)" : "EIC (89% / 10/11)", bg: "#1e3a8a", fg: "#ffffff", width: "w-[56%]" },
+        { label: isBn ? "জমিদার (11% / 1/11)" : "Zamindar (11% / 1/11)", bg: "#e2e8f0", fg: "#111827", width: "w-[78%]" },
+        { label: isBn ? "কৃষক (Peasant)" : "Peasant", bg: "#f8fafc", fg: "#334155", width: "w-full" },
+      ],
+    },
+    {
+      title: isBn ? "Ryotwari System" : "Ryotwari System",
+      meta: isBn ? "1820 · Thomas Munro" : "1820 · Thomas Munro",
+      area: "~51%",
+      note: isBn
+        ? "কোনো মধ্যস্বত্বভোগী নেই · কৃষকই জমির মালিক"
+        : "No middleman · peasant owns the land",
+      layers: [
+        { label: "EIC", bg: "#1e3a8a", fg: "#ffffff", width: "w-[58%]" },
+        { label: isBn ? "কৃষক / রায়ত (Ryot)" : "Peasant / Ryot", bg: "#f8fafc", fg: "#111827", width: "w-full" },
+      ],
+    },
+    {
+      title: isBn ? "Mahalwari System" : "Mahalwari System",
+      meta: isBn ? "1822 / 1833 · Mackenzie & Bentinck" : "1822 / 1833 · Mackenzie & Bentinck",
+      area: "~30%",
+      note: isBn
+        ? "গ্রামপ্রধান (Lambardar / Sarpanch) যৌথ কর তোলেন"
+        : "Village head (Lambardar / Sarpanch) collects tax",
+      layers: [
+        { label: "EIC", bg: "#1e3a8a", fg: "#ffffff", width: "w-[56%]" },
+        { label: isBn ? "Lambardar / Sarpanch" : "Lambardar / Sarpanch", bg: "#e2e8f0", fg: "#111827", width: "w-[78%]" },
+        { label: isBn ? "কৃষক / গ্রাম (Mahal)" : "Peasants / Village (Mahal)", bg: "#f8fafc", fg: "#334155", width: "w-full" },
+      ],
+    },
+  ];
+
+  return (
+    <HistoryFigureFrame
+      title={
+        isBn
+          ? "Figure 6.1 · 3টি ভূমি রাজস্ব ব্যবস্থার স্তরবিন্যাস (Pyramids)"
+          : "Figure 6.1 · Hierarchy Pyramids: 3 Land Revenue Systems"
+      }
+      caption={
+        isBn
+          ? "Permanent (3 স্তর, 89% EIC / 11% জমিদার), Ryotwari (2 স্তর, সরাসরি কৃষক), ও Mahalwari (3 স্তর, Lambardar / Sarpanch-এর মাধ্যমে যৌথ আদায়)।"
+          : "Note: Exact Permanent Settlement split was 10/11 (EIC) and 1/11 (Zamindar), commonly rounded as 89% / 11% in objective exams."
+      }
+    >
+      <div
+        className="grid grid-cols-1 gap-4 border-t-2 border-[#1e3a8a] pt-4 md:grid-cols-3"
+        style={isBn ? { fontFamily: "var(--font-bengali), sans-serif" } : undefined}
+      >
+        {cards.map((c) => (
+          <div
+            key={c.title}
+            className="flex flex-col justify-between border border-[#e5e7eb] bg-white p-3.5"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-2 border-b border-[#e5e7eb] pb-2">
+                <div>
+                  <h4 className="text-[14px] font-bold leading-snug text-[#111827]">
+                    {c.title}
+                  </h4>
+                  <p className="mt-0.5 text-[11.5px] text-[#64748b]">{c.meta}</p>
+                </div>
+                <span className="shrink-0 text-[12px] font-bold tabular-nums text-[#b91c1c]">
+                  {c.area}
+                </span>
+              </div>
+
+              <div className="my-4 flex min-h-[122px] flex-col items-center justify-end gap-1.5">
+                {c.layers.map((layer) => (
+                  <div
+                    key={layer.label}
+                    className={`${layer.width} border border-[#cbd5e1] px-2 py-2.5 text-center text-[12.5px] font-semibold leading-tight`}
+                    style={{ backgroundColor: layer.bg, color: layer.fg }}
+                  >
+                    {layer.label}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <p className="border-t border-[#f1f5f9] pt-2 text-[12px] leading-snug text-[#475569]">
+              {c.note}
+            </p>
+          </div>
+        ))}
+      </div>
+    </HistoryFigureFrame>
+  );
+}
+
 function LandRevenueMap() {
   return (
     <HistoryFigureFrame
@@ -1319,118 +1420,286 @@ function Timeline1857To1909() {
   );
 }
 
-function RevolutionaryCentresMap() {
+function RevolutionaryCentresMap({ lang = "en" }: { lang?: "en" | "bn" }) {
+  const isBn = lang === "bn";
+  const domestic = isBn
+    ? [
+        {
+          title: "বাংলা — অনুশীলন ও যুগান্তর",
+          accent: "border-l-[#b91c1c]",
+          titleColor: "text-[#b91c1c]",
+          lines: [
+            "1902: পি. মিত্র, অরবিন্দ ও বারীন্দ্র ঘোষ",
+            "1908: আলিপুর বোমা মামলা · ক্ষুদিরাম বসু ও প্রফুল্ল চাকী",
+          ],
+        },
+        {
+          title: "মহারাষ্ট্র — অভিনব ভারত",
+          accent: "border-l-[#1e3a8a]",
+          titleColor: "text-[#1e3a8a]",
+          lines: [
+            "1897: চাপেকার ভ্রাতৃদ্বয় (Rand) · 1899: মিত্র মেলা",
+            "1904: ভি. ডি. সাভারকর · 1909: নাসিক (Jackson)",
+          ],
+        },
+        {
+          title: "পাঞ্জাব ও দিল্লি — পাগড়ি সামহাল জাট্টা",
+          accent: "border-l-[#047857]",
+          titleColor: "text-[#047857]",
+          lines: [
+            "অজিত সিং (ভারত মাতা সোসাইটি) · লালা লাজপত রায়",
+            "1912: দিল্লি বোমা (হার্ডিঞ্জ) — রাসবিহারী বসু",
+          ],
+        },
+      ]
+    : [
+        {
+          title: "Bengal — Anushilan & Jugantar",
+          accent: "border-l-[#b91c1c]",
+          titleColor: "text-[#b91c1c]",
+          lines: [
+            "1902: P. Mitra, Aurobindo & Barindra Ghosh",
+            "1908: Alipore Bomb Case · Khudiram Bose & Prafulla Chaki",
+          ],
+        },
+        {
+          title: "Maharashtra — Abhinav Bharat",
+          accent: "border-l-[#1e3a8a]",
+          titleColor: "text-[#1e3a8a]",
+          lines: [
+            "1897: Chapekar Bros (Rand) · 1899: Mitra Mela",
+            "1904: V. D. Savarkar · 1909: Nasik (Jackson)",
+          ],
+        },
+        {
+          title: "Punjab & Delhi — Pagri Sambhal Jatta",
+          accent: "border-l-[#047857]",
+          titleColor: "text-[#047857]",
+          lines: [
+            "Ajit Singh (Bharat Mata Society) · Lala Lajpat Rai",
+            "1912: Delhi Bomb (Hardinge) — Rash Behari Bose",
+          ],
+        },
+      ];
+
+  const overseas = isBn
+    ? [
+        {
+          title: "লন্ডন (1905) — ইন্ডিয়া হাউস",
+          accent: "border-l-[#b91c1c]",
+          detail: "শ্যামজি কৃষ্ণ বর্মা · মদনলাল ধিংড়া",
+        },
+        {
+          title: "প্যারিস ও জেনেভা — মাদাম কামা",
+          accent: "border-l-[#1e3a8a]",
+          detail: "স্টুটগার্ট 1907 পতাকা · বন্দে মাতরম পত্রিকা",
+        },
+        {
+          title: "সান ফ্রান্সিসকো (1913) — গদর পার্টি",
+          accent: "border-l-[#047857]",
+          detail: "যুগান্তর আশ্রম · লালা হরদয়াল · সোহন সিং ভাকনা",
+        },
+        {
+          title: "বার্লিন ও কাবুল (1915)",
+          accent: "border-l-[#ca8a04]",
+          detail: "জিমারম্যান পরিকল্পনা · রাজা মহেন্দ্র প্রতাপ সরকার",
+        },
+      ]
+    : [
+        {
+          title: "London (1905) — India House",
+          accent: "border-l-[#b91c1c]",
+          detail: "Shyamji Krishna Varma · Madan Lal Dhingra",
+        },
+        {
+          title: "Paris & Geneva — Madame Cama",
+          accent: "border-l-[#1e3a8a]",
+          detail: "Stuttgart 1907 Flag · Bande Mataram paper",
+        },
+        {
+          title: "San Francisco (1913) — Ghadar",
+          accent: "border-l-[#047857]",
+          detail: "Yugantar Ashram · Lala Har Dayal · Sohan S. Bhakna",
+        },
+        {
+          title: "Berlin & Kabul (1915)",
+          accent: "border-l-[#ca8a04]",
+          detail: "Zimmerman Plan · Raja Mahendra Pratap Govt",
+        },
+      ];
+
   return (
     <HistoryFigureFrame
-      title="Map 5 · Revolutionary Centres — Phase I & Ghadar Network (1897–1918)"
-      caption="Domestic secret societies across Maharashtra, Bengal, and Punjab paired with diaspora hubs in London, Paris, San Francisco, and Berlin."
+      title={
+        isBn
+          ? "মানচিত্র 5 · বিপ্লবী কেন্দ্রসমূহ — প্রথম পর্যায় ও গদর নেটওয়ার্ক (1897–1918)"
+          : "Map 5 · Revolutionary Centres — Phase I & Ghadar Network (1897–1918)"
+      }
+      caption={
+        isBn
+          ? "বাংলা, মহারাষ্ট্র ও পাঞ্জাবের গুপ্ত সমিতি এবং লন্ডন, প্যারিস, সান ফ্রান্সিসকো ও বার্লিনের প্রবাসী কেন্দ্রসমূহ।"
+          : "Domestic secret societies across Maharashtra, Bengal, and Punjab paired with diaspora hubs in London, Paris, San Francisco, and Berlin."
+      }
     >
-      <svg viewBox="0 0 640 280" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Revolutionary centres map and diaspora network">
-        <rect x="0" y="0" width="640" height="280" rx="8" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
-        {/* India hubs */}
-        <rect x="16" y="18" width="320" height="244" rx="6" fill="#eff6ff" stroke="#93c5fd" strokeWidth="1.2" />
-        <text x="176" y="38" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#1e3a8a">DOMESTIC CENTRES (INDIA)</text>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="rounded-md border border-[#bfdbfe] bg-[#f8fafc] p-3.5">
+          <div className="mb-3 border-b-2 border-[#1e3a8a] pb-1.5 text-center text-xs font-bold uppercase tracking-wider text-[#1e3a8a]">
+            {isBn ? "দেশীয় কেন্দ্র (ভারত)" : "Domestic Centres (India)"}
+          </div>
+          <div className="flex flex-col gap-2.5">
+            {domestic.map((item) => (
+              <div
+                key={item.title}
+                className={`rounded border border-slate-200 border-l-4 ${item.accent} bg-white px-3 py-2.5`}
+              >
+                <div className={`text-[13.5px] font-bold ${item.titleColor}`}>{item.title}</div>
+                {item.lines.map((line) => (
+                  <div key={line} className="mt-0.5 text-[12.5px] leading-snug text-slate-700">
+                    {line}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
 
-        <rect x="34" y="54" width="284" height="58" rx="5" fill="#ffffff" stroke="#b91c1c" strokeWidth="1.3" />
-        <text x="46" y="72" fontSize="11" fontWeight="700" fill="#b91c1c">Bengal — Anushilan &amp; Jugantar</text>
-        <text x="46" y="88" fontSize="9.8" fill="#334155">1902: P. Mitra, Aurobindo &amp; Barindra Ghosh</text>
-        <text x="46" y="102" fontSize="9.8" fill="#334155">1908: Alipore Bomb Case · Khudiram Bose &amp; Prafulla Chaki</text>
-
-        <rect x="34" y="122" width="284" height="58" rx="5" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.3" />
-        <text x="46" y="140" fontSize="11" fontWeight="700" fill="#1e3a8a">Maharashtra — Abhinav Bharat</text>
-        <text x="46" y="156" fontSize="9.8" fill="#334155">1897: Chapekar Bros (Rand) · 1899: Mitra Mela</text>
-        <text x="46" y="170" fontSize="9.8" fill="#334155">1904: V. D. Savarkar · 1909: Nasik (Jackson)</text>
-
-        <rect x="34" y="190" width="284" height="58" rx="5" fill="#ffffff" stroke="#047857" strokeWidth="1.3" />
-        <text x="46" y="208" fontSize="11" fontWeight="700" fill="#047857">Punjab &amp; Delhi — Pagri Sambhal Jatta</text>
-        <text x="46" y="224" fontSize="9.8" fill="#334155">Ajit Singh (Bharat Mata Society) · Lala Lajpat Rai</text>
-        <text x="46" y="238" fontSize="9.8" fill="#334155">1912: Delhi Bomb (Hardinge) — Rash Behari Bose</text>
-
-        {/* Abroad hubs */}
-        <rect x="352" y="18" width="272" height="244" rx="6" fill="#fef2f2" stroke="#fca5a5" strokeWidth="1.2" />
-        <text x="488" y="38" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#991b1b">OVERSEAS HUBS (ABROAD)</text>
-
-        <rect x="368" y="54" width="240" height="44" rx="5" fill="#ffffff" stroke="#b91c1c" strokeWidth="1.2" />
-        <text x="380" y="72" fontSize="10.8" fontWeight="700" fill="#172e6e">London (1905) — India House</text>
-        <text x="380" y="88" fontSize="9.6" fill="#475569">Shyamji Krishna Varma · Madan Lal Dhingra</text>
-
-        <rect x="368" y="106" width="240" height="44" rx="5" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.2" />
-        <text x="380" y="124" fontSize="10.8" fontWeight="700" fill="#172e6e">Paris &amp; Geneva — Madame Cama</text>
-        <text x="380" y="140" fontSize="9.6" fill="#475569">Stuttgart 1907 Flag · Bande Mataram paper</text>
-
-        <rect x="368" y="158" width="240" height="44" rx="5" fill="#ffffff" stroke="#047857" strokeWidth="1.2" />
-        <text x="380" y="176" fontSize="10.8" fontWeight="700" fill="#172e6e">San Francisco (1913) — Ghadar</text>
-        <text x="380" y="192" fontSize="9.6" fill="#475569">Yugantar Ashram · Lala Har Dayal · Sohan S. Bhakna</text>
-
-        <rect x="368" y="210" width="240" height="40" rx="5" fill="#ffffff" stroke="#ca8a04" strokeWidth="1.2" />
-        <text x="380" y="227" fontSize="10.8" fontWeight="700" fill="#172e6e">Berlin &amp; Kabul (1915)</text>
-        <text x="380" y="241" fontSize="9.6" fill="#475569">Zimmerman Plan · Raja Mahendra Pratap Govt</text>
-
-        {/* Link arrow */}
-        <line x1="336" y1="140" x2="352" y2="140" stroke="#b91c1c" strokeWidth="2.5" />
-      </svg>
+        <div className="rounded-md border border-[#fecaca] bg-[#fffafa] p-3.5">
+          <div className="mb-3 border-b-2 border-[#b91c1c] pb-1.5 text-center text-xs font-bold uppercase tracking-wider text-[#991b1b]">
+            {isBn ? "প্রবাসী কেন্দ্র (বিদেশ)" : "Overseas Hubs (Abroad)"}
+          </div>
+          <div className="flex flex-col gap-2.5">
+            {overseas.map((item) => (
+              <div
+                key={item.title}
+                className={`rounded border border-slate-200 border-l-4 ${item.accent} bg-white px-3 py-2`}
+              >
+                <div className="text-[13.5px] font-bold text-[#172e6e]">{item.title}</div>
+                <div className="mt-0.5 text-[12.5px] leading-snug text-slate-700">{item.detail}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </HistoryFigureFrame>
   );
 }
 
-function GandhiEarlySatyagrahasMatrix() {
-  const cols = [
-    {
-      badge: "C · 1917",
-      title: "Champaran (Bihar)",
-      type: "1st Civil Disobedience",
-      issue: "Tinkathia (3/20 land indigo)",
-      leader: "Rajkumar Shukla invited Gandhi",
-      result: "25% refund; Tinkathia ended",
-      color: "#1e3a8a",
-    },
-    {
-      badge: "A · 1918",
-      title: "Ahmedabad Mill Strike",
-      type: "1st Hunger Strike",
-      issue: "Plague bonus dispute (35% vs 20%)",
-      leader: "Anasuya Sarabhai",
-      result: "35% wage hike granted",
-      color: "#b91c1c",
-    },
-    {
-      badge: "K · 1918",
-      title: "Kheda (Gujarat)",
-      type: "1st Non-Cooperation",
-      issue: "Crop failure (<25% yield), full tax",
-      leader: "Sardar Patel & Indulal Yagnik",
-      result: "Tax suspended for needy peasants",
-      color: "#047857",
-    },
-  ];
+function GandhiEarlySatyagrahasMatrix({ lang = "en" }: { lang?: "en" | "bn" }) {
+  const isBn = lang === "bn";
+  const cols = isBn
+    ? [
+        {
+          badge: "C · 1917 · চম্পারণ",
+          title: "চম্পারণ (বিহার)",
+          type: "১ম আইন অমান্য",
+          issue: "তিনকাঠিয়া প্রথা (3/20 জমিতে নীল চাষ)",
+          leader: "রাজকুমার শুক্লা গান্ধীজিকে আমন্ত্রণ জানান",
+          result: "25% অর্থ ফেরত; তিনকাঠিয়া বাতিল",
+          headerBg: "bg-[#1e3a8a]",
+          border: "border-[#1e3a8a]",
+          resultText: "text-[#1e3a8a]",
+        },
+        {
+          badge: "A · 1918 · আমেদাবাদ",
+          title: "আমেদাবাদ মিল ধর্মঘট",
+          type: "১ম অনশন ধর্মঘট",
+          issue: "প্লেগ বোনাস বিরোধ (দাবি 35% বনাম 20%)",
+          leader: "অনসূয়া সারাভাই",
+          result: "35% মজুরি বৃদ্ধি মঞ্জুর",
+          headerBg: "bg-[#b91c1c]",
+          border: "border-[#b91c1c]",
+          resultText: "text-[#b91c1c]",
+        },
+        {
+          badge: "K · 1918 · খেদা",
+          title: "খেদা (গুজরাট)",
+          type: "১ম অসহযোগ",
+          issue: "ফসল নষ্ট (<25% ফলন), তবু পূর্ণ কর দাবি",
+          leader: "সর্দার প্যাটেল ও ইন্দুলাল যাগনিক",
+          result: "দরিদ্র কৃষকদের কর স্থগিত",
+          headerBg: "bg-[#047857]",
+          border: "border-[#047857]",
+          resultText: "text-[#047857]",
+        },
+      ]
+    : [
+        {
+          badge: "C · 1917 · Champaran",
+          title: "Champaran (Bihar)",
+          type: "1st Civil Disobedience",
+          issue: "Tinkathia (3/20 land indigo)",
+          leader: "Rajkumar Shukla invited Gandhi",
+          result: "25% refund; Tinkathia ended",
+          headerBg: "bg-[#1e3a8a]",
+          border: "border-[#1e3a8a]",
+          resultText: "text-[#1e3a8a]",
+        },
+        {
+          badge: "A · 1918 · Ahmedabad",
+          title: "Ahmedabad Mill Strike",
+          type: "1st Hunger Strike",
+          issue: "Plague bonus dispute (35% vs 20%)",
+          leader: "Anasuya Sarabhai",
+          result: "35% wage hike granted",
+          headerBg: "bg-[#b91c1c]",
+          border: "border-[#b91c1c]",
+          resultText: "text-[#b91c1c]",
+        },
+        {
+          badge: "K · 1918 · Kheda",
+          title: "Kheda (Gujarat)",
+          type: "1st Non-Cooperation",
+          issue: "Crop failure (<25% yield), full tax",
+          leader: "Sardar Patel & Indulal Yagnik",
+          result: "Tax suspended for needy peasants",
+          headerBg: "bg-[#047857]",
+          border: "border-[#047857]",
+          resultText: "text-[#047857]",
+        },
+      ];
+
   return (
     <HistoryFigureFrame
-      title="Figure 13.1 · Early Gandhian Satyagrahas: C – A – K Trick"
-      caption="Sequence of Gandhi's first three landmark struggles in India — remember 'CAKE': Champaran (1917), Ahmedabad (1918), Kheda (1918)."
+      title={
+        isBn
+          ? "চিত্র 14.1 · গান্ধীজির প্রাথমিক সত্যাগ্রহ: C – A – K ট্রিক"
+          : "Figure 14.1 · Early Gandhian Satyagrahas: C – A – K Trick"
+      }
+      caption={
+        isBn
+          ? "ভারতে গান্ধীজির প্রথম তিনটি ঐতিহাসিক আন্দোলন — মনে রাখুন 'CAKE': চম্পারণ (1917), আমেদাবাদ (1918), খেদা (1918)।"
+          : "Sequence of Gandhi's first three landmark struggles in India — remember 'CAKE': Champaran (1917), Ahmedabad (1918), Kheda (1918)."
+      }
     >
-      <svg viewBox="0 0 640 205" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Champaran Ahmedabad Kheda comparison matrix">
-        {cols.map((c, i) => {
-          const x = 14 + i * 208;
-          return (
-            <g key={c.badge}>
-              <rect x={x} y="14" width="196" height="176" rx="7" fill="#ffffff" stroke={c.color} strokeWidth="1.6" />
-              <rect x={x} y="14" width="196" height="32" rx="7" fill={c.color} />
-              <rect x={x} y="34" width="196" height="12" fill={c.color} />
-              <text x={x + 98} y="34" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#ffffff">
-                {c.badge} · {c.title.split(" ")[0]}
-              </text>
-              <text x={x + 12} y="66" fontSize="10.2" fontWeight="700" fill="#172e6e">{c.title}</text>
-              <rect x={x + 12} y="74" width="172" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b" strokeWidth="0.9" />
-              <text x={x + 98} y="89" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#92400e">{c.type}</text>
-              <text x={x + 12} y="116" fontSize="9.4" fontWeight="700" fill="#475569">Issue:</text>
-              <text x={x + 12} y="130" fontSize="9.4" fill="#1e293b">{c.issue}</text>
-              <text x={x + 12} y="149" fontSize="9.4" fontWeight="700" fill="#475569">Key Ally:</text>
-              <text x={x + 12} y="162" fontSize="9.4" fill="#1e293b">{c.leader}</text>
-              <text x={x + 12} y="179" fontSize="9.4" fontWeight="700" fill={c.color}>✓ {c.result}</text>
-            </g>
-          );
-        })}
-      </svg>
+      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+        {cols.map((c) => (
+          <div
+            key={c.badge}
+            className={`flex flex-col overflow-hidden rounded-md border ${c.border} bg-white`}
+          >
+            <div className={`${c.headerBg} px-3 py-2 text-center text-[13px] font-bold text-white`}>
+              {c.badge}
+            </div>
+            <div className="flex flex-1 flex-col gap-2 p-3.5">
+              <div className="text-[14px] font-bold text-[#172e6e]">{c.title}</div>
+              <div className="rounded border border-amber-400 bg-amber-50 px-2.5 py-1 text-center text-[12.5px] font-bold text-amber-900">
+                {c.type}
+              </div>
+              <div className="text-[12.5px] leading-snug text-slate-700">
+                <span className="font-bold text-slate-800">{isBn ? "কারণ: " : "Issue: "}</span>
+                {c.issue}
+              </div>
+              <div className="text-[12.5px] leading-snug text-slate-700">
+                <span className="font-bold text-slate-800">{isBn ? "মূল সহযোগী: " : "Key Ally: "}</span>
+                {c.leader}
+              </div>
+              <div className={`mt-auto border-t border-slate-100 pt-2 text-[12.5px] font-bold ${c.resultText}`}>
+                ✓ {c.result}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
     </HistoryFigureFrame>
   );
 }
@@ -1483,53 +1752,94 @@ function Timeline1909To1927() {
   );
 }
 
-function RtcAndPactsMatrix() {
-  const cols = [
-    {
-      title: "1st RTC (Nov 1930–Jan 1931)",
-      inc: "INC Boycotted",
-      note: "Dr. B. R. Ambedkar, Jinnah & Princely States attended",
-      color: "#b91c1c",
-    },
-    {
-      title: "2nd RTC (Sep–Dec 1931)",
-      inc: "Gandhi Attended (Sole INC)",
-      note: "After Gandhi–Irwin Pact (5 Mar 1931); deadlocked on minorities",
-      color: "#1e3a8a",
-    },
-    {
-      title: "3rd RTC (Nov–Dec 1932)",
-      inc: "INC Boycotted",
-      note: "Led to White Paper (1933) → GoI Act, 1935",
-      color: "#047857",
-    },
-  ];
+function RtcAndPactsMatrix({ lang = "en" }: { lang?: "en" | "bn" }) {
+  const isBn = lang === "bn";
+  const cols = isBn
+    ? [
+        {
+          title: "১ম গোলটেবিল বৈঠক (Nov 1930–Jan 1931)",
+          inc: "INC বয়কট করে",
+          note: "Dr. B. R. Ambedkar, জিন্না, তেজবাহাদুর সপ্রু ও দেশীয় রাজন্যবর্গ যোগ দেন।",
+          headerBg: "bg-[#b91c1c]",
+          border: "border-[#b91c1c]",
+        },
+        {
+          title: "২য় গোলটেবিল বৈঠক (Sep–Dec 1931)",
+          inc: "গান্ধীজি যোগ দেন (একমাত্র INC)",
+          note: "Gandhi–Irwin Pact (5 Mar 1931)-এর পর অনুষ্ঠিত; সংখ্যালঘু প্রশ্নে অচলাবস্থা তৈরি হয়।",
+          headerBg: "bg-[#1e3a8a]",
+          border: "border-[#1e3a8a]",
+        },
+        {
+          title: "৩য় গোলটেবিল বৈঠক (Nov–Dec 1932)",
+          inc: "INC পুনরায় বয়কট করে",
+          note: "এর ভিত্তিতেই White Paper (1933) ও পরে GoI Act, 1935 প্রণীত হয়।",
+          headerBg: "bg-[#047857]",
+          border: "border-[#047857]",
+        },
+      ]
+    : [
+        {
+          title: "1st RTC (Nov 1930–Jan 1931)",
+          inc: "INC Boycotted",
+          note: "Dr. B. R. Ambedkar, Jinnah, Tej Bahadur Sapru & Princely States attended.",
+          headerBg: "bg-[#b91c1c]",
+          border: "border-[#b91c1c]",
+        },
+        {
+          title: "2nd RTC (Sep–Dec 1931)",
+          inc: "Gandhi Attended (Sole INC)",
+          note: "After Gandhi–Irwin Pact (5 Mar 1931); deadlocked over minority separate electorates.",
+          headerBg: "bg-[#1e3a8a]",
+          border: "border-[#1e3a8a]",
+        },
+        {
+          title: "3rd RTC (Nov–Dec 1932)",
+          inc: "INC Boycotted Again",
+          note: "Led directly to the White Paper (1933) and the Government of India Act, 1935.",
+          headerBg: "bg-[#047857]",
+          border: "border-[#047857]",
+        },
+      ];
+
   return (
     <HistoryFigureFrame
-      title="Figure 17.1 · Three Round Table Conferences (London, 1930–1932)"
-      caption="Dr. B. R. Ambedkar & Tej Bahadur Sapru attended ALL THREE conferences; Mahatma Gandhi attended ONLY the Second RTC (1931)."
+      title={
+        isBn
+          ? "চিত্র 18.1 · তিনটি গোলটেবিল বৈঠক (লন্ডন, 1930–1932)"
+          : "Figure 18.1 · Three Round Table Conferences (London, 1930–1932)"
+      }
+      caption={
+        isBn
+          ? "Dr. B. R. Ambedkar ও তেজবাহাদুর সপ্রু তিনটি বৈঠকেই যোগ দেন; মহাত্মা গান্ধী কেবল ২য় বৈঠকে (1931) যোগ দেন।"
+          : "Dr. B. R. Ambedkar & Tej Bahadur Sapru attended ALL THREE conferences; Mahatma Gandhi attended ONLY the Second RTC (1931)."
+      }
     >
-      <svg viewBox="0 0 640 160" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Three Round Table Conferences comparison">
-        {cols.map((c, i) => {
-          const x = 14 + i * 208;
-          return (
-            <g key={c.title}>
-              <rect x={x} y="14" width="196" height="104" rx="7" fill="#ffffff" stroke={c.color} strokeWidth="1.5" />
-              <rect x={x} y="14" width="196" height="28" rx="7" fill={c.color} />
-              <rect x={x} y="30" width="196" height="12" fill={c.color} />
-              <text x={x + 98} y="32" textAnchor="middle" fontSize="10" fontWeight="700" fill="#ffffff">{c.title}</text>
-              <rect x={x + 12} y="52" width="172" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b" strokeWidth="0.9" />
-              <text x={x + 98} y="67" textAnchor="middle" fontSize="9.6" fontWeight="700" fill="#92400e">{c.inc}</text>
-              <text x={x + 12} y="92" fontSize="9.3" fill="#334155">{c.note.slice(0, 34)}</text>
-              <text x={x + 12} y="106" fontSize="9.3" fill="#334155">{c.note.slice(34)}</text>
-            </g>
-          );
-        })}
-        <rect x="14" y="126" width="612" height="24" rx="5" fill="#eff6ff" stroke="#93c5fd" strokeWidth="1" />
-        <text x="320" y="142" textAnchor="middle" fontSize="9.9" fontWeight="700" fill="#172e6e">
-          Aug 1932: Communal Award (Ramsay MacDonald)  →  24 Sep 1932: Poona Pact (Joint Electorate + 148 Reserved Seats)
-        </text>
-      </svg>
+      <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+          {cols.map((c) => (
+            <div
+              key={c.title}
+              className={`flex flex-col overflow-hidden rounded-md border ${c.border} bg-white`}
+            >
+              <div className={`${c.headerBg} px-3 py-2 text-center text-[12.5px] font-bold text-white`}>
+                {c.title}
+              </div>
+              <div className="flex flex-1 flex-col gap-2 p-3">
+                <div className="rounded border border-amber-400 bg-amber-50 px-2.5 py-1 text-center text-[12px] font-bold text-amber-900">
+                  {c.inc}
+                </div>
+                <p className="m-0 text-[12.5px] leading-snug text-slate-700">{c.note}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="rounded border border-[#93c5fd] bg-[#eff6ff] px-3 py-2 text-center text-[12.5px] font-bold text-[#172e6e]">
+          {isBn
+            ? "Aug 1932: Communal Award (Ramsay MacDonald) → 24 Sep 1932: Poona Pact (যৌথ নির্বাচন + 148 সংরক্ষিত আসন)"
+            : "Aug 1932: Communal Award (Ramsay MacDonald) → 24 Sep 1932: Poona Pact (Joint Electorate + 148 Reserved Seats)"}
+        </div>
+      </div>
     </HistoryFigureFrame>
   );
 }
@@ -1672,6 +1982,8 @@ export function renderHistoryVisual(
       return <ExpansionMap />;
     case "history-timeline-1740-1856":
       return <Timeline1740To1856 />;
+    case "history-settlement-pyramids":
+      return <SettlementPyramids lang={lang} />;
     case "history-map-land-revenue":
       return <LandRevenueMap />;
     case "history-princely-states-stages":
@@ -1683,13 +1995,13 @@ export function renderHistoryVisual(
     case "history-timeline-1857-1909":
       return <Timeline1857To1909 />;
     case "history-map-revolutionary-centres":
-      return <RevolutionaryCentresMap />;
+      return <RevolutionaryCentresMap lang={lang} />;
     case "history-gandhi-early-satyagrahas":
-      return <GandhiEarlySatyagrahasMatrix />;
+      return <GandhiEarlySatyagrahasMatrix lang={lang} />;
     case "history-timeline-1909-1927":
       return <Timeline1909To1927 />;
     case "history-rtc-and-pacts-matrix":
-      return <RtcAndPactsMatrix />;
+      return <RtcAndPactsMatrix lang={lang} />;
     case "history-ina-campaign-map":
       return <InaCampaignFlow />;
     case "history-title-evolution-ladder":

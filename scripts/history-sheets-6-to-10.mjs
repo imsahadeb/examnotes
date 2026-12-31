@@ -5,12 +5,16 @@ export const HISTORY_CH_6_TO_10 = [
     title: "Development of Education & Press under British Rule",
     summary:
       "From Calcutta Madrasa (1781) and Wood's Despatch (1854) to Wardha Scheme (1937) & Sargent Plan (1944), plus the Press Acts from Hickey's Bengal Gazette to the Vernacular Press Act (1878).",
-    readTimeMinutes: 8,
+    readTimeMinutes: 13,
     keyTakeaways: [
-      "Early EIC institutions: Calcutta Madrasa (1781, Warren Hastings), Sanskrit College Banaras (1791, Jonathan Duncan), Fort William College (1800, Wellesley), Hindu College Calcutta (1817, Raja Ram Mohan Roy & David Hare).",
-      "Wood's Despatch (1854, authored by Sir Charles Wood — President, Board of Control) is the 'Magna Carta of English Education'; Wardha Scheme (1937, Nai Talim, Dr. Zakir Hussain Comm.) proposed craft-based free education; Sargent Plan (1944) planned universal education for ages 6–14.",
-      "Vernacular Press Act (1878, 'Gagging Act') was passed by Lord Lytton targeting Indian-language papers (Amrita Bazar Patrika switched overnight to English) and repealed by Lord Ripon in 1882.",
-      "Charles Metcalfe (1835) is remembered as the 'Liberator of the Indian Press'.",
+      "Early EIC institutions: Calcutta Madrasa (1781, Warren Hastings), Sanskrit College Banaras (1791, Jonathan Duncan), Fort William College (1800, Wellesley), Hindu College Calcutta (1817, Raja Ram Mohan Roy & David Hare), and Bethune School (1849, female education).",
+      "Orientalist vs. Anglicist debate (H. T. Prinsep vs. Lord Macaulay) ended with Macaulay's Minute (2 Feb 1835) and English Education Act (7 Mar 1835) adopting English medium & Downward Filtration Theory under William Bentinck.",
+      "Wood's Despatch (1854, authored by Sir Charles Wood — President, Board of Control) rejected Downward Filtration, laid the 3-tier ladder (Vernacular → Anglo-Vernacular → English), and created Calcutta, Bombay & Madras Universities (1857, under Canning).",
+      "Hunter Commission (1882, Ripon) focused on primary & secondary schooling; Raleigh/Universities Act (1904, Curzon) tightened govt control over senates.",
+      "Saddler Commission (1917–19) proposed 12-yr schooling + 3-yr degree (10+2+3 roots); Hartog Committee (1929) flagged wastage & stagnation in primary education.",
+      "Wardha Scheme (1937, Nai Talim, Dr. Zakir Hussain Comm.) proposed craft-based mother-tongue education (ages 7–14); Sargent Plan (1944) planned universal free education (ages 6–14) within 40 years.",
+      "Hicky's Bengal Gazette (1780) was India's 1st newspaper; Charles Metcalfe (1835) is the 'Liberator of the Indian Press'; Licensing Regulations (1823, John Adams) closed Mirat-ul-Akhbar.",
+      "Vernacular Press Act (1878, 'Gagging Act') was passed by Lord Lytton (Amrita Bazar Patrika switched Bengali → English overnight) and repealed by Lord Ripon in 1882; later Indian Press Acts came in 1908, 1910 & 1931.",
     ],
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Early Education Milestones (1781–1854)</h2>
@@ -32,6 +36,21 @@ export const HISTORY_CH_6_TO_10 = [
       <tr><td><strong>1854</strong></td><td><strong>Wood's Despatch</strong></td><td><strong>Sir Charles Wood</strong> (Pres., BOC) — <mark class="hand-green">Magna Carta of English Education</mark> — Cal, Bom, Mad Univ. (1857)</td></tr>
     </tbody>
   </table>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">Orientalist vs. Anglicist Debate &amp; Macaulay's Minute (1835)</h3>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Dispute:</strong> How to spend the <strong>₹1 lakh/yr</strong> granted by <strong>Charter Act 1813</strong> — <em>Orientalists</em> (<strong>H. T. Prinsep</strong>) backed Sanskrit, Arabic &amp; Persian; <em>Anglicists</em> (<strong>Lord Macaulay</strong>) backed Western science &amp; English</li>
+        <li><strong>Macaulay's Minute (2 Feb 1835):</strong> As 4th Law Member &amp; President of General Committee of Public Instruction, Macaulay won support from <strong>Lord William Bentinck</strong> &rarr; <strong>English Education Act (7 Mar 1835)</strong></li>
+        <li><strong>Downward Filtration Theory:</strong> Educate a small upper-class elite first so knowledge &ldquo;filters down&rdquo; to the masses (aimed to create a class <em>&ldquo;Indian in blood and colour, but English in tastes&rdquo;</em>)</li>
+      </ul>
+    </div>
+    <div class="hand-oval-green">
+      <strong>Bethune School (1849)</strong>
+      Founded in <strong>Calcutta</strong> by <strong>J. E. D. Bethune</strong> (with <em>Ishwar Chandra Vidyasagar</em>) — landmark institution for <strong>female education</strong> in modern India!
+    </div>
+  </div>
 
   <div class="hand-row">
     <div>
@@ -83,14 +102,29 @@ export const HISTORY_CH_6_TO_10 = [
 
   <div class="hand-row">
     <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">Detailed Notes: Commissions (1882–1944)</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>Hunter Commission (1882, Lord Ripon):</strong> Focused strictly on <strong>primary &amp; secondary</strong> education (did <em>not</em> review universities); handed primary schools to <strong>local bodies / municipalities</strong>; split secondary into <em>literary</em> &amp; <em>vocational</em> streams; promoted private &amp; female schooling</li>
+        <li><strong>Raleigh Commission (1902) &amp; Indian Universities Act (1904, Lord Curzon):</strong> Tightened govt control over universities; shrank senate size (<strong>50–100</strong>); raised official nominees; gave ₹5 lakh/yr grant for 5 yrs — strongly opposed by nationalists (<em>Gokhale</em>)</li>
+        <li><strong>Saddler Commission (1917–19, Calcutta Univ.):</strong> Recommended <strong>12-year schooling + 3-year degree</strong> (roots of <em>10+2+3</em>), separate <strong>Board of Secondary &amp; Intermediate Education</strong>, and unitary teaching universities (<em>Aligarh, Lucknow, Dhaka</em>)</li>
+        <li><strong>Hartog Committee (1929):</strong> Warned against <strong>wastage &amp; stagnation</strong> (dropouts) in primary schooling; urged <strong>quality &amp; consolidation</strong> over rushed expansion</li>
+        <li><strong>Wardha Scheme / <em>Nai Talim</em> (1937):</strong> Based on Gandhi's articles in <em>Harijan</em>; committee chaired by <strong>Dr. Zakir Hussain</strong>; <strong>free &amp; compulsory mother-tongue, craft-based education</strong> for ages <strong>7–14</strong> (<em>&ldquo;learning by doing&rdquo;</em>)</li>
+        <li><strong>Sargent Plan (1944):</strong> Post-war national blueprint targeting <strong>universal free &amp; compulsory education (ages 6–14)</strong> within <strong>40 years</strong>, pre-primary (3–6 yrs), and abolition of intermediate course</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
       <h2 class="hand-sec">3. Development of Press &amp; Press Acts</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>Bengal Gazette (1780):</strong> India's 1st newspaper by <em>James Augustus Hicky</em></li>
-        <li><strong>Censorship of Press Act (1799):</strong> <em>Lord Wellesley</em> (wartime French fear)</li>
-        <li><strong>Licensing Regulations (1823):</strong> <em>John Adams</em> — targeted Raja Ram Mohan Roy's <em>Mirat-ul-Akhbar</em></li>
-        <li><strong>Metcalfe Act (1835):</strong> <mark class="hand-green">Charles Metcalfe = &ldquo;Liberator of the Indian Press&rdquo;</mark></li>
-        <li><mark class="hand-pink">Vernacular Press Act (1878):</mark> <strong>Lord Lytton</strong> (<em>&ldquo;Gagging Act&rdquo;</em>) — security bond + seize press; biased vs Indian-language papers · <em>Amrita Bazar Patrika</em> turned English overnight! · <strong>Repealed by Lord Ripon (1882)</strong></li>
-        <li><strong>Indian Press Act (1910) &amp; Press Act (1931):</strong> Heavy security deposits (₹500–₹10,000) to suppress nationalism</li>
+        <li><strong>Bengal Gazette (1780):</strong> India's 1st newspaper by <em>James Augustus Hicky</em> (criticized Warren Hastings; press seized 1782)</li>
+        <li><strong>Censorship of Press Act (1799):</strong> <em>Lord Wellesley</em> — wartime fear of French invasion; pre-censorship imposed</li>
+        <li><strong>Licensing Regulations (1823):</strong> <em>John Adams</em> — required licence to publish; forced Raja Ram Mohan Roy to close <em>Mirat-ul-Akhbar</em></li>
+        <li><strong>Metcalfe Act (1835):</strong> <mark class="hand-green">Charles Metcalfe = &ldquo;Liberator of the Indian Press&rdquo;</mark> — repealed 1823 licensing restrictions</li>
+        <li><mark class="hand-pink">Vernacular Press Act (1878):</mark> <strong>Lord Lytton</strong> (<em>&ldquo;Gagging Act&rdquo;</em>) — security bond + seize press; targeted Indian-language papers only · <em>Amrita Bazar Patrika</em> switched Bengali &rarr; English overnight! · <strong>Repealed by Lord Ripon (1882)</strong></li>
+        <li><strong>Newspapers (Incitement to Offences) Act (1908) &amp; Indian Press Act (1910):</strong> Heavy security deposits (₹500–₹10,000) &amp; confiscation powers against nationalist press</li>
+        <li><strong>Indian Press (Emergency Powers) Act (1931):</strong> Passed during Civil Disobedience to suppress Congress propaganda</li>
       </ul>
     </div>
     <div class="hand-oval">
@@ -99,15 +133,43 @@ export const HISTORY_CH_6_TO_10 = [
     </div>
   </div>
 
+  <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">Important Early Newspapers — Quick Table</h3>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Year</th>
+        <th>Newspaper</th>
+        <th>Language</th>
+        <th>Founder / Editor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1780</strong></td><td><strong><em>Bengal Gazette</em></strong></td><td>English</td><td><strong>James Augustus Hicky</strong> (1st in India)</td></tr>
+      <tr><td><strong>1818</strong></td><td><strong><em>Samachar Darpan</em></strong></td><td>Bengali</td><td><strong>Serampore Mission</strong> (1st Bengali weekly)</td></tr>
+      <tr><td><strong>1821</strong></td><td><strong><em>Sambad Kaumudi</em></strong></td><td>Bengali</td><td><strong>Raja Ram Mohan Roy</strong> (anti-Sati)</td></tr>
+      <tr><td><strong>1822</strong></td><td><strong><em>Mirat-ul-Akhbar</em></strong></td><td>Persian</td><td><strong>Raja Ram Mohan Roy</strong></td></tr>
+      <tr><td><strong>1851</strong></td><td><strong><em>Rast Goftar</em></strong></td><td>Gujarati</td><td><strong>Dadabhai Naoroji</strong> (Parsi reform)</td></tr>
+      <tr><td><strong>1853</strong></td><td><strong><em>Hindu Patriot</em></strong></td><td>English</td><td><strong>Harish Chandra Mukherjee</strong> (Indigo revolt)</td></tr>
+      <tr><td><strong>1858</strong></td><td><strong><em>Som Prakash</em></strong></td><td>Bengali</td><td><strong>Dwarkanath Vidyabhushan</strong> (VPA target)</td></tr>
+      <tr><td><strong>1868</strong></td><td><strong><em>Amrita Bazar Patrika</em></strong></td><td>BN &rarr; EN</td><td><strong>Sisir Kumar &amp; Motilal Ghosh</strong></td></tr>
+      <tr><td><strong>1878</strong></td><td><strong><em>The Hindu</em></strong></td><td>English</td><td><strong>G. Subramania Iyer</strong> (Madras)</td></tr>
+      <tr><td><strong>1881</strong></td><td><strong><em>Kesari</em> &amp; <em>Mahratta</em></strong></td><td>Marathi / EN</td><td><strong>Bal Gangadhar Tilak</strong></td></tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
       <div>&#x2713; <strong>1st EIC college:</strong> Calcutta Madrasa (1781)</div>
-      <div>&#x2713; <strong>1st newspaper:</strong> Bengal Gazette (1780)</div>
-      <div>&#x2713; <strong>Liberator of Press:</strong> Charles Metcalfe</div>
-      <div>&#x2713; <strong>Gagging Act:</strong> VPA 1878 (Lytton)</div>
-      <div>&#x2713; <strong>Wardha (1937):</strong> Dr. Zakir Hussain</div>
-      <div>&#x2713; <strong>Sargent (1944):</strong> 6–14 universal edu.</div>
+      <div>&#x2713; <strong>Macaulay's Minute:</strong> 1835 (Downward Filtration)</div>
+      <div>&#x2713; <strong>Wood's Despatch:</strong> 1854 (Sir Charles Wood)</div>
+      <div>&#x2713; <strong>Hunter / Curzon Univ.:</strong> 1882 / 1904</div>
+      <div>&#x2713; <strong>Saddler / Hartog:</strong> 1917 (10+2+3) / 1929</div>
+      <div>&#x2713; <strong>Wardha / Sargent:</strong> 1937 (7–14) / 1944 (6–14)</div>
+      <div>&#x2713; <strong>1st Newspaper:</strong> Bengal Gazette (1780, Hicky)</div>
+      <div>&#x2713; <strong>Liberator of Press:</strong> Charles Metcalfe (1835)</div>
+      <div>&#x2713; <strong>Gagging Act:</strong> VPA 1878 (Lytton &rarr; Ripon 1882)</div>
+      <div>&#x2713; <strong>Kesari / Mahratta:</strong> Tilak (Marathi / English)</div>
     </div>
   </div>
 
@@ -473,34 +535,60 @@ export const HISTORY_CH_6_TO_10 = [
     slug: "revolt-of-1857-councils-acts-ilbert-bill",
     title: "Revolt of 1857, Councils Acts & Ilbert Bill (1857–1892)",
     summary:
-      "Causes, centres, leaders & impact of the 1857 Revolt, GoI Act 1858, Indian Councils Acts 1861 & 1892, Lord Lytton (Arms Act, 2nd Afghan War), Lord Ripon, and Ilbert Bill Controversy (1883–84).",
-    readTimeMinutes: 8,
+      "Causes, centres, leaders & impact of the 1857 Revolt, post-1857 army reorganisation, Indian Councils Acts 1861 & 1892, Lord Canning (ASI, IPC, CrPC), Lord Lawrence, Lord Mayo, Lord Lytton (3 Delhi Durbars), Lord Ripon, and Ilbert Bill Controversy (1883–84).",
+    readTimeMinutes: 14,
     keyTakeaways: [
-      "Revolt of 1857 began at Meerut on 10 May 1857 (spark: Enfield rifle greased cartridges); leaders: Bahadur Shah II (Delhi), Nana Saheb (Kanpur), Begum Hazrat Mahal (Lucknow), Rani Lakshmibai (Jhansi), Kunwar Singh (Arrah/Jagdishpur, Bihar).",
-      "Indian Councils Act 1861 launched the portfolio system and Viceroy's 6-month ordinance power; first 3 Indians nominated (1862): Maharaja of Patiala, Raja of Benares, and Sir Dinkar Rao.",
-      "Lord Lytton (1876–80) passed the Vernacular Press Act (1878), Arms Act (1878), and fought the 2nd Afghan War (Treaty of Gandamak 1879). Durand Line was drawn in 1893 (Lansdowne).",
-      "Ilbert Bill Controversy (1883–84) under Lord Ripon sought to let Indian judges try Europeans; European backlash helped spark the formation of INC (1885).",
+      "The Revolt of 1857 (also called the Sepoy Mutiny, Great Rebellion, or India's First War of Independence) began with Mangal Pandey (34th Native Infantry) at Barrackpore on 29 March 1857 (hanged 8 April), followed by the Meerut refusal (24 April) and outbreak/march to Delhi (10 May 1857).",
+      "Key 1857 leaders: Bakht Khan & Bahadur Shah II (Delhi), Begum Hazrat Mahal (Lucknow vs. Henry Lawrence), Nana Saheb & Tatya Tope (Kanpur), Rani Lakshmibai & Tatya Tope (Jhansi & Gwalior vs. Hugh Rose), Maulvi Liaquat Ali (Allahabad), and Kunwar Singh (Bihar).",
+      "After 1857, Indian artillery units were disbanded, Indian troops were cut from 2,38,000 to 1,40,000, European troops rose from 45,000 to 65,000, and all senior military positions were reserved for Europeans.",
+      "Indian Councils Act 1861 introduced the portfolio system and 6-month Viceroy ordinance power; the first 3 Indians nominated (1862) were Maharaja Narendra Singh (Patiala), Sir Dinkar Rao (Gwalior), and Raja Sir Deo Narayan Singh (Benares).",
+      "Lord Canning (1856–62) was the last Governor-General of India and 1st Viceroy of India; he withdrew the Doctrine of Lapse (1858), set up the Archaeological Survey of India (1861; 1st DG: Alexander Cunningham), and enacted IPC (1860, enforced 1862) & CrPC (1861).",
+      "Lord Lawrence (1864–69) followed Non-Interference (Masterly Inactivity) and established High Courts (1865: Calcutta, Bombay, Madras).",
+      "Lord Mayo (1869–72) started the Statistical Survey of India, Dept. of Agriculture, Centre–Provincial financial decentralisation, and the 1st Census (1871–72); he is the only Viceroy murdered in office (Port Blair, 1872).",
+      "Lord Lytton (1876–80) passed the VPA (1878) and Arms Act (1878), fought the 2nd Anglo-Afghan War (Treaty of Gandamak 1879), and held the 1st Delhi Durbar (1877, Queen Victoria — Kaiser-i-Hind); later Durbars were 1903 (Curzon) and 1911 (Hardinge II).",
     ],
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Revolt of 1857 — Key Facts &amp; Causes</h2>
+      <h2 class="hand-sec">1. Revolt of 1857 — Names, Causes &amp; Timeline</h2>
+      <p class="hand-note">Also known as <strong>The Sepoy Mutiny</strong>, <strong>The Great Rebellion</strong>, and <strong>India&rsquo;s First War of Independence</strong>.</p>
       <ul class="hand-list hand-arrow">
-        <li><strong>Immediate Spark:</strong> Greased cartridges of <strong>Enfield rifle</strong> (Mangal Pandey, Barrackpore, 29 Mar 1857)</li>
-        <li><strong>Outbreak:</strong> <mark>10 May 1857 at Meerut</mark> &rarr; sepoys marched to Delhi (11 May)</li>
-        <li><strong>Other Causes:</strong> Doctrine of Lapse, Awadh annexation (1856), harsh land revenue, missionary fear, pay bias</li>
-        <li><strong>Impact (GoI Act 1858):</strong> EIC ended &rarr; direct <strong>Crown rule</strong> · <strong>Lord Canning</strong> = 1st Viceroy · <strong>Sec. of State + 15-member Council</strong> · Army shifted to <em>&ldquo;divide &amp; counterpoise&rdquo;</em></li>
+        <li><strong>General Causes:</strong> Economic exploitation, racial discrimination, harsh land revenue, missionary fear, and widespread discontent among soldiers &amp; peasants</li>
+        <li><strong>Political Causes:</strong> <strong>Doctrine of Lapse</strong> (Dalhousie), <strong>Subsidiary Alliance</strong> (Wellesley), and annexation of Awadh (1856)</li>
+        <li><strong>Immediate Cause:</strong> New <strong>Enfield rifle</strong> with greased cartridges (rumoured to use <strong>cow &amp; pig fat</strong>)</li>
+        <li><strong>Pre-Revolt Troop Ratio:</strong> <strong>Native (Indian): 2,38,000</strong> vs. <strong>British: 45,000</strong></li>
+        <li><strong>29 March 1857 (Barrackpore, Bengal):</strong> Sepoy <strong>Mangal Pandey</strong> (<em>34th Native Infantry</em>) fired at British officers; <strong>hanged on 8 April 1857</strong></li>
+        <li><strong>24 April &amp; 10 May 1857 (Meerut &rarr; Delhi):</strong> On <strong>24 April</strong>, sepoys at Meerut refused the cartridges; on <mark>10 May 1857</mark>, the full outbreak began and sepoys marched to Delhi (reached <strong>11 May</strong>)</li>
       </ul>
     </div>
     <div class="hand-oval">
       <strong>Memory Trick: 1857 Impact</strong>
       <b>P – C – V – S</b><br />
       <b>P</b>eel Comm. (army ratio)<br />
-      <b>C</b>rown takes over<br />
+      <b>C</b>rown takes over (1858)<br />
       <b>V</b>iceroy (Canning)<br />
-      <b>S</b>ec. of State (London)
+      <b>S</b>ec. of State + 15-member Council (London)
     </div>
   </div>
+
+  <h2 class="hand-sec">1.1 Key Centres, Leaders &amp; British Suppressors</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Centre</th>
+        <th>Indian Leader(s)</th>
+        <th>British Suppressor / Key Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Delhi</strong></td><td><strong>Bakht Khan</strong> (+ Emperor Bahadur Shah II)</td><td>Symbolic head of the revolt; real command led by Bakht Khan</td></tr>
+      <tr><td><strong>Lucknow (Awadh)</strong></td><td><strong>Begum Hazrat Mahal</strong></td><td><strong>Henry Lawrence</strong> (killed during siege; later relieved by Colin Campbell)</td></tr>
+      <tr><td><strong>Kanpur</strong></td><td><strong>Nana Saheb</strong> &amp; <strong>Tatya Tope</strong></td><td>Adopted son of Peshwa Baji Rao II; Tatya Tope led field forces</td></tr>
+      <tr><td><strong>Jhansi &amp; Gwalior</strong></td><td><strong>Rani Lakshmibai</strong> &amp; <strong>Tatya Tope</strong></td><td><strong>Sir Hugh Rose</strong> (fought Rani Lakshmibai at Jhansi &amp; Gwalior)</td></tr>
+      <tr><td><strong>Allahabad (Prayagraj)</strong></td><td><strong>Maulvi Liaquat Ali</strong></td><td>Declared independence in Allahabad before suppression</td></tr>
+      <tr><td><strong>Bihar (Arrah / Jagdishpur)</strong></td><td><strong>Kunwar Singh</strong></td><td>Octogenarian zamindar who led the strongest eastern resistance</td></tr>
+    </tbody>
+  </table>
 </div>
 
 [[visual:history-map-1857-revolt]]
@@ -508,54 +596,194 @@ export const HISTORY_CH_6_TO_10 = [
 <div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Indian Councils Acts (1861 &amp; 1892)</h2>
+      <h2 class="hand-sec">2. Post-1857 Army Changes &amp; Indian Councils Acts (1861 &amp; 1892)</h2>
       <ul class="hand-list hand-check">
-        <li><strong>1861 Act (Lord Canning):</strong> Introduced <strong>portfolio system</strong> · 6–12 additional legislative members (2-yr term) · <strong>6-month Viceroy ordinance</strong> power · Started legislative decentralisation</li>
-        <li><strong>1st 3 Indians nominated (1862):</strong> <mark>Maharaja Narendra Singh (Patiala)</mark>, <strong>Raja Sir Deo Narayan Singh (Benares)</strong>, &amp; <strong>Sir Dinkar Rao</strong></li>
-        <li><strong>1892 Act (Lord Lansdowne):</strong> Added <strong>indirect election</strong> (word not used!) · Council could <strong>discuss Budget</strong> &amp; ask questions (<em>NO vote / supplementary Qs</em>)</li>
+        <li><strong>Changes in the Army (after 1857 / Peel Commission):</strong>
+          <ul>
+            <li><strong>Indian Artillery Unit disbanded</strong> (kept strictly under British control)</li>
+            <li><strong>Indian troops reduced:</strong> <strong>2,38,000 &rarr; 1,40,000</strong></li>
+            <li><strong>European troops increased:</strong> <strong>45,000 &rarr; 65,000</strong></li>
+            <li><strong>All senior positions</strong> reserved strictly for <strong>Europeans</strong> (<em>&ldquo;divide &amp; counterpoise&rdquo;</em> policy)</li>
+          </ul>
+        </li>
+        <li><strong>Indian Councils Act 1861 (Lord Canning):</strong> Introduced <strong>portfolio system</strong> · 6–12 additional legislative members (2-yr term) · <strong>6-month Viceroy ordinance</strong> power · Started legislative decentralisation</li>
+        <li><strong>1st 3 Indians nominated (1862):</strong> <mark>Maharaja Narendra Singh (Patiala)</mark>, <strong>Sir Dinkar Rao (Gwalior)</strong>, &amp; <strong>Raja Sir Deo Narayan Singh (Benares)</strong></li>
+        <li><strong>Indian Councils Act 1892 (Lord Lansdowne):</strong> Added <strong>indirect election</strong> (word not used!) · Council could <strong>discuss Budget</strong> &amp; ask questions (<em>NO vote / supplementary Qs</em>)</li>
       </ul>
     </div>
     <div class="hand-sticky">
-      <span class="hand-sticky-title">Lord Lytton (1876–80)</span>
-      &#x2713; <strong>VPA (1878)</strong> — Gagging Act<br />
-      &#x2713; <strong>Arms Act (1878)</strong> — Indians barred from arms without licence<br />
-      &#x2713; <strong>2nd Afghan War (1878–80)</strong> &rarr; Treaty of Gandamak (1879)<br />
-      <small>Note: <strong>Durand Line</strong> drawn in <strong>1893</strong> (Lansdowne), NOT 1873!</small>
+      <span class="hand-sticky-title">Post-1857 Army Shift</span>
+      &#x2713; Artillery: <strong>Disbanded</strong> (Indian)<br />
+      &#x2713; Indian: <strong>2,38,000 &rarr; 1,40,000</strong><br />
+      &#x2713; European: <strong>45,000 &rarr; 65,000</strong><br />
+      &#x2713; Senior posts: <strong>Europeans only</strong><br />
+      <small>Goal: Prevent another unified sepoy mutiny.</small>
     </div>
   </div>
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Lord Ripon &amp; Ilbert Bill Controversy (1883–84)</h2>
-      <ul class="hand-list">
-        <li><strong>C. P. Ilbert</strong> (Law Member) introduced the bill in <strong>1883</strong> under <mark class="hand-green">Lord Ripon</mark></li>
-        <li><strong>Aim:</strong> Abolish racial bar — allow <strong>Indian magistrates/judges to try Europeans</strong></li>
-        <li>Europeans violently opposed it, raised ₹1.5 lakh &amp; formed the <strong>Defence Association</strong></li>
-        <li><strong>Outcome:</strong> Bill amended/diluted (Europeans got 50% European jury right) — showed Indians the power of organised agitation &rarr; directly catalysed <strong>INC (1885)</strong>!</li>
+      <h2 class="hand-sec">3. Lord Canning (1856–1862) — Key Events &amp; Reforms</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Revolt of 1857:</strong> Served as Governor-General during the entire uprising; guided the transfer from EIC to <strong>direct British Crown rule (GoI Act 1858)</strong></li>
+        <li><strong>Doctrine of Lapse Withdrawn:</strong> Formally ended via <strong>Queen Victoria&rsquo;s Proclamation (1858)</strong></li>
+        <li><strong>Indian Councils Act 1861:</strong> Passed during his tenure, introducing the Portfolio System and nominating the first 3 Indians (1862)</li>
+        <li><strong>Archaeological Survey of India (ASI, 1861):</strong> Founded in 1861 · <strong>1st Director-General:</strong> <mark>Alexander Cunningham</mark> (<em>&ldquo;Father of Indian Archaeology&rdquo;</em>)</li>
+        <li><strong>Indian Penal Code (IPC):</strong> Drafted earlier (Macaulay), passed in <strong>1860</strong> and enforced in <strong>1862</strong></li>
+        <li><strong>Criminal Procedure Code (CrPC):</strong> Enacted in <strong>1861</strong></li>
+        <li><strong>Dual Title:</strong> <strong>Last Governor-General of India</strong> &amp; <strong>1st Viceroy of India</strong></li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Title Evolution Ladder</strong>
+      1st Gov. of Bengal &rarr; <strong>Robert Clive</strong><br />
+      Last Gov. of Bengal &rarr; <strong>Warren Hastings</strong><br />
+      1st GG of Bengal &rarr; <strong>Warren Hastings</strong><br />
+      Last GG of Bengal &rarr; <strong>William Bentinck</strong><br />
+      1st GG of India &rarr; <strong>William Bentinck</strong><br />
+      Last GG of India &rarr; <strong>Lord Canning</strong><br />
+      1st Viceroy of India &rarr; <strong>Lord Canning</strong>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">4. Lord Lawrence (1864–1869) &amp; Lord Mayo (1869–1872)</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>Lord Lawrence (1864–1869):</strong>
+          <ul>
+            <li><strong>Policy of Non-Interference</strong> (<em>&ldquo;Masterly Inactivity&rdquo;</em>) toward Afghanistan &amp; neighbouring states</li>
+            <li><strong>High Courts established (1865):</strong> At <strong>Calcutta, Bombay, and Madras</strong> (replacing old Supreme Courts &amp; Sadar Adalats)</li>
+          </ul>
+        </li>
+        <li><strong>Lord Mayo (1869–1872):</strong>
+          <ul>
+            <li><strong>Statistical Survey of India</strong> established</li>
+            <li><strong>Department of Agriculture</strong> (and Commerce) created</li>
+            <li><strong>1st Centre–Provincial financial decentralisation</strong> initiated (1870)</li>
+            <li><strong>1st Census of India (1871–72):</strong> Non-synchronous first census begun under Mayo (first complete synchronous census was <strong>1881</strong> under Ripon)</li>
+            <li><strong>Only Viceroy Murdered in Office:</strong> Assassinated at <mark>Port Blair (Andaman Islands), 1872</mark> by Sher Ali Afridi</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">Exam Trap: Two Unique Cases</span>
+      &#x2713; <strong>Impeached:</strong> <strong>Warren Hastings</strong><br />
+      (tried in British Parliament after returning)<br /><br />
+      &#x2713; <strong>Murdered in Office:</strong> <strong>Lord Mayo</strong><br />
+      (at Port Blair, Andaman Islands, 1872)
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">5. Lord Lytton (1876–1880) &amp; All 3 Delhi Durbars</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Profile:</strong> Experienced diplomat &amp; poet (<em>&ldquo;Owen Meredith&rdquo;</em>), known for harsh/reactionary policies</li>
+        <li><strong>Famine Policy:</strong> Appointed the <strong>Strachey Commission</strong> (1878–80) amid the Great Famine of 1876–78</li>
+        <li><strong>Repressive Acts (1878):</strong> <strong>Vernacular Press Act (1878)</strong> (<em>&ldquo;Gagging Act&rdquo;</em>) &amp; <strong>Arms Act (1878)</strong> (Indians barred from arms without licence)</li>
+        <li><strong>2nd Anglo-Afghan War (1878–80):</strong> Ended with the <strong>Treaty of Gandamak (1879)</strong> (<em>Note: <strong>Durand Line</strong> was drawn in <strong>1893</strong> under Lansdowne, NOT 1873!</em>)</li>
+        <li><strong>Kaiser-i-Hind Title:</strong> Conferred on <strong>Queen Victoria</strong> as Empress of India at the <strong>1st Delhi Durbar (1877)</strong></li>
+      </ul>
+    </div>
+    <div class="hand-oval">
+      <strong>3 Delhi Durbars (Quick Match)</strong>
+      <div style="text-align:left;display:inline-block;line-height:1.65;">
+        <b>1877</b> &middot; Queen Victoria — <strong>Lytton</strong><br />
+        <b>1903</b> &middot; Edward VII &amp; Alexandra — <strong>Curzon</strong><br />
+        <b>1911</b> &middot; George V &amp; Mary — <strong>Hardinge II</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sub">5.1 Vernacular Press Act (1878) — &ldquo;The Gagging Act&rdquo;</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>Passed by:</strong> <strong>Lord Lytton</strong> in <mark>1878</mark> to <strong>restrict the Indian-language (vernacular) press</strong> from criticising British rule</li>
+        <li><strong>Indian Licence &amp; Bond Rule:</strong> Vernacular newspapers had to submit bonds/obtain clearance; magistrates could <strong>confiscate printing presses without trial</strong> — <em>English-language newspapers were exempt</em></li>
+        <li><strong>Press Context (Bengal Gazette &amp; Bengali Press):</strong> Earlier, <strong>Hicky&rsquo;s Bengal Gazette (1780)</strong> was India&rsquo;s first newspaper. Under the 1878 VPA, Bengali &amp; Indian-language papers were targeted — <em>Amrita Bazar Patrika</em> famously switched overnight from Bengali to English to escape the Act (and <em>Somprakash</em> was targeted)</li>
+        <li><strong>Repealed:</strong> Formally withdrawn in <strong>1882</strong> by <strong>Lord Ripon</strong></li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">VPA (1878) At a Glance</span>
+      &#x2713; Nickname: <strong>Gagging Act</strong><br />
+      &#x2713; Target: <strong>Vernacular press</strong><br />
+      &#x2713; English papers: <strong>Exempt</strong><br />
+      &#x2713; Passed by: <strong>Lord Lytton (1878)</strong><br />
+      &#x2713; Repealed by: <strong>Lord Ripon (1882)</strong>
+    </div>
+  </div>
+
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Durbar</th>
+        <th>Year</th>
+        <th>British Monarch / Royal Guests</th>
+        <th>Viceroy of India</th>
+        <th>Key Significance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1st Delhi Durbar</strong></td><td><strong>1877</strong></td><td><strong>Queen Victoria</strong> (in absentia)</td><td><strong>Lord Lytton</strong></td><td>Proclaimed <em>&ldquo;Kaiser-i-Hind&rdquo;</em> (Empress of India) during severe famine</td></tr>
+      <tr><td><strong>2nd Delhi Durbar</strong></td><td><strong>1903</strong></td><td><strong>King Edward VII &amp; Queen Alexandra</strong></td><td><strong>Lord Curzon</strong></td><td>Celebrated coronation of Edward VII</td></tr>
+      <tr><td><strong>3rd Delhi Durbar</strong></td><td><strong>1911</strong></td><td><strong>King George V &amp; Queen Mary</strong></td><td><strong>Lord Hardinge II</strong></td><td>Only Durbar attended by the reigning monarch; Bengal Partition annulled &amp; capital shifted to Delhi</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">6. Lord Ripon (1880–1884) &amp; Ilbert Bill Controversy (1883–84)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Sympathy for Indians:</strong> Widely remembered as the <em>&ldquo;Good Viceroy&rdquo;</em> for his pro-Indian, liberal administration</li>
+        <li><strong>Father of Local Self-Government:</strong> Passed the landmark <strong>1882 Resolution</strong> strengthening municipalities &amp; district boards across India</li>
+        <li><strong>Vernacular Press Act Repealed (1882):</strong> Restored press freedom to Indian-language newspapers</li>
+        <li><strong>1st Factory Act (1881) — Labour Conditions:</strong>
+          <ul>
+            <li>Children <strong>under 7 years</strong> prohibited from working in factories (<em>7–12 yrs capped at 9 hrs/day</em>)</li>
+            <li><strong>1 hour rest</strong> mandated per working day</li>
+            <li><strong>4 holidays per month</strong> guaranteed</li>
+            <li>Mandatory <strong>fencing of heavy / dangerous machinery</strong> for worker safety</li>
+          </ul>
+        </li>
+        <li><strong>Hunter Commission (1882):</strong> Appointed to review and expand primary &amp; secondary education</li>
+        <li><strong>Ilbert Bill Controversy (1883–84):</strong> Law Member <strong>C. P. Ilbert</strong> introduced the bill in <strong>1883</strong> under <mark class="hand-green">Lord Ripon</mark> to allow <strong>Indian magistrates/judges to try Europeans</strong>. Violent European backlash (raised ₹1.5 lakh; formed the <strong>Defence Association</strong>) forced a dilution (50% European jury right) — teaching Indians the power of organised agitation and directly catalysing <strong>INC (1885)</strong>!</li>
       </ul>
     </div>
     <div class="hand-oval-green">
       <strong>Ripon = &ldquo;Good Viceroy&rdquo;</strong>
-      &#x2713; Repealed VPA (<strong>1882</strong>)<br />
-      &#x2713; 1st Factory Act (<strong>1881</strong>)<br />
-      &#x2713; Local Self-Govt (<strong>1882</strong>)<br />
-      &#x2713; Hunter Comm. (<strong>1882</strong>)
+      <div style="line-height:1.65;">
+        &#x2713; VPA Repealed (<strong>1882</strong>)<br />
+        &#x2713; 1st Factory Act (<strong>1881</strong>)<br />
+        &#x2713; Local Self-Govt (<strong>1882</strong>)<br />
+        &#x2713; Hunter Comm. (<strong>1882</strong>)<br />
+        &#x2713; Ilbert Bill (<strong>1883–84</strong>)
+      </div>
     </div>
   </div>
 
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
+      <div>&#x2713; <strong>Mangal Pandey:</strong> 34th NI, Barrackpore (29 Mar 1857)</div>
+      <div>&#x2713; <strong>Meerut &rarr; Delhi:</strong> 24 Apr refusal / 10 May outbreak</div>
       <div>&#x2713; <strong>Bihar 1857 leader:</strong> Kunwar Singh (Arrah)</div>
+      <div>&#x2713; <strong>Post-1857 Army:</strong> Indian 2.38L&rarr;1.40L; Euro 45k&rarr;65k</div>
       <div>&#x2713; <strong>1862 Indians (3):</strong> Patiala, Benares, Dinkar Rao</div>
-      <div>&#x2713; <strong>Arms Act:</strong> 1878 (Lytton)</div>
-      <div>&#x2713; <strong>Durand Line:</strong> 1893 (Lansdowne)</div>
-      <div>&#x2713; <strong>Ilbert Bill:</strong> 1883–84 (Ripon)</div>
-      <div>&#x2713; <strong>1892 Act:</strong> Budget discussion (no vote)</div>
+      <div>&#x2713; <strong>ASI (1861) 1st DG:</strong> Alexander Cunningham</div>
+      <div>&#x2713; <strong>Canning:</strong> Last GG of India &amp; 1st Viceroy</div>
+      <div>&#x2713; <strong>Lawrence:</strong> Non-Interference; High Courts (1865)</div>
+      <div>&#x2713; <strong>Mayo:</strong> 1st Census (1871–72); murdered Port Blair</div>
+      <div>&#x2713; <strong>Lytton:</strong> VPA, Arms Act (1878), 1st Durbar (1877)</div>
+      <div>&#x2713; <strong>3 Durbars:</strong> 1877 Lytton, 1903 Curzon, 1911 Hardinge II</div>
+      <div>&#x2713; <strong>Ilbert Bill:</strong> 1883–84 (Ripon) &rarr; INC catalyst</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">7. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> The Ilbert Bill Controversy (1883–84) played a major role in inspiring the birth of the Indian National Congress (1885).</p>
@@ -570,7 +798,7 @@ export const HISTORY_CH_6_TO_10 = [
     </div>
     <div class="hand-oval-blue">
       <strong>Exam Trap Check!</strong>
-      The <strong>Arms Act (1878)</strong> &amp; <strong>VPA (1878)</strong> were both passed by <strong>Lord Lytton</strong> — whereas <strong>Local Self-Govt &amp; Ilbert Bill</strong> belong to <strong>Lord Ripon</strong>!
+      The <strong>Arms Act (1878)</strong> &amp; <strong>VPA (1878)</strong> were both passed by <strong>Lord Lytton</strong> — whereas <strong>Local Self-Govt &amp; Ilbert Bill</strong> belong to <strong>Lord Ripon</strong>! Also remember: <strong>Impeached = Warren Hastings</strong>, <strong>Murdered = Lord Mayo</strong>.
     </div>
   </div>
 </div>`,
@@ -581,24 +809,38 @@ export const HISTORY_CH_6_TO_10 = [
     slug: "formation-of-inc-and-moderate-phase",
     title: "Formation of INC & Moderate Phase (1885–1905)",
     summary:
-      "Formation of the Indian National Congress (1885), A. O. Hume, W. C. Bonnerjee, key Moderate leaders (Dadabhai Naoroji, G. Subramania Iyer), and the 1st & 2nd Factory Acts (1881, 1891).",
-    readTimeMinutes: 7,
+      "Precursors & successors of INC, formation (1883–1885), important INC sessions & firsts, Moderate vs. Extremist leaders, Lord Dufferin (1884–88), Lord Lansdowne (1888–94), 2nd Factory Act (1891), and Indian Councils Act (1892).",
+    readTimeMinutes: 14,
     keyTakeaways: [
-      "INC was founded on 28 December 1885 at Gokuldas Tejpal Sanskrit College, Bombay (72 delegates) during Viceroy Lord Dufferin's tenure.",
-      "A. O. Hume (retired ICS officer, 'Father of Indian Ornithology') was the founder & first General Secretary; W. C. Bonnerjee was the first President.",
-      "Moderate methods ('3 Ps'): Prayer, Petition, Protest — exposed economic drain (Dadabhai Naoroji) & founded newspapers like The Hindu and Swadesamitran (G. Subramania Iyer).",
-      "Factory Acts: 1st Act (1881, Ripon — child age 7–12, 9 hrs); 2nd Act (1891, Lansdowne — child age 9–14, women 11 hrs, weekly holiday; excluded tea & coffee plantations).",
+      "Precursors of INC: Landholders' Society (Dwarkanath Tagore, 1838) and Indian National Association (Ananda Mohan Bose & Surendranath Banerjee, 1876); later allied/successor bodies included Servants of India Society (G. K. Gokhale, 1905) and Khudai Khidmatgar (Khan Abdul Ghaffar Khan, 1929).",
+      "Pre-INC timeline: 1883 1st All-India National Conference (Calcutta — S. N. Banerjee & Ananda Mohan Bose) → 1884 Indian National Union (A. O. Hume) → 28 Dec 1885 1st INC Session at Gokuldas Tejpal Sanskrit College, Bombay (72 delegates; President: W. C. Bonnerjee; Viceroy: Lord Dufferin).",
+      "Key INC firsts: Badruddin Tyabji (1st Muslim, Madras 1887), George Yule (1st English, Allahabad 1888), Annie Besant (1st Woman, Calcutta 1917), Sarojini Naidu (1st Indian Woman, Kanpur 1925).",
+      "Landmark INC sessions: 1896 Calcutta (Vande Mataram — Rahimtulla M. Sayani), 1907 Surat Split (Dr. Rash Behari Ghosh), 1911 Calcutta (Jana Gana Mana — Pandit Bishan Narayan Dar), 1924 Belgaum (Gandhi), 1929 Lahore (Purna Swaraj — J. L. Nehru), 1938–39 Haripura & Tripuri (S. C. Bose).",
+      "Exam Trap: Neither A. O. Hume nor Bal Gangadhar Tilak was ever elected President of the Indian National Congress.",
+      "Moderates ('3 Ps': Prayer, Petition, Protest): Dadabhai Naoroji (3× President, 'Grand Old Man of India', Voice of India, Poverty & Un-British Rule), G. K. Gokhale (Gandhi's guru, Sudharak), G. Subramania Iyer ('Grand Old Man of South India', The Hindu, Swadesamitran, Madras Mahajana Sabha), M. G. Ranade, M. M. Malaviya.",
+      "Lord Dufferin (1884–88) oversaw the formation of INC (1885) and the 3rd Anglo-Burmese War (1885–86).",
+      "Lord Lansdowne (1888–94) enacted the 2nd Factory Act (1891: age 7→9, women 11 hrs, children 7 hrs, 30-min rest, weekly holiday; excluded tea & coffee) and Indian Councils Act 1892 (10–16 additional members; Budget discussion allowed without vote).",
     ],
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Birth of Indian National Congress (1885)</h2>
+      <h2 class="hand-sec">1. Precursors, Birth of INC &amp; Later Organisations</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>Date &amp; Venue:</strong> <mark>28 December 1885</mark>, Gokuldas Tejpal Sanskrit College, <strong>Bombay</strong> (shifted from Poona due to cholera)</li>
-        <li><strong>Delegates:</strong> <strong>72 delegates</strong> attended the inaugural session</li>
-        <li><strong>Founder / Gen. Sec.:</strong> <strong>A. O. Hume</strong> (retired ICS; <em>&ldquo;Father of Indian Ornithology&rdquo;</em>; book: <em>The Nests and Eggs of Indian Birds</em>)</li>
-        <li><strong>1st President:</strong> <mark class="hand-blue">W. C. Bonnerjee</mark> · <strong>Viceroy:</strong> <strong>Lord Dufferin</strong></li>
-        <li><strong>Safety Valve Theory:</strong> Lala Lajpat Rai claimed Hume formed INC to vent unrest safely (debated by historians)</li>
+        <li><strong>Precursors (before 1885):</strong>
+          <ul>
+            <li><strong>Landholders&rsquo; Society (1838):</strong> Founded by <strong>Dwarkanath Tagore</strong> (first political association in India)</li>
+            <li><strong>Indian National Association / Indian Association (1876):</strong> Founded by <strong>Ananda Mohan Bose</strong> &amp; <strong>Surendranath Banerjee</strong></li>
+          </ul>
+        </li>
+        <li><strong>1883 — 1st All-India Meeting (Calcutta):</strong> National Conference led by <strong>S. N. Banerjee &amp; Ananda Mohan Bose</strong></li>
+        <li><strong>1884 — Indian National Union:</strong> Formed by <strong>A. O. Hume</strong> (retired ICS; <em>&ldquo;Father of Indian Ornithology&rdquo;</em>)</li>
+        <li><strong>28 Dec 1885 — 1st INC Session:</strong> Gokuldas Tejpal Sanskrit College, <strong>Bombay</strong> (shifted from Poona due to cholera) · <strong>72 delegates</strong> · 1st President: <mark class="hand-blue">W. C. Bonnerjee</mark> · Viceroy: <strong>Lord Dufferin</strong></li>
+        <li><strong>Later Allied / Successor Organisations:</strong>
+          <ul>
+            <li><strong>Servants of India Society (1905):</strong> Founded by <strong>Gopal Krishna Gokhale</strong></li>
+            <li><strong>Khudai Khidmatgar (1929):</strong> Founded by <strong>Khan Abdul Ghaffar Khan</strong> (<em>&ldquo;Frontier Gandhi&rdquo;</em>)</li>
+          </ul>
+        </li>
       </ul>
     </div>
     <div class="hand-sticky">
@@ -611,24 +853,88 @@ export const HISTORY_CH_6_TO_10 = [
     </div>
   </div>
 
+  <h2 class="hand-sec">2. Important INC Sessions &amp; Landmark Firsts</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Year</th>
+        <th>Place</th>
+        <th>President</th>
+        <th>Landmark Significance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1887</strong></td><td>Madras</td><td><strong>Badruddin Tyabji</strong></td><td><strong>1st Muslim President</strong> of INC</td></tr>
+      <tr><td><strong>1888</strong></td><td>Allahabad</td><td><strong>George Yule</strong></td><td><strong>1st English President</strong> of INC</td></tr>
+      <tr><td><strong>1896</strong></td><td>Calcutta</td><td><strong>Rahimtulla M. Sayani</strong></td><td><strong><em>Vande Mataram</em></strong> sung for the 1st time</td></tr>
+      <tr><td><strong>1907</strong></td><td>Surat</td><td><strong>Dr. Rash Behari Ghosh</strong></td><td><strong>Surat Split</strong> (Moderates vs. Extremists)</td></tr>
+      <tr><td><strong>1911</strong></td><td>Calcutta</td><td><strong>Pandit Bishan Narayan Dar</strong></td><td><strong><em>Jana Gana Mana</em></strong> sung for the 1st time</td></tr>
+      <tr><td><strong>1917</strong></td><td>Calcutta</td><td><strong>Annie Besant</strong></td><td><strong>1st Woman President</strong> of INC</td></tr>
+      <tr><td><strong>1924</strong></td><td>Belgaum (Karnataka)</td><td><strong>Mahatma Gandhi</strong></td><td><strong>Only session</strong> Gandhi ever presided over</td></tr>
+      <tr><td><strong>1925</strong></td><td>Kanpur</td><td><strong>Sarojini Naidu</strong></td><td><strong>1st Indian Woman President</strong> of INC</td></tr>
+      <tr><td><strong>1929</strong></td><td>Lahore</td><td><strong>Jawaharlal Nehru</strong></td><td><strong><em>Purna Swaraj</em></strong> (Complete Independence) resolution</td></tr>
+      <tr><td><strong>1938 / 1939</strong></td><td>Haripura / Tripuri</td><td><strong>Subhas Chandra Bose</strong></td><td>National Planning Committee (1938); resigned after Tripuri (1939)</td></tr>
+    </tbody>
+  </table>
+  <p class="hand-note"><strong>Important Exam Note:</strong> <strong>Bal Gangadhar Tilak</strong> was <strong>NEVER</strong> elected President of the INC. Also do not confuse <strong>Rash Behari <u>Ghosh</u></strong> (1907 Surat President) with <strong>Rash Behari <u>Bose</u></strong> (revolutionary, INA).</p>
+
+  <h2 class="hand-sec">3. Moderate Phase vs. Extremist Phase (1885–1907)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Wing &amp; Method</th>
+        <th>Key Leaders &amp; Contributions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Moderates (1885–1905)</strong><br /><em>Method: 3 Ps — Prayer, Petition, Protest</em></td>
+        <td>
+          <strong>A. O. Hume</strong> (Founder &amp; Gen. Sec.) · <strong>W. C. Bonnerjee</strong> (1st Session President)<br />
+          <strong>G. K. Gokhale:</strong> Political guru of Mahatma Gandhi; newspaper: <strong><em>Sudharak</em></strong><br />
+          <strong>Dadabhai Naoroji:</strong> <strong>3&times; INC President</strong> · <em>&ldquo;Grand Old Man of India&rdquo;</em> · 1st Indian MP in British Parliament · Paper: <strong><em>Voice of India</em></strong> · Book: <strong><em>Poverty and Un-British Rule in India</em></strong> (Drain Theory)<br />
+          <strong>G. Subramania Iyer:</strong> <em>&ldquo;Grand Old Man of South India&rdquo;</em> · Founded <strong><em>The Hindu</em></strong> (English), <strong><em>Swadesamitran</em></strong> (Tamil) &amp; <strong>Madras Mahajana Sabha</strong><br />
+          <strong>Others:</strong> <strong>M. G. Ranade</strong>, <strong>Badruddin Tyabji</strong>, <strong>Madan Mohan Malaviya</strong>, Pherozeshah Mehta, S. N. Banerjee
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Extremists (1905 onwards)</strong><br /><em>Passive resistance, Swadeshi &amp; Boycott</em></td>
+        <td>
+          <strong>Lala Lajpat Rai</strong> (Punjab) · <strong>Bipin Chandra Pal</strong> (Bengal) · <strong>Bal Gangadhar Tilak</strong> (Maharashtra) · <strong>Aurobindo Ghosh</strong> (Bengal)<br />
+          <em>Split from Moderates at the <strong>Surat Session (1907)</strong> under <strong>Rash Behari Ghosh</strong></em>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Aims &amp; Key Moderate Leaders (1885–1905)</h2>
+      <h2 class="hand-sec">4. Lord Dufferin (1884–1888) &amp; Lord Lansdowne (1888–1894)</h2>
       <ul class="hand-list hand-check">
-        <li><strong>Aims:</strong> Democratic nationalist movement · Politically educate Indians · Anti-colonial ideology · Build pan-India leadership &amp; common economic programme</li>
-        <li><strong>Dadabhai Naoroji:</strong> <em>Grand Old Man of India</em> · 1st Indian MP in British Parliament · Drain Theory (<em>Poverty &amp; Un-British Rule</em>)</li>
-        <li><strong>G. Subramania Iyer:</strong> <em>Grand Old Man of South India</em> · Founded <strong>The Hindu</strong> (English), <strong>Swadesamitran</strong> (Tamil) &amp; <strong>Madras Mahajana Sabha</strong></li>
-        <li><strong>Others:</strong> Pherozeshah Mehta, Surendranath Banerjee, Gopal Krishna Gokhale, Dinshaw Wacha, R. C. Dutt</li>
+        <li><strong>Lord Dufferin (1884–1888):</strong>
+          <ul>
+            <li><strong>Formation of INC (1885)</strong> during his viceroyalty</li>
+            <li><strong>3rd Anglo-Burmese War (1885–86)</strong> — annexation of Upper Burma</li>
+          </ul>
+        </li>
+        <li><strong>Lord Lansdowne (1888–1894):</strong>
+          <ul>
+            <li><strong>2nd Factory Act (1891):</strong> Min. child age raised <strong>7 &rarr; 9 yrs</strong> · <strong>Women max 11 hrs/day</strong> · <strong>Children max 7 hrs/day</strong> · Compulsory <strong>30-min rest</strong> · Weekly holiday for all (<em>tea &amp; coffee plantations excluded</em>)</li>
+            <li><strong>Indian Councils Act (1892):</strong> Additional Legislative Council members raised to <strong>10–16</strong> · Indians allowed to <strong>discuss the Budget</strong> &amp; ask questions (<em>NO vote / no supplementary Qs</em>) · Indirect election introduced</li>
+            <li><strong>Durand Line (1893):</strong> Boundary drawn between British India &amp; Afghanistan</li>
+          </ul>
+        </li>
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>Moderate Method: 3 Ps</strong>
-      <b>P</b>rayer · <b>P</b>etition · <b>P</b>rotest<br />
-      (Constitutional, peaceful — no mass boycott yet!)
+      <strong>Safety Valve Theory</strong>
+      <div style="text-align:left;display:inline-block;line-height:1.55;">
+        <b>Lala Lajpat Rai</b> argued A. O. Hume formed INC as a &ldquo;safety valve&rdquo; to vent Indian unrest peacefully — debated by modern historians.
+      </div>
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Factory Acts Comparison (1881 vs 1891)</h2>
+  <h2 class="hand-sec">5. Factory Acts Comparison (1881 vs 1891)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -641,7 +947,7 @@ export const HISTORY_CH_6_TO_10 = [
       <tr><td><strong>Viceroy</strong></td><td><strong>Lord Ripon</strong></td><td><strong>Lord Lansdowne</strong></td></tr>
       <tr><td><strong>Min. Child Age</strong></td><td><strong>7 years</strong> (7–12 yrs = max 9 hrs)</td><td><strong>9 years</strong> (9–14 yrs = max 7 hrs)</td></tr>
       <tr><td><strong>Women's Hours</strong></td><td>Not fixed</td><td>Max <strong>11 hrs/day</strong> (+ 1.5 hr break)</td></tr>
-      <tr><td><strong>Rest / Leave</strong></td><td>4 holidays/month; fence machinery</td><td><strong>Weekly holiday for ALL</strong>; 0.5 hr break</td></tr>
+      <tr><td><strong>Rest / Leave</strong></td><td>1 hr rest; 4 holidays/month; fence machinery</td><td><strong>30-min compulsory rest</strong>; weekly holiday for ALL</td></tr>
       <tr><td><strong>Exclusion Trap!</strong></td><td>Applied to 100+ workers</td><td><mark class="hand-pink">Did NOT apply to tea &amp; coffee plantations</mark></td></tr>
     </tbody>
   </table>
@@ -649,16 +955,22 @@ export const HISTORY_CH_6_TO_10 = [
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>INC 1885:</strong> 72 delegates, Bombay</div>
+      <div>&#x2713; <strong>Precursors:</strong> Landholders&rsquo; (1838); INA (1876)</div>
+      <div>&#x2713; <strong>1883 / 1884 / 1885:</strong> Calcutta / INU / Bombay INC</div>
       <div>&#x2713; <strong>1st 4 Presidents:</strong> B – N – T – Y</div>
-      <div>&#x2713; <strong>Viceroy (1885):</strong> Lord Dufferin</div>
-      <div>&#x2713; <strong>The Hindu founder:</strong> G. Subramania Iyer</div>
-      <div>&#x2713; <strong>1st Factory (1881):</strong> Ripon (age 7)</div>
-      <div>&#x2713; <strong>2nd Factory (1891):</strong> Lansdowne (age 9)</div>
+      <div>&#x2713; <strong>1896 Vande Mataram:</strong> Rahimtulla M. Sayani</div>
+      <div>&#x2713; <strong>1911 Jana Gana Mana:</strong> Bishan Narayan Dar</div>
+      <div>&#x2713; <strong>1st Woman / Indian:</strong> Besant (1917) / Naidu (1925)</div>
+      <div>&#x2713; <strong>1924 / 1929:</strong> Gandhi (Belgaum) / Nehru (Lahore)</div>
+      <div>&#x2713; <strong>Never INC Pres.:</strong> A. O. Hume &amp; B. G. Tilak</div>
+      <div>&#x2713; <strong>Dufferin (1884–88):</strong> INC 1885 &amp; 3rd Burma War</div>
+      <div>&#x2713; <strong>Lansdowne (1888–94):</strong> 2nd Factory &amp; 1892 Act</div>
+      <div>&#x2713; <strong>1892 Act:</strong> 10–16 members; Budget discussion</div>
+      <div>&#x2713; <strong>Surat Split (1907):</strong> Dr. Rash Behari Ghosh</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">6. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> A. O. Hume was the first President of the Indian National Congress in 1885.</p>
@@ -673,7 +985,9 @@ export const HISTORY_CH_6_TO_10 = [
     </div>
     <div class="hand-oval-blue">
       <strong>Exam Trap Check!</strong>
-      A. O. Hume was <strong>founder &amp; General Secretary</strong> — he was <strong>NEVER</strong> President of the INC!
+      <div style="line-height:1.55;">
+        Neither <strong>A. O. Hume</strong> nor <strong>Bal Gangadhar Tilak</strong> was <strong>ever</strong> President of the INC!
+      </div>
     </div>
   </div>
 </div>`,
@@ -684,40 +998,82 @@ export const HISTORY_CH_6_TO_10 = [
     slug: "curzon-partition-of-bengal-swadeshi",
     title: "Lord Curzon, Partition of Bengal & Swadeshi (1899–1909)",
     summary:
-      "Lord Curzon's Acts (Ancient Monuments & Official Secrets 1904), Partition of Bengal (1905), Swadeshi & Boycott, Lal-Bal-Pal & Aurobindo, Muslim League (1906), and Surat Split (1907).",
-    readTimeMinutes: 8,
+      "Lord Curzon's reforms (Police training, Pusa Bihar, Imperial Cadet Corps 1902, 1904 Acts), Partition of Bengal (7 July / 16 Oct 1905), Extremist leaders (Lal-Bal-Pal & Aurobindo), Swadeshi Movement (1905–08), Muslim League (1906), and Surat Split (1907).",
+    readTimeMinutes: 14,
     keyTakeaways: [
-      "Lord Curzon (1899–1905) passed the Indian Universities Act (1904), Official Secrets Act (1904), and Ancient Monuments Preservation Act (1904).",
-      "Partition of Bengal took effect on 16 October 1905 (divided into Hindu-majority West Bengal & Muslim-majority East Bengal & Assam); annulled in 1911.",
-      "Swadeshi & Boycott erupted under Extremists (Lal–Bal–Pal + Aurobindo Ghosh); Tagore observed Raksha Bandhan for unity.",
-      "All-India Muslim League formed on 30 December 1906 at Dhaka (Nawab Salimullah, Aga Khan III, Mohsin-ul-Mulk); Surat Split (1907) divided INC into Moderates & Extremists under Rash Behari Ghosh.",
+      "Lord Curzon (1899–1905) passed the Indian Universities Act (1904), Official Secrets Act (1904), and Ancient Monuments Preservation Act (1904), plus Frazer Commission Police Reforms (1902), Imperial Agricultural Research Institute at Pusa, Bihar (1905), and Imperial Cadet Corps (1902).",
+      "Partition of Bengal was announced on 7 July 1905 and took effect on 16 October 1905 (East Bengal & Assam: Assam, Chittagong, Dhaka vs. West Bengal: West Bengal, Bihar, Jharkhand/Odisha); real motive was Divide & Rule and curbing nationalism; reunited at the 1911 Delhi Durbar under Lord Hardinge II.",
+      "Extremist leaders: Lala Lajpat Rai (Punjab Kesari, PNB, People, Punjabi, Indian Home Rule League USA 1916), B. C. Pal (The Soul of India, New India, Bande Mataram), B. G. Tilak (Lokamanya, Father of Indian Unrest, Geeta Rahasya, Ganpati festival, Maharatta & Kesari), Aurobindo Ghosh (New Lamps for Old).",
+      "Swadeshi Movement (1905–08): 1905 Benares Session (G. K. Gokhale) & 1906 Calcutta Session (Dadabhai Naoroji — 1st declaration of Swaraj); marked the 1st mass participation of Women in India's national movement.",
+      "All-India Muslim League (30 Dec 1906, Dhaka; later HQ at Lucknow; background: Sir Syed Ahmed Khan's 1886 conference; 1st President: Aga Khan III) demanded Separate Electorates (granted in Morley–Minto Reforms 1909).",
+      "Surat Split (Dec 1907, President: Dr. Rash Behari Ghosh) divided INC into Moderates & Extremists; subsequent arrests/deportations of Extremist leaders caused the movement to decline.",
     ],
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Lord Curzon's Key Acts (1899–1905)</h2>
+      <h2 class="hand-sec">1. Lord Curzon's Key Acts &amp; Partition of Bengal (1899–1905)</h2>
       <ul class="hand-list hand-check">
         <li><strong>Indian Universities Act (1904):</strong> Tightened govt control over universities (<em>Raleigh Comm. 1902</em>)</li>
         <li><strong>Official Secrets Act (1904):</strong> Restricted Indian press from leaking govt procedures</li>
         <li><mark class="hand-green">Ancient Monuments Preservation Act (1904):</mark> Obligated govt &amp; local bodies to protect historical monuments &amp; archaeological sites</li>
-        <li><strong>Partition of Bengal (16 Oct 1905):</strong> Official reason = administrative ease (78M people); real motive = <mark class="hand-pink">Divide &amp; Rule</mark></li>
+        <li><strong>Police Reforms (Frazer Commission, 1902):</strong> Introduced provincial <strong>Constable &amp; Sub-Inspector (SI) training schools</strong> and CID departments</li>
+        <li><strong>Pusa, Bihar (1905):</strong> Established the <strong>Imperial Agricultural Research Institute</strong> at Pusa, Bihar (later shifted to New Delhi after the 1934 earthquake)</li>
+        <li><strong>Imperial Cadet Corps (ICC, 1902):</strong> Created to give military leadership training to Indian princes &amp; aristocrats</li>
+        <li><strong>Partition of Bengal (1905):</strong> Announced <strong>7 July 1905</strong> · Took effect <mark>16 October 1905</mark> under <strong>Lord Curzon</strong>. Official reason = administrative ease (~70–78M population); real motive = <mark class="hand-pink">Divide Hindus &amp; Muslims, weaken nationalism &amp; curb extremism</mark></li>
+        <li><strong>Reunion of Bengal (1911):</strong> Annulled at the <strong>3rd Delhi Durbar (1911)</strong> under <strong>Lord Hardinge II</strong></li>
       </ul>
     </div>
     <div class="hand-oval">
       <strong>Partition Split (1905)</strong>
-      <b>West Bengal:</b> Hindu majority (incl. Bihar &amp; Odisha)<br />
-      <b>East Bengal &amp; Assam:</b> Muslim majority (HQ: Dhaka)
+      <div style="text-align:left;display:inline-block;line-height:1.58;">
+        <b>East Bengal &amp; Assam:</b> Assam, Chittagong, Dhaka (Muslim majority, HQ: Dhaka)<br />
+        <b>West Bengal:</b> West Bengal, Bihar, Jharkhand &amp; Odisha (Hindu majority)
+      </div>
     </div>
   </div>
 
+  <h2 class="hand-sec">2. Extremist Leaders — Lal, Bal, Pal &amp; Aurobindo</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Leader</th>
+        <th>Titles / Epithets</th>
+        <th>Key Works, Papers &amp; Contributions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lala Lajpat Rai</strong><br /><em>(Punjab)</em></td>
+        <td><strong><em>Punjab Kesari</em></strong><br /><strong><em>Lion of Punjab</em></strong></td>
+        <td>Founded <strong>Punjab National Bank (PNB)</strong> · Weekly papers: <strong><em>The People</em></strong> &amp; <strong><em>Punjabi</em></strong> · Founded <strong>Indian Home Rule League of America (USA, 1916/17)</strong> · Swadeshi supporter</td>
+      </tr>
+      <tr>
+        <td><strong>Bipin Chandra Pal</strong><br /><em>(Bengal)</em></td>
+        <td><em>Father of Revolutionary Thoughts in India</em></td>
+        <td>Book: <strong><em>The Soul of India</em></strong> · Papers: <strong><em>New India</em></strong> &amp; <strong><em>Bande Mataram</em></strong> (English weekly)</td>
+      </tr>
+      <tr>
+        <td><strong>Bal Gangadhar Tilak</strong><br /><em>(Maharashtra)</em></td>
+        <td><strong><em>Lokamanya Tilak</em></strong><br /><strong><em>Father of Indian Unrest</em></strong> <em>(Valentine Chirol)</em></td>
+        <td>Started <strong>Ganpati festival</strong> (1893) &amp; Shivaji festival · Book: <strong><em>Geeta Rahasya</em></strong> · Papers: <strong><em>Maharatta</em></strong> (English) &amp; <strong><em>Kesari</em></strong> (Marathi)</td>
+      </tr>
+      <tr>
+        <td><strong>Aurobindo Ghosh</strong><br /><em>(Bengal)</em></td>
+        <td><em>Philosopher-Revolutionary</em></td>
+        <td>Famous series: <strong><em>New Lamps for Old</em></strong> (critique of Moderates) · Later retired to <strong>Pondicherry</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Swadeshi Movement &amp; Extremist Leaders</h2>
+      <h2 class="hand-sec">3. Swadeshi Movement (1905–1908)</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>Boycott &amp; Swadeshi:</strong> Bonfires of foreign cloth · Indigenous mills, banks &amp; national schools · <strong>Raksha Bandhan</strong> (<em>Rabindranath Tagore</em>)</li>
-        <li><strong>Lal–Bal–Pal + Aurobindo:</strong> Lala Lajpat Rai (Punjab) · Bal Gangadhar Tilak (Maharashtra) · Bipin Chandra Pal (<em>The Soul of India</em>) · <strong>Aurobindo Ghosh</strong> (later retired to <strong>Pondicherry</strong>)</li>
-        <li><strong>British Repression:</strong> Banned cry of <em>Vande Mataram</em>; students expelled; Lal-Bal-Pal &amp; Aurobindo jailed/deported</li>
-        <li><strong>Limitations:</strong> Mostly upper/middle-class &amp; urban; weak peasant reach; difficult to sustain at peak</li>
+        <li><strong>Nature:</strong> First true <strong>Mass Movement</strong> — Boycott of foreign cloth &amp; goods · Promotion of Swadeshi (indigenous mills, banks, national schools) · <strong>Raksha Bandhan</strong> (<em>Rabindranath Tagore</em>)</li>
+        <li><strong>1905 Benares Session:</strong> President <strong>G. K. Gokhale</strong> — supported Swadeshi &amp; Boycott against Bengal Partition</li>
+        <li><strong>1906 Calcutta Session:</strong> President <strong>Dadabhai Naoroji</strong> — <mark>first declaration of <em>Swaraj</em></mark> (self-government) as the INC goal!</li>
+        <li><strong>1st Women Participation:</strong> Marked the <strong>first mass participation of Indian women</strong> in the national movement</li>
+        <li><strong>British Repression &amp; Limitations:</strong> Banned cry of <em>Vande Mataram</em>; students expelled; leaders jailed/deported; weaker reach among rural peasantry</li>
       </ul>
     </div>
     <div class="hand-sticky">
@@ -732,20 +1088,23 @@ export const HISTORY_CH_6_TO_10 = [
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Muslim League (1906) &amp; Surat Split (1907)</h2>
-      <ul class="hand-list">
+      <h2 class="hand-sec">4. Muslim League (1906) &amp; Surat Split (1907)</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>Background (1886):</strong> Sir Syed Ahmed Khan formed the <em>Muhammadan Educational Conference</em> (1886)</li>
         <li><strong>Simla Deputation (1 Oct 1906):</strong> Led by <strong>Aga Khan</strong> met Viceroy Minto &rarr; demanded <strong>separate electorates</strong></li>
-        <li><strong>All-India Muslim League (30 Dec 1906, Dhaka):</strong> Founded by <strong>Nawab Salimullah</strong>, <strong>Aga Khan III</strong> &amp; <strong>Mohsin-ul-Mulk</strong></li>
-        <li><mark class="hand-pink">Surat Split (Dec 1907, River Tapti):</mark> 23rd INC Session; President <strong>Dr. Rash Behari Ghosh</strong> &rarr; INC split into <strong>Moderates</strong> (<em>Gokhale, Pherozeshah Mehta</em>) vs <strong>Extremists</strong> (<em>Tilak, Lal-Bal-Pal</em>) over extending Swadeshi nationwide</li>
-        <li>Reunited only at the <strong>Lucknow Pact (1916)</strong>!</li>
+        <li><strong>All-India Muslim League (30 Dec 1906, Dhaka):</strong> Founded by <strong>Nawab Salimullah</strong>, <strong>Aga Khan III</strong> &amp; <strong>Mohsin-ul-Mulk</strong> · <strong>1st President: Aga Khan III</strong> · <strong>HQ later shifted to Lucknow</strong> · Core demand: <strong>Separate Electorates</strong> (granted in <strong>Morley–Minto Reforms, 1909</strong>)</li>
+        <li><mark class="hand-pink">Surat Split (Dec 1907, River Tapti):</mark> 23rd INC Session; President <strong>Dr. Rash Behari Ghosh</strong> &rarr; INC split into <strong>Moderates</strong> (<em>Gokhale, Pherozeshah Mehta</em>) vs. <strong>Extremists</strong> (<em>Tilak, Lal-Bal-Pal</em>) over extending Swadeshi nationwide</li>
+        <li><strong>Why It Declined:</strong> Heavy British arrests &amp; deportations of Extremist leaders weakened the movement after 1907. Reunited only at the <strong>Lucknow Pact (1916)</strong>!</li>
       </ul>
     </div>
     <div class="hand-oval-green">
       <strong>Memory Trick: 1904–1907</strong>
-      <b>04</b> Monuments/Secrets<br />
-      <b>05</b> Partition (16 Oct)<br />
-      <b>06</b> League (Dhaka, 30 Dec)<br />
-      <b>07</b> Surat Split (R. B. Ghosh)
+      <div style="line-height:1.62;">
+        <b>04</b> Monuments &amp; Secrets<br />
+        <b>05</b> Partition (7 Jul / 16 Oct)<br />
+        <b>06</b> Swaraj (Calcutta) &amp; League (Dhaka)<br />
+        <b>07</b> Surat Split (R. B. Ghosh)
+      </div>
     </div>
   </div>
 </div>
@@ -757,15 +1116,19 @@ export const HISTORY_CH_6_TO_10 = [
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
       <div>&#x2713; <strong>Monuments Act:</strong> 1904 (Curzon)</div>
-      <div>&#x2713; <strong>Partition date:</strong> 16 Oct 1905</div>
-      <div>&#x2713; <strong>Muslim League:</strong> 30 Dec 1906 (Dhaka)</div>
-      <div>&#x2713; <strong>Surat Split:</strong> Dec 1907 (R. B. Ghosh)</div>
-      <div>&#x2713; <strong>Book:</strong> The Soul of India (B. C. Pal)</div>
-      <div>&#x2713; <strong>Reunited:</strong> Lucknow Pact (1916)</div>
+      <div>&#x2713; <strong>Police Reforms:</strong> Frazer Comm. 1902 (SI/Constable)</div>
+      <div>&#x2713; <strong>Pusa, Bihar (1905):</strong> Agri. Research Institute</div>
+      <div>&#x2713; <strong>ICC (1902):</strong> Imperial Cadet Corps</div>
+      <div>&#x2713; <strong>Partition:</strong> 7 Jul announced / 16 Oct 1905 effect</div>
+      <div>&#x2713; <strong>1906 Calcutta:</strong> Naoroji — 1st <em>Swaraj</em> call</div>
+      <div>&#x2713; <strong>Lala Lajpat Rai:</strong> PNB, <em>People</em>, <em>Punjabi</em></div>
+      <div>&#x2713; <strong>Tilak:</strong> <em>Geeta Rahasya</em>, <em>Kesari</em>, <em>Maharatta</em></div>
+      <div>&#x2713; <strong>Muslim League:</strong> 30 Dec 1906; Aga Khan III; HQ Lucknow</div>
+      <div>&#x2713; <strong>Surat Split:</strong> Dec 1907 (Dr. Rash Behari Ghosh)</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> The Indian National Congress split into Moderates and Extremists at the Surat Session of 1907.</p>
@@ -780,7 +1143,9 @@ export const HISTORY_CH_6_TO_10 = [
     </div>
     <div class="hand-oval-blue">
       <strong>Exam Trap Check!</strong>
-      Don't confuse <strong>Rash Behari <u>Ghosh</u></strong> (President at Surat Split 1907) with <strong>Rash Behari <u>Bose</u></strong> (revolutionary, INA/Azad Hind)!
+      <div style="line-height:1.55;">
+        Don't confuse <strong>Rash Behari <u>Ghosh</u></strong> (President at Surat Split 1907) with <strong>Rash Behari <u>Bose</u></strong> (revolutionary, INA/Azad Hind)!
+      </div>
     </div>
   </div>
 </div>`,

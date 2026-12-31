@@ -28,6 +28,21 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">Orientalist vs. Anglicist বিতর্ক ও Macaulay's Minute (1835)</h3>
+      <ul class="hand-list hand-arrow">
+        <li><strong>বিতর্ক:</strong> <strong>Charter Act 1813</strong>-এর <strong>₹1 লক্ষ/বছর</strong> কীভাবে খরচ হবে — <em>Orientalist</em> (<strong>H. T. Prinsep</strong>: সংস্কৃত/আরবি/ফারসি) বনাম <em>Anglicist</em> (<strong>Lord Macaulay</strong>: পাশ্চাত্য বিজ্ঞান ও ইংরেজি)</li>
+        <li><strong>Macaulay's Minute (2 Feb 1835):</strong> <strong>Lord William Bentinck</strong>-এর সমর্থনে <strong>English Education Act (7 Mar 1835)</strong> জারি</li>
+        <li><strong>Downward Filtration Theory:</strong> প্রথমে উচ্চবিত্ত শ্রেণিকে ইংরেজিতে শিক্ষিত করা যাতে জ্ঞান সাধারণ মানুষের মধ্যে নেমে আসে</li>
+      </ul>
+    </div>
+    <div class="hand-oval-green">
+      <strong>Bethune School (1849)</strong>
+      <strong>J. E. D. Bethune</strong> (ও <em>ঈশ্বরচন্দ্র বিদ্যাসাগর</em>) কলকাতায় প্রতিষ্ঠা করেন — ভারতের <strong>নারী শিক্ষার</strong> পথপ্রদর্শক!
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">Wood's Despatch (1854) — মূল সুপারিশ</h3>
       <ul class="hand-list hand-check">
         <li><strong>প্রণেতা:</strong> <strong>Sir Charles Wood</strong> (President, <strong>Board of Control</strong>) — <strong>Lord Dalhousie</strong>-কে প্রেরিত (July 1854); Macaulay-র <em>Downward Filtration Theory</em> বাতিল</li>
@@ -76,14 +91,29 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">বিস্তারিত নোট: শিক্ষা কমিশন (1882–1944)</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>Hunter Commission (1882, Lord Ripon):</strong> কেবল <strong>প্রাথমিক ও মাধ্যমিক</strong> শিক্ষার ওপর জোর; প্রাথমিক বিদ্যালয় <strong>স্থানীয় সংস্থা/পৌরসভার</strong> হাতে; মাধ্যমিকে <em>সাহিত্য</em> ও <em>বৃত্তিমূলক</em> দুটি ধারা</li>
+        <li><strong>Raleigh Commission (1902) ও Universities Act (1904, Lord Curzon):</strong> সিনেটের ওপর সরকারি নিয়ন্ত্রণ বৃদ্ধি; সদস্য সংখ্যা <strong>50–100</strong>; <em>গোখলে</em> প্রমুখ জাতীয়তাবাদীদের তীব্র বিরোধিতা</li>
+        <li><strong>Saddler Commission (1917–19, কলকাতা Univ.):</strong> <strong>12 বছর স্কুল + 3 বছর ডিগ্রি</strong> (<em>10+2+3</em> কাঠামোর ভিত্তি), পৃথক <strong>Secondary Board</strong> ও আবাসিক বিশ্ববিদ্যালয় (<em>আলিগড়, লখনউ, ঢাকা</em>)</li>
+        <li><strong>Hartog Committee (1929):</strong> প্রাথমিক শিক্ষায় <strong>অপচয় ও স্থবিরতা (wastage &amp; stagnation)</strong> চিহ্নিত করে সংখ্যার বদলে <strong>গুণমানের</strong> ওপর জোর</li>
+        <li><strong>Wardha Scheme / <em>Nai Talim</em> (1937):</strong> গান্ধীজির <em>Harijan</em> প্রবন্ধ থেকে; <strong>ড. জাকির হোসেন</strong> কমিটি; <strong>7–14 বছর</strong> বয়সিদের জন্য মাতৃভাষায় হস্তশিল্পভিত্তিক অবৈতনিক শিক্ষা</li>
+        <li><strong>Sargent Plan (1944):</strong> <strong>40 বছরের মধ্যে 6–14 বছরের</strong> সবার জন্য অবৈতনিক ও বাধ্যতামূলক শিক্ষা, pre-primary (3–6 বছর)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
       <h2 class="hand-sec">3. Development of Press &amp; Press Acts</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>Bengal Gazette (1780):</strong> ভারতের 1ম সংবাদপত্র (<em>James Augustus Hicky</em>)</li>
-        <li><strong>Censorship of Press Act (1799):</strong> <em>Lord Wellesley</em> (ফরাসি আক্রমণের আশঙ্কা)</li>
-        <li><strong>Licensing Regulations (1823):</strong> <em>John Adams</em> — Raja Ram Mohan Roy-এর <em>Mirat-ul-Akhbar</em> লক্ষ্য করে</li>
-        <li><strong>Metcalfe Act (1835):</strong> <mark class="hand-green">Charles Metcalfe = &ldquo;Liberator of the Indian Press&rdquo;</mark></li>
+        <li><strong>Bengal Gazette (1780):</strong> ভারতের 1ম সংবাদপত্র (<em>James Augustus Hicky</em>; 1782-এ বাজেয়াপ্ত)</li>
+        <li><strong>Censorship of Press Act (1799):</strong> <em>Lord Wellesley</em> — ফরাসি আক্রমণের আশঙ্কায় প্রাক-সেন্সরশিপ</li>
+        <li><strong>Licensing Regulations (1823):</strong> <em>John Adams</em> — এর প্রতিবাদে রামমোহন <em>Mirat-ul-Akhbar</em> বন্ধ করেন</li>
+        <li><strong>Metcalfe Act (1835):</strong> <mark class="hand-green">Charles Metcalfe = &ldquo;Liberator of the Indian Press&rdquo;</mark> — লাইসেন্স বিধি বাতিল</li>
         <li><mark class="hand-pink">Vernacular Press Act (1878):</mark> <strong>Lord Lytton</strong> (<em>&ldquo;Gagging Act&rdquo;</em>) — নিরাপত্তা জামানত ও প্রেস বাজেয়াপ্ত; দেশীয় ভাষার পত্রিকা লক্ষ্য · <em>Amrita Bazar Patrika</em> রাতারাতি ইংরেজি হয়! · <strong>Lord Ripon (1882) বাতিল করেন</strong></li>
-        <li><strong>Indian Press Act (1910) ও 1931 Act:</strong> জাতীয়তাবাদ দমনে ভারী জামানত</li>
+        <li><strong>1908 ও Indian Press Act (1910):</strong> জাতীয়তাবাদ দমনে ভারী জামানত (₹500–₹10,000)</li>
+        <li><strong>Emergency Powers Act (1931):</strong> আইন অমান্য আন্দোলনের সময় কঠোর প্রেস দমন</li>
       </ul>
     </div>
     <div class="hand-oval">
@@ -92,15 +122,43 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
+  <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">গুরুত্বপূর্ণ প্রাথমিক সংবাদপত্র — সংক্ষিপ্ত তালিকা</h3>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Year</th>
+        <th>Newspaper</th>
+        <th>Language</th>
+        <th>Founder / Editor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1780</strong></td><td><strong><em>Bengal Gazette</em></strong></td><td>ইংরেজি</td><td><strong>James Augustus Hicky</strong> (ভারতে 1ম)</td></tr>
+      <tr><td><strong>1818</strong></td><td><strong><em>Samachar Darpan</em></strong></td><td>বাংলা</td><td><strong>শ্রীরামপুর মিশন</strong> (1ম বাংলা সাপ্তাহিক)</td></tr>
+      <tr><td><strong>1821</strong></td><td><strong><em>Sambad Kaumudi</em></strong></td><td>বাংলা</td><td><strong>রাজা রামমোহন রায়</strong> (সতীদাহ বিরোধী)</td></tr>
+      <tr><td><strong>1822</strong></td><td><strong><em>Mirat-ul-Akhbar</em></strong></td><td>ফারসি</td><td><strong>রাজা রামমোহন রায়</strong></td></tr>
+      <tr><td><strong>1851</strong></td><td><strong><em>Rast Goftar</em></strong></td><td>গুজরাটি</td><td><strong>দাদাভাই নওরোজি</strong> (পারসি সংস্কার)</td></tr>
+      <tr><td><strong>1853</strong></td><td><strong><em>Hindu Patriot</em></strong></td><td>ইংরেজি</td><td><strong>হরিশ্চন্দ্র মুখোপাধ্যায়</strong> (নীল বিদ্রোহ)</td></tr>
+      <tr><td><strong>1858</strong></td><td><strong><em>Som Prakash</em></strong></td><td>বাংলা</td><td><strong>দ্বারকানাথ বিদ্যাভূষণ</strong> (VPA লক্ষ্য)</td></tr>
+      <tr><td><strong>1868</strong></td><td><strong><em>Amrita Bazar Patrika</em></strong></td><td>বাংলা &rarr; ইংরেজি</td><td><strong>শিশিরকুমার ও মতিলাল ঘোষ</strong></td></tr>
+      <tr><td><strong>1878</strong></td><td><strong><em>The Hindu</em></strong></td><td>ইংরেজি</td><td><strong>জি. সুব্রমনিয়াম আয়ার</strong> (মাদ্রাজ)</td></tr>
+      <tr><td><strong>1881</strong></td><td><strong><em>Kesari</em> ও <em>Mahratta</em></strong></td><td>মারাঠি / ইংরেজি</td><td><strong>বাল গঙ্গাধর তিলক</strong></td></tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
       <div>&#x2713; <strong>1st EIC college:</strong> Calcutta Madrasa (1781)</div>
-      <div>&#x2713; <strong>1st newspaper:</strong> Bengal Gazette (1780)</div>
-      <div>&#x2713; <strong>Liberator of Press:</strong> Charles Metcalfe</div>
-      <div>&#x2713; <strong>Gagging Act:</strong> VPA 1878 (Lytton)</div>
-      <div>&#x2713; <strong>Wardha (1937):</strong> Dr. Zakir Hussain</div>
-      <div>&#x2713; <strong>Sargent (1944):</strong> 6–14 সর্বজনীন শিক্ষা</div>
+      <div>&#x2713; <strong>Macaulay's Minute:</strong> 1835 (Downward Filtration)</div>
+      <div>&#x2713; <strong>Wood's Despatch:</strong> 1854 (Sir Charles Wood)</div>
+      <div>&#x2713; <strong>Hunter / Curzon Univ.:</strong> 1882 / 1904</div>
+      <div>&#x2713; <strong>Saddler / Hartog:</strong> 1917 (10+2+3) / 1929</div>
+      <div>&#x2713; <strong>Wardha / Sargent:</strong> 1937 (7–14) / 1944 (6–14)</div>
+      <div>&#x2713; <strong>1st Newspaper:</strong> Bengal Gazette (1780, Hicky)</div>
+      <div>&#x2713; <strong>Liberator of Press:</strong> Charles Metcalfe (1835)</div>
+      <div>&#x2713; <strong>Gagging Act:</strong> VPA 1878 (Lytton &rarr; Ripon 1882)</div>
+      <div>&#x2713; <strong>Kesari / Mahratta:</strong> তিলক (মারাঠি / ইংরেজি)</div>
     </div>
   </div>
 
@@ -124,10 +182,14 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   </div>
 </div>`,
     keyTakeaways: [
-      "প্রাথমিক EIC প্রতিষ্ঠান: Calcutta Madrasa (1781, Hastings), Sanskrit College Banaras (1791, Duncan), Fort William College (1800, Wellesley), Hindu College (1817)।",
-      "Wood's Despatch (1854) 'Magna Carta of English Education'; Wardha Scheme (1937, Nai Talim, Dr. Zakir Hussain); Sargent Plan (1944, 6–14 বছর)।",
-      "Vernacular Press Act (1878, 'Gagging Act') Lord Lytton আনেন ও Lord Ripon 1882-এ বাতিল করেন।",
-      "Charles Metcalfe (1835)-কে 'Liberator of the Indian Press' বলা হয়।",
+      "প্রাথমিক EIC প্রতিষ্ঠান: Calcutta Madrasa (1781), Sanskrit College Banaras (1791), Fort William College (1800), Hindu College (1817) ও Bethune School (1849, নারী শিক্ষা)।",
+      "Orientalist বনাম Anglicist বিতর্কে Macaulay's Minute (2 Feb 1835) ও English Education Act (7 Mar 1835)-এর মাধ্যমে ইংরেজি মাধ্যম চালু হয় (Downward Filtration Theory)।",
+      "Wood's Despatch (1854, Sir Charles Wood — Pres., BOC) 3-স্তরীয় শিক্ষা কাঠামো ও 1857-এর 3টি বিশ্ববিদ্যালয় (Calcutta, Bombay, Madras — Canning) গড়ে তোলে।",
+      "Hunter Commission (1882, Ripon) প্রাথমিক ও মাধ্যমিক শিক্ষা; Raleigh/Universities Act (1904, Curzon) সিনেটের ওপর সরকারি নিয়ন্ত্রণ বাড়ায়।",
+      "Saddler Commission (1917–19) 12+3 কাঠামো ও Hartog Committee (1929) প্রাথমিক শিক্ষায় অপচয়/স্থবিরতা চিহ্নিত করে।",
+      "Wardha Scheme (1937, ড. জাকির হোসেন, 7–14 বছর হস্তশিল্পভিত্তিক শিক্ষা) ও Sargent Plan (1944, 6–14 বছর সর্বজনীন অবৈতনিক শিক্ষা)।",
+      "Hicky's Bengal Gazette (1780) ভারতের 1ম সংবাদপত্র; Charles Metcalfe (1835) 'Liberator of the Indian Press'; Licensing Act 1823 Mirat-ul-Akhbar বন্ধ করে।",
+      "Vernacular Press Act (1878, 'Gagging Act') Lord Lytton আনেন (Amrita Bazar Patrika রাতারাতি ইংরেজি হয়) ও Lord Ripon 1882-এ বাতিল করেন।",
     ],
     quiz: [],
   },
@@ -469,27 +531,49 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   "revolt-of-1857-councils-acts-ilbert-bill": {
     title: "Revolt of 1857, Councils Acts & Ilbert Bill (1857–1892)",
     summary:
-      "1857 মহাবিদ্রোহের কারণ, কেন্দ্র ও নেতা, GoI Act 1858, Indian Councils Acts 1861 ও 1892, Lytton/Ripon এবং Ilbert Bill বিতর্ক (1883–84)।",
+      "1857 মহাবিদ্রোহের কারণ, কেন্দ্র, নেতা ও সেনা পুনর্গঠন, Indian Councils Acts 1861 ও 1892, Lord Canning (ASI, IPC, CrPC), Lord Lawrence, Lord Mayo, Lord Lytton (3টি Delhi Durbar), Lord Ripon এবং Ilbert Bill বিতর্ক (1883–84)।",
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Revolt of 1857 — Key Facts &amp; Causes</h2>
+      <h2 class="hand-sec">1. Revolt of 1857 — Names, Causes &amp; Timeline</h2>
+      <p class="hand-note">এটি <strong>The Sepoy Mutiny</strong>, <strong>The Great Rebellion</strong>, এবং <strong>India&rsquo;s First War of Independence</strong> নামেও পরিচিত।</p>
       <ul class="hand-list hand-arrow">
-        <li><strong>তাৎক্ষণিক স্ফুলিঙ্গ:</strong> <strong>Enfield রাইফেলের</strong> চর্বিযুক্ত কার্তুজ (মঙ্গল পাণ্ডে, ব্যারাকপুর, 29 Mar 1857)</li>
-        <li><strong>সূচনা:</strong> <mark>10 May 1857 মিরাটে</mark> &rarr; সিপাহিরা দিল্লিতে পৌঁছায় (11 May)</li>
-        <li><strong>অন্যান্য কারণ:</strong> Doctrine of Lapse, অযোধ্যা দখল (1856), চড়া রাজস্ব, মিশনারি ভয়, বেতন বৈষম্য</li>
-        <li><strong>প্রভাব (GoI Act 1858):</strong> EIC শেষ &rarr; সরাসরি <strong>Crown শাসন</strong> · <strong>Lord Canning</strong> = 1ম Viceroy · <strong>Sec. of State + 15 সদস্য Council</strong> · সেনায় <em>&ldquo;divide &amp; counterpoise&rdquo;</em></li>
+        <li><strong>সাধারণ কারণ:</strong> অর্থনৈতিক শোষণ, জাতিগত বৈষম্য, চড়া ভূমি রাজস্ব, মিশনারি ভয় এবং সেনা ও কৃষকদের ব্যাপক অসন্তোষ</li>
+        <li><strong>রাজনৈতিক কারণ:</strong> <strong>Doctrine of Lapse</strong> (Dalhousie), <strong>Subsidiary Alliance</strong> (Wellesley) এবং অযোধ্যা দখল (1856)</li>
+        <li><strong>তাৎক্ষণিক কারণ:</strong> নতুন <strong>Enfield রাইফেল</strong> ও চর্বিযুক্ত কার্তুজ (<strong>গরু ও শূকরের চর্বি</strong> ব্যবহারের গুজব)</li>
+        <li><strong>বিদ্রোহ-পূর্ব সেনা অনুপাত:</strong> <strong>ভারতীয় সেনা: 2,38,000</strong> বনাম <strong>ব্রিটিশ সেনা: 45,000</strong></li>
+        <li><strong>29 March 1857 (ব্যারাকপুর, বাংলা):</strong> সিপাহি <strong>মঙ্গল পাণ্ডে</strong> (<em>34th Native Infantry</em>) ব্রিটিশ অফিসারদের ওপর গুলি চালান; <strong>8 April 1857 ফাঁসি</strong> হয়</li>
+        <li><strong>24 April ও 10 May 1857 (মিরাট &rarr; দিল্লি):</strong> <strong>24 April</strong> মিরাটের সিপাহিরা কার্তুজ ব্যবহারে অস্বীকার করেন; <mark>10 May 1857</mark> প্রকৃত বিদ্রোহ শুরু হয়ে সিপাহিরা দিল্লিতে পৌঁছায় (<strong>11 May</strong>)</li>
       </ul>
     </div>
     <div class="hand-oval">
       <strong>Memory Trick: 1857 Impact</strong>
       <b>P – C – V – S</b><br />
       <b>P</b>eel Comm. (সেনা অনুপাত)<br />
-      <b>C</b>rown শাসন<br />
+      <b>C</b>rown শাসন (1858)<br />
       <b>V</b>iceroy (Canning)<br />
-      <b>S</b>ec. of State (লন্ডন)
+      <b>S</b>ec. of State + 15 সদস্য Council (লন্ডন)
     </div>
   </div>
+
+  <h2 class="hand-sec">1.1 Key Centres, Leaders &amp; British Suppressors</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Centre</th>
+        <th>Indian Leader(s)</th>
+        <th>British Suppressor / Key Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Delhi</strong></td><td><strong>Bakht Khan</strong> (+ সম্রাট বাহাদুর শাহ II)</td><td>বাহাদুর শাহ II প্রতীকী প্রধান; প্রকৃত সেনা নেতৃত্ব দেন Bakht Khan</td></tr>
+      <tr><td><strong>Lucknow (Awadh)</strong></td><td><strong>Begum Hazrat Mahal</strong></td><td><strong>Henry Lawrence</strong> (অবরোধে নিহত; পরে Colin Campbell পুনরুদ্ধার করেন)</td></tr>
+      <tr><td><strong>Kanpur</strong></td><td><strong>Nana Saheb</strong> ও <strong>Tatya Tope</strong></td><td>পেশওয়া বাজিরাও II-এর দত্তক পুত্র; রণক্ষেত্রে নেতৃত্ব দেন Tatya Tope</td></tr>
+      <tr><td><strong>Jhansi &amp; Gwalior</strong></td><td><strong>Rani Lakshmibai</strong> ও <strong>Tatya Tope</strong></td><td><strong>Sir Hugh Rose</strong> (ঝাঁসি ও গোয়ালিয়রে রানি লক্ষ্মীবাইয়ের বিরুদ্ধে যুদ্ধ করেন)</td></tr>
+      <tr><td><strong>Allahabad (Prayagraj)</strong></td><td><strong>Maulvi Liaquat Ali</strong></td><td>দমনের আগে এলাহাবাদে স্বাধীনতা ঘোষণা করেন</td></tr>
+      <tr><td><strong>Bihar (Arrah / Jagdishpur)</strong></td><td><strong>Kunwar Singh</strong></td><td>বৃদ্ধ জমিদার, পূর্বাঞ্চলে সবচেয়ে শক্তিশালী প্রতিরোধ গড়েন</td></tr>
+    </tbody>
+  </table>
 </div>
 
 [[visual:history-map-1857-revolt]]
@@ -497,54 +581,194 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
 <div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Indian Councils Acts (1861 &amp; 1892)</h2>
+      <h2 class="hand-sec">2. Post-1857 Army Changes &amp; Indian Councils Acts (1861 &amp; 1892)</h2>
       <ul class="hand-list hand-check">
-        <li><strong>1861 Act (Lord Canning):</strong> <strong>portfolio system</strong> চালু · 6–12 জন অতিরিক্ত সদস্য (2 বছর মেয়াদ) · <strong>6 মাসের Viceroy ordinance</strong> ক্ষমতা · বিকেন্দ্রীকরণ শুরু</li>
-        <li><strong>1ম 3 জন ভারতীয় মনোনীত (1862):</strong> <mark>Maharaja Narendra Singh (Patiala)</mark>, <strong>Raja Sir Deo Narayan Singh (Benares)</strong>, ও <strong>Sir Dinkar Rao</strong></li>
-        <li><strong>1892 Act (Lord Lansdowne):</strong> <strong>পরোক্ষ নির্বাচন</strong> চালু · <strong>Budget আলোচনা</strong> ও প্রশ্ন করার অধিকার (<em>ভোট বা supplementary Q নেই</em>)</li>
+        <li><strong>সেনাবাহিনীতে পরিবর্তন (1857-পরবর্তী / Peel Commission):</strong>
+          <ul>
+            <li><strong>ভারতীয় গোলন্দাজ (Artillery) ইউনিট ভেঙে দেওয়া হয়</strong></li>
+            <li><strong>ভারতীয় সেনা কমানো হয়:</strong> <strong>2,38,000 &rarr; 1,40,000</strong></li>
+            <li><strong>ইউরোপীয় সেনা বাড়ানো হয়:</strong> <strong>45,000 &rarr; 65,000</strong></li>
+            <li><strong>সমস্ত উচ্চপদ</strong> কেবল <strong>ইউরোপীয়দের</strong> জন্য সংরক্ষিত রাখা হয় (<em>&ldquo;divide &amp; counterpoise&rdquo;</em> নীতি)</li>
+          </ul>
+        </li>
+        <li><strong>Indian Councils Act 1861 (Lord Canning):</strong> <strong>portfolio system</strong> চালু · 6–12 জন অতিরিক্ত সদস্য (2 বছর মেয়াদ) · <strong>6 মাসের Viceroy ordinance</strong> ক্ষমতা · বিকেন্দ্রীকরণ শুরু</li>
+        <li><strong>1ম 3 জন ভারতীয় মনোনীত (1862):</strong> <mark>Maharaja Narendra Singh (Patiala)</mark>, <strong>Sir Dinkar Rao (Gwalior)</strong>, ও <strong>Raja Sir Deo Narayan Singh (Benares)</strong></li>
+        <li><strong>Indian Councils Act 1892 (Lord Lansdowne):</strong> <strong>পরোক্ষ নির্বাচন</strong> চালু · <strong>Budget আলোচনা</strong> ও প্রশ্ন করার অধিকার (<em>ভোট বা supplementary Q নেই</em>)</li>
       </ul>
     </div>
     <div class="hand-sticky">
-      <span class="hand-sticky-title">Lord Lytton (1876–80)</span>
-      &#x2713; <strong>VPA (1878)</strong> — Gagging Act<br />
-      &#x2713; <strong>Arms Act (1878)</strong> — লাইসেন্স ছাড়া অস্ত্র নিষিদ্ধ<br />
-      &#x2713; <strong>2য় Afghan যুদ্ধ (1878–80)</strong> &rarr; Treaty of Gandamak (1879)<br />
-      <small>উল্লেখ্য: <strong>Durand Line</strong> টানা হয় <strong>1893 সালে</strong> (Lansdowne), 1873 নয়!</small>
+      <span class="hand-sticky-title">Post-1857 Army Shift</span>
+      &#x2713; Artillery: <strong>ভেঙে দেওয়া হয়</strong> (ভারতীয়)<br />
+      &#x2713; ভারতীয়: <strong>2,38,000 &rarr; 1,40,000</strong><br />
+      &#x2713; ইউরোপীয়: <strong>45,000 &rarr; 65,000</strong><br />
+      &#x2713; উচ্চপদ: <strong>শুধু ইউরোপীয়</strong><br />
+      <small>লক্ষ্য: আরেকটি ঐক্যবদ্ধ সিপাহি বিদ্রোহ রোধ করা।</small>
     </div>
   </div>
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Lord Ripon &amp; Ilbert Bill Controversy (1883–84)</h2>
-      <ul class="hand-list">
-        <li><strong>C. P. Ilbert</strong> (Law Member) <strong>1883 সালে</strong> <mark class="hand-green">Lord Ripon</mark>-এর সময় বিলটি আনেন</li>
-        <li><strong>লক্ষ্য:</strong> জাতিগত বাধা তুলে <strong>ভারতীয় বিচারকদের ইউরোপীয়দের বিচার করার</strong> অধিকার দেওয়া</li>
-        <li>ইউরোপীয়রা তীব্র বিরোধিতা করে <strong>Defence Association</strong> গড়ে ₹1.5 লক্ষ তোলে</li>
-        <li><strong>ফল:</strong> বিলটি সংশোধিত হয় — এটি ভারতীয়দের সংগঠিত আন্দোলনের শক্তি শেখায় &rarr; <strong>INC (1885)</strong> গঠনে অনুপ্রেরণা দেয়!</li>
+      <h2 class="hand-sec">3. Lord Canning (1856–1862) — Key Events &amp; Reforms</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Revolt of 1857:</strong> পুরো বিদ্রোহের সময় গভর্নর-জেনারেল ছিলেন; EIC থেকে <strong>সরাসরি ব্রিটিশ Crown শাসনে (GoI Act 1858)</strong> রূপান্তর ঘটান</li>
+        <li><strong>Doctrine of Lapse প্রত্যাহার:</strong> <strong>Queen Victoria&rsquo;s Proclamation (1858)</strong>-এর মাধ্যমে আনুষ্ঠানিকভাবে প্রত্যাহার করা হয়</li>
+        <li><strong>Indian Councils Act 1861:</strong> তাঁর সময় পাস হয়; portfolio system চালু ও প্রথম 3 ভারতীয় মনোনীত হন (1862)</li>
+        <li><strong>Archaeological Survey of India (ASI, 1861):</strong> 1861 সালে প্রতিষ্ঠিত · <strong>1ম Director-General:</strong> <mark>Alexander Cunningham</mark> (<em>&ldquo;Father of Indian Archaeology&rdquo;</em>)</li>
+        <li><strong>Indian Penal Code (IPC):</strong> <strong>1860</strong> সালে পাস হয় এবং <strong>1862</strong> সালে কার্যকর হয়</li>
+        <li><strong>Criminal Procedure Code (CrPC):</strong> <strong>1861</strong> সালে প্রণীত হয়</li>
+        <li><strong>দ্বৈত উপাধি:</strong> <strong>ভারতের শেষ গভর্নর-জেনারেল</strong> এবং <strong>ভারতের 1ম ভাইসরয়</strong></li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Title Evolution Ladder</strong>
+      বাংলার 1ম Gov. &rarr; <strong>Robert Clive</strong><br />
+      বাংলার শেষ Gov. &rarr; <strong>Warren Hastings</strong><br />
+      বাংলার 1ম GG &rarr; <strong>Warren Hastings</strong><br />
+      বাংলার শেষ GG &rarr; <strong>William Bentinck</strong><br />
+      ভারতের 1ম GG &rarr; <strong>William Bentinck</strong><br />
+      ভারতের শেষ GG &rarr; <strong>Lord Canning</strong><br />
+      ভারতের 1ম Viceroy &rarr; <strong>Lord Canning</strong>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">4. Lord Lawrence (1864–1869) &amp; Lord Mayo (1869–1872)</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>Lord Lawrence (1864–1869):</strong>
+          <ul>
+            <li><strong>Policy of Non-Interference</strong> (<em>&ldquo;Masterly Inactivity&rdquo;</em>) — আফগানিস্তান ও প্রতিবেশী রাজ্য নীতি</li>
+            <li><strong>High Courts প্রতিষ্ঠা (1865):</strong> <strong>কলকাতা, বোম্বে ও মাদ্রাজ</strong> হাইকোর্ট স্থাপিত হয়</li>
+          </ul>
+        </li>
+        <li><strong>Lord Mayo (1869–1872):</strong>
+          <ul>
+            <li><strong>Statistical Survey of India</strong> প্রতিষ্ঠিত</li>
+            <li><strong>Department of Agriculture</strong> (কৃষি দপ্তর) গঠিত</li>
+            <li><strong>1ম কেন্দ্র–প্রদেশ আর্থিক বিকেন্দ্রীকরণ</strong> শুরু (1870)</li>
+            <li><strong>1ম আদমশুমারি (Census, 1871–72):</strong> তাঁর সময় প্রথম আদমশুমারি শুরু হয় (প্রথম পূর্ণাঙ্গ সমকালীন আদমশুমারি <strong>1881</strong>, Ripon)</li>
+            <li><strong>কর্মরত অবস্থায় নিহত একমাত্র ভাইসরয়:</strong> <mark>Port Blair (আন্দামান দ্বীপপুঞ্জ), 1872</mark>-এ শের আলি আফ্রিদির হাতে নিহত হন</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">Exam Trap: দুটি বিশেষ নজির</span>
+      &#x2713; <strong>Impeached (অভিশংসিত):</strong> <strong>Warren Hastings</strong><br />
+      (ব্রিটিশ পার্লামেন্টে বিচার হয়)<br /><br />
+      &#x2713; <strong>Murdered (নিহত):</strong> <strong>Lord Mayo</strong><br />
+      (পোর্ট ব্লেয়ার, আন্দামান, 1872)
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">5. Lord Lytton (1876–1880) &amp; All 3 Delhi Durbars</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>পরিচিতি:</strong> অভিজ্ঞ কূটনীতিক ও কবি (<em>&ldquo;Owen Meredith&rdquo;</em>), কঠোর নীতির জন্য পরিচিত</li>
+        <li><strong>দুর্ভিক্ষ নীতি:</strong> 1876–78 মহাদুর্ভিক্ষে <strong>Strachey Commission</strong> নিয়োগ করেন</li>
+        <li><strong>দমনমূলক আইন (1878):</strong> <strong>Vernacular Press Act (1878)</strong> (<em>&ldquo;Gagging Act&rdquo;</em>) ও <strong>Arms Act (1878)</strong> (লাইসেন্স ছাড়া অস্ত্র নিষিদ্ধ)</li>
+        <li><strong>2য় Anglo-Afghan যুদ্ধ (1878–80):</strong> <strong>Treaty of Gandamak (1879)</strong> (<em>উল্লেখ্য: <strong>Durand Line</strong> টানা হয় <strong>1893 সালে</strong> Lansdowne-এর সময়, 1873 নয়!</em>)</li>
+        <li><strong>Kaiser-i-Hind উপাধি:</strong> <strong>1ম Delhi Durbar (1877)</strong>-এ <strong>রানি ভিক্টোরিয়াকে</strong> &ldquo;ভারতসম্রাজ্ঞী&rdquo; উপাধি দেওয়া হয়</li>
+      </ul>
+    </div>
+    <div class="hand-oval">
+      <strong>3 Delhi Durbars (Quick Match)</strong>
+      <div style="text-align:left;display:inline-block;line-height:1.65;">
+        <b>1877</b> &middot; Queen Victoria — <strong>Lytton</strong><br />
+        <b>1903</b> &middot; Edward VII &amp; Alexandra — <strong>Curzon</strong><br />
+        <b>1911</b> &middot; George V &amp; Mary — <strong>Hardinge II</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sub">5.1 Vernacular Press Act (1878) — &ldquo;The Gagging Act&rdquo;</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>প্রবর্তক:</strong> <strong>Lord Lytton</strong> (<mark>1878</mark>) — <strong>ভারতীয় ভাষার (vernacular) সংবাদপত্র নিয়ন্ত্রণের</strong> জন্য চালু করা হয়</li>
+        <li><strong>ভারতীয় লাইসেন্স ও বন্ড নিয়ম:</strong> দেশীয় পত্রিকাগুলোকে বন্ড সই ও অনুমতি নিতে হতো; ম্যাজিস্ট্রেট <strong>বিচার ছাড়াই প্রেস বাজেয়াপ্ত</strong> করতে পারতেন — <em>ইংরেজি পত্রিকাগুলো এই আইনের বাইরে ছিল</em></li>
+        <li><strong>সংবাদপত্রের প্রেক্ষাপট (Bengal Gazette ও বাংলা প্রেস):</strong> আগে <strong>Hicky&rsquo;s Bengal Gazette (1780)</strong> ছিল ভারতের 1ম সংবাদপত্র। 1878-এর VPA-র হাত থেকে বাঁচতে <em>অমৃতবাজার পত্রিকা</em> রাতারাতি বাংলা থেকে ইংরেজিতে রূপান্তরিত হয় (<em>সোমপ্রকাশ</em>-ও ক্ষতিগ্রস্ত হয়)</li>
+        <li><strong>বাতিল:</strong> <strong>1882 সালে</strong> <strong>Lord Ripon</strong> এটি বাতিল করেন</li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">VPA (1878) এক নজরে</span>
+      &#x2713; ডাকনাম: <strong>Gagging Act</strong><br />
+      &#x2713; লক্ষ্য: <strong>দেশীয় ভাষার প্রেস</strong><br />
+      &#x2713; ইংরেজি পত্রিকা: <strong>মুক্ত (Exempt)</strong><br />
+      &#x2713; পাস করেন: <strong>Lord Lytton (1878)</strong><br />
+      &#x2713; বাতিল করেন: <strong>Lord Ripon (1882)</strong>
+    </div>
+  </div>
+
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Durbar</th>
+        <th>Year</th>
+        <th>British Monarch / Royal Guests</th>
+        <th>Viceroy of India</th>
+        <th>Key Significance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1st Delhi Durbar</strong></td><td><strong>1877</strong></td><td><strong>Queen Victoria</strong> (অনুপস্থিত)</td><td><strong>Lord Lytton</strong></td><td>দুর্ভিক্ষের মাঝে <em>&ldquo;Kaiser-i-Hind&rdquo;</em> উপাধি ঘোষণা</td></tr>
+      <tr><td><strong>2nd Delhi Durbar</strong></td><td><strong>1903</strong></td><td><strong>King Edward VII &amp; Queen Alexandra</strong></td><td><strong>Lord Curzon</strong></td><td>এডওয়ার্ড VII-এর রাজ্যাভিষেক উদযাপন</td></tr>
+      <tr><td><strong>3rd Delhi Durbar</strong></td><td><strong>1911</strong></td><td><strong>King George V &amp; Queen Mary</strong></td><td><strong>Lord Hardinge II</strong></td><td>সম্রাটের উপস্থিতিতে একমাত্র দরবার; বঙ্গভঙ্গ রদ ও রাজধানী দিল্লিতে স্থানান্তর</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">6. Lord Ripon (1880–1884) &amp; Ilbert Bill Controversy (1883–84)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>ভারতীয়দের প্রতি সহানুভূতিশীল:</strong> উদার ও ভারতবান্ধব নীতির জন্য <em>&ldquo;Good Viceroy&rdquo;</em> নামে পরিচিত</li>
+        <li><strong>Father of Local Self-Government:</strong> <strong>1882 সালের প্রস্তাবের</strong> মাধ্যমে পৌরসভা ও জেলা বোর্ড শক্তিশালী করেন</li>
+        <li><strong>Vernacular Press Act বাতিল (1882):</strong> ভারতীয় ভাষার সংবাদপত্রের স্বাধীনতা ফিরিয়ে দেন</li>
+        <li><strong>1st Factory Act (1881) — শ্রম ও কারখানার নিয়ম:</strong>
+          <ul>
+            <li><strong>7 বছরের নিচে</strong> শিশুদের কারখানায় কাজ নিষিদ্ধ (<em>7–12 বছর: দিনে সর্বোচ্চ 9 ঘণ্টা</em>)</li>
+            <li>কাজের মাঝে দিনে <strong>1 ঘণ্টা বিশ্রাম</strong> বাধ্যতামূলক</li>
+            <li>মাসে <strong>4 দিন ছুটি</strong> নিশ্চিত করা হয়</li>
+            <li>শ্রমিকদের নিরাপত্তায় <strong>ভারী ও বিপজ্জনক যন্ত্রপাতিতে বেড়া (fencing)</strong> বাধ্যতামূলক</li>
+          </ul>
+        </li>
+        <li><strong>Hunter Commission (1882):</strong> প্রাথমিক ও মাধ্যমিক শিক্ষার উন্নয়নের জন্য গঠিত</li>
+        <li><strong>Ilbert Bill বিতর্ক (1883–84):</strong> Law Member <strong>C. P. Ilbert</strong> <strong>1883 সালে</strong> <mark class="hand-green">Lord Ripon</mark>-এর সময় বিলটি আনেন যাতে <strong>ভারতীয় বিচারকরা ইউরোপীয়দের বিচার করতে পারেন</strong>। ইউরোপীয়রা <strong>Defence Association</strong> গড়ে ₹1.5 লক্ষ তুলে তীব্র বিরোধিতা করলে বিলটি সংশোধিত হয় — এটিই ভারতীয়দের সংগঠিত আন্দোলনের শক্তি শিখিয়ে <strong>INC (1885)</strong> গঠনে অনুপ্রেরণা দেয়!</li>
       </ul>
     </div>
     <div class="hand-oval-green">
       <strong>Ripon = &ldquo;Good Viceroy&rdquo;</strong>
-      &#x2713; VPA বাতিল (<strong>1882</strong>)<br />
-      &#x2713; 1ম Factory Act (<strong>1881</strong>)<br />
-      &#x2713; Local Self-Govt (<strong>1882</strong>)<br />
-      &#x2713; Hunter Comm. (<strong>1882</strong>)
+      <div style="line-height:1.65;">
+        &#x2713; VPA বাতিল (<strong>1882</strong>)<br />
+        &#x2713; 1ম Factory Act (<strong>1881</strong>)<br />
+        &#x2713; Local Self-Govt (<strong>1882</strong>)<br />
+        &#x2713; Hunter Comm. (<strong>1882</strong>)<br />
+        &#x2713; Ilbert Bill (<strong>1883–84</strong>)
+      </div>
     </div>
   </div>
 
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
+      <div>&#x2713; <strong>মঙ্গল পাণ্ডে:</strong> 34th NI, ব্যারাকপুর (29 Mar 1857)</div>
+      <div>&#x2713; <strong>মিরাট &rarr; দিল্লি:</strong> 24 Apr অস্বীকার / 10 May বিদ্রোহ</div>
       <div>&#x2713; <strong>বিহারে 1857 নেতা:</strong> Kunwar Singh (Arrah)</div>
+      <div>&#x2713; <strong>1857-পরবর্তী সেনা:</strong> ভারতীয় 2.38L&rarr;1.40L; ইউরোপীয় 45k&rarr;65k</div>
       <div>&#x2713; <strong>1862 ভারতীয় (3):</strong> Patiala, Benares, Dinkar Rao</div>
-      <div>&#x2713; <strong>Arms Act:</strong> 1878 (Lytton)</div>
-      <div>&#x2713; <strong>Durand Line:</strong> 1893 (Lansdowne)</div>
-      <div>&#x2713; <strong>Ilbert Bill:</strong> 1883–84 (Ripon)</div>
-      <div>&#x2713; <strong>1892 Act:</strong> Budget আলোচনা (ভোট নেই)</div>
+      <div>&#x2713; <strong>ASI (1861) 1ম DG:</strong> Alexander Cunningham</div>
+      <div>&#x2713; <strong>Canning:</strong> শেষ GG of India ও 1ম Viceroy</div>
+      <div>&#x2713; <strong>Lawrence:</strong> Non-Interference; High Courts (1865)</div>
+      <div>&#x2713; <strong>Mayo:</strong> 1ম Census (1871–72); পোর্ট ব্লেয়ারে নিহত</div>
+      <div>&#x2713; <strong>Lytton:</strong> VPA, Arms Act (1878), 1ম দরবার (1877)</div>
+      <div>&#x2713; <strong>3টি দরবার:</strong> 1877 Lytton, 1903 Curzon, 1911 Hardinge II</div>
+      <div>&#x2713; <strong>Ilbert Bill:</strong> 1883–84 (Ripon) &rarr; INC-র অনুপ্রেরণা</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">7. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> Ilbert Bill বিতর্ক (1883–84) Indian National Congress (1885) গঠনে বড় ভূমিকা রাখে।</p>
@@ -559,15 +783,19 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </div>
     <div class="hand-oval-blue">
       <strong>Exam Trap Check!</strong>
-      <strong>Arms Act (1878)</strong> ও <strong>VPA (1878)</strong> <strong>Lord Lytton</strong>-এর; আর <strong>Local Self-Govt ও Ilbert Bill</strong> <strong>Lord Ripon</strong>-এর!
+      <strong>Arms Act (1878)</strong> ও <strong>VPA (1878)</strong> <strong>Lord Lytton</strong>-এর; আর <strong>Local Self-Govt ও Ilbert Bill</strong> <strong>Lord Ripon</strong>-এর! মনে রাখবেন: <strong>Impeached = Warren Hastings</strong>, <strong>Murdered = Lord Mayo</strong>।
     </div>
   </div>
 </div>`,
     keyTakeaways: [
-      "1857 বিদ্রোহ 10 May 1857 মিরাটে শুরু হয়; বিহারের (Arrah) নেতা ছিলেন Kunwar Singh এবং ঝাঁসিতে Rani Lakshmibai (দমন: Hugh Rose)।",
-      "1861 Act portfolio system ও 6 মাসের ordinance চালু করে; 1862-তে প্রথম 3 ভারতীয় মনোনীত হন (Patiala, Benares, Dinkar Rao)।",
-      "Lytton আনেন VPA (1878) ও Arms Act (1878); Durand Line টানা হয় 1893-এ (Lansdowne)।",
-      "Ilbert Bill (1883–84, Ripon) ভারতীয় বিচারকদের ইউরোপীয়দের বিচারের অধিকার দিতে চেয়েছিল।",
+      "1857 বিদ্রোহ (Sepoy Mutiny / Great Rebellion / First War of Independence) শুরু হয় ব্যারাকপুরে মঙ্গল পাণ্ডের (34th NI, 29 Mar 1857; ফাঁসি 8 Apr) হাতে, এরপর 24 Apr মিরাটে অস্বীকার ও 10 May 1857 প্রকৃত বিদ্রোহ।",
+      "প্রধান নেতা: Bakht Khan ও বাহাদুর শাহ II (দিল্লি), Begum Hazrat Mahal (লখনউ, বনাম Henry Lawrence), Nana Saheb ও Tatya Tope (কানপুর), Rani Lakshmibai ও Tatya Tope (ঝাঁসি ও গোয়ালিয়র, বনাম Hugh Rose), Maulvi Liaquat Ali (এলাহাবাদ), Kunwar Singh (বিহার)।",
+      "1857-এর পর ভারতীয় আর্টিলারি ভেঙে দেওয়া হয়, ভারতীয় সেনা 2,38,000 থেকে 1,40,000-এ নামানো হয়, ইউরোপীয় সেনা 45,000 থেকে 65,000 করা হয় এবং উচ্চপদ ইউরোপীয়দের জন্য সংরক্ষিত হয়।",
+      "Indian Councils Act 1861 portfolio system ও 6 মাসের ordinance চালু করে; 1862-তে প্রথম 3 ভারতীয় মনোনীত হন (Patiala, Dinkar Rao, Benares)।",
+      "Lord Canning ছিলেন ভারতের শেষ গভর্নর-জেনারেল ও 1ম ভাইসরয়; তিনি Doctrine of Lapse প্রত্যাহার করেন (1858), ASI প্রতিষ্ঠা করেন (1861; 1ম DG: Alexander Cunningham) এবং IPC (1860/1862) ও CrPC (1861) আনেন।",
+      "Lord Lawrence (1864–69) Non-Interference নীতি অনুসরণ করেন এবং 1865-এ কলকাতা, বোম্বে ও মাদ্রাজ হাইকোর্ট স্থাপন করেন।",
+      "Lord Mayo (1869–72) Statistical Survey, কৃষি দপ্তর, কেন্দ্র–প্রদেশ আর্থিক বিকেন্দ্রীকরণ ও 1ম Census (1871–72) শুরু করেন; তিনি কর্মরত অবস্থায় নিহত একমাত্র ভাইসরয় (পোর্ট ব্লেয়ার, 1872)।",
+      "Lord Lytton (1876–80) VPA (1878), Arms Act (1878), 2য় আফগান যুদ্ধ এবং 1ম Delhi Durbar (1877, Queen Victoria — Kaiser-i-Hind) আয়োজন করেন; বাকি দরবার 1903 (Curzon) ও 1911 (Hardinge II)।",
     ],
     quiz: [],
   },
@@ -575,17 +803,27 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   "formation-of-inc-and-moderate-phase": {
     title: "Formation of INC & Moderate Phase (1885–1905)",
     summary:
-      "Indian National Congress (1885) প্রতিষ্ঠা, A. O. Hume, W. C. Bonnerjee, নরমপন্থী নেতা (Naoroji, G. Subramania Iyer) এবং 1ম ও 2য় Factory Act।",
+      "INC-র পূর্বসূরি ও পরবর্তী সংগঠন, প্রতিষ্ঠা (1883–1885), গুরুত্বপূর্ণ INC অধিবেশন, নরমপন্থী বনাম চরমপন্থী, Lord Dufferin (1884–88), Lord Lansdowne (1888–94), 2য় Factory Act (1891) ও Indian Councils Act (1892)।",
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Birth of Indian National Congress (1885)</h2>
+      <h2 class="hand-sec">1. Precursors, Birth of INC &amp; Later Organisations</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>তারিখ ও স্থান:</strong> <mark>28 December 1885</mark>, Gokuldas Tejpal Sanskrit College, <strong>Bombay</strong> (কলেরার কারণে পুনে থেকে সরানো হয়)</li>
-        <li><strong>প্রতিনিধি:</strong> <strong>72 জন প্রতিনিধি</strong> অংশ নেন</li>
-        <li><strong>প্রতিষ্ঠাতা / Gen. Sec.:</strong> <strong>A. O. Hume</strong> (<em>&ldquo;Father of Indian Ornithology&rdquo;</em>; বই: <em>The Nests and Eggs of Indian Birds</em>)</li>
-        <li><strong>1ম সভাপতি:</strong> <mark class="hand-blue">W. C. Bonnerjee</mark> · <strong>Viceroy:</strong> <strong>Lord Dufferin</strong></li>
-        <li><strong>Safety Valve Theory:</strong> Lala Lajpat Rai দাবি করেন অসন্তোষ শান্ত করতে Hume এটি গড়েন</li>
+        <li><strong>পূর্বসূরি সংগঠন (1885-এর আগে):</strong>
+          <ul>
+            <li><strong>Landholders&rsquo; Society (1838):</strong> প্রতিষ্ঠাতা <strong>দ্বারকানাথ ঠাকুর</strong> (ভারতের প্রথম রাজনৈতিক সংগঠন)</li>
+            <li><strong>Indian National Association / Indian Association (1876):</strong> প্রতিষ্ঠাতা <strong>আনন্দমোহন বসু</strong> ও <strong>সুরেন্দ্রনাথ বন্দ্যোপাধ্যায়</strong></li>
+          </ul>
+        </li>
+        <li><strong>1883 — 1ম সর্বভারতীয় সভা (কলকাতা):</strong> National Conference — <strong>S. N. Banerjee ও আনন্দমোহন বসু</strong></li>
+        <li><strong>1884 — Indian National Union:</strong> গঠন করেন <strong>A. O. Hume</strong> (<em>&ldquo;Father of Indian Ornithology&rdquo;</em>)</li>
+        <li><strong>28 Dec 1885 — 1ম INC অধিবেশন:</strong> Gokuldas Tejpal Sanskrit College, <strong>Bombay</strong> (কলেরার কারণে পুনে থেকে সরানো হয়) · <strong>72 প্রতিনিধি</strong> · 1ম সভাপতি: <mark class="hand-blue">W. C. Bonnerjee</mark> · Viceroy: <strong>Lord Dufferin</strong></li>
+        <li><strong>পরবর্তী সহযোগী সংগঠন:</strong>
+          <ul>
+            <li><strong>Servants of India Society (1905):</strong> প্রতিষ্ঠাতা <strong>গোপালকৃষ্ণ গোখলে</strong></li>
+            <li><strong>Khudai Khidmatgar (1929):</strong> প্রতিষ্ঠাতা <strong>খান আবদুল গফ্ফর খান</strong> (<em>&ldquo;সীমান্ত গান্ধী&rdquo;</em>)</li>
+          </ul>
+        </li>
       </ul>
     </div>
     <div class="hand-sticky">
@@ -598,24 +836,88 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
+  <h2 class="hand-sec">2. Important INC Sessions &amp; Landmark Firsts</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Year</th>
+        <th>Place</th>
+        <th>President</th>
+        <th>Landmark Significance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1887</strong></td><td>মাদ্রাজ</td><td><strong>Badruddin Tyabji</strong></td><td>INC-র <strong>1ম মুসলিম সভাপতি</strong></td></tr>
+      <tr><td><strong>1888</strong></td><td>এলাহাবাদ</td><td><strong>George Yule</strong></td><td>INC-র <strong>1ম ইংরেজ সভাপতি</strong></td></tr>
+      <tr><td><strong>1896</strong></td><td>কলকাতা</td><td><strong>Rahimtulla M. Sayani</strong></td><td><strong><em>বন্দে মাতরম</em></strong> প্রথমবার গাওয়া হয়</td></tr>
+      <tr><td><strong>1907</strong></td><td>সুরাট</td><td><strong>Dr. Rash Behari Ghosh</strong></td><td><strong>সুরাট বিভাজন</strong> (নরমপন্থী বনাম চরমপন্থী)</td></tr>
+      <tr><td><strong>1911</strong></td><td>কলকাতা</td><td><strong>Pandit Bishan Narayan Dar</strong></td><td><strong><em>জনগণমন</em></strong> প্রথমবার গাওয়া হয়</td></tr>
+      <tr><td><strong>1917</strong></td><td>কলকাতা</td><td><strong>Annie Besant</strong></td><td>INC-র <strong>1ম মহিলা সভাপতি</strong></td></tr>
+      <tr><td><strong>1924</strong></td><td>বেলগাঁও (কর্ণাটক)</td><td><strong>মহাত্মা গান্ধী</strong></td><td>গান্ধীজির সভাপতিত্বে <strong>একমাত্র অধিবেশন</strong></td></tr>
+      <tr><td><strong>1925</strong></td><td>কানপুর</td><td><strong>সরোজিনী নায়ডু</strong></td><td>INC-র <strong>1ম ভারতীয় মহিলা সভাপতি</strong></td></tr>
+      <tr><td><strong>1929</strong></td><td>লাহোর</td><td><strong>জওহরলাল নেহরু</strong></td><td><strong><em>পূর্ণ স্বরাজ</em></strong> (সম্পূর্ণ স্বাধীনতা) প্রস্তাব</td></tr>
+      <tr><td><strong>1938 / 1939</strong></td><td>হরিপুরা / ত্রিপুরী</td><td><strong>সুভাষচন্দ্র বসু</strong></td><td>জাতীয় পরিকল্পনা কমিটি (1938); ত্রিপুরীর পর পদত্যাগ</td></tr>
+    </tbody>
+  </table>
+  <p class="hand-note"><strong>গুরুত্বপূর্ণ নোট:</strong> <strong>বাল গঙ্গাধর তিলক</strong> <strong>কখনোই</strong> INC সভাপতি নির্বাচিত হননি। এছাড়া <strong>রাসবিহারী <u>ঘোষ</u></strong> (1907 সুরাট সভাপতি) এবং <strong>রাসবিহারী <u>বসু</u></strong> (বিপ্লবী, INA)-কে গুলিয়ে ফেলবেন না।</p>
+
+  <h2 class="hand-sec">3. Moderate Phase vs. Extremist Phase (1885–1907)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Wing &amp; Method</th>
+        <th>Key Leaders &amp; Contributions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>নরমপন্থী (1885–1905)</strong><br /><em>পদ্ধতি: 3 Ps — Prayer, Petition, Protest</em></td>
+        <td>
+          <strong>A. O. Hume</strong> (প্রতিষ্ঠাতা ও সাধারণ সম্পাদক) · <strong>W. C. Bonnerjee</strong> (1ম অধিবেশনের সভাপতি)<br />
+          <strong>G. K. Gokhale:</strong> গান্ধীজির রাজনৈতিক গুরু; পত্রিকা: <strong><em>Sudharak</em></strong><br />
+          <strong>Dadabhai Naoroji:</strong> <strong>3 বার INC সভাপতি</strong> · <em>&ldquo;Grand Old Man of India&rdquo;</em> · ব্রিটিশ পার্লামেন্টে 1ম ভারতীয় MP · পত্রিকা: <strong><em>Voice of India</em></strong> · বই: <strong><em>Poverty and Un-British Rule in India</em></strong><br />
+          <strong>G. Subramania Iyer:</strong> <em>&ldquo;Grand Old Man of South India&rdquo;</em> · প্রতিষ্ঠা: <strong><em>The Hindu</em></strong>, <strong><em>Swadesamitran</em></strong> (তামিল) ও <strong>Madras Mahajana Sabha</strong><br />
+          <strong>অন্যান্য:</strong> <strong>M. G. Ranade</strong>, <strong>Badruddin Tyabji</strong>, <strong>মদনমোহন মালব্য</strong>, Pherozeshah Mehta, S. N. Banerjee
+        </td>
+      </tr>
+      <tr>
+        <td><strong>চরমপন্থী (1905 থেকে)</strong><br /><em>স্বদেশী, বয়কট ও নিষ্ক্রিয় প্রতিরোধ</em></td>
+        <td>
+          <strong>লালা লাজপত রায়</strong> (পাঞ্জাব) · <strong>বিপিনচন্দ্র পাল</strong> (বাংলা) · <strong>বাল গঙ্গাধর তিলক</strong> (মহারাষ্ট্র) · <strong>অরবিন্দ ঘোষ</strong> (বাংলা)<br />
+          <em><strong>1907 সুরাট অধিবেশনে</strong> (সভাপতি <strong>রাসবিহারী ঘোষ</strong>) নরমপন্থীদের থেকে আলাদা হয়</em>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Aims &amp; Key Moderate Leaders (1885–1905)</h2>
+      <h2 class="hand-sec">4. Lord Dufferin (1884–1888) &amp; Lord Lansdowne (1888–1894)</h2>
       <ul class="hand-list hand-check">
-        <li><strong>লক্ষ্য:</strong> গণতান্ত্রিক জাতীয়তাবাদী আন্দোলন · রাজনৈতিক শিক্ষা · ঔপনিবেশিকতাবিরোধী আদর্শ · সর্বভারতীয় নেতৃত্ব</li>
-        <li><strong>Dadabhai Naoroji:</strong> <em>Grand Old Man of India</em> · ব্রিটিশ পার্লামেন্টে 1ম ভারতীয় MP · Drain Theory</li>
-        <li><strong>G. Subramania Iyer:</strong> <em>Grand Old Man of South India</em> · প্রতিষ্ঠা: <strong>The Hindu</strong>, <strong>Swadesamitran</strong> (তামিল) ও <strong>Madras Mahajana Sabha</strong></li>
-        <li><strong>অন্যান্য:</strong> Pherozeshah Mehta, Surendranath Banerjee, G. K. Gokhale, Dinshaw Wacha, R. C. Dutt</li>
+        <li><strong>Lord Dufferin (1884–1888):</strong>
+          <ul>
+            <li>তাঁর সময় <strong>INC প্রতিষ্ঠিত হয় (1885)</strong></li>
+            <li><strong>3য় Anglo-Burmese যুদ্ধ (1885–86)</strong> — উচ্চ বর্মা ব্রিটিশ সাম্রাজ্যে যুক্ত হয়</li>
+          </ul>
+        </li>
+        <li><strong>Lord Lansdowne (1888–1894):</strong>
+          <ul>
+            <li><strong>2য় Factory Act (1891):</strong> ন্যূনতম বয়স <strong>7 &rarr; 9 বছর</strong> · <strong>মহিলা সর্বোচ্চ 11 ঘণ্টা/দিন</strong> · <strong>শিশু সর্বোচ্চ 7 ঘণ্টা/দিন</strong> · বাধ্যতামূলক <strong>30 মিনিট বিরতি</strong> · সাপ্তাহিক ছুটি (<em>চা ও কফি বাগান এর বাইরে</em>)</li>
+            <li><strong>Indian Councils Act (1892):</strong> Legislative Council-এ অতিরিক্ত সদস্য <strong>10–16</strong> করা হয় · ভারতীয়রা <strong>Budget আলোচনা</strong> ও প্রশ্ন করতে পারতেন (<em>ভোট বা supplementary Q নেই</em>)</li>
+            <li><strong>Durand Line (1893):</strong> ব্রিটিশ ভারত ও আফগানিস্তানের সীমারেখা</li>
+          </ul>
+        </li>
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>Moderate Method: 3 Ps</strong>
-      <b>P</b>rayer · <b>P</b>etition · <b>P</b>rotest<br />
-      (সাংবিধানিক ও শান্তিপূর্ণ — গণ-বয়কট নয়!)
+      <strong>Safety Valve Theory</strong>
+      <div style="text-align:left;display:inline-block;line-height:1.55;">
+        <b>লালা লাজপত রায়</b> দাবি করেন, অসন্তোষ শান্তভাবে বের করে দিতে Hume INC গঠন করেছিলেন।
+      </div>
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Factory Acts Comparison (1881 vs 1891)</h2>
+  <h2 class="hand-sec">5. Factory Acts Comparison (1881 vs 1891)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -628,7 +930,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
       <tr><td><strong>Viceroy</strong></td><td><strong>Lord Ripon</strong></td><td><strong>Lord Lansdowne</strong></td></tr>
       <tr><td><strong>Min. Child Age</strong></td><td><strong>7 বছর</strong> (7–12 বছর = সর্বোচ্চ 9 ঘণ্টা)</td><td><strong>9 বছর</strong> (9–14 বছর = সর্বোচ্চ 7 ঘণ্টা)</td></tr>
       <tr><td><strong>Women's Hours</strong></td><td>নির্ধারিত ছিল না</td><td>সর্বোচ্চ <strong>11 ঘণ্টা/দিন</strong> (+ 1.5 ঘণ্টা বিরতি)</td></tr>
-      <tr><td><strong>Rest / Leave</strong></td><td>মাসে 4 দিন ছুটি; যন্ত্রপাতির বেড়া</td><td><strong>সবার জন্য সাপ্তাহিক ছুটি</strong>; 0.5 ঘণ্টা বিরতি</td></tr>
+      <tr><td><strong>Rest / Leave</strong></td><td>1 ঘণ্টা বিরতি; মাসে 4 দিন ছুটি; যন্ত্রপাতির বেড়া</td><td><strong>30 মিনিট বিরতি</strong>; সবার জন্য সাপ্তাহিক ছুটি</td></tr>
       <tr><td><strong>Exclusion Trap!</strong></td><td>100+ শ্রমিকের কারখানায়</td><td><mark class="hand-pink">চা ও কফি বাগান এর বাইরে ছিল</mark></td></tr>
     </tbody>
   </table>
@@ -636,16 +938,22 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>INC 1885:</strong> 72 প্রতিনিধি, Bombay</div>
+      <div>&#x2713; <strong>পূর্বসূরি:</strong> Landholders&rsquo; (1838); INA (1876)</div>
+      <div>&#x2713; <strong>1883 / 1884 / 1885:</strong> কলকাতা / INU / বোম্বে INC</div>
       <div>&#x2713; <strong>1st 4 Presidents:</strong> B – N – T – Y</div>
-      <div>&#x2713; <strong>Viceroy (1885):</strong> Lord Dufferin</div>
-      <div>&#x2713; <strong>The Hindu founder:</strong> G. Subramania Iyer</div>
-      <div>&#x2713; <strong>1st Factory (1881):</strong> Ripon (বয়স 7)</div>
-      <div>&#x2713; <strong>2nd Factory (1891):</strong> Lansdowne (বয়স 9)</div>
+      <div>&#x2713; <strong>1896 বন্দে মাতরম:</strong> Rahimtulla M. Sayani</div>
+      <div>&#x2713; <strong>1911 জনগণমন:</strong> Bishan Narayan Dar</div>
+      <div>&#x2713; <strong>1ম মহিলা / ভারতীয়:</strong> Besant (1917) / Naidu (1925)</div>
+      <div>&#x2713; <strong>1924 / 1929:</strong> গান্ধী (বেলগাঁও) / নেহরু (লাহোর)</div>
+      <div>&#x2713; <strong>কখনো সভাপতি নন:</strong> A. O. Hume ও B. G. Tilak</div>
+      <div>&#x2713; <strong>Dufferin (1884–88):</strong> INC 1885 ও 3য় বর্মা যুদ্ধ</div>
+      <div>&#x2713; <strong>Lansdowne (1888–94):</strong> 2য় Factory ও 1892 Act</div>
+      <div>&#x2713; <strong>1892 Act:</strong> 10–16 সদস্য; Budget আলোচনা</div>
+      <div>&#x2713; <strong>সুরাট বিভাজন (1907):</strong> Dr. Rash Behari Ghosh</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">6. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> 1885 সালে A. O. Hume Indian National Congress-এর প্রথম সভাপতি ছিলেন।</p>
@@ -660,15 +968,21 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </div>
     <div class="hand-oval-blue">
       <strong>Exam Trap Check!</strong>
-      A. O. Hume ছিলেন <strong>প্রতিষ্ঠাতা ও সাধারণ সম্পাদক</strong> — তিনি <strong>কখনোই</strong> INC সভাপতি হননি!
+      <div style="line-height:1.55;">
+        <strong>A. O. Hume</strong> এবং <strong>বাল গঙ্গাধর তিলক</strong> — দুজনের কেউই <strong>কখনোই</strong> INC সভাপতি হননি!
+      </div>
     </div>
   </div>
 </div>`,
     keyTakeaways: [
-      "28 December 1885-এ বোম্বেতে 72 জন প্রতিনিধি নিয়ে INC প্রতিষ্ঠিত হয় (Viceroy: Lord Dufferin)।",
-      "প্রথম 4 সভাপতি (B–N–T–Y): Bonnerjee (1885), Naoroji (1886), Tyabji (1887), George Yule (1888)।",
-      "G. Subramania Iyer ('Grand Old Man of South India') The Hindu ও Swadesamitran চালু করেন।",
-      "1st Factory Act (1881, Ripon, বয়স 7); 2nd Factory Act (1891, Lansdowne, বয়স 9; চা ও কফি বাগান বাদ)।",
+      "INC-র পূর্বসূরি: Landholders' Society (দ্বারকানাথ ঠাকুর, 1838) ও Indian National Association (আনন্দমোহন বসু ও S. N. Banerjee, 1876); পরবর্তী সংগঠন: Servants of India Society (গোখলে, 1905) ও Khudai Khidmatgar (গফ্ফর খান, 1929)।",
+      "1883 কলকাতা (National Conference) → 1884 Indian National Union (Hume) → 28 Dec 1885 বোম্বে INC প্রতিষ্ঠা (72 প্রতিনিধি; সভাপতি: W. C. Bonnerjee; Viceroy: Lord Dufferin)।",
+      "প্রথম সভাপতিগণ: Tyabji (1ম মুসলিম, 1887), George Yule (1ম ইংরেজ, 1888), Annie Besant (1ম মহিলা, 1917), সরোজিনী নায়ডু (1ম ভারতীয় মহিলা, 1925)।",
+      "গুরুত্বপূর্ণ অধিবেশন: 1896 বন্দে মাতরম (Sayani), 1907 সুরাট বিভাজন (রাসবিহারী ঘোষ), 1911 জনগণমন (Bishan Narayan Dar), 1924 বেলগাঁও (গান্ধী), 1929 লাহোর পূর্ণ স্বরাজ (নেহরু), 1938–39 হরিপুরা ও ত্রিপুরী (সুভাষচন্দ্র বসু)।",
+      "Exam Trap: A. O. Hume এবং বাল গঙ্গাধর তিলক দুজনের কেউই কখনো INC সভাপতি হননি।",
+      "নরমপন্থী (3 Ps): Naoroji (3 বার সভাপতি, Voice of India), গোখলে (Sudharak), G. Subramania Iyer (The Hindu), রানাডে; চরমপন্থী: লাল-বাল-পাল ও অরবিন্দ ঘোষ।",
+      "Lord Dufferin (1884–88): INC গঠন (1885) ও 3য় Anglo-Burmese যুদ্ধ।",
+      "Lord Lansdowne (1888–94): 2য় Factory Act (1891: বয়স 7→9, মহিলা 11 ঘণ্টা, শিশু 7 ঘণ্টা, 30 মিনিট বিরতি) ও Indian Councils Act 1892 (10–16 সদস্য, Budget আলোচনা)।",
     ],
     quiz: [],
   },
@@ -676,33 +990,73 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   "curzon-partition-of-bengal-swadeshi": {
     title: "Lord Curzon, Partition of Bengal & Swadeshi (1899–1909)",
     summary:
-      "Curzon-এর আইনসমূহ (1904), বঙ্গভঙ্গ (1905), স্বদেশী ও বয়কট, Lal-Bal-Pal ও Aurobindo, মুসলিম লীগ (1906) এবং সুরাট বিভাজন (1907)।",
+      "Curzon-এর সংস্কার (পুলিশ ট্রেনিং, পুসা বিহার, ICC 1902, 1904 আইনসমূহ), বঙ্গভঙ্গ (7 July / 16 Oct 1905), চরমপন্থী নেতা (লাল-বাল-পাল ও অরবিন্দ), স্বদেশী আন্দোলন, মুসলিম লীগ (1906) এবং সুরাট বিভাজন (1907)।",
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Lord Curzon's Key Acts (1899–1905)</h2>
+      <h2 class="hand-sec">1. Lord Curzon's Key Acts &amp; Partition of Bengal (1899–1905)</h2>
       <ul class="hand-list hand-check">
         <li><strong>Indian Universities Act (1904):</strong> বিশ্ববিদ্যালয়ে সরকারি নিয়ন্ত্রণ বৃদ্ধি (<em>Raleigh Comm. 1902</em>)</li>
         <li><strong>Official Secrets Act (1904):</strong> সরকারি তথ্য ফাঁস ঠেকাতে সংবাদপত্রে কড়াকড়ি</li>
         <li><mark class="hand-green">Ancient Monuments Preservation Act (1904):</mark> ঐতিহাসিক স্মৃতিসৌধ সংরক্ষণের আইন</li>
-        <li><strong>বঙ্গভঙ্গ (Partition of Bengal, 16 Oct 1905):</strong> অজুহাত = প্রশাসনিক সুবিধা; আসল লক্ষ্য = <mark class="hand-pink">Divide &amp; Rule</mark></li>
+        <li><strong>পুলিশ সংস্কার (Frazer Commission, 1902):</strong> প্রাদেশিক <strong>কনস্টেবল ও SI প্রশিক্ষণ বিদ্যালয়</strong> ও CID চালু করা হয়</li>
+        <li><strong>পুসা, বিহার (1905):</strong> বিহারের পুসায় <strong>Imperial Agricultural Research Institute</strong> প্রতিষ্ঠা করা হয়</li>
+        <li><strong>Imperial Cadet Corps (ICC, 1902):</strong> ভারতীয় রাজপুত্র ও অভিজাতদের সামরিক প্রশিক্ষণের জন্য গঠিত</li>
+        <li><strong>বঙ্গভঙ্গ (Partition of Bengal, 1905):</strong> ঘোষণা <strong>7 July 1905</strong> · কার্যকর <mark>16 October 1905</mark> (<strong>Lord Curzon</strong>)। অজুহাত = প্রশাসনিক সুবিধা (~70–78M জনসংখ্যা); আসল লক্ষ্য = <mark class="hand-pink">হিন্দু–মুসলিম বিভাজন ও জাতীয়তাবাদ দমন</mark></li>
+        <li><strong>বঙ্গভঙ্গ রদ (1911):</strong> <strong>3য় Delhi Durbar (1911)</strong>-এ <strong>Lord Hardinge II</strong>-এর সময় বাংলা পুনর্মিলিত হয়</li>
       </ul>
     </div>
     <div class="hand-oval">
       <strong>Partition Split (1905)</strong>
-      <b>পশ্চিম বাংলা:</b> হিন্দু সংখ্যাগরিষ্ঠ (বিহার ও ওড়িশাসহ)<br />
-      <b>পূর্ব বাংলা ও আসাম:</b> মুসলিম সংখ্যাগরিষ্ঠ (HQ: ঢাকা)
+      <div style="text-align:left;display:inline-block;line-height:1.58;">
+        <b>পূর্ব বাংলা ও আসাম:</b> আসাম, চট্টগ্রাম, ঢাকা (মুসলিম সংখ্যাগরিষ্ঠ, HQ: ঢাকা)<br />
+        <b>পশ্চিম বাংলা:</b> পশ্চিমবঙ্গ, বিহার, ঝাড়খণ্ড ও ওড়িশা (হিন্দু সংখ্যাগরিষ্ঠ)
+      </div>
     </div>
   </div>
 
+  <h2 class="hand-sec">2. Extremist Leaders — Lal, Bal, Pal &amp; Aurobindo</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Leader</th>
+        <th>Titles / Epithets</th>
+        <th>Key Works, Papers &amp; Contributions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>লালা লাজপত রায়</strong><br /><em>(পাঞ্জাব)</em></td>
+        <td><strong><em>পাঞ্জাব কেশরী</em></strong><br /><strong><em>Lion of Punjab</em></strong></td>
+        <td>প্রতিষ্ঠা: <strong>Punjab National Bank (PNB)</strong> · সাপ্তাহিক পত্রিকা: <strong><em>The People</em></strong> ও <strong><em>Punjabi</em></strong> · <strong>Indian Home Rule League of America (USA, 1916/17)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>বিপিনচন্দ্র পাল</strong><br /><em>(বাংলা)</em></td>
+        <td><em>ভারতে বিপ্লবী চিন্তার জনক</em></td>
+        <td>বই: <strong><em>The Soul of India</em></strong> · পত্রিকা: <strong><em>New India</em></strong> ও <strong><em>Bande Mataram</em></strong> (ইংরেজি সাপ্তাহিক)</td>
+      </tr>
+      <tr>
+        <td><strong>বাল গঙ্গাধর তিলক</strong><br /><em>(মহারাষ্ট্র)</em></td>
+        <td><strong><em>লোকমান্য তিলক</em></strong><br /><strong><em>Father of Indian Unrest</em></strong> <em>(Valentine Chirol)</em></td>
+        <td><strong>গণপতি উৎসব</strong> (1893) শুরু · বই: <strong><em>গীতা রহস্য</em></strong> · পত্রিকা: <strong><em>Maharatta</em></strong> (ইংরেজি) ও <strong><em>Kesari</em></strong> (মারাঠি)</td>
+      </tr>
+      <tr>
+        <td><strong>অরবিন্দ ঘোষ</strong><br /><em>(বাংলা)</em></td>
+        <td><em>দার্শনিক-বিপ্লবী</em></td>
+        <td>বিখ্যাত প্রবন্ধমালা: <strong><em>New Lamps for Old</em></strong> (নরমপন্থীদের সমালোচনা) · পরে <strong>পণ্ডিচেরীতে</strong> অবসর নেন</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Swadeshi Movement &amp; Extremist Leaders</h2>
+      <h2 class="hand-sec">3. Swadeshi Movement (1905–1908)</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>Boycott ও Swadeshi:</strong> বিদেশি বস্ত্র দহন · দেশীয় শিল্প ও জাতীয় বিদ্যালয় · রবীন্দ্রনাথের <strong>রক্ষা বন্ধন</strong></li>
-        <li><strong>Lal–Bal–Pal + Aurobindo:</strong> Lala Lajpat Rai · Bal Gangadhar Tilak · Bipin Chandra Pal (<em>The Soul of India</em>) · <strong>Aurobindo Ghosh</strong> (পরে <strong>Pondicherry</strong> যান)</li>
-        <li><strong>ব্রিটিশ দমন:</strong> <em>Vande Mataram</em> নিষিদ্ধ; ছাত্র বহিষ্কার; নেতারা কারাবন্দি/নির্বাসিত</li>
-        <li><strong>সীমাবদ্ধতা:</strong> মূলত শহুরে মধ্যবিত্তের মধ্যে সীমাবদ্ধ; কৃষক অংশগ্রহণ কম ছিল</li>
+        <li><strong>প্রকৃতি:</strong> প্রথম প্রকৃত <strong>গণআন্দোলন</strong> — বিদেশি বস্ত্র বয়কট · দেশীয় শিল্প ও জাতীয় বিদ্যালয় · রবীন্দ্রনাথের <strong>রক্ষা বন্ধন</strong></li>
+        <li><strong>1905 বেনারস অধিবেশন:</strong> সভাপতি <strong>G. K. Gokhale</strong> — বঙ্গভঙ্গের বিরুদ্ধে স্বদেশী ও বয়কট সমর্থন</li>
+        <li><strong>1906 কলকাতা অধিবেশন:</strong> সভাপতি <strong>Dadabhai Naoroji</strong> — <mark>প্রথমবার <em>স্বরাজ</em> (Swaraj) ঘোষণা</mark>!</li>
+        <li><strong>মহিলাদের 1ম গণঅংশগ্রহণ:</strong> জাতীয় আন্দোলনে এই প্রথম <strong>ব্যাপকভাবে মহিলারা</strong> অংশ নেন</li>
+        <li><strong>দমননীতি ও সীমাবদ্ধতা:</strong> <em>Vande Mataram</em> নিষিদ্ধ; ছাত্র বহিষ্কার; নেতারা কারাবন্দি/নির্বাসিত; কৃষক অংশগ্রহণ কম</li>
       </ul>
     </div>
     <div class="hand-sticky">
@@ -717,20 +1071,23 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Muslim League (1906) &amp; Surat Split (1907)</h2>
-      <ul class="hand-list">
+      <h2 class="hand-sec">4. Muslim League (1906) &amp; Surat Split (1907)</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>পটভূমি (1886):</strong> স্যার সৈয়দ আহমদ খানের <em>Muhammadan Educational Conference</em> (1886)</li>
         <li><strong>Simla Deputation (1 Oct 1906):</strong> <strong>Aga Khan</strong>-এর নেতৃত্বে Viceroy Minto-র কাছে <strong>পৃথক নির্বাচন</strong> দাবি</li>
-        <li><strong>All-India Muslim League (30 Dec 1906, ঢাকা):</strong> প্রতিষ্ঠাতা <strong>Nawab Salimullah</strong>, <strong>Aga Khan III</strong> ও <strong>Mohsin-ul-Mulk</strong></li>
+        <li><strong>All-India Muslim League (30 Dec 1906, ঢাকা):</strong> প্রতিষ্ঠাতা <strong>Nawab Salimullah</strong>, <strong>Aga Khan III</strong> ও <strong>Mohsin-ul-Mulk</strong> · <strong>1ম সভাপতি: Aga Khan III</strong> · <strong>HQ পরে লখনউ</strong> · মূল দাবি: <strong>পৃথক নির্বাচন</strong> (<strong>Morley–Minto Reforms 1909</strong>-এ মঞ্জুর)</li>
         <li><mark class="hand-pink">Surat Split (Dec 1907, তাপ্তী নদী):</mark> সভাপতি <strong>Dr. Rash Behari Ghosh</strong> &rarr; INC ভেঙে <strong>Moderates</strong> (<em>Gokhale, Mehta</em>) ও <strong>Extremists</strong> (<em>Tilak, Lal-Bal-Pal</em>) আলাদা হয়</li>
-        <li>পুনর্মিলন হয় <strong>Lucknow Pact (1916)</strong>-এ!</li>
+        <li><strong>পতনের কারণ:</strong> চরমপন্থী নেতাদের গ্রেফতার ও নির্বাসনের ফলে 1907-এর পর আন্দোলন দুর্বল হয়। পুনর্মিলন হয় <strong>Lucknow Pact (1916)</strong>-এ!</li>
       </ul>
     </div>
     <div class="hand-oval-green">
       <strong>Memory Trick: 1904–1907</strong>
-      <b>04</b> Monuments/Secrets<br />
-      <b>05</b> বঙ্গভঙ্গ (16 Oct)<br />
-      <b>06</b> Muslim League (ঢাকা)<br />
-      <b>07</b> Surat Split (R. B. Ghosh)
+      <div style="line-height:1.62;">
+        <b>04</b> Monuments ও Secrets<br />
+        <b>05</b> বঙ্গভঙ্গ (7 Jul / 16 Oct)<br />
+        <b>06</b> স্বরাজ (কলকাতা) ও লীগ (ঢাকা)<br />
+        <b>07</b> সুরাট বিভাজন (R. B. Ghosh)
+      </div>
     </div>
   </div>
 </div>
@@ -742,15 +1099,19 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
       <div>&#x2713; <strong>Monuments Act:</strong> 1904 (Curzon)</div>
-      <div>&#x2713; <strong>Partition date:</strong> 16 Oct 1905</div>
-      <div>&#x2713; <strong>Muslim League:</strong> 30 Dec 1906 (ঢাকা)</div>
-      <div>&#x2713; <strong>Surat Split:</strong> Dec 1907 (R. B. Ghosh)</div>
-      <div>&#x2713; <strong>Book:</strong> The Soul of India (B. C. Pal)</div>
-      <div>&#x2713; <strong>Reunited:</strong> Lucknow Pact (1916)</div>
+      <div>&#x2713; <strong>পুলিশ সংস্কার:</strong> Frazer Comm. 1902 (SI/Constable)</div>
+      <div>&#x2713; <strong>পুসা, বিহার (1905):</strong> কৃষি গবেষণা ইনস্টিটিউট</div>
+      <div>&#x2713; <strong>ICC (1902):</strong> Imperial Cadet Corps</div>
+      <div>&#x2713; <strong>বঙ্গভঙ্গ:</strong> 7 Jul ঘোষণা / 16 Oct 1905 কার্যকর</div>
+      <div>&#x2713; <strong>1906 কলকাতা:</strong> Naoroji — 1ম <em>স্বরাজ</em> ঘোষণা</div>
+      <div>&#x2713; <strong>লালা লাজপত রায়:</strong> PNB, <em>People</em>, <em>Punjabi</em></div>
+      <div>&#x2713; <strong>তিলক:</strong> <em>গীতা রহস্য</em>, <em>Kesari</em>, <em>Maharatta</em></div>
+      <div>&#x2713; <strong>মুসলিম লীগ:</strong> 30 Dec 1906; Aga Khan III; HQ লখনউ</div>
+      <div>&#x2713; <strong>সুরাট বিভাজন:</strong> Dec 1907 (Dr. Rash Behari Ghosh)</div>
     </div>
   </div>
 
-  <h2 class="hand-sec">4. Assertion–Reason Practice</h2>
+  <h2 class="hand-sec">5. Assertion–Reason Practice</h2>
   <div class="hand-row">
     <div class="hand-mcq">
       <p><strong>A:</strong> 1907 সালের সুরাট অধিবেশনে INC নরমপন্থী ও চরমপন্থীতে বিভক্ত হয়।</p>
@@ -765,15 +1126,18 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </div>
     <div class="hand-oval-blue">
       <strong>Exam Trap Check!</strong>
-      <strong>Rash Behari <u>Ghosh</u></strong> (সুরাট বিভাজন 1907 সভাপতি) আর <strong>Rash Behari <u>Bose</u></strong> (বিপ্লবী / INA) গুলিয়ে ফেলবেন না!
+      <div style="line-height:1.55;">
+        <strong>Rash Behari <u>Ghosh</u></strong> (সুরাট বিভাজন 1907 সভাপতি) আর <strong>Rash Behari <u>Bose</u></strong> (বিপ্লবী / INA) গুলিয়ে ফেলবেন না!
+      </div>
     </div>
   </div>
 </div>`,
     keyTakeaways: [
-      "Curzon 1904 সালে Universities Act, Official Secrets Act ও Ancient Monuments Preservation Act পাস করেন।",
-      "16 Oct 1905-এ বঙ্গভঙ্গ কার্যকর হয় (বাতিল হয় 1911-এ); এর প্রতিবাদে স্বদেশী ও বয়কট আন্দোলন শুরু হয়।",
-      "30 Dec 1906-এ ঢাকায় All-India Muslim League গঠিত হয়।",
-      "Dec 1907-এ সুরাট অধিবেশনে (সভাপতি Rash Behari Ghosh) INC দু'ভাগে বিভক্ত হয় (পুনর্মিলন: Lucknow 1916)।",
+      "Curzon 1904 সালে Universities Act, Official Secrets Act ও Ancient Monuments Preservation Act পাস করেন; পাশাপাশি Frazer Commission পুলিশ সংস্কার (1902), পুসা বিহার কৃষি গবেষণা (1905) ও ICC (1902) চালু করেন।",
+      "বঙ্গভঙ্গ 7 July 1905 ঘোষণা ও 16 Oct 1905 কার্যকর হয় (পুনর্মিলন: 1911 Delhi Durbar, Lord Hardinge II)।",
+      "চরমপন্থী নেতা: লালা লাজপত রায় (PNB, People, Punjabi), বিপিনচন্দ্র পাল (The Soul of India, New India), তিলক (গীতা রহস্য, Kesari, Maharatta), অরবিন্দ ঘোষ (New Lamps for Old)।",
+      "স্বদেশী (1905–08): 1905 বেনারস (গোখলে) ও 1906 কলকাতা (নওরোজি — 1ম স্বরাজ ঘোষণা); মহিলাদের 1ম গণঅংশগ্রহণ।",
+      "30 Dec 1906-এ ঢাকায় All-India Muslim League গঠিত হয় (1ম সভাপতি Aga Khan III; HQ পরে লখনউ); সুরাট বিভাজন (Dec 1907, সভাপতি রাসবিহারী ঘোষ)।",
     ],
     quiz: [],
   },

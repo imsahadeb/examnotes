@@ -5,12 +5,12 @@ export const HISTORY_CH_11_TO_15 = [
     title: "Morley–Minto Reforms (1909) & Delhi Durbar (1911)",
     summary:
       "Separate electorates under the Indian Councils Act 1909, Satyendra Prasad Sinha's entry into the Viceroy's Council, the Coronation Durbar of King George V (1911), annulment of Bengal Partition, and capital shift to Delhi.",
-    readTimeMinutes: 7,
+    readTimeMinutes: 9,
     keyTakeaways: [
       "The Indian Councils Act 1909 (Morley–Minto Reforms) introduced separate electorates for Muslims — earning Lord Minto the label 'Father of Communal Electorate'.",
-      "Satyendra Prasad Sinha became the first Indian Law Member in the Viceroy's Executive Council (1909).",
-      "The Delhi Durbar of December 1911 celebrated King George V and Queen Mary — the only Durbar personally attended by a reigning British monarch.",
-      "Two historic announcements in 1911: (1) annulment of Partition of Bengal (Bihar & Orissa separated), and (2) capital transfer from Calcutta to Delhi (effective 1912).",
+      "1st time Indians were associated with both Executive & Legislative Councils: Satyendra Prasanna Sinha (1st Indian Law Member in Viceroy's Executive Council); K. C. Gupta & Syed Husain Bilgrami (Secretary of State's India Council).",
+      "The 3rd Delhi Durbar (Dec 1911) celebrated King George V and Queen Mary — the only Durbar attended personally by a reigning British monarch.",
+      "Lord Hardinge II (1910–16): Partition of Bengal annulled (1911), capital shifted from Calcutta to Delhi (effective 1912), Hindu Mahasabha (1915) & Banaras Hindu University (BHU, 1916) founded by Madan Mohan Malaviya.",
     ],
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
@@ -48,7 +48,7 @@ export const HISTORY_CH_11_TO_15 = [
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Delhi Durbar (12 December 1911)</h2>
+  <h2 class="hand-sec">3. Lord Hardinge II (1910–1916) &amp; 3rd Delhi Durbar (12 Dec 1911)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -60,8 +60,9 @@ export const HISTORY_CH_11_TO_15 = [
       <tr><td><strong>Occasion</strong></td><td>Coronation of <strong>King George V &amp; Queen Mary</strong> (3rd &amp; final Delhi Durbar; earlier: 1877 Lytton, 1903 Curzon)</td></tr>
       <tr><td><strong>Unique Feature</strong></td><td><mark>Only Durbar attended personally</mark> by a reigning British monarch</td></tr>
       <tr><td><strong>Viceroy</strong></td><td><strong>Lord Hardinge II</strong> (1910–1916)</td></tr>
-      <tr><td><strong>Annulment</strong></td><td><strong>Partition of Bengal (1905) annulled</strong> &rarr; Bihar &amp; Orissa carved out as a separate province; Assam became Chief Commissioner's province</td></tr>
+      <tr><td><strong>Annulment</strong></td><td><strong>Reunion of Bengal (1905 Partition annulled)</strong> &rarr; Bihar &amp; Orissa carved out as a separate province; Assam became Chief Commissioner's province</td></tr>
       <tr><td><strong>Capital Shift</strong></td><td>British Indian capital shifted from <mark class="hand-blue">Calcutta &rarr; Delhi</mark> (foundation stone laid Dec 1911; effective 1912)</td></tr>
+      <tr><td><strong>Hindu Mahasabha &amp; BHU</strong></td><td><strong>Hindu Mahasabha (1915)</strong> &amp; <strong>Banaras Hindu University (BHU, 1916)</strong> founded by <strong>Madan Mohan Malaviya</strong> during Hardinge II's tenure</td></tr>
     </tbody>
   </table>
 
@@ -81,13 +82,15 @@ export const HISTORY_CH_11_TO_15 = [
     </tbody>
   </table>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>1909:</strong> Minto = Father of Communal Electorate</div>
-      <div>&#x2713; <strong>S. P. Sinha:</strong> 1st Indian Law Member</div>
+      <div>&#x2713; <strong>S. P. Sinha:</strong> 1st Indian Executive/Law Member</div>
+      <div>&#x2713; <strong>India Council (2):</strong> K. C. Gupta &amp; Syed Husain Bilgrami</div>
       <div>&#x2713; <strong>1911 Durbar:</strong> King George V (only monarch visit)</div>
-      <div>&#x2713; <strong>1912:</strong> New Delhi inaugurated as capital</div>
+      <div>&#x2713; <strong>1912:</strong> Delhi inaugurated as capital</div>
+      <div>&#x2713; <strong>1915 / 1916:</strong> Hindu Mahasabha &amp; BHU (Malaviya)</div>
     </div>
   </div>
 </div>`,
@@ -164,13 +167,15 @@ export const HISTORY_CH_11_TO_15 = [
     </div>
   </div>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>1902:</strong> Anushilan Samiti (Bengal)</div>
       <div>&#x2713; <strong>1904:</strong> Abhinav Bharat (V. D. Savarkar)</div>
+      <div>&#x2713; <strong>1907:</strong> Madame Cama (Stuttgart Flag)</div>
       <div>&#x2713; <strong>1913:</strong> Ghadar Party (San Francisco, USA)</div>
       <div>&#x2713; <strong>1914:</strong> Komagata Maru (Vancouver &rarr; Budge Budge)</div>
+      <div>&#x2713; <strong>1915:</strong> Berlin Committee (Zimmerman Plan)</div>
     </div>
   </div>
 </div>`,
@@ -181,15 +186,17 @@ export const HISTORY_CH_11_TO_15 = [
     title: "WWI, Home Rule, Lucknow Pact & Rise of Gandhi (1914–1918)",
     summary:
       "The two Home Rule Leagues (Tilak & Annie Besant, 1916), the historic Lucknow Pact (1916), Gandhi's return (9 Jan 1915), and his first three Indian satyagrahas — Champaran (1917), Ahmedabad Mill Strike (1918), and Kheda (1918).",
-    readTimeMinutes: 9,
+    readTimeMinutes: 11,
     keyTakeaways: [
-      "Two Home Rule Leagues in 1916: B. G. Tilak (April 1916, Belgaum; 6 branches) and Annie Besant (September 1916, Madras; 200 branches).",
-      "Lucknow Pact (Dec 1916; INC President: A. C. Mazumdar) achieved both the Moderate–Extremist reunion and the INC–Muslim League pact (accepting separate electorates).",
-      "Gandhi returned from South Africa on 9 January 1915 (observed as Pravasi Bharatiya Divas); his political guru was Gopal Krishna Gokhale.",
-      "C–A–K Trick: Champaran 1917 (1st Civil Disobedience, Tinkathia indigo), Ahmedabad 1918 (1st Hunger Strike), Kheda 1918 (1st Non-Cooperation, Sardar Patel emerged).",
+      "Home Rule League Movement (1916) arose in response to World War I (inspired by the Irish Home Rule Movement); demanded self-government within the British Empire, linguistic-based states, and education in vernacular languages.",
+      "Three Home Rule Leagues: B. G. Tilak (Poona, April 1916), Annie Besant (Adyar/Madras, Sept 1916), and Lala Lajpat Rai (Indian Home Rule League of America, USA, 1916/17).",
+      "Lucknow Pact (Dec 1916; INC President: Ambica Charan Mazumdar) achieved three outcomes: (1) Moderate–Extremist reunion, (2) Hindu–Muslim unity (INC–Muslim League pact), and (3) Congress accepted Separate Electorates.",
+      "Gandhian Phase began with Gandhi's return from South Africa on 9 January 1915 (Pravasi Bharatiya Divas); political guru: Gopal Krishna Gokhale.",
+      "C–A–K Trick: Champaran 1917 (1st Civil Disobedience, Tinkathia indigo), Ahmedabad Mill Strike 1918 (1st Hunger Strike, 35% bonus), Kheda 1918 (1st Non-Cooperation, Sardar Patel emerged).",
     ],
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Home Rule League Movement (1916)</h2>
+  <p class="hand-note">Launched in <strong>response to World War I</strong> and inspired by the <strong>Irish Home Rule Movement</strong> (via <strong>Annie Besant</strong>). Core demands: <strong>Self-government within the British Empire</strong>, <strong>linguistic-based states</strong>, and <strong>education in vernacular languages</strong>.</p>
   <table class="hand-table">
     <thead>
       <tr>
@@ -199,47 +206,62 @@ export const HISTORY_CH_11_TO_15 = [
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>HQ / Launch</strong></td><td>Poona (launched at Belgaum)</td><td>Adyar, Madras (<em>George Arundale</em> = Secy)</td></tr>
+      <tr><td><strong>HQ / Launch</strong></td><td><strong>Poona</strong> (launched at Belgaum)</td><td><strong>Adyar, Madras</strong> (<em>George Arundale</em> = Secy)</td></tr>
       <tr><td><strong>Area</strong></td><td>Maharashtra (excl. Bombay), Karnataka, CP &amp; Berar</td><td>Rest of India (incl. Bombay city)</td></tr>
-      <tr><td><strong>Papers</strong></td><td><em>Maratha</em> (Eng) &amp; <em>Kesari</em> (Marathi)</td><td><em>New India</em> &amp; <em>Commonweal</em></td></tr>
+      <tr><td><strong>Papers</strong></td><td><em>Maharatta</em> (Eng) &amp; <em>Kesari</em> (Marathi)</td><td><em>New India</em> &amp; <em>Commonweal</em></td></tr>
       <tr><td><strong>Slogan / Fact</strong></td><td><mark>&ldquo;Swaraj is my birthright!&rdquo;</mark> (6 branches)</td><td>200 branches; 1917 Calcutta INC President (1st woman)</td></tr>
     </tbody>
   </table>
+  <p class="hand-note"><strong>Overseas League (USA):</strong> <strong>Lala Lajpat Rai</strong> founded the <strong>Indian Home Rule League of America (USA, 1916/17)</strong>.</p>
 
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">2. Lucknow Pact (December 1916)</h2>
       <ul class="hand-list hand-arrow">
         <li><strong>INC President:</strong> <mark>Ambica Charan Mazumdar</mark></li>
-        <li><strong>Two Historic Reunions:</strong> (1) <em>Moderates + Extremists</em> reunited (ending 1907 Surat split) &middot; (2) <em>INC + Muslim League</em> pact</li>
-        <li><strong>Key Terms:</strong> INC accepted <strong>separate electorates</strong> for Muslims + fixed minority weightage; joint demand for self-govt</li>
+        <li><strong>Three Historic Outcomes:</strong>
+          <ul>
+            <li><strong>Extremists &amp; Moderates reunited</strong> (ending the 1907 Surat Split)</li>
+            <li><strong>Hindu–Muslim unity</strong> (joint INC &amp; Muslim League pact)</li>
+            <li><strong>Congress accepted Separate Electorates</strong> for Muslims + fixed minority weightage</li>
+          </ul>
+        </li>
         <li>Sarojini Naidu hailed <strong>M. A. Jinnah</strong> as <em>&ldquo;Ambassador of Hindu–Muslim Unity&rdquo;</em></li>
       </ul>
     </div>
     <div class="hand-sticky">
-      <span class="hand-sticky-title">Exam Date!</span>
+      <span class="hand-sticky-title">Gandhian Phase Starts</span>
       <strong>9 January 1915:</strong><br />
       Gandhi returned from South Africa &rarr; celebrated as <em>Pravasi Bharatiya Divas</em>.<br />
-      <strong>Political Guru:</strong> Gopal Krishna Gokhale
+      <strong>Political Guru:</strong> G. K. Gokhale
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Early Gandhian Satyagrahas (1917–1918)</h2>
+  <h2 class="hand-sec">3. Gandhian Phase — Early Satyagrahas (1917–1918)</h2>
   [[visual:history-gandhi-early-satyagrahas]]
 
+  <h3 class="hand-sub">3.1 Champaran Satyagraha (1917, Bihar)</h3>
   <ul class="hand-list hand-check">
-    <li><strong>Champaran (1917, Bihar):</strong> Invited by <mark>Rajkumar Shukla</mark>; against forced indigo cultivation (<em>Tinkathia</em>: 3/20th of land). Allies: Rajendra Prasad, J. B. Kripalani, Mahadev Desai &rarr; <strong>25% refund</strong> to ryots</li>
-    <li><strong>Ahmedabad Mill Strike (1918, Gujarat):</strong> Plague bonus dispute (workers wanted <strong>35%</strong>, owners offered 20%). Gandhi's <mark class="hand-pink">1st Hunger Strike</mark>; allied with <em>Anasuya Sarabhai</em> &rarr; 35% awarded</li>
-    <li><strong>Kheda (1918, Gujarat):</strong> Crop failure (&lt;25% normal yield) yet full revenue demanded. <mark class="hand-green">1st Non-Cooperation</mark>; <strong>Sardar Vallabhbhai Patel</strong> emerged as key lieutenant</li>
+    <li>Invited by <mark>Rajkumar Shukla</mark>; against forced indigo cultivation (<em>Tinkathia</em>: 3/20th of land). Allies: Rajendra Prasad, J. B. Kripalani, Mahadev Desai &rarr; <strong>25% refund</strong> to ryots &amp; end of Tinkathia</li>
+  </ul>
+  <h3 class="hand-sub">3.2 Ahmedabad Mill Strike (1918, Gujarat)</h3>
+  <ul class="hand-list hand-check">
+    <li>Plague bonus dispute (workers wanted <strong>35%</strong>, owners offered 20%). Gandhi's <mark class="hand-pink">1st Hunger Strike</mark>; allied with <em>Anasuya Sarabhai</em> &rarr; 35% wage hike awarded</li>
+  </ul>
+  <h3 class="hand-sub">3.3 Kheda Satyagraha (1918, Gujarat)</h3>
+  <ul class="hand-list hand-check">
+    <li>Crop failure (&lt;25% normal yield) yet full land revenue demanded. <mark class="hand-green">1st Non-Cooperation</mark>; <strong>Sardar Vallabhbhai Patel</strong> &amp; Indulal Yagnik led revenue suspension for needy peasants</li>
   </ul>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
-      <div>&#x2713; <strong>1916 Home Rule:</strong> Tilak (Apr) + Besant (Sept)</div>
-      <div>&#x2713; <strong>1916 Lucknow:</strong> A. C. Mazumdar (INC–League)</div>
-      <div>&#x2713; <strong>1917 Champaran:</strong> Indigo (<em>Tinkathia</em>)</div>
-      <div>&#x2713; <strong>1918:</strong> Ahmedabad (Hunger) + Kheda (Tax)</div>
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
+      <div>&#x2713; <strong>Home Rule (1916):</strong> Tilak (Poona) &amp; Besant (Madras)</div>
+      <div>&#x2713; <strong>USA League:</strong> Lala Lajpat Rai (1916/17)</div>
+      <div>&#x2713; <strong>Lucknow Pact (1916):</strong> Ambica Charan Mazumdar</div>
+      <div>&#x2713; <strong>9 Jan 1915:</strong> Pravasi Bharatiya Divas</div>
+      <div>&#x2713; <strong>Champaran (1917):</strong> Indigo (<em>Tinkathia</em>)</div>
+      <div>&#x2713; <strong>Ahmedabad / Kheda (1918):</strong> Hunger Strike / Tax</div>
     </div>
   </div>
 </div>`,
@@ -295,7 +317,14 @@ export const HISTORY_CH_11_TO_15 = [
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Montagu–Chelmsford Reforms (GoI Act, 1919)</h2>
+  <h2 class="hand-sec">3. Hunter Commission (1919–1920)</h2>
+  <ul class="hand-list hand-check">
+    <li><strong>Official Name:</strong> <em>Disorders Inquiry Committee</em>, chaired by <strong>Lord William Hunter</strong> (included 3 Indian members)</li>
+    <li><strong>Findings:</strong> Mildly censured General Dyer for an &ldquo;error of judgment&rdquo; but took no severe criminal action; British House of Lords even praised Dyer</li>
+    <li><strong>Congress Counter-Inquiry:</strong> Headed by <strong>Madan Mohan Malaviya</strong> (with Motilal Nehru &amp; C. R. Das) — condemned the massacre as a deliberate atrocity</li>
+  </ul>
+
+  <h2 class="hand-sec">4. Montagu–Chelmsford Reforms (GoI Act, 1919)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -311,13 +340,31 @@ export const HISTORY_CH_11_TO_15 = [
     </tbody>
   </table>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">5. Lord Chelmsford (1916–1921) — Key Events</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>Major Events:</strong> Home Rule Movement &amp; Lucknow Pact (1916) · <strong>August / Montagu Declaration (1917)</strong> · Champaran, Ahmedabad &amp; Kheda (1917–18) · <strong>Rowlatt Act &amp; Jallianwala Bagh (1919)</strong> · <strong>GoI Act 1919</strong> · <strong>Non-Cooperation &amp; Khilafat launch (1920)</strong></li>
+        <li><strong>Other Milestones:</strong> <strong>Saddler University Commission (1917)</strong> · <strong>S. P. Sinha</strong> appointed 1st Indian Governor (Bihar &amp; Orissa, 1920) · 3rd Anglo-Afghan War (1919, Treaty of Rawalpindi)</li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Viceroy Anchor: 1916–21</strong>
+      <div style="line-height:1.55;">
+        <b>Lord Chelmsford</b> presided over the entire 1919 crisis — Rowlatt, Jallianwala, Hunter Comm. &amp; Dyarchy.
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>Rowlatt Act:</strong> Arrest without trial (2 yrs)</div>
       <div>&#x2713; <strong>13 Apr 1919:</strong> Jallianwala Bagh (Baisakhi)</div>
       <div>&#x2713; <strong>Hunter Comm.:</strong> Investigated 1919 massacre</div>
       <div>&#x2713; <strong>GoI Act 1919:</strong> Provincial Dyarchy + Bicameralism</div>
+      <div>&#x2713; <strong>Viceroy (1916–21):</strong> Lord Chelmsford</div>
+      <div>&#x2713; <strong>1940 Avenger:</strong> Udham Singh (London)</div>
     </div>
   </div>
 </div>`,
@@ -340,9 +387,14 @@ export const HISTORY_CH_11_TO_15 = [
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Khilafat &amp; Non-Cooperation Movement (1920–1922)</h2>
+      <h2 class="hand-sec">1. Khilafat Movement (1919–1920)</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>Khilafat Issue (1919–20):</strong> Led by <strong>Ali Brothers</strong> (<em>Shaukat &amp; Muhammad Ali</em>), Maulana Azad, Hakim Ajmal Khan to protect the Turkish Caliph</li>
+        <li><strong>Trigger:</strong> Harsh post-WWI treatment of Turkey &amp; threat to the Ottoman Caliph (spiritual head of Muslims)</li>
+        <li><strong>Leaders:</strong> <strong>Ali Brothers</strong> (<em>Shaukat Ali &amp; Muhammad Ali</em>), Maulana Azad, Hakim Ajmal Khan, Hasrat Mohani</li>
+        <li><strong>Unity with INC:</strong> Gandhi backed Khilafat as a golden opportunity for Hindu–Muslim unity &rarr; merged with NCM</li>
+      </ul>
+      <h2 class="hand-sec">2. Non-Cooperation Movement (1920–1922)</h2>
+      <ul class="hand-list hand-arrow">
         <li><strong>Launch:</strong> <strong>1 August 1920</strong> (same day <em>B. G. Tilak</em> passed away)</li>
         <li><strong>Special Calcutta (Sept 1920) &rarr; Nagpur (Dec 1920):</strong> Goal changed to <em>&ldquo;Swaraj by peaceful &amp; legitimate means&rdquo;</em>; Congress Working Committee (15) &amp; Tilak Swaraj Fund created</li>
         <li><strong>Programme:</strong> Boycott of titles, law courts, govt schools, foreign cloth &amp; councils + constructive work (<em>khadi</em>, charkha, national colleges like Jamia Millia, Kashi Vidyapeeth)</li>
@@ -357,7 +409,7 @@ export const HISTORY_CH_11_TO_15 = [
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Chauri Chaura &amp; Withdrawal (February 1922)</h2>
+      <h2 class="hand-sec">3. Chauri Chaura &amp; Withdrawal (February 1922)</h2>
       <ul class="hand-list">
         <li><strong>Date &amp; Place:</strong> <mark class="hand-pink">4 February 1922</mark>, Chauri Chaura, <strong>Gorakhpur district (United Provinces / UP)</strong></li>
         <li><strong>Trigger:</strong> Police fired on a peaceful procession &rarr; angry crowd torched the police station (22 policemen killed)</li>
@@ -371,7 +423,7 @@ export const HISTORY_CH_11_TO_15 = [
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Pro-Changers vs No-Changers &amp; Swaraj Party (1923)</h2>
+  <h2 class="hand-sec">4. Pro-Changers vs No-Changers &amp; Swaraj Party (1923)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -391,13 +443,32 @@ export const HISTORY_CH_11_TO_15 = [
     <li><strong>Early Revolutionary Phase II:</strong> <strong>HRA (1924, Kanpur)</strong> by Ram Prasad Bismil, Sachin Sanyal &amp; Jogesh Chatterjee &rarr; <strong>Kakori Train Action (9 Aug 1925)</strong></li>
   </ul>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">5. Lord Reading (1921–1926) — Key Events</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>Unique Profile:</strong> <strong>Only Jewish Viceroy</strong> of India</li>
+        <li><strong>Major Events:</strong> <strong>Moplah Rebellion (1921, Kerala)</strong> · <strong>Chauri Chaura (Feb 1922)</strong> &amp; NCM withdrawal · Repeal of Rowlatt Act &amp; Press Act (1922) · <strong>Swaraj Party (1923)</strong> · <strong>Kakori Train Action (1925)</strong></li>
+        <li><strong>Civil Services Reform:</strong> <strong>Simultaneous ICS exams</strong> held in both <strong>India (Allahabad) &amp; England</strong> starting <strong>1923</strong></li>
+      </ul>
+    </div>
+    <div class="hand-oval-green">
+      <strong>Viceroy Anchor: 1921–26</strong>
+      <div style="line-height:1.55;">
+        <b>Lord Reading</b> (1921–26) = Chauri Chaura, Swaraj Party, Kakori &amp; simultaneous ICS exams (1923).
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>1 Aug 1920:</strong> NCM launch (Tilak died)</div>
       <div>&#x2713; <strong>Feb 1922:</strong> Chauri Chaura (UP) &rarr; Bardoli halt</div>
       <div>&#x2713; <strong>Jan 1923:</strong> Swaraj Party (Das &amp; M. Nehru)</div>
-      <div>&#x2713; <strong>1924–25:</strong> Belgaum INC &amp; Kakori Action</div>
+      <div>&#x2713; <strong>1924:</strong> Gandhi's only INC (Belgaum)</div>
+      <div>&#x2713; <strong>1925:</strong> Kakori Action (HRA, UP)</div>
+      <div>&#x2713; <strong>Viceroy (1921–26):</strong> Lord Reading</div>
     </div>
   </div>
 </div>`,

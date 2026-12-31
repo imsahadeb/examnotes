@@ -1218,14 +1218,14 @@ body {
 }
 
 /* ONLY direct card title breaks onto its own line — inline <b>H</b>astings stays inline! */
-.rich-prose .hand-oval > strong,
-.rich-prose .hand-oval-green > strong,
-.rich-prose .hand-oval-blue > strong,
-.ir-book-prose .hand-oval > strong,
-.ir-book-prose .hand-oval-green > strong,
-.ir-book-prose .hand-oval-blue > strong {
+.rich-prose .hand-oval > strong:first-child,
+.rich-prose .hand-oval-green > strong:first-child,
+.rich-prose .hand-oval-blue > strong:first-child,
+.ir-book-prose .hand-oval > strong:first-child,
+.ir-book-prose .hand-oval-green > strong:first-child,
+.ir-book-prose .hand-oval-blue > strong:first-child {
   display: block;
-  margin-bottom: 0.16rem;
+  margin-bottom: 0.22rem;
   font-size: calc(var(--nb-fs) * 1.02);
 }
 

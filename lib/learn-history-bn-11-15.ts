@@ -41,7 +41,7 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Delhi Durbar (12 December 1911)</h2>
+  <h2 class="hand-sec">3. Lord Hardinge II (1910–1916) &amp; 3rd Delhi Durbar (12 Dec 1911)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -53,8 +53,9 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
       <tr><td><strong>Occasion</strong></td><td><strong>King George V ও Queen Mary</strong>-র রাজ্যাভিষেক (3য় ও শেষ Durbar; আগে: 1877 Lytton, 1903 Curzon)</td></tr>
       <tr><td><strong>Unique Feature</strong></td><td><mark>একমাত্র Delhi Durbar</mark> যেখানে ক্ষমতাসীন ব্রিটিশ রাজা সশরীরে উপস্থিত ছিলেন</td></tr>
       <tr><td><strong>Viceroy</strong></td><td><strong>Lord Hardinge II</strong> (1910–1916)</td></tr>
-      <tr><td><strong>Annulment</strong></td><td><strong>বঙ্গভঙ্গ (1905) রদ</strong> &rarr; বিহার ও ওড়িশা আলাদা প্রদেশ; আসাম পুনরায় Chief Commissioner প্রদেশ</td></tr>
+      <tr><td><strong>Annulment</strong></td><td><strong>বঙ্গভঙ্গ (1905) রদ ও বাংলা পুনর্মিলন</strong> &rarr; বিহার ও ওড়িশা আলাদা প্রদেশ; আসাম পুনরায় Chief Commissioner প্রদেশ</td></tr>
       <tr><td><strong>Capital Shift</strong></td><td>রাজধানী <mark class="hand-blue">কলকাতা &rarr; দিল্লি</mark> স্থানান্তর (ঘোষণা Dec 1911; কার্যকর 1912)</td></tr>
+      <tr><td><strong>Hindu Mahasabha ও BHU</strong></td><td>Hardinge II-র সময় <strong>মদনমোহন মালব্য</strong> <strong>Hindu Mahasabha (1915)</strong> ও <strong>Banaras Hindu University (BHU, 1916)</strong> প্রতিষ্ঠা করেন</td></tr>
     </tbody>
   </table>
 
@@ -74,21 +75,23 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </tbody>
   </table>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>1909:</strong> Minto = সাম্প্রদায়িক নির্বাচনের জনক</div>
-      <div>&#x2713; <strong>S. P. Sinha:</strong> 1ম ভারতীয় Law Member</div>
-      <div>&#x2713; <strong>1911 Durbar:</strong> King George V</div>
+      <div>&#x2713; <strong>S. P. Sinha:</strong> 1ম ভারতীয় Executive/Law Member</div>
+      <div>&#x2713; <strong>India Council (2):</strong> K. C. Gupta ও Syed Husain Bilgrami</div>
+      <div>&#x2713; <strong>1911 Durbar:</strong> King George V (একমাত্র রাজার সফর)</div>
       <div>&#x2713; <strong>1912:</strong> দিল্লি কার্যকরী রাজধানী</div>
+      <div>&#x2713; <strong>1915 / 1916:</strong> Hindu Mahasabha ও BHU (মালব্য)</div>
     </div>
   </div>
 </div>`,
     keyTakeaways: [
       "Morley–Minto Reforms (1909) মুসলিমদের জন্য পৃথক নির্বাচন চালু করে; Lord Minto হন 'Father of Communal Electorate'।",
-      "Satyendra Prasad Sinha Viceroy-র Executive Council-এ প্রথম ভারতীয় (Law Member) হিসেবে যোগ দেন।",
-      "1911 সালের Delhi Durbar-এ King George V উপস্থিত ছিলেন — এটিই একমাত্র সশরীরে উপস্থিত রাজার দরবার।",
-      "1911-র দুটি ঐতিহাসিক ঘোষণা: বঙ্গভঙ্গ রদ ও রাজধানী কলকাতা থেকে দিল্লিতে স্থানান্তর (কার্যকর 1912)।",
+      "প্রথমবার Executive ও Legislative কাউন্সিলে ভারতীয়রা যুক্ত হন: S. P. Sinha (Law Member) ও লন্ডনের India Council-এ K. C. Gupta ও Syed Husain Bilgrami।",
+      "1911 সালের 3য় Delhi Durbar-এ King George V উপস্থিত ছিলেন — এটিই একমাত্র সশরীরে উপস্থিত রাজার দরবার।",
+      "Lord Hardinge II (1910–16): বঙ্গভঙ্গ রদ ও রাজধানী দিল্লিতে স্থানান্তর (1912), এবং মদনমোহন মালব্য কর্তৃক Hindu Mahasabha (1915) ও BHU (1916) প্রতিষ্ঠা।",
     ],
     quiz: [],
   },
@@ -155,13 +158,15 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>1902:</strong> Anushilan Samiti (বাংলা)</div>
       <div>&#x2713; <strong>1904:</strong> Abhinav Bharat (V. D. Savarkar)</div>
+      <div>&#x2713; <strong>1907:</strong> মাদাম কামা (স্টুটগার্ট পতাকা)</div>
       <div>&#x2713; <strong>1913:</strong> Ghadar Party (San Francisco, USA)</div>
       <div>&#x2713; <strong>1914:</strong> Komagata Maru (Budge Budge)</div>
+      <div>&#x2713; <strong>1915:</strong> বার্লিন কমিটি (জিমারম্যান পরিকল্পনা)</div>
     </div>
   </div>
 </div>`,
@@ -179,6 +184,7 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
       "তিলক ও অ্যানি বেসান্তের Home Rule League (1916), Lucknow Pact (1916), গান্ধীজির প্রত্যাবর্তন (9 Jan 1915) এবং প্রথম তিনটি সত্যাগ্রহ — Champaran, Ahmedabad ও Kheda।",
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Home Rule League Movement (1916)</h2>
+  <p class="hand-note"><strong>প্রথম বিশ্বযুদ্ধের (WWI)</strong> প্রতিক্রিয়ায় এবং <strong>আইরিশ Home Rule আন্দোলনের</strong> অনুপ্রেরণায় (<strong>Annie Besant</strong>) শুরু। মূল দাবি: <strong>ব্রিটিশ সাম্রাজ্যের অধীনে স্বশাসন</strong>, <strong>ভাষাভিত্তিক রাজ্য</strong> এবং <strong>মাতৃভাষায় শিক্ষা</strong>।</p>
   <table class="hand-table">
     <thead>
       <tr>
@@ -188,47 +194,62 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>HQ / Launch</strong></td><td>পুনা (বেলগাঁও-এ সূচনা)</td><td>Adyar, Madras (সম্পাদক: <em>George Arundale</em>)</td></tr>
+      <tr><td><strong>HQ / Launch</strong></td><td><strong>পুনা</strong> (বেলগাঁও-এ সূচনা)</td><td><strong>Adyar, Madras</strong> (সম্পাদক: <em>George Arundale</em>)</td></tr>
       <tr><td><strong>Area</strong></td><td>মহারাষ্ট্র (বোম্বে শহর বাদে), কর্ণাটক, CP ও Berar</td><td>বোম্বেসহ অবশিষ্ট ভারত</td></tr>
-      <tr><td><strong>Papers</strong></td><td><em>Maratha</em> (Eng) ও <em>Kesari</em> (মারাঠি)</td><td><em>New India</em> ও <em>Commonweal</em></td></tr>
+      <tr><td><strong>Papers</strong></td><td><em>Maharatta</em> (Eng) ও <em>Kesari</em> (মারাঠি)</td><td><em>New India</em> ও <em>Commonweal</em></td></tr>
       <tr><td><strong>Slogan / Fact</strong></td><td><mark>&ldquo;Swaraj is my birthright!&rdquo;</mark> (6টি শাখা)</td><td>200টি শাখা; 1917 কলকাতা INC-র 1ম মহিলা সভাপতি</td></tr>
     </tbody>
   </table>
+  <p class="hand-note"><strong>বিদেশে (USA):</strong> <strong>লালা লাজপত রায়</strong> আমেরিকায় <strong>Indian Home Rule League of America (USA, 1916/17)</strong> প্রতিষ্ঠা করেন।</p>
 
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">2. Lucknow Pact (December 1916)</h2>
       <ul class="hand-list hand-arrow">
         <li><strong>INC সভাপতি:</strong> <mark>Ambica Charan Mazumdar</mark></li>
-        <li><strong>দুটি ঐতিহাসিক মিলন:</strong> (1) নরমপন্থী + চরমপন্থী পুনর্মিলন (1907 সুরাট ভাঙন শেষ) &middot; (2) INC + Muslim League চুক্তি</li>
-        <li><strong>মূল শর্ত:</strong> কংগ্রেস মুসলিমদের <strong>পৃথক নির্বাচন</strong> মেনে নেয়; যৌথভাবে স্বশাসনের দাবি তোলে</li>
+        <li><strong>তিনটি ঐতিহাসিক ফল:</strong>
+          <ul>
+            <li><strong>নরমপন্থী ও চরমপন্থী পুনর্মিলন</strong> (1907 সুরাট ভাঙন শেষ)</li>
+            <li><strong>হিন্দু–মুসলিম ঐক্য</strong> (INC ও মুসলিম লীগের চুক্তি)</li>
+            <li><strong>কংগ্রেস মুসলিমদের পৃথক নির্বাচন মেনে নেয়</strong></li>
+          </ul>
+        </li>
         <li>সরোজিনী নাইডু <strong>M. A. Jinnah</strong>-কে <em>&ldquo;Ambassador of Hindu–Muslim Unity&rdquo;</em> বলেন</li>
       </ul>
     </div>
     <div class="hand-sticky">
-      <span class="hand-sticky-title">Exam Date!</span>
+      <span class="hand-sticky-title">গান্ধীযুগের সূচনা</span>
       <strong>9 January 1915:</strong><br />
       গান্ধীজি দক্ষিণ আফ্রিকা থেকে ফেরেন &rarr; <em>Pravasi Bharatiya Divas</em>.<br />
-      <strong>রাজনৈতিক গুরু:</strong> Gopal Krishna Gokhale
+      <strong>রাজনৈতিক গুরু:</strong> G. K. Gokhale
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Early Gandhian Satyagrahas (1917–1918)</h2>
+  <h2 class="hand-sec">3. Gandhian Phase — Early Satyagrahas (1917–1918)</h2>
   [[visual:history-gandhi-early-satyagrahas]]
 
+  <h3 class="hand-sub">3.1 Champaran Satyagraha (1917, বিহার)</h3>
   <ul class="hand-list hand-check">
-    <li><strong>Champaran (1917, বিহার):</strong> <mark>Rajkumar Shukla</mark>-র আমন্ত্রণে; জোরপূর্বক নীল চাষ (<em>Tinkathia</em>: 3/20 জমি)-এর বিরুদ্ধে &rarr; <strong>25% অর্থ ফেরত</strong></li>
-    <li><strong>Ahmedabad Mill Strike (1918, গুজরাট):</strong> প্লেগ বোনাস বিরোধ (দাবি <strong>35%</strong>, মালিক 20%)। গান্ধীজির <mark class="hand-pink">1ম অনশন (Hunger Strike)</mark>; সঙ্গী <em>Anasuya Sarabhai</em></li>
-    <li><strong>Kheda (1918, গুজরাট):</strong> ফসল নষ্ট হলেও পূর্ণ কর দাবি। <mark class="hand-green">1ম অসহযোগ</mark>; <strong>Sardar Vallabhbhai Patel</strong> উঠে আসেন</li>
+    <li><mark>Rajkumar Shukla</mark>-র আমন্ত্রণে; জোরপূর্বক নীল চাষ (<em>Tinkathia</em>: 3/20 জমি)-এর বিরুদ্ধে &rarr; <strong>25% অর্থ ফেরত</strong> ও তিনকাঠিয়া প্রথা বাতিল</li>
+  </ul>
+  <h3 class="hand-sub">3.2 Ahmedabad Mill Strike (1918, গুজরাট)</h3>
+  <ul class="hand-list hand-check">
+    <li>প্লেগ বোনাস বিরোধ (দাবি <strong>35%</strong>, মালিক 20%)। গান্ধীজির <mark class="hand-pink">১ম অনশন (Hunger Strike)</mark>; সঙ্গী <em>অনসূয়া সারাভাই</em> &rarr; 35% মজুরি বৃদ্ধি মঞ্জুর</li>
+  </ul>
+  <h3 class="hand-sub">3.3 Kheda Satyagraha (1918, গুজরাট)</h3>
+  <ul class="hand-list hand-check">
+    <li>ফসল নষ্ট (&lt;25% ফলন) হলেও পূর্ণ কর দাবি। <mark class="hand-green">১ম অসহযোগ</mark>; <strong>সর্দার বল্লভভাই প্যাটেল</strong> ও ইন্দুলাল যাগনিকের নেতৃত্বে কর স্থগিত</li>
   </ul>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
-      <div>&#x2713; <strong>1916 Home Rule:</strong> তিলক (এপ্রিল) + বেসান্ত (সেপ্টেম্বর)</div>
-      <div>&#x2713; <strong>1916 Lucknow:</strong> A. C. Mazumdar</div>
-      <div>&#x2713; <strong>1917 Champaran:</strong> নীল চাষ (<em>Tinkathia</em>)</div>
-      <div>&#x2713; <strong>1918:</strong> Ahmedabad (অনশন) + Kheda (কর)</div>
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
+      <div>&#x2713; <strong>Home Rule (1916):</strong> তিলক (পুনা) ও বেসান্ত (মাদ্রাজ)</div>
+      <div>&#x2713; <strong>USA League:</strong> লালা লাজপত রায় (1916/17)</div>
+      <div>&#x2713; <strong>Lucknow Pact (1916):</strong> Ambica Charan Mazumdar</div>
+      <div>&#x2713; <strong>9 Jan 1915:</strong> Pravasi Bharatiya Divas</div>
+      <div>&#x2713; <strong>Champaran (1917):</strong> নীল চাষ (<em>Tinkathia</em>)</div>
+      <div>&#x2713; <strong>Ahmedabad / Kheda (1918):</strong> অনশন / কর মওকুফ</div>
     </div>
   </div>
 </div>`,
@@ -282,7 +303,14 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Montagu–Chelmsford Reforms (GoI Act, 1919)</h2>
+  <h2 class="hand-sec">3. Hunter Commission (1919–1920)</h2>
+  <ul class="hand-list hand-check">
+    <li><strong>সরকারি নাম:</strong> <em>Disorders Inquiry Committee</em>, সভাপতি <strong>Lord William Hunter</strong> (3 জন ভারতীয় সদস্যসহ)</li>
+    <li><strong>ফলাফল:</strong> জেনারেল ডায়ারকে হালকা ভর্ৎসনা করা হয়, কিন্তু কোনো কঠোর শাস্তি দেওয়া হয়নি</li>
+    <li><strong>কংগ্রেসের নিজস্ব তদন্ত:</strong> <strong>মদনমোহন মালব্য</strong>-এর নেতৃত্বে (মতিলাল নেহরু ও C. R. Das সহ) এই হত্যাকাণ্ডের তীব্র নিন্দা করা হয়</li>
+  </ul>
+
+  <h2 class="hand-sec">4. Montagu–Chelmsford Reforms (GoI Act, 1919)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -298,13 +326,31 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </tbody>
   </table>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">5. Lord Chelmsford (1916–1921) — Key Events</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>প্রধান ঘটনাবলি:</strong> Home Rule ও Lucknow Pact (1916) · <strong>August / Montagu ঘোষণা (1917)</strong> · চম্পারণ, আমেদাবাদ ও খেদা (1917–18) · <strong>Rowlatt Act ও জালিয়ানওয়ালাবাগ (1919)</strong> · <strong>GoI Act 1919</strong> · <strong>অসহযোগ ও খিলাফত শুরু (1920)</strong></li>
+        <li><strong>অন্যান্য সংস্কার:</strong> <strong>Saddler University Commission (1917)</strong> · <strong>S. P. Sinha</strong> 1ম ভারতীয় গভর্নর (বিহার ও ওড়িশা, 1920) · 3য় Anglo-Afghan যুদ্ধ (1919, রাওয়ালপিন্ডি চুক্তি)</li>
+      </ul>
+    </div>
+    <div class="hand-oval-blue">
+      <strong>Viceroy Anchor: 1916–21</strong>
+      <div style="line-height:1.55;">
+        <b>Lord Chelmsford</b>-এর সময়েই 1919 সালের Rowlatt, জালিয়ানওয়ালাবাগ, Hunter Comm. ও Dyarchy ঘটে।
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>Rowlatt Act:</strong> বিনা বিচারে 2 বছর আটক</div>
       <div>&#x2713; <strong>13 Apr 1919:</strong> জালিয়ানওয়ালাবাগ (বৈশাখী)</div>
       <div>&#x2713; <strong>Hunter Comm.:</strong> 1919 হত্যাকাণ্ডের তদন্ত</div>
       <div>&#x2713; <strong>GoI Act 1919:</strong> প্রাদেশিক Dyarchy</div>
+      <div>&#x2713; <strong>Viceroy (1916–21):</strong> Lord Chelmsford</div>
+      <div>&#x2713; <strong>1940 প্রতিশোধ:</strong> উধম সিং (লন্ডন)</div>
     </div>
   </div>
 </div>`,
@@ -325,9 +371,14 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Khilafat &amp; Non-Cooperation Movement (1920–1922)</h2>
+      <h2 class="hand-sec">1. Khilafat Movement (1919–1920)</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>খিলাফত আন্দোলন (1919–20):</strong> তুরস্কের খলিফার মর্যাদা রক্ষায় <strong>আলি ভ্রাতৃদ্বয়</strong> (<em>শওকত ও মহম্মদ আলি</em>), মৌলানা আজাদ</li>
+        <li><strong>কারণ:</strong> প্রথম বিশ্বযুদ্ধের পর তুরস্ক ও খলিফার মর্যাদার ওপর আঘাত</li>
+        <li><strong>নেতৃবৃন্দ:</strong> <strong>আলি ভ্রাতৃদ্বয়</strong> (<em>শওকত ও মহম্মদ আলি</em>), মৌলানা আজাদ, হাকিম আজমল খান</li>
+        <li><strong>কংগ্রেসের সাথে ঐক্য:</strong> হিন্দু–মুসলিম ঐক্যের লক্ষ্যে গান্ধীজি এটিকে অসহযোগ আন্দোলনের সাথে যুক্ত করেন</li>
+      </ul>
+      <h2 class="hand-sec">2. Non-Cooperation Movement (1920–1922)</h2>
+      <ul class="hand-list hand-arrow">
         <li><strong>শুরু:</strong> <strong>1 August 1920</strong> (সেই দিনই <em>বাল গঙ্গাধর তিলক</em> প্রয়াত হন)</li>
         <li><strong>নাগপুর অধিবেশন (Dec 1920):</strong> অসহযোগ প্রস্তাব অনুমোদন; 15 সদস্যের CWC ও তিলক স্বরাজ ফান্ড গঠন</li>
         <li><strong>কর্মসূচি:</strong> খেতাব, আদালত, সরকারি স্কুল, বিদেশি বস্ত্র ও আইনসভা বয়কট + খাদি, চরকা ও জাতীয় শিক্ষা</li>
@@ -342,7 +393,7 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Chauri Chaura &amp; Withdrawal (February 1922)</h2>
+      <h2 class="hand-sec">3. Chauri Chaura &amp; Withdrawal (February 1922)</h2>
       <ul class="hand-list">
         <li><strong>তারিখ ও স্থান:</strong> <mark class="hand-pink">4 February 1922</mark>, চৌরি চৌরা, <strong>গোরখপুর জেলা (উত্তরপ্রদেশ)</strong></li>
         <li><strong>কারণ:</strong> শান্তিপূর্ণ মিছিলে পুলিশ গুলি চালালে জনতা থানায় আগুন দেয় (22 পুলিশ নিহত)</li>
@@ -356,7 +407,7 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Pro-Changers vs No-Changers &amp; Swaraj Party (1923)</h2>
+  <h2 class="hand-sec">4. Pro-Changers vs No-Changers &amp; Swaraj Party (1923)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -376,13 +427,32 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     <li><strong>বিপ্লবী দ্বিতীয় পর্যায়:</strong> <strong>HRA (1924, কানপুর)</strong> — বিসমিল, শচীন সান্যাল &rarr; <strong>Kakori Train Action (9 Aug 1925)</strong></li>
   </ul>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">5. Lord Reading (1921–1926) — Key Events</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>বিশেষ পরিচয়:</strong> ভারতের <strong>একমাত্র ইহুদি ভাইসরয়</strong></li>
+        <li><strong>প্রধান ঘটনাবলি:</strong> <strong>মোপলা বিদ্রোহ (1921, কেরালা)</strong> · <strong>চৌরি চৌরা (Feb 1922)</strong> ও NCM প্রত্যাহার · Rowlatt ও Press Act বাতিল (1922) · <strong>স্বরাজ দল (1923)</strong> · <strong>কাকোরি ট্রেন অ্যাকশন (1925)</strong></li>
+        <li><strong>সিভিল সার্ভিস সংস্কার:</strong> <strong>1923 সাল থেকে</strong> ভারত (এলাহাবাদ) ও ইংল্যান্ডে <strong>একযোগে ICS পরীক্ষা</strong> শুরু</li>
+      </ul>
+    </div>
+    <div class="hand-oval-green">
+      <strong>Viceroy Anchor: 1921–26</strong>
+      <div style="line-height:1.55;">
+        <b>Lord Reading</b> (1921–26) = চৌরি চৌরা, স্বরাজ দল, কাকোরি ও একযোগে ICS পরীক্ষা (1923)।
+      </div>
+    </div>
+  </div>
+
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>1 Aug 1920:</strong> NCM শুরু (তিলকের মৃত্যু)</div>
       <div>&#x2713; <strong>Feb 1922:</strong> চৌরি চৌরা (UP) &rarr; প্রত্যাহার</div>
       <div>&#x2713; <strong>Jan 1923:</strong> স্বরাজ দল (C. R. Das ও মতিলাল)</div>
-      <div>&#x2713; <strong>1924–25:</strong> বেলগাঁও INC ও কাকোরি</div>
+      <div>&#x2713; <strong>1924:</strong> গান্ধীর একমাত্র INC (বেলগাঁও)</div>
+      <div>&#x2713; <strong>1925:</strong> কাকোরি ট্রেন অ্যাকশন (HRA)</div>
+      <div>&#x2713; <strong>Viceroy (1921–26):</strong> Lord Reading</div>
     </div>
   </div>
 </div>`,

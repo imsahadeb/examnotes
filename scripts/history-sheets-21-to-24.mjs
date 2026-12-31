@@ -17,10 +17,13 @@ export const HISTORY_CH_21_TO_24 = [
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. RIN Mutiny &amp; Cabinet Mission (Feb–May 1946)</h2>
+      <h2 class="hand-sec">1. RIN Mutiny (18 February 1946)</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>RIN Mutiny (18 Feb 1946):</strong> Ratings on <em>HMIS Talwar</em> (Bombay) struck against racial discrimination &amp; poor food; surrendered on persuasion of <em>Sardar Patel &amp; Jinnah</em></li>
-        <li><strong>Cabinet Mission (Mar 1946):</strong> 3 members — <mark>Lord Pethick-Lawrence</mark> (Chairman), <strong>Sir Stafford Cripps</strong> &amp; <strong>A. V. Alexander</strong></li>
+        <li>Ratings on <em>HMIS Talwar</em> (Bombay) struck against racial discrimination &amp; poor food; spread to 78 ships; surrendered on persuasion of <em>Sardar Patel &amp; Jinnah</em></li>
+      </ul>
+      <h2 class="hand-sec">2. Cabinet Mission (March 1946)</h2>
+      <ul class="hand-list hand-arrow">
+        <li><strong>Members:</strong> <mark>Lord Pethick-Lawrence</mark> (Chairman), <strong>Sir Stafford Cripps</strong> &amp; <strong>A. V. Alexander</strong></li>
         <li><strong>Proposals:</strong> <strong>Rejected Pakistan</strong>; proposed loose 3-tier Union (Defence, Foreign Affairs, Communications) + Provincial Groups (<strong>A, B, C</strong>) + Constituent Assembly (<strong>389 seats</strong>)</li>
       </ul>
     </div>
@@ -34,21 +37,26 @@ export const HISTORY_CH_21_TO_24 = [
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">2. Direct Action Day &amp; Interim Government (1946)</h2>
+      <h2 class="hand-sec">3. Direct Action Day (16 August 1946)</h2>
       <ul class="hand-list">
-        <li><strong>Direct Action Day (16 Aug 1946):</strong> Launched by Muslim League &rarr; brutal <mark class="hand-pink">Great Calcutta Killings</mark> (spread to Noakhali, Bihar, Punjab)</li>
-        <li><strong>Interim Govt (2 Sep 1946):</strong> Vice-President <strong>J. L. Nehru</strong> (External Affairs), <strong>Sardar Patel</strong> (Home), <em>Liaquat Ali Khan</em> (Finance — joined Oct 1946), <em>Rajendra Prasad</em> (Food &amp; Agriculture)</li>
+        <li>Launched by the Muslim League &rarr; brutal <mark class="hand-pink">Great Calcutta Killings</mark> (spread to Noakhali, Bihar, Punjab)</li>
+      </ul>
+      <h2 class="hand-sec">4. Interim Government (2 September 1946)</h2>
+      <ul class="hand-list">
+        <li>Vice-President <strong>J. L. Nehru</strong> (External Affairs), <strong>Sardar Patel</strong> (Home), <em>Liaquat Ali Khan</em> (Finance — joined Oct 1946), <em>Rajendra Prasad</em> (Food &amp; Agriculture)</li>
         <li><strong>Constituent Assembly First Sitting:</strong> <strong>9 December 1946</strong> (temporary Pres: <em>Dr. Sachchidanand Sinha</em>; permanent: <em>Dr. Rajendra Prasad</em>)</li>
       </ul>
     </div>
     <div class="hand-oval">
-      <strong>Attlee's Statement</strong>
-      <em>20 February 1947</em><br />
-      PM Clement Attlee declared Britain would quit India <strong>by June 1948</strong>.
+      <strong>5. Attlee Declaration</strong>
+      <div style="line-height:1.58;">
+        <em>20 February 1947</em><br />
+        PM Clement Attlee declared Britain would quit India <strong>by June 1948</strong>.
+      </div>
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Mountbatten Plan &amp; Indian Independence Act (1947)</h2>
+  <h2 class="hand-sec">6. Plan Balkan, Mountbatten Plan &amp; Indian Independence Act (1947)</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -57,18 +65,22 @@ export const HISTORY_CH_21_TO_24 = [
       </tr>
     </thead>
     <tbody>
+      <tr><td><strong>Plan Balkan</strong> (<em>Dickie Bird Plan</em>)</td><td><strong>Apr–May 1947:</strong> Proposed transferring power separately to individual provinces/groups (<em>&ldquo;Balkanisation&rdquo; of India</em>); strongly rejected by <strong>Jawaharlal Nehru</strong> &rarr; scrapped!</td></tr>
       <tr><td><strong>Mountbatten Plan</strong> (<em>June 3 Plan</em>)</td><td><strong>3 June 1947:</strong> Partition into two dominions (India &amp; Pakistan); Punjab/Bengal assemblies voted on partition; referendums in <strong>NWFP &amp; Sylhet</strong>; princely states free to join either dominion</td></tr>
       <tr><td><strong>Radcliffe Commission</strong></td><td><strong>Sir Cyril Radcliffe</strong> chaired the Boundary Commissions drawing the <strong>Radcliffe Line</strong> (Punjab &amp; Bengal)</td></tr>
       <tr><td><strong>Indian Independence Act</strong></td><td>Royal Assent: <strong>18 July 1947</strong> &rarr; effective <mark class="hand-green">15 August 1947</mark>. Abolished Secretary of State; lapsed British paramountcy; empowered both Constituent Assemblies</td></tr>
+      <tr><td><strong>Lord Mountbatten</strong> (<em>1947–48</em>)</td><td><strong>Last Viceroy of British India</strong> &amp; <strong>1st Governor-General of Independent India</strong> (succeeded by <strong>C. Rajagopalachari</strong>, 1st &amp; only Indian Governor-General)</td></tr>
     </tbody>
   </table>
 
-  <div class="hand-qrb">
-    <div class="hand-qrb-title">Quick Revision Box</div>
-    <div class="hand-qrb-grid">
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box</div>
+    <div class="hand-rev-body">
       <div>&#x2713; <strong>Feb 1946:</strong> RIN Mutiny (HMIS Talwar)</div>
-      <div>&#x2713; <strong>Mar 1946:</strong> Cabinet Mission (3-tier)</div>
+      <div>&#x2713; <strong>Mar 1946:</strong> Cabinet Mission (P–C–A, 3-tier)</div>
       <div>&#x2713; <strong>16 Aug 1946:</strong> Direct Action Day</div>
+      <div>&#x2713; <strong>20 Feb 1947:</strong> Attlee Declaration (June 1948)</div>
+      <div>&#x2713; <strong>Apr–May 1947:</strong> Plan Balkan (rejected by Nehru)</div>
       <div>&#x2713; <strong>3 Jun 1947:</strong> Mountbatten Plan &rarr; 15 Aug</div>
     </div>
   </div>

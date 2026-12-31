@@ -1228,14 +1228,15 @@ export const HISTORY_CH_1_TO_5 = [
     slug: "british-policies-princely-states-land-revenue",
     title: "British Policies: Princely States & Land Revenue Systems",
     summary:
-      "The 5 stages of British policy toward Princely States (1740–1947) and a complete comparison of Zamindari (Permanent Settlement / Sunset Law), Ryotwari, and Mahalwari systems.",
-    readTimeMinutes: 7,
+      "The 5 stages of British policy toward Princely States (1740–1947), detailed notes on all 6 Important Settlements (Subsidiary Alliance, Doctrine of Lapse, Ijaradari, Permanent, Ryotwari, Mahalwari), and economic impact.",
+    readTimeMinutes: 12,
     keyTakeaways: [
       "Five stages of Princely States policy (E–R–SI–SU–EF): Equality (1740–65), Ring Fence (1765–1813), Subordinate Isolation (1813–57), Subordinate Union (1857–1935), and Equal Federation (1935–47).",
-      "Permanent Settlement / Zamindari (1793, Cornwallis) covered ~19% of British India; EIC took 10/11 share and enforced the harsh Sunset Law.",
-      "Ryotwari System (1820, Thomas Munro & Capt. Alexander Read) covered ~51% (largest share!) — direct tax collection from the ryot (peasant) in Madras, Bombay, Assam & Coorg.",
-      "Mahalwari System (1822 / 1833, Holt Mackenzie & Bentinck) covered ~30% — village headman (Lambardar) collected revenue collectively in Gangetic Valley, NW Provinces & Punjab.",
-      "Economic drain ('Drain of Wealth') was exposed by Dadabhai Naoroji in 'Poverty and Un-British Rule in India' (1901).",
+      "Political settlements: Subsidiary Alliance (1798, Richard Wellesley — 1st state: Nizam of Hyderabad; order H–M–T–A–P) and Doctrine of Lapse (1848–56, Lord Dalhousie — 1st state: Satara; order S–J/S–B–U–J–N; Awadh 1856 was misgovernance, abolished by Canning in 1858).",
+      "Ijaradari System (1772, Warren Hastings) auctioned land revenue to the highest bidder for 5 years (annual from 1777) — replaced by Permanent Settlement / Zamindari (1793, Cornwallis, ~19% area, 10/11 EIC, Sunset Law).",
+      "Ryotwari System (1820, Lord Francis Hastings; Thomas Munro & Capt. Alexander Read) covered ~51% (largest share!) — direct tax collection from the ryot (peasant) in Madras, Bombay, Assam & Coorg.",
+      "Mahalwari System (1822 / 1833, Holt Mackenzie & William Bentinck / R. M. Bird) covered ~30% — village headman (Lambardar) collected revenue collectively in Gangetic Valley, NW Provinces & Punjab.",
+      "Economic drain ('Drain of Wealth') was exposed by Dadabhai Naoroji in 'Poverty and Un-British Rule in India' (1901) and R. C. Dutt in 'Economic History of India'.",
     ],
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Five Stages of Policy Toward Princely States</h2>
@@ -1260,7 +1261,87 @@ export const HISTORY_CH_1_TO_5 = [
 [[visual:history-princely-states-stages]]
 
 <div class="hand-sheet">
-  <h2 class="hand-sec">2. Quick Comparison Table: 3 Land Revenue Systems</h2>
+  <h2 class="hand-sec">2. Important Settlements &amp; Policies — Detailed Guide</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Settlement / Policy</th>
+        <th>Architect / GG</th>
+        <th>Year &amp; First / Area</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1</strong></td><td><strong>Subsidiary Alliance</strong></td><td>Lord Richard Wellesley</td><td><strong>1798</strong> — 1st: <strong>Nizam of Hyderabad</strong></td></tr>
+      <tr><td><strong>2</strong></td><td><strong>Doctrine of Lapse</strong></td><td>Lord Dalhousie</td><td><strong>1848</strong> — 1st: <strong>Satara</strong></td></tr>
+      <tr><td><strong>3</strong></td><td><strong>Ijaradari System</strong></td><td>Warren Hastings</td><td><strong>1772</strong> — Land auctioning (Bengal)</td></tr>
+      <tr><td><strong>4</strong></td><td><strong>Permanent Settlement</strong></td><td>Lord Cornwallis</td><td><strong>1793</strong> — ~19% (Bengal, Bihar, Odisha)</td></tr>
+      <tr><td><strong>5</strong></td><td><strong>Ryotwari System</strong></td><td>Lord Francis Hastings (<em>Munro</em>)</td><td><strong>1820</strong> — ~51% (Madras, Bombay)</td></tr>
+      <tr><td><strong>6</strong></td><td><strong>Mahalwari System</strong></td><td>Holt Mackenzie &amp; Bentinck</td><td><strong>1822 / 1833</strong> — ~30% (NW, Punjab)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.1 Subsidiary Alliance (1798) — Lord Richard Wellesley</h3>
+      <ul class="hand-list hand-check">
+        <li>Promised protection from external aggression; in practice, Indian rulers disbanded independent armies, hosted a permanent <strong>British Resident</strong> &amp; paid troop subsidies (or ceded territory)</li>
+        <li>Rulers could <strong>NOT</strong> employ foreigners or hold independent diplomatic relations without British consent</li>
+        <li><strong>State Order (H–M–T–A–P):</strong> <mark>Hyderabad (1798, 1st — Nizam)</mark> &rarr; Mysore (1799) &rarr; Tanjore (1799) &rarr; Awadh (1801) &rarr; Peshwa (1802)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.2 Doctrine of Lapse (1848–1856) — Lord Dalhousie</h3>
+      <ul class="hand-list hand-arrow">
+        <li>Dependent/protected states without a <strong>natural male heir</strong> lapsed to EIC; adopted sons inherited private property only, not the throne without British approval</li>
+        <li><strong>Order (S–J/S–B–U–J–N):</strong> <strong>Satara (1848, 1st)</strong> &rarr; Jaitpur &amp; Sambalpur (1849) &rarr; Baghat (1850) &rarr; Udaipur (1852) &rarr; Jhansi (1853) &rarr; Nagpur (1854)</li>
+        <li><strong>Traps:</strong> <em>Karauli (1852)</em> rejected by COD &middot; <em>Awadh (1856)</em> = misgovernance (NOT Lapse) &middot; abolished by <strong>Lord Canning (1858)</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.3 Ijaradari System (1772) — Warren Hastings</h3>
+      <ul class="hand-list">
+        <li><strong>Mechanism:</strong> Land revenue collection rights were <strong>auctioned</strong> to the highest bidder (<em>ijaradar</em>) for <strong>5 years</strong> (<em>quinquennial</em>, changed to annual in <strong>1777</strong>)</li>
+        <li><strong>Why It Failed:</strong> Speculative bidders had no stake in long-term farming; harsh extortion ruined Bengal peasants &rarr; replaced by <strong>Permanent Settlement (1793)</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.4 Permanent Settlement / Zamindari / Jagirdari (1793) — Lord Cornwallis</h3>
+      <ul class="hand-list">
+        <li><strong>Planner:</strong> <strong>Sir John Shore</strong> &middot; Area: <mark class="hand-pink">~19%</mark> (Bengal, Bihar, Odisha, UP/Varanasi, N. Carnatic)</li>
+        <li><strong>Terms:</strong> Zamindars became hereditary owners; revenue fixed forever — <strong>10/11 (&asymp;89%) EIC, 1/11 (&asymp;11%) Zamindar</strong>; <mark>Sunset Law</mark> (estate auctioned if unpaid before sunset on due date)</li>
+        <li><strong>Flaw:</strong> Peasant rent was <em>never capped</em>; led to absentee landlordism &amp; heavy exploitation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.5 Ryotwari System (1820) — Lord Francis Hastings</h3>
+      <ul class="hand-list">
+        <li><strong>Architects:</strong> <strong>Sir Thomas Munro</strong> &amp; <em>Capt. Alexander Read</em> &middot; Area: <mark class="hand-blue">~51% (Largest share!)</mark> (Madras, Bombay, Assam, Coorg, Berar)</li>
+        <li><strong>Terms:</strong> Direct tax settlement with the <strong>ryot (peasant)</strong> — no middleman zamindar; land surveyed &amp; revenue reassessed every <strong>20–30 years</strong></li>
+        <li><strong>Flaw:</strong> Excessive tax rates forced peasants into moneylender debt &amp; loss of land</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">2.6 Mahalwari System (1822 / 1833) — Mackenzie &amp; Bentinck</h3>
+      <ul class="hand-list">
+        <li><strong>Architects:</strong> Originally devised by <strong>Holt Mackenzie (1822)</strong>; revised &amp; rolled out under <strong>Lord William Bentinck (1833)</strong> by <em>R. M. Bird</em> &middot; Area: <mark>~30%</mark></li>
+        <li><strong>Regions:</strong> Gangetic Valley, NW Provinces, Central India &amp; Punjab</li>
+        <li><strong>Terms:</strong> <em>&ldquo;Mahal&rdquo;</em> = estate/village; village headman (<strong>Lambardar / Sarpanch</strong>) collected revenue <strong>collectively</strong>; periodically revised</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+[[visual:history-settlement-pyramids]]
+
+<div class="hand-sheet">
+  <h2 class="hand-sec">3. Quick Comparison Table: 3 Land Revenue Systems</h2>
   <table class="hand-table">
     <thead>
       <tr>
@@ -1281,7 +1362,7 @@ export const HISTORY_CH_1_TO_5 = [
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">3. Drawbacks &amp; Economic Impact</h2>
+      <h2 class="hand-sec">4. Drawbacks &amp; Economic Impact</h2>
       <ul class="hand-list hand-arrow">
         <li><strong>Zamindari flaws:</strong> Zamindar's demand from peasants was <em>never capped</em> · Absentee landlordism · Tax higher than in England!</li>
         <li><strong>De-industrialisation:</strong> One-way free trade ruined Indian handlooms &amp; handicrafts</li>
@@ -1306,11 +1387,13 @@ export const HISTORY_CH_1_TO_5 = [
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
       <div>&#x2713; <strong>Princely trick:</strong> E – R – SI – SU – EF</div>
-      <div>&#x2713; <strong>Zamindari:</strong> 1793, Cornwallis (19%)</div>
-      <div>&#x2713; <strong>Sunset Law:</strong> Permanent Settlement</div>
-      <div>&#x2713; <strong>Ryotwari:</strong> 1820, Munro (51% max)</div>
-      <div>&#x2713; <strong>Mahalwari:</strong> Lambardar (30%)</div>
-      <div>&#x2713; <strong>Drain Theory:</strong> Dadabhai Naoroji</div>
+      <div>&#x2713; <strong>Subsidiary Alliance:</strong> Wellesley (1798, Hyderabad)</div>
+      <div>&#x2713; <strong>Doctrine of Lapse:</strong> Dalhousie (1848, Satara)</div>
+      <div>&#x2713; <strong>Ijaradari (1772):</strong> Hastings (land auctioning)</div>
+      <div>&#x2713; <strong>Zamindari (1793):</strong> Cornwallis (19%, Sunset Law)</div>
+      <div>&#x2713; <strong>Ryotwari (1820):</strong> Munro / F. Hastings (51% max)</div>
+      <div>&#x2713; <strong>Mahalwari (1822/33):</strong> Mackenzie / Bentinck (30%)</div>
+      <div>&#x2713; <strong>Drain Theory:</strong> Dadabhai Naoroji &amp; R. C. Dutt</div>
     </div>
   </div>
 
