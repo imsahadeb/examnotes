@@ -115,12 +115,12 @@ function isBnFont(v: string | null): v is BnFontKey {
 }
 
 export function readEnFont(): EnFontKey {
-  if (typeof window === "undefined") return "kalam";
+  if (typeof window === "undefined") return "serif";
   try {
     const v = window.localStorage.getItem(EN_FONT_STORAGE_KEY);
-    return isEnFont(v) ? v : "kalam";
+    return isEnFont(v) ? v : "serif";
   } catch {
-    return "kalam";
+    return "serif";
   }
 }
 
@@ -163,7 +163,7 @@ export function setBnFont(next: BnFontKey) {
 }
 
 export function useLearnFontPrefs() {
-  const [en, setEnState] = useState<EnFontKey>("kalam");
+  const [en, setEnState] = useState<EnFontKey>("serif");
   const [bn, setBnState] = useState<BnFontKey>("hind");
 
   useEffect(() => {

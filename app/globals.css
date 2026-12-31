@@ -545,7 +545,7 @@ body {
 
 /* Base Notebook Design Tokens — real navy pen ink + single font + dynamic size everywhere */
 :root {
-  --nb-font-en: var(--font-kalam), "Segoe Print", cursive;
+  --nb-font-en: var(--font-source-serif), Georgia, serif;
   --nb-font-bn: var(--font-bengali);
   --nb-font: var(--nb-font-en);
   --nb-ink: #172e6e;
@@ -562,6 +562,10 @@ body {
 }
 
 /* Reader Font Preferences (Page Mode, Dashboard Reader & Book Mode) */
+html[data-font-en="kalam"] {
+  --nb-font-en: var(--font-kalam), "Segoe Print", cursive;
+}
+
 html[data-font-en="patrick"] {
   --nb-font-en: var(--font-patrick-hand), "Segoe Print", cursive;
 }
