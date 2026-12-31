@@ -1,0 +1,220 @@
+"use client";
+
+import { useState } from "react";
+import { Loader2 } from "lucide-react";
+
+interface AccountClientProps {
+  name: string | null;
+  email: string | null;
+  provider: string;
+  hasPassword: boolean;
+  emailVerified: boolean;
+}
+
+export function AccountClient({
+  name,
+  email,
+  provider,
+  hasPassword,
+  emailVerified,
+}: AccountClientProps) {
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [pwMsg, setPwMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const [resending, setResending] = useState(false);
+  const [verifyMsg, setVerifyMsg] = useState<string | null>(null);
+
+  async function handleResend() {
+    setVerifyMsg(null);
+    setResending(true);
+    try {
+      const res = await fetch("/api/auth/resend-verification", {
+        method: "POST",
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        alreadyVerified?: boolean;
+      };
+      if (!res.ok) {
+        setVerifyMsg(data.error || "Could not send verification email.");
+      } else if (data.alreadyVerified) {
+        setVerifyMsg("Your email is already verified.");
+      } else {
+        setVerifyMsg("Verification link sent. Please check your inbox.");
+      }
+    } catch {
+      setVerifyMsg("Network error. Please try again.");
+    } finally {
+      setResending(false);
+    }
+  }
+
+  async function handlePasswordChange(e: React.FormEvent) {
+    e.preventDefault();
+    setPwMsg(null);
+    if (newPassword !== confirm) {
+      setPwMsg({ ok: false, text: "New passwords do not match." });
+      return;
+    }
+    setSaving(true);
+    try {
+      const res = await fetch("/api/auth/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        setPwMsg({ ok: false, text: data.error || "Could not change password." });
+      } else {
+        setPwMsg({ ok: true, text: "Password changed successfully." });
+        setCurrentPassword("");
+        setNewPassword("");
+        setConfirm("");
+      }
+    } catch {
+      setPwMsg({ ok: false, text: "Network error. Please try again." });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="border border-[#cbd5e1] border-t-2 border-t-[#1e3a8a] bg-white p-6">
+        <h2 className="text-[15px] font-bold text-[#111827]">Profile</h2>
+        <dl className="mt-4 divide-y divide-[#e2e8f0] text-[13.5px]">
+          <div className="flex justify-between gap-4 py-2.5">
+            <dt className="text-[#64748b]">Name</dt>
+            <dd className="font-medium text-[#111827]">{name || "—"}</dd>
+          </div>
+          <div className="flex justify-between gap-4 py-2.5">
+            <dt className="text-[#64748b]">Email</dt>
+            <dd className="font-medium text-[#111827]">{email || "—"}</dd>
+          </div>
+          <div className="flex justify-between gap-4 py-2.5">
+            <dt className="text-[#64748b]">Sign-in method</dt>
+            <dd className="capitalize font-medium text-[#111827]">
+              {provider === "credentials" ? "Email & Password" : provider}
+            </dd>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 py-2.5">
+            <dt className="text-[#64748b]">Email verification</dt>
+            <dd className="flex items-center gap-3">
+              <span
+                className={`text-[12.5px] font-semibold ${
+                  emailVerified ? "text-[#047857]" : "text-[#b91c1c]"
+                }`}
+              >
+                {emailVerified ? "Verified" : "Not verified"}
+              </span>
+              {!emailVerified && email && (
+                <button
+                  type="button"
+                  disabled={resending}
+                  onClick={handleResend}
+                  className="rounded-[3px] border border-[#cbd5e1] bg-white px-2.5 py-1 text-[12px] font-semibold text-[#1e3a8a] transition hover:border-[#1e3a8a] disabled:opacity-60"
+                >
+                  {resending ? "Sending..." : "Resend link"}
+                </button>
+              )}
+            </dd>
+          </div>
+        </dl>
+        {verifyMsg && (
+          <p className="mt-3 rounded-[3px] border border-[#cbd5e1] bg-[#f8fafc] px-3 py-2 text-[12.5px] text-[#334155]">
+            {verifyMsg}
+          </p>
+        )}
+      </div>
+
+      {hasPassword && (
+        <div className="border border-[#cbd5e1] border-t-2 border-t-[#1e3a8a] bg-white p-6">
+          <h2 className="text-[15px] font-bold text-[#111827]">Change password</h2>
+          <form onSubmit={handlePasswordChange} className="mt-4 space-y-3.5">
+            <div>
+              <label
+                htmlFor="cur-pw"
+                className="mb-1 block text-[12px] font-semibold text-[#334155]"
+              >
+                Current password
+              </label>
+              <input
+                id="cur-pw"
+                type="password"
+                required
+                autoComplete="current-password"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                className="h-10 w-full rounded-[3px] border border-[#cbd5e1] bg-white px-3 text-[13.5px] text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="new-pw"
+                className="mb-1 block text-[12px] font-semibold text-[#334155]"
+              >
+                New password
+              </label>
+              <input
+                id="new-pw"
+                type="password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="At least 8 characters"
+                className="h-10 w-full rounded-[3px] border border-[#cbd5e1] bg-white px-3 text-[13.5px] text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="conf-pw"
+                className="mb-1 block text-[12px] font-semibold text-[#334155]"
+              >
+                Confirm new password
+              </label>
+              <input
+                id="conf-pw"
+                type="password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
+                className="h-10 w-full rounded-[3px] border border-[#cbd5e1] bg-white px-3 text-[13.5px] text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+              />
+            </div>
+
+            {pwMsg && (
+              <div
+                className={`rounded-[3px] border px-3 py-2 text-[12.5px] font-medium ${
+                  pwMsg.ok
+                    ? "border-[#bbf7d0] bg-[#f0fdf4] text-[#14532d]"
+                    : "border-[#fca5a5] bg-[#fef2f2] text-[#991b1b]"
+                }`}
+              >
+                {pwMsg.text}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-[3px] bg-[#1e3a8a] px-5 text-[13.5px] font-semibold text-white transition hover:bg-[#172e6e] disabled:opacity-60"
+            >
+              {saving && <Loader2 className="h-4 w-4 animate-spin" />}
+              <span>Update password</span>
+            </button>
+          </form>
+        </div>
+      )}
+    </div>
+  );
+}

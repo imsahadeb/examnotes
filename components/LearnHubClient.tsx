@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Search } from "lucide-react";
 import { SubjectBookCover } from "@/components/SubjectBookCover";
+import { useLearnQuizStats } from "@/lib/learn-tracking";
 import type { LearningChapter, LearningModule } from "@/lib/types";
 
 const PROGRESS_KEY = "ir_learn_completed_v1";
@@ -62,6 +63,7 @@ export function LearnHubClient({
   const [query, setQuery] = useState(initialQuery);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const completed = useLearnCompleted();
+  const quizStats = useLearnQuizStats();
 
   const chaptersByModule = useMemo(() => {
     const map = new Map<string, LearningChapter[]>();
@@ -122,9 +124,67 @@ export function LearnHubClient({
 
   const publishedTotal = chapters.length;
   const completedCount = chapters.filter((c) => completed.includes(c.id)).length;
+  const completionPct =
+    publishedTotal > 0 ? Math.round((completedCount / publishedTotal) * 100) : 0;
+  const practicedEntries = chapters
+    .map((c) => quizStats[c.id])
+    .filter((s): s is NonNullable<typeof s> => Boolean(s && s.answered > 0));
+  const totalAnswered = practicedEntries.reduce((acc, s) => acc + s.answered, 0);
+  const totalCorrect = practicedEntries.reduce((acc, s) => acc + s.correct, 0);
+  const overallAccuracy =
+    totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
 
   return (
     <div className="space-y-8">
+      {(completedCount > 0 || totalAnswered > 0) && (
+        <div className="rounded-[3px] border border-[#cbd5e1] border-t-2 border-t-[#1e3a8a] bg-[#f8fafc] px-4 py-3.5 sm:px-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-6 text-[13px] tabular-nums">
+              <div>
+                <div className="text-[10.5px] font-bold uppercase tracking-[0.07em] text-[#64748b]">
+                  Chapters Completed
+                </div>
+                <div className="mt-0.5 text-[18px] font-bold text-[#1e3a8a]">
+                  {completedCount}{" "}
+                  <span className="text-[13px] font-medium text-[#64748b]">
+                    / {publishedTotal} ({completionPct}%)
+                  </span>
+                </div>
+              </div>
+              <div className="h-8 w-px bg-[#e2e8f0]" />
+              <div>
+                <div className="text-[10.5px] font-bold uppercase tracking-[0.07em] text-[#64748b]">
+                  Quiz Accuracy
+                </div>
+                <div className="mt-0.5 text-[18px] font-bold text-[#047857]">
+                  {totalAnswered > 0 ? `${overallAccuracy}%` : "—"}
+                  {totalAnswered > 0 && (
+                    <span className="ml-1.5 text-[12.5px] font-medium text-[#64748b]">
+                      ({totalCorrect}/{totalAnswered})
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="h-8 w-px bg-[#e2e8f0]" />
+              <div>
+                <div className="text-[10.5px] font-bold uppercase tracking-[0.07em] text-[#64748b]">
+                  Chapters Practiced
+                </div>
+                <div className="mt-0.5 text-[18px] font-bold text-[#b91c1c]">
+                  {practicedEntries.length}
+                </div>
+              </div>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#e2e8f0] sm:w-44">
+              <div
+                className="h-full bg-[#1e3a8a] transition-all duration-300"
+                style={{ width: `${completionPct}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Clean summary & search bar — no Beginner/Intermediate/Advanced tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e5e7eb] pb-3.5">
         <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-[#475569] tabular-nums">

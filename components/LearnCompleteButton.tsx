@@ -1,26 +1,16 @@
 "use client";
 
 import { CheckCircle2, Circle } from "lucide-react";
-import { readLearnCompleted, useLearnCompleted } from "@/components/LearnHubClient";
+import { useLearnCompleted } from "@/components/LearnHubClient";
+import { setLearnChapterComplete } from "@/lib/learn-tracking";
 import { cn } from "@/lib/utils";
-
-const PROGRESS_KEY = "ir_learn_completed_v1";
 
 export function LearnCompleteButton({ chapterId }: { chapterId: string }) {
   const completed = useLearnCompleted();
   const done = completed.includes(chapterId);
 
   function toggle() {
-    const current = readLearnCompleted();
-    const next = current.includes(chapterId)
-      ? current.filter((id) => id !== chapterId)
-      : [...current, chapterId];
-    try {
-      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage quota errors
-    }
-    window.dispatchEvent(new Event("ir-learn-progress"));
+    setLearnChapterComplete(chapterId, !done, true);
   }
 
   return (

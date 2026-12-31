@@ -56,8 +56,10 @@ import { AdminAnalyticsPanel } from "@/components/AdminAnalyticsPanel";
 import { AdminIntegrationsPanel } from "@/components/AdminIntegrationsPanel";
 import { AdminLearnPanel } from "@/components/AdminLearnPanel";
 import { AdminMenusPanel } from "@/components/AdminMenusPanel";
-import { AdminOverviewPanel } from "@/components/AdminOverviewPanel";
-import { AdminSecurityCard } from "@/components/AdminSecurityCard";
+import { signOut } from "next-auth/react";
+import { AdminExamOverviewPanel } from "@/components/AdminExamOverviewPanel";
+import { AdminSsoPanel } from "@/components/AdminSsoPanel";
+import { AdminUsersPanel } from "@/components/AdminUsersPanel";
 import { ArticleEditorPanel, PageEditorPanel } from "@/components/CmsEditorPanel";
 import { LlmKeysPanel, type LlmSection } from "@/components/LlmKeysPanel";
 import { MarketPulseSettingsCard } from "@/components/MarketPulseSettingsCard";
@@ -107,7 +109,8 @@ type AdminPageView =
   | "site-config"
   | "settings"
   | "secrets"
-  | "security";
+  | "sso"
+  | "users";
 
 interface EnvFlags {
   dbConnected: boolean;
@@ -1358,7 +1361,7 @@ export function AdminDashboard() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#f5f6fa] font-sans text-[15px] font-medium text-[#4b5563]">
         <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-[#be1f24]" />
-        Loading InvestingRadar Admin...
+        Loading ExamNotes Admin...
       </div>
     );
   }
@@ -1555,9 +1558,12 @@ export function AdminDashboard() {
   } else if (view === "secrets") {
     pageTitle = "API Keys & Integrations";
     breadcrumbTail = "Admin Settings › API Keys";
-  } else if (view === "security") {
-    pageTitle = "Security & 2FA";
-    breadcrumbTail = "Admin Settings › Security & 2FA";
+  } else if (view === "sso") {
+    pageTitle = "SSO & Auth Providers";
+    breadcrumbTail = "Settings › SSO & Auth";
+  } else if (view === "users") {
+    pageTitle = "User Management";
+    breadcrumbTail = "Admin Settings › Users";
   }
 
   const sidebarContent = (isMobile: boolean) => {
@@ -1572,19 +1578,25 @@ export function AdminDashboard() {
             className="flex items-center overflow-hidden text-left"
           >
             {compact ? (
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#be1f24] text-[13px] font-black tracking-tight text-white">
-                IR
-              </span>
-            ) : (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src="/logo-investingradar.svg"
-                alt="InvestingRadar"
-                width={408}
-                height={64}
-                decoding="async"
-                className="h-[26px] w-auto select-none"
+                src="/logo-examnotes.svg"
+                alt="ExamNotes"
+                className="h-9 w-9 shrink-0 rounded-lg select-none"
               />
+            ) : (
+              <span className="inline-flex items-center gap-2 select-none">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/logo-examnotes.svg"
+                  alt="ExamNotes"
+                  className="h-8 w-8 shrink-0 rounded-md"
+                />
+                <span className="text-[19px] font-extrabold tracking-tight">
+                  <span className="text-[#b91c1c]">EXAM</span>
+                  <span className="text-[#1e3a8a]">NOTES</span>
+                </span>
+              </span>
             )}
           </button>
           {isMobile && (
@@ -1618,112 +1630,28 @@ export function AdminDashboard() {
             />
           </div>
 
-          {/* Content Group */}
+          {/* Content Group — ExamNotes Only */}
           <div>
             {!compact && (
-              <div className="mb-2 px-3 text-[13px] font-semibold text-[#6b7280]">
+              <div className="mb-2 px-3 text-[12px] font-semibold uppercase tracking-wider text-[#6b7280]">
                 Content
               </div>
             )}
             <div className="space-y-1">
-              <div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (compact) {
-                      navigateTo("articles");
-                    } else if (view !== "articles") {
-                      navigateTo("articles");
-                      setArticlesOpen(true);
-                    } else {
-                      setArticlesOpen((o) => !o);
-                    }
-                  }}
-                  title={compact ? "Articles" : undefined}
-                  className={cn(
-                    "flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-[15px] font-medium transition",
-                    view === "articles"
-                      ? "bg-[#487fff] text-white"
-                      : "text-[#4b5563] hover:bg-[#f5f6fa] hover:text-[#111827]",
-                    compact && "justify-center px-0"
-                  )}
-                >
-                  <FileText className="h-[19px] w-[19px] shrink-0" />
-                  {!compact && (
-                    <>
-                      <span className="flex-1 text-left">Articles</span>
-                      {pendingCount > 0 && (
-                        <span
-                          className={cn(
-                            "rounded-full px-2 py-0.5 text-[11.5px] font-semibold tabular-nums",
-                            view === "articles"
-                              ? "bg-white/20 text-white"
-                              : "bg-[#fff4d6] text-[#d97706]"
-                          )}
-                        >
-                          {pendingCount}
-                        </span>
-                      )}
-                      {articlesOpen ? (
-                        <ChevronDown className="h-4 w-4 opacity-90" />
-                      ) : (
-                        <ChevronRight className="h-4 w-4 opacity-60" />
-                      )}
-                    </>
-                  )}
-                </button>
-                {!compact && articlesOpen && (
-                  <div className="mt-1.5 space-y-0.5 pl-4">
-                    {ARTICLE_SUB_ITEMS.map((sub) => {
-                      const active = view === "articles" && articleFilter === sub.id;
-                      const count =
-                        sub.id === "all"
-                          ? articles.length
-                          : sub.id === "trending"
-                          ? trendingArticlesCount
-                          : sub.id === "published"
-                          ? publishedCount
-                          : sub.id === "draft"
-                          ? draftCount
-                          : sub.id === "flagged"
-                          ? flaggedCount
-                          : rejectedCount;
-                      return (
-                        <button
-                          key={sub.id}
-                          type="button"
-                          onClick={() => {
-                            setArticleFilter(sub.id);
-                            navigateTo("articles");
-                          }}
-                          className={cn(
-                            "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[14.5px] transition",
-                            active
-                              ? "bg-[#f0f5ff] font-medium text-[#111827]"
-                              : "font-normal text-[#4b5563] hover:bg-[#f8faff] hover:text-[#111827]"
-                          )}
-                        >
-                          <span className={cn("h-2 w-2 rounded-full shrink-0", sub.dot)} />
-                          <span className="flex-1 text-left">{sub.label}</span>
-                          <span className="text-[12.5px] tabular-nums text-[#9ca3af]">
-                            {count}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-
               <SidebarItem
                 compact={compact}
-                active={view === "authors"}
-                icon={<Users className="h-[19px] w-[19px]" />}
-                label="Authors"
-                badge={authors.length > 0 ? authors.length : undefined}
-                onClick={() => navigateTo("authors")}
+                active={view === "learn"}
+                icon={<FileText className="h-[19px] w-[19px]" />}
+                label="Study Notes"
+                onClick={() => navigateTo("learn")}
               />
-
+              <SidebarItem
+                compact={compact}
+                active={view === "users"}
+                icon={<Users className="h-[19px] w-[19px]" />}
+                label="Users"
+                onClick={() => navigateTo("users")}
+              />
               <SidebarItem
                 compact={compact}
                 active={view === "pages"}
@@ -1732,7 +1660,6 @@ export function AdminDashboard() {
                 badge={sitePages.length > 0 ? sitePages.length : undefined}
                 onClick={() => navigateTo("pages")}
               />
-
               <SidebarItem
                 compact={compact}
                 active={view === "menus"}
@@ -1741,138 +1668,14 @@ export function AdminDashboard() {
                 badge={navItems.length > 0 ? navItems.length : undefined}
                 onClick={() => navigateTo("menus")}
               />
-
-              <SidebarItem
-                compact={compact}
-                active={view === "learn"}
-                icon={<FileText className="h-[19px] w-[19px]" />}
-                label="Learn"
-                onClick={() => navigateTo("learn")}
-              />
-
-              <SidebarItem
-                compact={compact}
-                active={view === "fetched"}
-                icon={<Inbox className="h-[19px] w-[19px]" />}
-                label="Fetched Feeds"
-                badge={
-                  rawLoaded
-                    ? rawUnprocessedCount > 0
-                      ? rawUnprocessedCount
-                      : undefined
-                    : rawCount > 0
-                    ? rawCount
-                    : undefined
-                }
-                onClick={() => navigateTo("fetched")}
-              />
-
-              <SidebarItem
-                compact={compact}
-                active={view === "sources"}
-                icon={<Rss className="h-[19px] w-[19px]" />}
-                label="News Sources"
-                badge={enabledSourcesCount}
-                onClick={() => navigateTo("sources")}
-              />
             </div>
           </div>
 
-          {/* Automation & AI Group */}
-          <div>
-            {!compact && (
-              <div className="mb-2 px-3 text-[13px] font-semibold text-[#6b7280]">
-                Automation &amp; AI
-              </div>
-            )}
-            <div className="space-y-1">
-              <div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (compact) {
-                      navigateTo("llm");
-                    } else if (view !== "llm") {
-                      navigateTo("llm");
-                      setLlmOpen(true);
-                    } else {
-                      setLlmOpen((o) => !o);
-                    }
-                  }}
-                  title={compact ? "LLM Rotation" : undefined}
-                  className={cn(
-                    "flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-[15px] font-medium transition",
-                    view === "llm"
-                      ? "bg-[#487fff] text-white"
-                      : "text-[#4b5563] hover:bg-[#f5f6fa] hover:text-[#111827]",
-                    compact && "justify-center px-0"
-                  )}
-                >
-                  <KeyRound className="h-[19px] w-[19px] shrink-0" />
-                  {!compact && (
-                    <>
-                      <span className="flex-1 text-left truncate">LLM Rotation</span>
-                      <span
-                        className={cn(
-                          "rounded-full px-2 py-0.5 text-[11.5px] font-semibold tabular-nums",
-                          view === "llm"
-                            ? "bg-white/20 text-white"
-                            : "bg-[#e8f0ff] text-[#487fff]"
-                        )}
-                      >
-                        {llmKeys.filter((k) => k.enabled).length}
-                      </span>
-                      {llmOpen ? (
-                        <ChevronDown className="h-4 w-4 opacity-90" />
-                      ) : (
-                        <ChevronRight className="h-4 w-4 opacity-60" />
-                      )}
-                    </>
-                  )}
-                </button>
-                {!compact && llmOpen && (
-                  <div className="mt-1.5 space-y-0.5 pl-4">
-                    {LLM_SUB_ITEMS.map((sub) => {
-                      const active = view === "llm" && llmSection === sub.id;
-                      return (
-                        <button
-                          key={sub.id}
-                          type="button"
-                          onClick={() => {
-                            setLlmSection(sub.id);
-                            navigateTo("llm");
-                          }}
-                          className={cn(
-                            "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[14.5px] transition",
-                            active
-                              ? "bg-[#f0f5ff] font-medium text-[#111827]"
-                              : "font-normal text-[#4b5563] hover:bg-[#f8faff] hover:text-[#111827]"
-                          )}
-                        >
-                          <span className={cn("h-2 w-2 rounded-full shrink-0", sub.dot)} />
-                          <span className="flex-1 text-left">{sub.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-
-              <SidebarItem
-                compact={compact}
-                active={view === "logs"}
-                icon={<Activity className="h-[19px] w-[19px]" />}
-                label="Pipeline Runs"
-                onClick={() => navigateTo("logs")}
-              />
-            </div>
-          </div>
-
-          {/* Site Config Group (Public Website & Editorial) */}
+          {/* Settings Group — ExamNotes Only */}
           <div>
             {!compact && (
               <div className="mb-2 px-3 text-[12px] font-semibold uppercase tracking-wider text-[#6b7280]">
-                Site Config
+                Settings
               </div>
             )}
             <div className="space-y-1">
@@ -1885,35 +1688,10 @@ export function AdminDashboard() {
               />
               <SidebarItem
                 compact={compact}
-                active={view === "settings"}
-                icon={<Settings className="h-[19px] w-[19px]" />}
-                label="Publishing & AI Rules"
-                onClick={() => navigateTo("settings")}
-              />
-            </div>
-          </div>
-
-          {/* Admin Settings Group (Keys & Owner Security) */}
-          <div>
-            {!compact && (
-              <div className="mb-2 px-3 text-[12px] font-semibold uppercase tracking-wider text-[#6b7280]">
-                Admin Settings
-              </div>
-            )}
-            <div className="space-y-1">
-              <SidebarItem
-                compact={compact}
-                active={view === "secrets"}
+                active={view === "sso"}
                 icon={<KeyRound className="h-[19px] w-[19px]" />}
-                label="API Keys & Integrations"
-                onClick={() => navigateTo("secrets")}
-              />
-              <SidebarItem
-                compact={compact}
-                active={view === "security"}
-                icon={<ShieldCheck className="h-[19px] w-[19px]" />}
-                label="Security & 2FA"
-                onClick={() => navigateTo("security")}
+                label="SSO & Auth"
+                onClick={() => navigateTo("sso")}
               />
             </div>
           </div>
@@ -1937,11 +1715,9 @@ export function AdminDashboard() {
             </div>
             <button
               type="button"
-              onClick={async () => {
-                await fetch("/api/admin/auth/logout", { method: "POST" });
+              onClick={() => {
                 sessionStorage.removeItem("marketdesk_admin_key");
-                router.replace("/admin/login");
-                router.refresh();
+                void signOut({ callbackUrl: "/login" });
               }}
               className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#ebeef3] bg-[#f8fafc] px-3 py-2 text-[13px] font-medium text-[#4b5563] transition hover:border-red-200 hover:bg-red-50 hover:text-[#dc2626]"
             >
@@ -2012,23 +1788,6 @@ export function AdminDashboard() {
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <button
-              type="button"
-              onClick={handleRunPipeline}
-              disabled={isPipelineActive}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#487fff] px-4 py-2 text-[14px] font-medium text-white transition hover:bg-[#376ee8] disabled:opacity-60"
-            >
-              {isPipelineActive ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Play className="h-3.5 w-3.5 fill-current" />
-              )}
-              <span className="hidden sm:inline">
-                {isPipelineActive
-                  ? `Running${liveProgress?.percent ? ` (${liveProgress.percent}%)` : "..."}`
-                  : "Run Pipeline"}
-              </span>
-            </button>
 
             {isPipelineActive && (
               <button
@@ -2151,43 +1910,10 @@ export function AdminDashboard() {
             </div>
           )}
 
-          {/* ==================== OVERVIEW (Zero Config Controls) ==================== */}
+          {/* ==================== EXAMNOTES OVERVIEW ==================== */}
           {view === "overview" && (
-            <AdminOverviewPanel
-              articles={articles}
-              authorsCount={authors.length}
-              sources={sources}
-              logs={logs}
-              envFlags={envFlags}
-              secretsStatus={secretsStatus}
-              isPipelineActive={isPipelineActive}
-              onRunPipeline={handleRunPipeline}
-              onNavigate={(target, filter) => {
-                if (target === "new-article") {
-                  setEditingArticle(null);
-                  navigateTo("articles");
-                  return;
-                }
-                if (target === "articles") {
-                  if (filter) setArticleFilter(filter);
-                  navigateTo("articles");
-                  return;
-                }
-                if (target === "integrations") {
-                  navigateTo("secrets");
-                  return;
-                }
-                if (target === "automation") {
-                  navigateTo("settings");
-                  return;
-                }
-                if (target === "llm") {
-                  setLlmSection("pool");
-                  navigateTo("llm");
-                  return;
-                }
-                navigateTo(target);
-              }}
+            <AdminExamOverviewPanel
+              onNavigate={(target) => navigateTo(target)}
             />
           )}
 
@@ -4655,10 +4381,25 @@ export function AdminDashboard() {
             />
           )}
 
-          {/* ==================== ADMIN SETTINGS: SECURITY & 2FA ==================== */}
-          {view === "security" && (
-            <div className="max-w-4xl space-y-6">
-              <AdminSecurityCard onToast={showToast} />
+          {/* ==================== ADMIN SETTINGS: SSO & AUTH PROVIDERS ==================== */}
+          {view === "sso" && (
+            <div className="space-y-6">
+              <AdminSsoPanel
+                onToast={(msg, kind) =>
+                  showToast(kind === "error" ? "err" : "ok", msg)
+                }
+              />
+            </div>
+          )}
+
+          {/* ==================== ADMIN SETTINGS: USER MANAGEMENT ==================== */}
+          {view === "users" && (
+            <div className="space-y-6">
+              <AdminUsersPanel
+                onToast={(msg, kind) =>
+                  showToast(kind === "error" ? "err" : "ok", msg)
+                }
+              />
             </div>
           )}
 
@@ -5022,32 +4763,6 @@ export function AdminDashboard() {
           )}
         </main>
       </div>
-
-      {/* Floating AI Studio (auto-detects Article vs Page intent) */}
-      <AdminAiFab
-        authHeaders={authHeaders}
-        onError={(msg) => showToast("err", msg)}
-        onCreatedArticle={(created, providerUsed) => {
-          setArticles((prev) => [created, ...prev]);
-          setEditingPage(undefined);
-          setView("articles");
-          setEditingArticle(created);
-          showToast(
-            "ok",
-            `AI created draft article "${created.title}" (${providerUsed}).`
-          );
-        }}
-        onCreatedPage={(created, providerUsed) => {
-          setSitePages((prev) => [created, ...prev]);
-          setEditingArticle(undefined);
-          setView("pages");
-          setEditingPage(created);
-          showToast(
-            "ok",
-            `AI created draft page "${created.title}" (${providerUsed}).`
-          );
-        }}
-      />
     </div>
   );
 }

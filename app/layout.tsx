@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Antonio, Geist_Mono, Hind_Siliguri, Inter, Kalam, Source_Serif_4 } from "next/font/google";
+import { AuthSessionProvider } from "@/components/AuthSessionProvider";
 import { SnowEffect } from "@/components/SnowEffect";
 import { VisitorTracker } from "@/components/VisitorTracker";
 import { getCachedSettings } from "@/lib/public-cache";
@@ -138,10 +139,12 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <SnowEffectLoader />
         </Suspense>
-        <VisitorTracker />
-        <Analytics />
-        <SpeedInsights />
-        {children}
+        <AuthSessionProvider>
+          <VisitorTracker />
+          <Analytics />
+          <SpeedInsights />
+          {children}
+        </AuthSessionProvider>
       </body>
     </html>
   );

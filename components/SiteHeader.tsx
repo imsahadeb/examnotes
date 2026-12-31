@@ -4,6 +4,7 @@ import { Suspense, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronDown, Home, Loader2, Menu, Search, X } from "lucide-react";
+import { HeaderAuthButton } from "@/components/HeaderAuthButton";
 import {
   DrawerMetaSummary,
   HeaderMetaWidget,
@@ -744,6 +745,8 @@ export function SiteHeader({
             <BookOpen className="h-3.5 w-3.5" />
             <span>Study Notes</span>
           </Link>
+
+          <HeaderAuthButton />
         </div>
       </div>
 

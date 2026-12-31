@@ -1,7 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { CheckCircle2, ExternalLink, RotateCcw, XCircle } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { CheckCircle2, ExternalLink, RotateCcw, Volume2, VolumeX, XCircle } from "lucide-react";
+import {
+  isQuizSoundEnabled,
+  playQuizSound,
+  readLearnQuizStats,
+  resetLearnQuizAttempt,
+  saveLearnQuizAttempt,
+  setQuizSoundEnabled,
+  useLearnQuizStats,
+} from "@/lib/learn-tracking";
 import type { LearnQuizItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -9,22 +18,39 @@ type FilterMode = "all" | "pyq" | "practice";
 
 export interface LearnQuizProps {
   items: LearnQuizItem[];
+  /** Optional chapter ID for persistent performance tracking & sync */
+  chapterId?: string;
   /** Optional offset when paginated inside Book Mode */
   startNumber?: number;
   /** Optional total question count shown in header when paginated */
   totalCount?: number;
+  /** Optional full quiz items for accurate scoring when paginated in Book Mode */
+  allItems?: LearnQuizItem[];
   /** Hide filter chips inside compact Book Mode pages */
   compact?: boolean;
 }
 
 export function LearnQuiz({
   items,
+  chapterId,
   startNumber = 1,
   totalCount,
+  allItems,
   compact = false,
 }: LearnQuizProps) {
-  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const quizStatsMap = useLearnQuizStats();
+  const [localAnswers, setLocalAnswers] = useState<Record<number, number>>({});
   const [filter, setFilter] = useState<FilterMode>("all");
+  const [soundOn, setSoundOn] = useState(true);
+
+  useEffect(() => {
+    setSoundOn(isQuizSoundEnabled());
+  }, []);
+
+  const savedAttempt = chapterId ? quizStatsMap[chapterId] : undefined;
+  const answers: Record<number, number> = chapterId
+    ? (savedAttempt?.answers ?? localAnswers)
+    : localAnswers;
 
   const hasPyqTag = useMemo(
     () => items.some((q) => q.isPyq || q.examTag),
@@ -46,13 +72,61 @@ export function LearnQuiz({
       return !q.isPyq;
     });
 
-  const answeredCount = Object.keys(answers).length;
-  const score = items.reduce(
+  const scoringItems = allItems && allItems.length > 0 ? allItems : items;
+  const answeredCount = chapterId
+    ? Object.keys(answers).length
+    : Object.keys(answers).length;
+  const score = scoringItems.reduce(
     (acc, q, idx) => (answers[idx] === q.correctIndex ? acc + 1 : acc),
     0
   );
+  const accuracyPct =
+    answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
 
   const displayTotal = totalCount ?? items.length;
+
+  function handleSelect(origIdx: number, oIdx: number, q: LearnQuizItem) {
+    const globalIdx = startNumber - 1 + origIdx;
+    const isCorrect = oIdx === q.correctIndex;
+    playQuizSound(isCorrect ? "correct" : "wrong");
+
+    if (chapterId) {
+      const currentSaved = readLearnQuizStats()[chapterId]?.answers ?? {};
+      const nextAnswers: Record<number, number> = {
+        ...currentSaved,
+        [globalIdx]: oIdx,
+      };
+      const nextAnswered = Object.keys(nextAnswers).length;
+      const nextCorrect = scoringItems.reduce(
+        (acc, item, idx) => (nextAnswers[idx] === item.correctIndex ? acc + 1 : acc),
+        0
+      );
+      setLocalAnswers(nextAnswers);
+      saveLearnQuizAttempt(chapterId, {
+        answers: nextAnswers,
+        correct: nextCorrect,
+        answered: nextAnswered,
+        total: displayTotal,
+        updatedAt: Date.now(),
+      });
+    } else {
+      setLocalAnswers((prev) => ({ ...prev, [origIdx]: oIdx }));
+    }
+  }
+
+  function handleReset() {
+    setLocalAnswers({});
+    if (chapterId) {
+      resetLearnQuizAttempt(chapterId);
+    }
+  }
+
+  function toggleSound() {
+    const next = !soundOn;
+    setSoundOn(next);
+    setQuizSoundEnabled(next);
+    if (next) playQuizSound("correct");
+  }
 
   return (
     <section
@@ -76,15 +150,34 @@ export function LearnQuiz({
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleSound}
+            title={soundOn ? "Mute quiz sounds" : "Enable quiz sounds"}
+            aria-label={soundOn ? "Mute quiz sounds" : "Enable quiz sounds"}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-[4px] border px-2 py-1 text-[11.5px] font-semibold transition",
+              soundOn
+                ? "border-[#cbd5e1] bg-white text-[#1e3a8a] hover:border-[#1e3a8a]"
+                : "border-[#e2e8f0] bg-[#f8fafc] text-[#94a3b8] hover:text-[#475569]"
+            )}
+          >
+            {soundOn ? (
+              <Volume2 className="h-3.5 w-3.5" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5" />
+            )}
+          </button>
           {answeredCount > 0 && (
             <span className="rounded-[4px] border border-[#1e3a8a]/30 bg-[#eff6ff] px-2.5 py-1 text-[12px] font-bold tabular-nums text-[#1e3a8a]">
               Score: {score} / {answeredCount}
+              {!compact ? ` · ${accuracyPct}%` : ""}
             </span>
           )}
           {answeredCount > 0 && !compact && (
             <button
               type="button"
-              onClick={() => setAnswers({})}
+              onClick={handleReset}
               className="inline-flex items-center gap-1 rounded-[4px] border border-[#cbd5e1] bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#475569] transition hover:border-[#b91c1c] hover:text-[#b91c1c]"
             >
               <RotateCcw className="h-3 w-3" />
@@ -122,7 +215,8 @@ export function LearnQuiz({
 
       <div className="divide-y divide-[#dbeafe]">
         {visibleEntries.map(({ q, origIdx }) => {
-          const picked = answers[origIdx];
+          const globalIdx = startNumber - 1 + origIdx;
+          const picked = chapterId ? answers[globalIdx] : answers[origIdx];
           const isAnswered = picked !== undefined;
           const isCorrect = picked === q.correctIndex;
           const num = startNumber + origIdx;
@@ -182,9 +276,7 @@ export function LearnQuiz({
                       key={oIdx}
                       type="button"
                       disabled={isAnswered}
-                      onClick={() =>
-                        setAnswers((prev) => ({ ...prev, [origIdx]: oIdx }))
-                      }
+                      onClick={() => handleSelect(origIdx, oIdx, q)}
                       className={cn(
                         "flex items-center justify-between gap-2 rounded-md border text-left transition",
                         compact ? "px-2.5 py-1.5 text-[0.92em]" : "px-3 py-2",

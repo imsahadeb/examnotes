@@ -30,6 +30,7 @@ import {
   type BookFlowBlock,
 } from "@/lib/learn-book-pages";
 import { getBengaliChapter, hasBengaliSupport } from "@/lib/learn-bn";
+import { markLearnChapterComplete } from "@/lib/learn-tracking";
 import type {
   LearnQuizItem,
   LearningChapterBnContent,
@@ -848,7 +849,18 @@ function BookReaderOverlay({
 
   useEffect(() => {
     currentPageRef.current = currentPage;
-  }, [currentPage]);
+    const model = pages[Math.max(0, Math.min(pages.length - 1, currentPage))];
+    if (!model || !model.chapterSlug) return;
+    // Auto-mark chapter complete once reader reaches takeaways or quiz page
+    if (model.kind === "takeaways" || model.kind === "quiz") {
+      const chId =
+        props.allChapters?.find((c) => c.slug === model.chapterSlug)?.id ??
+        model.chapterSlug;
+      if (chId) {
+        markLearnChapterComplete(chId);
+      }
+    }
+  }, [currentPage, pages, props.allChapters]);
 
   useEffect(() => {
     pageCountRef.current = pages.length;
@@ -1347,11 +1359,16 @@ function BookReaderOverlay({
     }
 
     if (page.kind === "quiz") {
+      const chId =
+        props.allChapters?.find((c) => c.slug === page.chapterSlug)?.id ??
+        page.chapterSlug;
       return (
         <div className="[&>section]:mt-0 [&>section]:border-0 [&>section]:bg-transparent [&>section]:p-0">
           <LearnQuiz
             key={`${lang}-${page.chapterSlug}-${page.quizStart ?? 1}`}
+            chapterId={chId}
             items={page.quizSlice ?? page.chapterQuiz}
+            allItems={page.chapterQuiz}
             startNumber={page.quizStart ?? 1}
             totalCount={page.chapterQuiz.length}
             compact

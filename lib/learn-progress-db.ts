@@ -1,0 +1,1179 @@
+import crypto from "node:crypto";
+import { getPool, withDbRetry } from "@/lib/pg";
+
+export interface StoredQuizAttempt {
+  answers: Record<number, number>;
+  correct: number;
+  answered: number;
+  total: number;
+  updatedAt: number;
+}
+
+export interface UserLearnProgressPayload {
+  completed: string[];
+  quizStats: Record<string, StoredQuizAttempt>;
+}
+
+const globalForLearnAuth = globalThis as unknown as {
+  __learnProgressSchemaReady?: Promise<void> | null;
+};
+
+export async function ensureLearnProgressSchema(): Promise<void> {
+  if (!globalForLearnAuth.__learnProgressSchemaReady) {
+    globalForLearnAuth.__learnProgressSchemaReady = (async () => {
+      const pool = getPool();
+      await withDbRetry(() =>
+        pool.query(`
+          CREATE TABLE IF NOT EXISTS public.auth_users (
+            id TEXT PRIMARY KEY,
+            email TEXT UNIQUE,
+            name TEXT,
+            image TEXT,
+            password_hash TEXT,
+            email_verified TIMESTAMPTZ,
+            role TEXT NOT NULL DEFAULT 'user',
+            is_blocked BOOLEAN NOT NULL DEFAULT FALSE,
+            provider TEXT NOT NULL,
+            provider_account_id TEXT NOT NULL,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            last_login_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+          );
+
+          ALTER TABLE public.auth_users
+            ADD COLUMN IF NOT EXISTS password_hash TEXT;
+
+          ALTER TABLE public.auth_users
+            ADD COLUMN IF NOT EXISTS email_verified TIMESTAMPTZ;
+
+          ALTER TABLE public.auth_users
+            ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEFAULT 'user';
+
+          ALTER TABLE public.auth_users
+            ADD COLUMN IF NOT EXISTS is_blocked BOOLEAN NOT NULL DEFAULT FALSE;
+
+          CREATE TABLE IF NOT EXISTS public.auth_tokens (
+            token_hash TEXT PRIMARY KEY,
+            user_id TEXT NOT NULL REFERENCES public.auth_users(id) ON DELETE CASCADE,
+            type TEXT NOT NULL,
+            expires_at TIMESTAMPTZ NOT NULL,
+            used_at TIMESTAMPTZ,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+          );
+
+          CREATE INDEX IF NOT EXISTS idx_auth_tokens_user_type
+            ON public.auth_tokens (user_id, type);
+
+          CREATE TABLE IF NOT EXISTS public.auth_provider_settings (
+            provider TEXT PRIMARY KEY,
+            enabled BOOLEAN NOT NULL DEFAULT FALSE,
+            client_id TEXT NOT NULL DEFAULT '',
+            client_secret TEXT NOT NULL DEFAULT '',
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+          );
+
+          CREATE INDEX IF NOT EXISTS idx_auth_users_provider_acct
+            ON public.auth_users (provider, provider_account_id);
+
+          CREATE TABLE IF NOT EXISTS public.user_learn_progress (
+            user_id TEXT NOT NULL REFERENCES public.auth_users(id) ON DELETE CASCADE,
+            chapter_id TEXT NOT NULL,
+            completed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            PRIMARY KEY (user_id, chapter_id)
+          );
+
+          CREATE TABLE IF NOT EXISTS public.user_quiz_attempts (
+            user_id TEXT NOT NULL REFERENCES public.auth_users(id) ON DELETE CASCADE,
+            chapter_id TEXT NOT NULL,
+            answers_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+            correct_count INTEGER NOT NULL DEFAULT 0,
+            answered_count INTEGER NOT NULL DEFAULT 0,
+            total_count INTEGER NOT NULL DEFAULT 0,
+            updated_at BIGINT NOT NULL DEFAULT 0,
+            PRIMARY KEY (user_id, chapter_id)
+          );
+        `)
+      );
+    })().catch((err) => {
+      globalForLearnAuth.__learnProgressSchemaReady = null;
+      throw err;
+    });
+  }
+  await globalForLearnAuth.__learnProgressSchemaReady;
+}
+
+function isAdminEmailConfigured(email: string | null | undefined): boolean {
+  if (!email) return false;
+  const raw = process.env.ADMIN_EMAILS || "";
+  if (!raw.trim()) return false;
+  const list = raw
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  return list.includes(email.trim().toLowerCase());
+}
+
+export async function upsertAuthUser(input: {
+  email?: string | null;
+  name?: string | null;
+  image?: string | null;
+  provider: string;
+  providerAccountId: string;
+}): Promise<{ id: string; role: "user" | "admin"; isBlocked: boolean; isNew: boolean }> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  const cleanEmail = input.email?.trim().toLowerCase() || null;
+  const shouldBeAdmin = isAdminEmailConfigured(cleanEmail);
+
+  return withDbRetry(async () => {
+    if (cleanEmail) {
+      const existingByEmail = await pool.query<{
+        id: string;
+        role: string;
+        is_blocked: boolean;
+      }>(
+        `SELECT id, role, is_blocked FROM public.auth_users WHERE LOWER(email) = $1 LIMIT 1`,
+        [cleanEmail]
+      );
+      if (existingByEmail.rows[0]?.id) {
+        const row = existingByEmail.rows[0];
+        const nextRole = shouldBeAdmin ? "admin" : row.role === "admin" ? "admin" : "user";
+        await pool.query(
+          `UPDATE public.auth_users
+             SET name = COALESCE($2, name),
+                 image = COALESCE($3, image),
+                 role = $4,
+                 email_verified = COALESCE(email_verified, NOW()),
+                 last_login_at = NOW()
+           WHERE id = $1`,
+          [row.id, input.name ?? null, input.image ?? null, nextRole]
+        );
+        return {
+          id: row.id,
+          role: nextRole,
+          isBlocked: Boolean(row.is_blocked),
+          isNew: false,
+        };
+      }
+    }
+
+    const existingByProvider = await pool.query<{
+      id: string;
+      role: string;
+      is_blocked: boolean;
+    }>(
+      `SELECT id, role, is_blocked FROM public.auth_users WHERE provider = $1 AND provider_account_id = $2 LIMIT 1`,
+      [input.provider, input.providerAccountId]
+    );
+    if (existingByProvider.rows[0]?.id) {
+      const row = existingByProvider.rows[0];
+      const nextRole = shouldBeAdmin ? "admin" : row.role === "admin" ? "admin" : "user";
+      await pool.query(
+        `UPDATE public.auth_users
+           SET email = COALESCE($2, email),
+               name = COALESCE($3, name),
+               image = COALESCE($4, image),
+               role = $5,
+               email_verified = COALESCE(email_verified, NOW()),
+               last_login_at = NOW()
+         WHERE id = $1`,
+        [row.id, cleanEmail, input.name ?? null, input.image ?? null, nextRole]
+      );
+      return {
+        id: row.id,
+        role: nextRole,
+        isBlocked: Boolean(row.is_blocked),
+        isNew: false,
+      };
+    }
+
+    const newId = `usr_${crypto.randomBytes(12).toString("hex")}`;
+    const role: "user" | "admin" = shouldBeAdmin ? "admin" : "user";
+    await pool.query(
+      `INSERT INTO public.auth_users (id, email, name, image, email_verified, role, provider, provider_account_id)
+       VALUES ($1, $2, $3, $4, NOW(), $5, $6, $7)`,
+      [
+        newId,
+        cleanEmail,
+        input.name ?? null,
+        input.image ?? null,
+        role,
+        input.provider,
+        input.providerAccountId,
+      ]
+    );
+    return { id: newId, role, isBlocked: false, isNew: true };
+  });
+}
+
+function hashPassword(password: string): string {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const derived = crypto.scryptSync(password, salt, 64).toString("hex");
+  return `${salt}:${derived}`;
+}
+
+function verifyPasswordHash(password: string, stored: string): boolean {
+  const parts = stored.split(":");
+  if (parts.length !== 2) return false;
+  const [salt, expectedHex] = parts;
+  if (!salt || !expectedHex) return false;
+  try {
+    const derived = crypto.scryptSync(password, salt, 64);
+    const expected = Buffer.from(expectedHex, "hex");
+    if (derived.length !== expected.length) return false;
+    return crypto.timingSafeEqual(derived, expected);
+  } catch {
+    return false;
+  }
+}
+
+export async function createEmailUser(input: {
+  name: string;
+  email: string;
+  password: string;
+}): Promise<{ ok: true; id: string } | { ok: false; error: "exists" }> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  const cleanEmail = input.email.trim().toLowerCase();
+  const cleanName = input.name.trim();
+
+  return withDbRetry(async () => {
+    const existing = await pool.query<{ id: string }>(
+      `SELECT id FROM public.auth_users WHERE LOWER(email) = $1 LIMIT 1`,
+      [cleanEmail]
+    );
+    if (existing.rows[0]?.id) {
+      return { ok: false, error: "exists" as const };
+    }
+    const newId = `usr_${crypto.randomBytes(12).toString("hex")}`;
+    const pwHash = hashPassword(input.password);
+    await pool.query(
+      `INSERT INTO public.auth_users (id, email, name, password_hash, provider, provider_account_id)
+       VALUES ($1, $2, $3, $4, 'credentials', $5)`,
+      [newId, cleanEmail, cleanName, pwHash, cleanEmail]
+    );
+    return { ok: true as const, id: newId };
+  });
+}
+
+export async function verifyEmailPassword(
+  email: string,
+  password: string
+): Promise<
+  | {
+      ok: true;
+      user: {
+        id: string;
+        email: string;
+        name: string | null;
+        image: string | null;
+        role: "user" | "admin";
+      };
+    }
+  | { ok: false; reason: "invalid" | "unverified" | "blocked" }
+> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  const cleanEmail = email.trim().toLowerCase();
+
+  return withDbRetry(async () => {
+    const res = await pool.query<{
+      id: string;
+      email: string | null;
+      name: string | null;
+      image: string | null;
+      password_hash: string | null;
+      email_verified: string | null;
+      role: string;
+      is_blocked: boolean;
+    }>(
+      `SELECT id, email, name, image, password_hash, email_verified, role, is_blocked
+         FROM public.auth_users
+        WHERE LOWER(email) = $1
+        LIMIT 1`,
+      [cleanEmail]
+    );
+    const row = res.rows[0];
+    if (!row || !row.password_hash || !row.email) {
+      return { ok: false as const, reason: "invalid" as const };
+    }
+    if (!verifyPasswordHash(password, row.password_hash)) {
+      return { ok: false as const, reason: "invalid" as const };
+    }
+    if (row.is_blocked) {
+      return { ok: false as const, reason: "blocked" as const };
+    }
+    if (!row.email_verified) {
+      return { ok: false as const, reason: "unverified" as const };
+    }
+
+    const nextRole: "user" | "admin" =
+      isAdminEmailConfigured(row.email) || row.role === "admin" ? "admin" : "user";
+    await pool.query(
+      `UPDATE public.auth_users SET last_login_at = NOW(), role = $2 WHERE id = $1`,
+      [row.id, nextRole]
+    );
+    return {
+      ok: true as const,
+      user: {
+        id: row.id,
+        email: row.email,
+        name: row.name,
+        image: row.image,
+        role: nextRole,
+      },
+    };
+  });
+}
+
+function hashToken(rawToken: string): string {
+  return crypto.createHash("sha256").update(rawToken).digest("hex");
+}
+
+export async function createAuthToken(
+  userId: string,
+  type: "verify" | "reset",
+  ttlMinutes: number
+): Promise<string> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  const rawToken = crypto.randomBytes(32).toString("hex");
+  const tokenHash = hashToken(rawToken);
+  const expiresAt = new Date(Date.now() + ttlMinutes * 60_000);
+
+  await withDbRetry(async () => {
+    // Invalidate previous unused tokens of the same type for this user
+    await pool.query(
+      `DELETE FROM public.auth_tokens WHERE user_id = $1 AND type = $2 AND used_at IS NULL`,
+      [userId, type]
+    );
+    await pool.query(
+      `INSERT INTO public.auth_tokens (token_hash, user_id, type, expires_at)
+       VALUES ($1, $2, $3, $4)`,
+      [tokenHash, userId, type, expiresAt.toISOString()]
+    );
+  });
+
+  return rawToken;
+}
+
+export async function consumeVerifyEmailToken(
+  rawToken: string
+): Promise<{ ok: true; email: string | null; name: string | null; wasAlreadyVerified: boolean } | { ok: false }> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  const tokenHash = hashToken(rawToken);
+
+  return withDbRetry(async () => {
+    const res = await pool.query<{ user_id: string }>(
+      `UPDATE public.auth_tokens
+          SET used_at = NOW()
+        WHERE token_hash = $1
+          AND type = 'verify'
+          AND used_at IS NULL
+          AND expires_at > NOW()
+        RETURNING user_id`,
+      [tokenHash]
+    );
+    const userId = res.rows[0]?.user_id;
+    if (!userId) return { ok: false as const };
+
+    const beforeRes = await pool.query<{ email: string | null; name: string | null; email_verified: string | null }>(
+      `SELECT email, name, email_verified FROM public.auth_users WHERE id = $1 LIMIT 1`,
+      [userId]
+    );
+    const wasAlreadyVerified = Boolean(beforeRes.rows[0]?.email_verified);
+
+    const uRes = await pool.query<{ email: string | null; name: string | null }>(
+      `UPDATE public.auth_users
+          SET email_verified = COALESCE(email_verified, NOW())
+        WHERE id = $1
+        RETURNING email, name`,
+      [userId]
+    );
+    return {
+      ok: true as const,
+      email: uRes.rows[0]?.email ?? null,
+      name: uRes.rows[0]?.name ?? null,
+      wasAlreadyVerified,
+    };
+  });
+}
+
+export async function getAuthUserByEmail(
+  email: string
+): Promise<{ id: string; email: string; name: string | null; hasPassword: boolean; emailVerified: boolean } | null> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  const cleanEmail = email.trim().toLowerCase();
+
+  return withDbRetry(async () => {
+    const res = await pool.query<{
+      id: string;
+      email: string;
+      name: string | null;
+      password_hash: string | null;
+      email_verified: string | null;
+    }>(
+      `SELECT id, email, name, password_hash, email_verified
+         FROM public.auth_users
+        WHERE LOWER(email) = $1
+        LIMIT 1`,
+      [cleanEmail]
+    );
+    const r = res.rows[0];
+    if (!r) return null;
+    return {
+      id: r.id,
+      email: r.email,
+      name: r.name,
+      hasPassword: Boolean(r.password_hash),
+      emailVerified: Boolean(r.email_verified),
+    };
+  });
+}
+
+export async function getAuthUserById(
+  userId: string
+): Promise<{
+  id: string;
+  email: string | null;
+  name: string | null;
+  image: string | null;
+  provider: string;
+  role: "user" | "admin";
+  isBlocked: boolean;
+  hasPassword: boolean;
+  emailVerified: boolean;
+} | null> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+
+  return withDbRetry(async () => {
+    const res = await pool.query<{
+      id: string;
+      email: string | null;
+      name: string | null;
+      image: string | null;
+      provider: string;
+      role: string;
+      is_blocked: boolean;
+      password_hash: string | null;
+      email_verified: string | null;
+    }>(
+      `SELECT id, email, name, image, provider, role, is_blocked, password_hash, email_verified
+         FROM public.auth_users
+        WHERE id = $1
+        LIMIT 1`,
+      [userId]
+    );
+    const r = res.rows[0];
+    if (!r) return null;
+    return {
+      id: r.id,
+      email: r.email,
+      name: r.name,
+      image: r.image,
+      provider: r.provider,
+      role: r.role === "admin" ? "admin" : "user",
+      isBlocked: Boolean(r.is_blocked),
+      hasPassword: Boolean(r.password_hash),
+      emailVerified: Boolean(r.email_verified),
+    };
+  });
+}
+
+export interface AdminUserRow {
+  id: string;
+  email: string | null;
+  name: string | null;
+  image: string | null;
+  provider: string;
+  role: "user" | "admin";
+  isBlocked: boolean;
+  emailVerified: boolean;
+  createdAt: string;
+  lastLoginAt: string;
+  completedChapters: number;
+  quizAnswered: number;
+  quizCorrect: number;
+}
+
+export async function listUsersForAdmin(query?: string): Promise<AdminUserRow[]> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  const q = (query || "").trim().toLowerCase();
+
+  return withDbRetry(async () => {
+    const res = await pool.query<{
+      id: string;
+      email: string | null;
+      name: string | null;
+      image: string | null;
+      provider: string;
+      role: string;
+      is_blocked: boolean;
+      email_verified: string | null;
+      created_at: string;
+      last_login_at: string;
+      completed_chapters: string;
+      quiz_answered: string;
+      quiz_correct: string;
+    }>(
+      `SELECT
+         u.id,
+         u.email,
+         u.name,
+         u.image,
+         u.provider,
+         u.role,
+         u.is_blocked,
+         u.email_verified,
+         u.created_at,
+         u.last_login_at,
+         COALESCE(p.cnt, 0) AS completed_chapters,
+         COALESCE(q.answered, 0) AS quiz_answered,
+         COALESCE(q.correct, 0) AS quiz_correct
+       FROM public.auth_users u
+       LEFT JOIN (
+         SELECT user_id, COUNT(*)::int AS cnt
+         FROM public.user_learn_progress
+         GROUP BY user_id
+       ) p ON p.user_id = u.id
+       LEFT JOIN (
+         SELECT user_id, SUM(answered_count)::int AS answered, SUM(correct_count)::int AS correct
+         FROM public.user_quiz_attempts
+         GROUP BY user_id
+       ) q ON q.user_id = u.id
+       WHERE ($1 = '' OR LOWER(COALESCE(u.email, '')) LIKE '%' || $1 || '%' OR LOWER(COALESCE(u.name, '')) LIKE '%' || $1 || '%')
+       ORDER BY u.last_login_at DESC
+       LIMIT 250`,
+      [q]
+    );
+    return res.rows.map((r) => ({
+      id: r.id,
+      email: r.email,
+      name: r.name,
+      image: r.image,
+      provider: r.provider,
+      role: r.role === "admin" ? "admin" : "user",
+      isBlocked: Boolean(r.is_blocked),
+      emailVerified: Boolean(r.email_verified),
+      createdAt: String(r.created_at),
+      lastLoginAt: String(r.last_login_at),
+      completedChapters: Number(r.completed_chapters) || 0,
+      quizAnswered: Number(r.quiz_answered) || 0,
+      quizCorrect: Number(r.quiz_correct) || 0,
+    }));
+  });
+}
+
+export async function getUserActivityForAdmin(userId: string) {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+
+  return withDbRetry(async () => {
+    const [user, compRes, quizRes] = await Promise.all([
+      getAuthUserById(userId),
+      pool.query<{ chapter_id: string; completed_at: string }>(
+        `SELECT chapter_id, completed_at
+           FROM public.user_learn_progress
+          WHERE user_id = $1
+          ORDER BY completed_at DESC`,
+        [userId]
+      ),
+      pool.query<{
+        chapter_id: string;
+        correct_count: number;
+        answered_count: number;
+        total_count: number;
+        updated_at: string | number;
+      }>(
+        `SELECT chapter_id, correct_count, answered_count, total_count, updated_at
+           FROM public.user_quiz_attempts
+          WHERE user_id = $1
+          ORDER BY updated_at DESC`,
+        [userId]
+      ),
+    ]);
+
+    if (!user) return null;
+    return {
+      user,
+      completed: compRes.rows.map((r) => ({
+        chapterId: r.chapter_id,
+        completedAt: String(r.completed_at),
+      })),
+      quizzes: quizRes.rows.map((r) => ({
+        chapterId: r.chapter_id,
+        correct: Number(r.correct_count) || 0,
+        answered: Number(r.answered_count) || 0,
+        total: Number(r.total_count) || 0,
+        updatedAt: Number(r.updated_at) || 0,
+      })),
+    };
+  });
+}
+
+export async function updateUserByAdmin(
+  userId: string,
+  patch: {
+    name?: string;
+    email?: string;
+    isBlocked?: boolean;
+    role?: "user" | "admin";
+    verifyEmail?: boolean;
+  }
+): Promise<{ ok: true } | { ok: false; error: "email_taken" | "not_found" }> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+
+  return withDbRetry(async () => {
+    if (patch.email) {
+      const cleanEmail = patch.email.trim().toLowerCase();
+      const dup = await pool.query<{ id: string }>(
+        `SELECT id FROM public.auth_users WHERE LOWER(email) = $1 AND id <> $2 LIMIT 1`,
+        [cleanEmail, userId]
+      );
+      if (dup.rows[0]?.id) {
+        return { ok: false as const, error: "email_taken" as const };
+      }
+    }
+
+    const sets: string[] = [];
+    const values: unknown[] = [userId];
+    let idx = 2;
+
+    if (patch.name !== undefined) {
+      sets.push(`name = $${idx++}`);
+      values.push(patch.name.trim());
+    }
+    if (patch.email !== undefined) {
+      sets.push(`email = $${idx++}`);
+      values.push(patch.email.trim().toLowerCase());
+    }
+    if (patch.isBlocked !== undefined) {
+      sets.push(`is_blocked = $${idx++}`);
+      values.push(patch.isBlocked);
+    }
+    if (patch.role !== undefined) {
+      sets.push(`role = $${idx++}`);
+      values.push(patch.role);
+    }
+    if (patch.verifyEmail === true) {
+      sets.push(`email_verified = COALESCE(email_verified, NOW())`);
+    }
+
+    if (sets.length === 0) return { ok: true as const };
+
+    const res = await pool.query(
+      `UPDATE public.auth_users SET ${sets.join(", ")} WHERE id = $1`,
+      values
+    );
+    if (res.rowCount === 0) {
+      return { ok: false as const, error: "not_found" as const };
+    }
+    return { ok: true as const };
+  });
+}
+
+export async function deleteUserByAdmin(userId: string): Promise<boolean> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  return withDbRetry(async () => {
+    const res = await pool.query(`DELETE FROM public.auth_users WHERE id = $1`, [userId]);
+    return (res.rowCount ?? 0) > 0;
+  });
+}
+
+export type SsoProviderId = "google" | "github" | "twitter" | "facebook";
+const SSO_PROVIDER_IDS: SsoProviderId[] = ["google", "github", "twitter", "facebook"];
+
+export interface SsoProviderPublic {
+  provider: SsoProviderId;
+  enabled: boolean;
+  clientId: string;
+  hasSecret: boolean;
+  secretMask: string;
+  source: "db" | "env" | "none";
+}
+
+export interface SsoProviderResolved {
+  provider: SsoProviderId;
+  clientId: string;
+  clientSecret: string;
+}
+
+function getEnvSsoCreds(provider: SsoProviderId): { clientId: string; clientSecret: string } {
+  if (provider === "google") {
+    return {
+      clientId: (process.env.AUTH_GOOGLE_ID || "").trim(),
+      clientSecret: (process.env.AUTH_GOOGLE_SECRET || "").trim(),
+    };
+  }
+  if (provider === "github") {
+    return {
+      clientId: (process.env.AUTH_GITHUB_ID || "").trim(),
+      clientSecret: (process.env.AUTH_GITHUB_SECRET || "").trim(),
+    };
+  }
+  if (provider === "twitter") {
+    return {
+      clientId: (process.env.AUTH_TWITTER_ID || "").trim(),
+      clientSecret: (process.env.AUTH_TWITTER_SECRET || "").trim(),
+    };
+  }
+  return {
+    clientId: (process.env.AUTH_FACEBOOK_ID || "").trim(),
+    clientSecret: (process.env.AUTH_FACEBOOK_SECRET || "").trim(),
+  };
+}
+
+function maskSecret(secret: string): string {
+  if (!secret) return "";
+  if (secret.length <= 8) return "••••••••";
+  return `${secret.slice(0, 4)}••••${secret.slice(-4)}`;
+}
+
+let ssoTableReady: Promise<void> | null = null;
+async function ensureSsoTable(): Promise<void> {
+  if (!ssoTableReady) {
+    ssoTableReady = withDbRetry(async () => {
+      const pool = getPool();
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS public.auth_provider_settings (
+          provider TEXT PRIMARY KEY,
+          enabled BOOLEAN NOT NULL DEFAULT FALSE,
+          client_id TEXT NOT NULL DEFAULT '',
+          client_secret TEXT NOT NULL DEFAULT '',
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+      `);
+    }).catch((err) => {
+      ssoTableReady = null;
+      throw err;
+    });
+  }
+  await ssoTableReady;
+}
+
+export async function listSsoProvidersPublic(): Promise<SsoProviderPublic[]> {
+  await ensureLearnProgressSchema();
+  await ensureSsoTable();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query<{
+      provider: string;
+      enabled: boolean;
+      client_id: string;
+      client_secret: string;
+    }>(`SELECT provider, enabled, client_id, client_secret FROM public.auth_provider_settings`)
+  );
+
+  const byId = new Map(res.rows.map((r) => [r.provider, r]));
+
+  return SSO_PROVIDER_IDS.map((provider) => {
+    const dbRow = byId.get(provider);
+    const env = getEnvSsoCreds(provider);
+    if (dbRow) {
+      return {
+        provider,
+        enabled: Boolean(dbRow.enabled),
+        clientId: dbRow.client_id || env.clientId,
+        hasSecret: Boolean(dbRow.client_secret || env.clientSecret),
+        secretMask: maskSecret(dbRow.client_secret || env.clientSecret),
+        source: "db",
+      };
+    }
+    const hasEnv = Boolean(env.clientId && env.clientSecret);
+    return {
+      provider,
+      enabled: hasEnv,
+      clientId: env.clientId,
+      hasSecret: Boolean(env.clientSecret),
+      secretMask: maskSecret(env.clientSecret),
+      source: hasEnv ? "env" : "none",
+    };
+  });
+}
+
+const SSO_CACHE_TTL_MS = 60_000;
+let activeSsoCache: { data: SsoProviderResolved[]; fetchedAt: number } | null = null;
+
+export function invalidateSsoCache(): void {
+  activeSsoCache = null;
+}
+
+export async function getActiveSsoProviders(): Promise<SsoProviderResolved[]> {
+  if (activeSsoCache && Date.now() - activeSsoCache.fetchedAt < SSO_CACHE_TTL_MS) {
+    return activeSsoCache.data;
+  }
+  try {
+    await ensureLearnProgressSchema();
+    await ensureSsoTable();
+    const pool = getPool();
+    const res = await withDbRetry(() =>
+      pool.query<{
+        provider: string;
+        enabled: boolean;
+        client_id: string;
+        client_secret: string;
+      }>(`SELECT provider, enabled, client_id, client_secret FROM public.auth_provider_settings`)
+    );
+    const byId = new Map(res.rows.map((r) => [r.provider, r]));
+    const active: SsoProviderResolved[] = [];
+
+    for (const provider of SSO_PROVIDER_IDS) {
+      const dbRow = byId.get(provider);
+      const env = getEnvSsoCreds(provider);
+      if (dbRow) {
+        if (!dbRow.enabled) continue;
+        const clientId = (dbRow.client_id || env.clientId).trim();
+        const clientSecret = (dbRow.client_secret || env.clientSecret).trim();
+        if (clientId && clientSecret) {
+          active.push({ provider, clientId, clientSecret });
+        }
+      } else if (env.clientId && env.clientSecret) {
+        active.push({
+          provider,
+          clientId: env.clientId,
+          clientSecret: env.clientSecret,
+        });
+      }
+    }
+    activeSsoCache = { data: active, fetchedAt: Date.now() };
+    return active;
+  } catch {
+    // Graceful fallback to env vars if DB is temporarily unavailable
+    return SSO_PROVIDER_IDS.flatMap((provider) => {
+      const env = getEnvSsoCreds(provider);
+      return env.clientId && env.clientSecret
+        ? [{ provider, clientId: env.clientId, clientSecret: env.clientSecret }]
+        : [];
+    });
+  }
+}
+
+export async function saveSsoProviderSetting(input: {
+  provider: SsoProviderId;
+  enabled: boolean;
+  clientId: string;
+  clientSecret?: string;
+}): Promise<void> {
+  await ensureLearnProgressSchema();
+  await ensureSsoTable();
+  const pool = getPool();
+  await withDbRetry(async () => {
+    const existing = await pool.query<{ client_secret: string }>(
+      `SELECT client_secret FROM public.auth_provider_settings WHERE provider = $1 LIMIT 1`,
+      [input.provider]
+    );
+    const nextSecret =
+      typeof input.clientSecret === "string" && input.clientSecret.trim().length > 0
+        ? input.clientSecret.trim()
+        : existing.rows[0]?.client_secret || "";
+
+    await pool.query(
+      `INSERT INTO public.auth_provider_settings (provider, enabled, client_id, client_secret, updated_at)
+       VALUES ($1, $2, $3, $4, NOW())
+       ON CONFLICT (provider) DO UPDATE SET
+         enabled = EXCLUDED.enabled,
+         client_id = EXCLUDED.client_id,
+         client_secret = EXCLUDED.client_secret,
+         updated_at = NOW()`,
+      [input.provider, input.enabled, input.clientId.trim(), nextSecret]
+    );
+  });
+  invalidateSsoCache();
+}
+
+export async function getAdminExamOverview() {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+
+  return withDbRetry(async () => {
+    const [uRes, pRes, qRes, modRes, chRes, recentUsersRes, sso] = await Promise.all([
+      pool.query<{
+        total: string;
+        verified: string;
+        blocked: string;
+        admins: string;
+      }>(`
+        SELECT
+          COUNT(*)::text AS total,
+          COUNT(*) FILTER (WHERE email_verified IS NOT NULL)::text AS verified,
+          COUNT(*) FILTER (WHERE is_blocked = TRUE)::text AS blocked,
+          COUNT(*) FILTER (WHERE role = 'admin')::text AS admins
+        FROM public.auth_users
+      `),
+      pool.query<{ total: string }>(`SELECT COUNT(*)::text AS total FROM public.user_learn_progress`),
+      pool.query<{ answered: string; correct: string }>(`
+        SELECT
+          COALESCE(SUM(answered_count), 0)::text AS answered,
+          COALESCE(SUM(correct_count), 0)::text AS correct
+        FROM public.user_quiz_attempts
+      `),
+      pool.query<{ total: string }>(`SELECT COUNT(*)::text AS total FROM public.learning_modules`).catch(() => ({ rows: [{ total: "0" }] })),
+      pool.query<{ total: string }>(`SELECT COUNT(*)::text AS total FROM public.learning_chapters`).catch(() => ({ rows: [{ total: "0" }] })),
+      pool.query<{
+        id: string;
+        name: string | null;
+        email: string | null;
+        provider: string;
+        role: string;
+        is_blocked: boolean;
+        email_verified: string | null;
+        last_login_at: string;
+      }>(`
+        SELECT id, name, email, provider, role, is_blocked, email_verified, last_login_at
+        FROM public.auth_users
+        ORDER BY last_login_at DESC
+        LIMIT 8
+      `),
+      listSsoProvidersPublic(),
+    ]);
+
+    const u = uRes.rows[0] ?? { total: "0", verified: "0", blocked: "0", admins: "0" };
+    const answered = Number(qRes.rows[0]?.answered || 0);
+    const correct = Number(qRes.rows[0]?.correct || 0);
+
+    return {
+      stats: {
+        totalUsers: Number(u.total) || 0,
+        verifiedUsers: Number(u.verified) || 0,
+        blockedUsers: Number(u.blocked) || 0,
+        adminUsers: Number(u.admins) || 0,
+        completedChapters: Number(pRes.rows[0]?.total || 0),
+        quizAnswered: answered,
+        quizCorrect: correct,
+        quizAccuracy: answered > 0 ? Math.round((correct / answered) * 100) : 0,
+        modulesCount: Number(modRes.rows[0]?.total || 0),
+        chaptersCount: Number(chRes.rows[0]?.total || 0),
+      },
+      recentUsers: recentUsersRes.rows.map((r) => ({
+        id: r.id,
+        name: r.name,
+        email: r.email,
+        provider: r.provider,
+        role: r.role === "admin" ? "admin" : "user",
+        isBlocked: Boolean(r.is_blocked),
+        emailVerified: Boolean(r.email_verified),
+        lastLoginAt: String(r.last_login_at),
+      })),
+      health: {
+        dbConnected: true,
+        resendConfigured: Boolean(process.env.RESEND_API_KEY?.trim()),
+        emailFrom: (process.env.EMAIL_FROM || "").trim().replace(/^['"]|['"]$/g, "") || null,
+        ssoEnabledCount: sso.filter((s) => s.enabled && s.clientId && s.hasSecret).length,
+        ssoTotal: sso.length,
+        ssoProviders: sso.map((s) => ({
+          provider: s.provider,
+          active: s.enabled && Boolean(s.clientId && s.hasSecret),
+        })),
+      },
+    };
+  });
+}
+
+export async function resetUserPasswordWithToken(
+  rawToken: string,
+  newPassword: string
+): Promise<boolean> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  const tokenHash = hashToken(rawToken);
+
+  return withDbRetry(async () => {
+    const res = await pool.query<{ user_id: string }>(
+      `UPDATE public.auth_tokens
+          SET used_at = NOW()
+        WHERE token_hash = $1
+          AND type = 'reset'
+          AND used_at IS NULL
+          AND expires_at > NOW()
+        RETURNING user_id`,
+      [tokenHash]
+    );
+    const userId = res.rows[0]?.user_id;
+    if (!userId) return false;
+
+    const pwHash = hashPassword(newPassword);
+    await pool.query(
+      `UPDATE public.auth_users
+          SET password_hash = $2,
+              email_verified = COALESCE(email_verified, NOW())
+        WHERE id = $1`,
+      [userId, pwHash]
+    );
+    return true;
+  });
+}
+
+export async function changeUserPassword(
+  userId: string,
+  currentPassword: string,
+  newPassword: string
+): Promise<{ ok: true } | { ok: false; error: "not_found" | "wrong_password" | "no_password" }> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+
+  return withDbRetry(async () => {
+    const res = await pool.query<{ password_hash: string | null }>(
+      `SELECT password_hash FROM public.auth_users WHERE id = $1 LIMIT 1`,
+      [userId]
+    );
+    const row = res.rows[0];
+    if (!row) return { ok: false as const, error: "not_found" as const };
+    if (!row.password_hash) return { ok: false as const, error: "no_password" as const };
+    if (!verifyPasswordHash(currentPassword, row.password_hash)) {
+      return { ok: false as const, error: "wrong_password" as const };
+    }
+    const newHash = hashPassword(newPassword);
+    await pool.query(
+      `UPDATE public.auth_users SET password_hash = $2 WHERE id = $1`,
+      [userId, newHash]
+    );
+    return { ok: true as const };
+  });
+}
+
+export async function getUserLearnProgress(
+  userId: string
+): Promise<UserLearnProgressPayload> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+
+  return withDbRetry(async () => {
+    const [compRes, quizRes] = await Promise.all([
+      pool.query<{ chapter_id: string }>(
+        `SELECT chapter_id FROM public.user_learn_progress WHERE user_id = $1`,
+        [userId]
+      ),
+      pool.query<{
+        chapter_id: string;
+        answers_json: Record<string, number>;
+        correct_count: number;
+        answered_count: number;
+        total_count: number;
+        updated_at: string | number;
+      }>(
+        `SELECT chapter_id, answers_json, correct_count, answered_count, total_count, updated_at
+           FROM public.user_quiz_attempts
+          WHERE user_id = $1`,
+        [userId]
+      ),
+    ]);
+
+    const completed = compRes.rows.map((r) => r.chapter_id);
+    const quizStats: Record<string, StoredQuizAttempt> = {};
+    for (const row of quizRes.rows) {
+      const answers: Record<number, number> = {};
+      if (row.answers_json && typeof row.answers_json === "object") {
+        for (const [k, v] of Object.entries(row.answers_json)) {
+          const ki = Number(k);
+          const vi = Number(v);
+          if (Number.isInteger(ki) && Number.isInteger(vi)) {
+            answers[ki] = vi;
+          }
+        }
+      }
+      quizStats[row.chapter_id] = {
+        answers,
+        correct: Number(row.correct_count) || 0,
+        answered: Number(row.answered_count) || 0,
+        total: Number(row.total_count) || 0,
+        updatedAt: Number(row.updated_at) || 0,
+      };
+    }
+
+    return { completed, quizStats };
+  });
+}
+
+export async function setUserChapterCompletion(
+  userId: string,
+  chapterId: string,
+  completed: boolean
+): Promise<void> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  await withDbRetry(async () => {
+    if (completed) {
+      await pool.query(
+        `INSERT INTO public.user_learn_progress (user_id, chapter_id)
+         VALUES ($1, $2)
+         ON CONFLICT (user_id, chapter_id) DO NOTHING`,
+        [userId, chapterId]
+      );
+    } else {
+      await pool.query(
+        `DELETE FROM public.user_learn_progress WHERE user_id = $1 AND chapter_id = $2`,
+        [userId, chapterId]
+      );
+    }
+  });
+}
+
+export async function upsertUserQuizAttempt(
+  userId: string,
+  chapterId: string,
+  attempt: StoredQuizAttempt
+): Promise<void> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  await withDbRetry(async () => {
+    await pool.query(
+      `INSERT INTO public.user_quiz_attempts
+         (user_id, chapter_id, answers_json, correct_count, answered_count, total_count, updated_at)
+       VALUES ($1, $2, $3::jsonb, $4, $5, $6, $7)
+       ON CONFLICT (user_id, chapter_id) DO UPDATE SET
+         answers_json = EXCLUDED.answers_json,
+         correct_count = EXCLUDED.correct_count,
+         answered_count = EXCLUDED.answered_count,
+         total_count = EXCLUDED.total_count,
+         updated_at = EXCLUDED.updated_at
+       WHERE EXCLUDED.updated_at >= public.user_quiz_attempts.updated_at`,
+      [
+        userId,
+        chapterId,
+        JSON.stringify(attempt.answers),
+        attempt.correct,
+        attempt.answered,
+        attempt.total,
+        attempt.updatedAt,
+      ]
+    );
+  });
+}
+
+export async function deleteUserQuizAttempt(
+  userId: string,
+  chapterId: string
+): Promise<void> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  await withDbRetry(async () => {
+    await pool.query(
+      `DELETE FROM public.user_quiz_attempts WHERE user_id = $1 AND chapter_id = $2`,
+      [userId, chapterId]
+    );
+  });
+}
+
+export async function mergeUserLearnProgress(
+  userId: string,
+  input: UserLearnProgressPayload
+): Promise<UserLearnProgressPayload> {
+  await ensureLearnProgressSchema();
+  for (const chapterId of input.completed.slice(0, 200)) {
+    if (chapterId && chapterId.length <= 120) {
+      await setUserChapterCompletion(userId, chapterId, true);
+    }
+  }
+  const entries = Object.entries(input.quizStats).slice(0, 200);
+  for (const [chapterId, attempt] of entries) {
+    if (chapterId && chapterId.length <= 120) {
+      await upsertUserQuizAttempt(userId, chapterId, attempt);
+    }
+  }
+  return getUserLearnProgress(userId);
+}

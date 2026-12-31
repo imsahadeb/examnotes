@@ -1,24 +1,28 @@
+import type { Session } from "next-auth";
 import { NextResponse } from "next/server";
-import {
-  getAdminAuthStatus,
-  isAdminConfigured,
-  isRequestSessionValid,
-  timingSafeEqualStr,
-} from "./admin-auth";
+import { auth } from "@/auth";
+import { timingSafeEqualStr } from "./admin-auth";
+import { getAuthUserById } from "./learn-progress-db";
 import { getAllSecretsStatus, getSecret, listLlmKeysPublic } from "./llm-store";
 import { checkDatabaseHealth } from "./pg";
 
 export async function checkAdminAuth(request: Request): Promise<NextResponse | null> {
-  // 1. Accept authenticated HttpOnly admin session cookie (password + TOTP verified)
+  // 1. Accept authenticated Auth.js session with role === 'admin' and not blocked
   try {
-    if (await isRequestSessionValid(request)) {
-      return null;
+    const session: Session | null = await auth();
+    const userId = (session?.user as { id?: string } | undefined)?.id;
+    if (userId) {
+      const dbUser = await getAuthUserById(userId);
+      if (dbUser && dbUser.role === "admin" && !dbUser.isBlocked) {
+        return null;
+      }
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
   } catch {
     // Fall through to header key check
   }
 
-  // 2. Accept headless ADMIN_API_KEY header (timing-safe comparison)
+  // 2. Accept headless ADMIN_API_KEY header (timing-safe comparison) for scripts/automation
   const expected = await getSecret("admin_api_key");
   const headerKey = (
     request.headers.get("x-admin-key") ||
@@ -30,27 +34,15 @@ export async function checkAdminAuth(request: Request): Promise<NextResponse | n
     return null;
   }
 
-  // 3. Fail closed in production or whenever admin password / key is configured
-  if (process.env.NODE_ENV === "production" || expected) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  try {
-    if (await isAdminConfigured()) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-  } catch {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  return null;
+  // 3. Fail closed
+  return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 }
 
 export async function checkCronAuth(request: Request): Promise<NextResponse | null> {
   const expected = await getSecret("cron_secret");
   if (!expected) return null;
-  const auth = request.headers.get("authorization") || "";
-  const token = auth.replace(/^Bearer\s+/i, "").trim();
+  const authHeader = request.headers.get("authorization") || "";
+  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
   const url = new URL(request.url);
   const queryToken = url.searchParams.get("secret") || "";
   if (token !== expected && queryToken !== expected) {
@@ -60,11 +52,10 @@ export async function checkCronAuth(request: Request): Promise<NextResponse | nu
 }
 
 export async function getEnvCapabilityFlags() {
-  const [dbHealth, secrets, keys, adminSecurity] = await Promise.all([
+  const [dbHealth, secrets, keys] = await Promise.all([
     checkDatabaseHealth(),
     getAllSecretsStatus(),
     listLlmKeysPublic().catch(() => []),
-    getAdminAuthStatus().catch(() => null),
   ]);
 
   const enabledTextKeys = keys.filter(
@@ -99,7 +90,7 @@ export async function getEnvCapabilityFlags() {
     hasSerpApi: secrets.serpapi_api_key.configured,
     hasAdminKey: secrets.admin_api_key.configured,
     hasCronSecret: secrets.cron_secret.configured,
-    adminPasswordConfigured: Boolean(adminSecurity?.configured),
-    adminTotpEnabled: Boolean(adminSecurity?.totpEnabled),
+    adminPasswordConfigured: true,
+    adminTotpEnabled: false,
   };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight, Clock } from "lucide-react";
 import {
@@ -13,6 +13,7 @@ import {
   type BookCatalogModule,
 } from "@/components/LearnBookReader";
 import { LearnCompleteButton } from "@/components/LearnCompleteButton";
+import { markLearnChapterComplete } from "@/lib/learn-tracking";
 import { LearnLangToggle, useLearnLanguage } from "@/components/LearnLanguage";
 import { LearnQuiz } from "@/components/LearnQuiz";
 import { LearnShareButtons } from "@/components/LearnShareButtons";
@@ -269,8 +270,10 @@ export function LearnChapterView({
 
           <LearnQuiz
             key={`${usingBn ? "bn" : "en"}-${chapter.slug}`}
+            chapterId={chapter.id}
             items={activeQuiz}
           />
+          <AutoCompleteSentinel chapterId={chapter.id} />
         </div>
 
         <div className="mt-8 border-t border-[#e5e7eb] px-3 pt-6 sm:mt-10 sm:px-0">
@@ -345,4 +348,33 @@ export function LearnChapterView({
       </aside>
     </div>
   );
+}
+
+function AutoCompleteSentinel({ chapterId }: { chapterId: string }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const doneRef = useRef(false);
+
+  useEffect(() => {
+    doneRef.current = false;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (doneRef.current) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            doneRef.current = true;
+            markLearnChapterComplete(chapterId);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [chapterId]);
+
+  return <div ref={ref} className="h-1 w-full" aria-hidden="true" />;
 }
