@@ -51,13 +51,18 @@ export function useLearnCompleted(): string[] {
   );
 }
 
+export type LearnHubChapterSummary = Pick<
+  LearningChapter,
+  "id" | "moduleId" | "slug" | "chapterNumber" | "title" | "summary"
+>;
+
 export function LearnHubClient({
   modules,
   chapters,
   initialQuery = "",
 }: {
   modules: LearningModule[];
-  chapters: LearningChapter[];
+  chapters: LearnHubChapterSummary[];
   initialQuery?: string;
 }) {
   const [query, setQuery] = useState(initialQuery);
@@ -66,7 +71,7 @@ export function LearnHubClient({
   const quizStats = useLearnQuizStats();
 
   const chaptersByModule = useMemo(() => {
-    const map = new Map<string, LearningChapter[]>();
+    const map = new Map<string, LearnHubChapterSummary[]>();
     for (const c of chapters) {
       const arr = map.get(c.moduleId) ?? [];
       arr.push(c);

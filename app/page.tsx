@@ -43,6 +43,15 @@ async function NotesHubContent({
       : settings.siteName;
   const initialQuery = resolvedParams?.q?.trim() ?? "";
 
+  const lightweightChapters = chapters.map((c) => ({
+    id: c.id,
+    moduleId: c.moduleId,
+    slug: c.slug,
+    chapterNumber: c.chapterNumber,
+    title: c.title,
+    summary: c.summary,
+  }));
+
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <SiteHeader siteName={siteName} />
@@ -58,7 +67,7 @@ async function NotesHubContent({
 
         <LearnHubClient
           modules={modules}
-          chapters={chapters}
+          chapters={lightweightChapters}
           initialQuery={initialQuery}
         />
       </main>
