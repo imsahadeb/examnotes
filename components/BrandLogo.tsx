@@ -76,28 +76,41 @@ export function BrandLogo({
           isDark && !borderOnLight && "ring-1 ring-white/25 rounded-[7px]"
         )}
       />
-      <span
-        className={cn(
-          "font-display font-bold uppercase tracking-[0.03em] leading-none",
-          responsiveCompact
-            ? "text-[20px] sm:text-[23px]"
-            : size === "sm"
-              ? "text-[20px]"
-              : "text-[24px]"
-        )}
-      >
-        {isDefaultName ? (
-          <>
+      <span className="flex flex-col leading-none">
+        <span
+          className={cn(
+            "font-sans font-extrabold tracking-[-0.035em] leading-none",
+            responsiveCompact
+              ? "text-[18.5px] sm:text-[20px]"
+              : size === "sm"
+                ? "text-[18px]"
+                : "text-[20px]"
+          )}
+        >
+          {isDefaultName ? (
+            <>
+              <span className={isDark && !borderOnLight ? "text-white" : "text-[#1e3a8a]"}>
+                Exam
+              </span>
+              <span className={isDark && !borderOnLight ? "text-[#fca5a5]" : "text-[#b91c1c]"}>
+                Notes
+              </span>
+            </>
+          ) : (
             <span className={isDark && !borderOnLight ? "text-white" : "text-[#1e3a8a]"}>
-              Exam
+              {displayName}
             </span>
-            <span className={isDark && !borderOnLight ? "text-[#fca5a5]" : "text-[#b91c1c]"}>
-              Notes
-            </span>
-          </>
-        ) : (
-          <span className={isDark && !borderOnLight ? "text-white" : "text-[#1e3a8a]"}>
-            {displayName}
+          )}
+        </span>
+        {isDefaultName && (
+          <span
+            className={cn(
+              "mt-[3px] font-sans font-semibold uppercase tracking-[0.14em] leading-none",
+              responsiveCompact ? "text-[7.5px] sm:text-[8.5px]" : size === "sm" ? "text-[7.5px]" : "text-[8.5px]",
+              isDark && !borderOnLight ? "text-[#94a3b8]" : "text-[#64748b]"
+            )}
+          >
+            Study Notes &amp; Mocks
           </span>
         )}
       </span>
