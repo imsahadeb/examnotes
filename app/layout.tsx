@@ -2,7 +2,16 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Antonio, Geist_Mono, Hind_Siliguri, Inter, Kalam, Source_Serif_4 } from "next/font/google";
+import {
+  Antonio,
+  Geist_Mono,
+  Hind_Siliguri,
+  Inter,
+  Kalam,
+  Noto_Sans_Bengali,
+  Noto_Serif_Bengali,
+  Source_Serif_4,
+} from "next/font/google";
 import { AuthSessionProvider } from "@/components/AuthSessionProvider";
 import { SnowEffect } from "@/components/SnowEffect";
 import { VisitorTracker } from "@/components/VisitorTracker";
@@ -57,6 +66,18 @@ const hindSiliguri = Hind_Siliguri({
   weight: ["400", "500", "600", "700"],
 });
 
+const notoSansBengali = Noto_Sans_Bengali({
+  variable: "--font-bn-sans",
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const notoSerifBengali = Noto_Serif_Bengali({
+  variable: "--font-bn-serif",
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
@@ -101,9 +122,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sourceSerif.variable} ${antonio.variable} ${geistMono.variable} ${kalam.variable} ${hindSiliguri.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${sourceSerif.variable} ${antonio.variable} ${geistMono.variable} ${kalam.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} ${notoSerifBengali.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#1f2937] font-sans">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var e=localStorage.getItem("ir_learn_font_en_v1");var b=localStorage.getItem("ir_learn_font_bn_v1");if(e==="inter"||e==="serif"||e==="kalam")document.documentElement.dataset.fontEn=e;if(b==="hind"||b==="noto-sans"||b==="noto-serif")document.documentElement.dataset.fontBn=b;}catch(_){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -545,7 +545,9 @@ body {
 
 /* Base Notebook Design Tokens — real navy pen ink + single font + dynamic size everywhere */
 :root {
-  --nb-font: var(--font-kalam), "Segoe Print", cursive;
+  --nb-font-en: var(--font-kalam), "Segoe Print", cursive;
+  --nb-font-bn: var(--font-bengali);
+  --nb-font: var(--nb-font-en);
   --nb-ink: #172e6e;
   --nb-ink-soft: #26418f;
   --nb-navy: #1e3a8a;
@@ -559,9 +561,26 @@ body {
   --nb-hl-pink: #fce7f3;
 }
 
-/* Crisp Bengali font pairing (Hind Siliguri for Bangla + Kalam for English terms) */
+/* Reader Font Preferences (Page Mode, Dashboard Reader & Book Mode) */
+html[data-font-en="inter"] {
+  --nb-font-en: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[data-font-en="serif"] {
+  --nb-font-en: var(--font-source-serif), Georgia, serif;
+}
+
+html[data-font-bn="noto-sans"] {
+  --nb-font-bn: var(--font-bn-sans);
+}
+
+html[data-font-bn="noto-serif"] {
+  --nb-font-bn: var(--font-bn-serif);
+}
+
+/* Crisp Bengali font pairing (selected Bangla font + active English font for English terms) */
 [data-lang="bn"] {
-  --nb-font: var(--font-bengali), var(--font-kalam), sans-serif;
+  --nb-font: var(--nb-font-bn), var(--nb-font-en), sans-serif;
 }
 
 [data-lang="bn"] .ir-nb-article,
@@ -1003,7 +1022,7 @@ body {
   margin: 0 0 0.7rem;
   padding-bottom: 0.3rem;
   border-bottom: 2px solid #1e3a8a;
-  font-family: var(--font-kalam), "Segoe Print", cursive !important;
+  font-family: var(--nb-font) !important;
 }
 
 .rich-prose .hand-sheet-title,

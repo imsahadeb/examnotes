@@ -30,6 +30,11 @@ import {
   type BookFlowBlock,
 } from "@/lib/learn-book-pages";
 import { getBengaliChapter, hasBengaliSupport } from "@/lib/learn-bn";
+import {
+  BN_FONT_OPTIONS,
+  EN_FONT_OPTIONS,
+  useLearnFontPrefs,
+} from "@/lib/learn-font-prefs";
 import { markLearnChapterComplete, useLearnQuizStats } from "@/lib/learn-tracking";
 import type {
   LearnQuizItem,
@@ -329,6 +334,7 @@ function BookReaderOverlay({
     }
   });
   const [aaMenuOpen, setAaMenuOpen] = useState(false);
+  const { en: fontEn, bn: fontBn, setEn: setFontEn, setBn: setFontBn } = useLearnFontPrefs();
   const [expandedModuleSlug, setExpandedModuleSlug] = useState<string>(
     props.moduleSlug
   );
@@ -575,10 +581,7 @@ function BookReaderOverlay({
       measurer.style.width = `${innerW}px`;
       measurer.style.setProperty("--nb-fs", `${fontSize}px`);
       measurer.style.fontSize = `${fontSize}px`;
-      measurer.style.fontFamily =
-        lang === "bn"
-          ? "var(--font-bengali), var(--font-kalam), sans-serif"
-          : "var(--nb-font)";
+      measurer.style.fontFamily = "var(--nb-font)";
       measurer.style.lineHeight = lang === "bn" ? "1.58" : "1.46";
       measurer.style.visibility = "hidden";
       measurer.style.pointerEvents = "none";
@@ -699,7 +702,7 @@ function BookReaderOverlay({
           currentPageRef.current / (pageCountRef.current - 1);
       }
 
-      const nextKey = `${props.moduleSlug}-l${lang}-n${displayChapters.length}-${bookBox.w}x${bookBox.h}-f${fontSize}-p${totalMeasuredPages}`;
+      const nextKey = `${props.moduleSlug}-l${lang}-n${displayChapters.length}-${bookBox.w}x${bookBox.h}-f${fontSize}-en${fontEn}-bn${fontBn}-p${totalMeasuredPages}`;
       setFlowPages((prev) =>
         prev?.key === nextKey ? prev : { key: nextKey, bySlug }
       );
@@ -707,7 +710,7 @@ function BookReaderOverlay({
 
     const raf = window.requestAnimationFrame(runMeasure);
     return () => window.cancelAnimationFrame(raf);
-  }, [displayChapters, lang, props.moduleSlug, bookBox.w, bookBox.h, fontSize, props.visuals]);
+  }, [displayChapters, lang, props.moduleSlug, bookBox.w, bookBox.h, fontSize, fontEn, fontBn, props.visuals]);
 
   const { pages, chapterStartPages } = useMemo<{
     pages: BookPageModel[];
@@ -1560,18 +1563,18 @@ function BookReaderOverlay({
             {pageLabel}
           </span>
 
-          {/* Mobile/Tablet Aa Settings Trigger */}
+          {/* Font & Reading Settings Trigger (mobile + desktop) */}
           <button
             type="button"
             onClick={() => setAaMenuOpen((o) => !o)}
             aria-expanded={aaMenuOpen}
             aria-label="Reading settings"
-            title="Font & paper theme"
+            title="Fonts, size & paper theme"
             className={cn(
-              "inline-flex h-8 items-center justify-center rounded-[3px] border px-2.5 text-[12px] font-bold transition md:hidden",
+              "inline-flex h-8 items-center justify-center rounded-[3px] border px-2.5 text-[12px] font-bold transition",
               aaMenuOpen
                 ? "border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c]"
-                : "border-[#d1d5db] bg-white text-[#374151]"
+                : "border-[#d1d5db] bg-white text-[#374151] hover:border-[#b91c1c] hover:text-[#b91c1c]"
             )}
           >
             Aa
@@ -1664,14 +1667,60 @@ function BookReaderOverlay({
         />
       </header>
 
-      {/* Mobile/Tablet Aa Settings Popover */}
+      {/* Aa Font & Reading Settings Popover */}
       {aaMenuOpen && (
-        <div className="fixed inset-0 z-[85] md:hidden" onClick={() => setAaMenuOpen(false)}>
+        <div className="fixed inset-0 z-[85]" onClick={() => setAaMenuOpen(false)}>
           <div
-            className="absolute right-2.5 top-[52px] w-[240px] rounded-[6px] border border-[#e5e7eb] bg-white p-3.5 shadow-2xl space-y-3"
+            className="absolute right-2.5 top-[52px] w-[264px] rounded-[6px] border border-[#cbd5e1] bg-white p-3.5 shadow-2xl space-y-3 md:right-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div>
+              <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.07em] text-[#64748b]">
+                English Font
+              </div>
+              <div className="grid grid-cols-3 gap-1">
+                {EN_FONT_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setFontEn(opt.id)}
+                    style={{ fontFamily: opt.cssFamily }}
+                    className={cn(
+                      "rounded-[3px] border px-1.5 py-1.5 text-[11px] leading-tight transition",
+                      fontEn === opt.id
+                        ? "border-[#b91c1c] bg-[#fef2f2] font-bold text-[#b91c1c]"
+                        : "border-[#cbd5e1] bg-white font-medium text-[#334155] hover:border-[#1e3a8a]"
+                    )}
+                  >
+                    {opt.id === "kalam" ? "Hand" : opt.id === "inter" ? "Sans" : "Serif"}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.07em] text-[#64748b]">
+                Bengali Font (বাংলা)
+              </div>
+              <div className="grid grid-cols-3 gap-1">
+                {BN_FONT_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setFontBn(opt.id)}
+                    style={{ fontFamily: opt.cssFamily }}
+                    className={cn(
+                      "rounded-[3px] border px-1 py-1.5 text-[11px] leading-tight transition",
+                      fontBn === opt.id
+                        ? "border-[#b91c1c] bg-[#fef2f2] font-bold text-[#b91c1c]"
+                        : "border-[#cbd5e1] bg-white font-medium text-[#334155] hover:border-[#1e3a8a]"
+                    )}
+                  >
+                    {opt.id === "hind" ? "Hind" : opt.id === "noto-sans" ? "Noto Sans" : "Noto Serif"}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="md:hidden">
               <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.07em] text-[#64748b]">
                 Text Size
               </div>
@@ -1695,7 +1744,7 @@ function BookReaderOverlay({
                 </button>
               </div>
             </div>
-            <div>
+            <div className="md:hidden">
               <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.07em] text-[#64748b]">
                 Paper Theme
               </div>
@@ -1739,7 +1788,7 @@ function BookReaderOverlay({
                 {soundOn ? "ON" : "OFF"}
               </button>
             </div>
-            <div className="text-center text-[11px] text-[#64748b]">
+            <div className="text-center text-[11px] text-[#64748b] md:hidden">
               Swipe left or right to turn pages
             </div>
           </div>

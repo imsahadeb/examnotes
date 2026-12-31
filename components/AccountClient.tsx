@@ -7,6 +7,11 @@ import {
   playQuizSound,
   setQuizSoundEnabled,
 } from "@/lib/learn-tracking";
+import {
+  BN_FONT_OPTIONS,
+  EN_FONT_OPTIONS,
+  useLearnFontPrefs,
+} from "@/lib/learn-font-prefs";
 
 interface AccountClientProps {
   name: string | null;
@@ -32,6 +37,7 @@ export function AccountClient({
   const [resending, setResending] = useState(false);
   const [verifyMsg, setVerifyMsg] = useState<string | null>(null);
   const [soundOn, setSoundOn] = useState(true);
+  const { en: fontEn, bn: fontBn, setEn: setFontEn, setBn: setFontBn } = useLearnFontPrefs();
 
   useEffect(() => {
     setSoundOn(isQuizSoundEnabled());
@@ -172,6 +178,112 @@ export function AccountClient({
             {verifyMsg}
           </p>
         )}
+      </div>
+
+      <div className="border border-[#cbd5e1] border-t-2 border-t-[#1e3a8a] bg-white p-6">
+        <h2 className="text-[15px] font-bold text-[#111827]">Reading fonts</h2>
+        <p className="mt-1 text-[12.5px] text-[#64748b]">
+          Applies across Page Mode, Dashboard Reader, and Book Mode. Saved automatically in this browser.
+        </p>
+
+        <div className="mt-4 space-y-4">
+          <div>
+            <div className="mb-2 text-[12px] font-semibold text-[#334155]">
+              English font
+            </div>
+            <div className="grid gap-2 sm:grid-cols-3">
+              {EN_FONT_OPTIONS.map((opt) => {
+                const active = fontEn === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setFontEn(opt.id)}
+                    aria-pressed={active}
+                    className={`rounded-[3px] border px-3 py-2.5 text-left transition ${
+                      active
+                        ? "border-[#b91c1c] bg-[#fef2f2]"
+                        : "border-[#cbd5e1] bg-white hover:border-[#1e3a8a]"
+                    }`}
+                  >
+                    <div
+                      className={`text-[13px] font-semibold ${
+                        active ? "text-[#b91c1c]" : "text-[#111827]"
+                      }`}
+                    >
+                      {opt.label}
+                    </div>
+                    <div
+                      style={{ fontFamily: opt.cssFamily }}
+                      className="mt-1 text-[14px] leading-snug text-[#172e6e]"
+                    >
+                      {opt.preview}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="border-t border-[#e2e8f0] pt-4">
+            <div className="mb-2 text-[12px] font-semibold text-[#334155]">
+              Bengali font (বাংলা)
+            </div>
+            <div className="grid gap-2 sm:grid-cols-3">
+              {BN_FONT_OPTIONS.map((opt) => {
+                const active = fontBn === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setFontBn(opt.id)}
+                    aria-pressed={active}
+                    className={`rounded-[3px] border px-3 py-2.5 text-left transition ${
+                      active
+                        ? "border-[#b91c1c] bg-[#fef2f2]"
+                        : "border-[#cbd5e1] bg-white hover:border-[#1e3a8a]"
+                    }`}
+                  >
+                    <div
+                      className={`text-[13px] font-semibold ${
+                        active ? "text-[#b91c1c]" : "text-[#111827]"
+                      }`}
+                    >
+                      {opt.label}
+                    </div>
+                    <div
+                      style={{ fontFamily: opt.cssFamily }}
+                      className="mt-1 text-[14px] leading-snug text-[#172e6e]"
+                    >
+                      {opt.preview}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="rounded-[3px] border border-[#e2e8f0] bg-[#f8fafc] px-4 py-3 text-[14px] leading-relaxed text-[#172e6e]">
+            <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#64748b]">
+              Live preview
+            </div>
+            <p
+              style={{
+                fontFamily: EN_FONT_OPTIONS.find((o) => o.id === fontEn)?.cssFamily,
+              }}
+            >
+              The Regulating Act of 1773 laid the foundation of central administration in India.
+            </p>
+            <p
+              className="mt-1"
+              style={{
+                fontFamily: BN_FONT_OPTIONS.find((o) => o.id === fontBn)?.cssFamily,
+              }}
+            >
+              ১৭৭৩ সালের রেগুলেটিং অ্যাক্ট ভারতে কেন্দ্রীয় প্রশাসনের ভিত্তি স্থাপন করেছিল।
+            </p>
+          </div>
+        </div>
       </div>
 
       {hasPassword && (

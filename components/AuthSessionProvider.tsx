@@ -3,10 +3,15 @@
 import { useEffect, useRef } from "react";
 import { SessionProvider, useSession } from "next-auth/react";
 import { mergeLocalProgressWithServer } from "@/lib/learn-tracking";
+import { applyFontPrefsToDocument } from "@/lib/learn-font-prefs";
 
 function ProgressSyncOnSignIn() {
   const { status, data } = useSession();
   const syncedUserRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    applyFontPrefsToDocument();
+  }, []);
 
   useEffect(() => {
     if (status !== "authenticated") {
