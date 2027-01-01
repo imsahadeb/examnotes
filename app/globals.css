@@ -1788,12 +1788,24 @@ mark.ir-user-hl.ir-user-hl-flash {
   height: auto;
 }
 
+.ir-stf-page:not(.ir-stf-cover-front):not(.ir-stf-cover-back) {
+  cursor: grab;
+}
+
 .ir-book-page-scroll {
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   -webkit-user-select: text;
   user-select: text;
   cursor: text;
+}
+
+/* Disable text selection ONLY while actively dragging a book page edge/corner */
+body.ir-book-flipping .ir-book-page-scroll,
+body.ir-book-flipping .ir-stf-page {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  cursor: grabbing !important;
 }
 
 .rich-prose .hand-table tbody tr:nth-child(even),

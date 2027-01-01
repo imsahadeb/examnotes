@@ -74,7 +74,7 @@ export function isIgnoredNode(node: Node): boolean {
   if (!el) return true;
   if (
     el.closest(
-      "#quick-quiz, [data-quiz-interactive], script, style, button, input, textarea, select, [data-hl-ui]"
+      "script, style, button, input, textarea, select, [data-hl-ui]"
     )
   ) {
     return true;

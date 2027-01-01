@@ -61,6 +61,7 @@ export function BookHighlightsOverlay({
   const [editing, setEditing] = useState<ActiveEdit | null>(null);
   const [editNote, setEditNote] = useState("");
   const touchStartRef = useRef<{ x: number; y: number; t: number } | null>(null);
+  const isDraggingFlipRef = useRef(false);
 
   useEffect(() => {
     setMounted(true);
@@ -130,19 +131,27 @@ export function BookHighlightsOverlay({
     [byChapter]
   );
 
-  // Native capture-phase guard (runs BEFORE page-flip's native listeners on .stf__block!)
-  // + selection toolbar + click-to-edit + touch horizontal swipe-to-flip.
+  // Native capture-phase guard on `document` (survives `key={pageInstanceKey}` remounts!)
+  // Runs BEFORE page-flip's native listeners on .stf__block!
   useEffect(() => {
-    const root = bookRootRef.current;
-    if (!root) return;
+    const getRoot = () => bookRootRef.current;
 
-    const shouldBlockFlip = (target: Element | null, clientX: number | null, isTouch: boolean): boolean => {
-      if (!target || !root.contains(target)) return false;
+    const shouldBlockFlip = (
+      target: Element | null,
+      clientX: number | null,
+      isTouch: boolean
+    ): boolean => {
+      const root = getRoot();
+      if (!root || !target || !root.contains(target)) return false;
       if (
         target.closest(
-          "button, a, input, label, select, textarea, table, #quick-quiz, [data-quiz-interactive], mark.ir-user-hl, [data-hl-ui]"
+          "button, a, input, label, select, textarea, table, mark.ir-user-hl, [data-hl-ui]"
         )
       ) {
+        return true;
+      }
+      // Keep quiz container interactive without flipping on tap/drag inside questions
+      if (target.closest("#quick-quiz, [data-quiz-interactive]")) {
         return true;
       }
       const pageEl = target.closest(".ir-stf-page") as HTMLElement | null;
@@ -157,21 +166,47 @@ export function BookHighlightsOverlay({
       return true;
     };
 
+    const endDragFlip = (clientX?: number, clientY?: number, synthesizeMouseUp = false) => {
+      if (!isDraggingFlipRef.current) return;
+      isDraggingFlipRef.current = false;
+      document.body.classList.remove("ir-book-flipping");
+      if (synthesizeMouseUp) {
+        window.dispatchEvent(
+          new MouseEvent("mouseup", {
+            bubbles: true,
+            cancelable: true,
+            clientX: clientX ?? 0,
+            clientY: clientY ?? 0,
+          })
+        );
+      }
+    };
+
     const onMouseDownCapture = (e: MouseEvent) => {
+      const root = getRoot();
       const target = e.target as Element | null;
       if (!target?.closest("[data-hl-ui]")) {
         setPending(null);
         if (!target?.closest("mark.ir-user-hl")) setEditing(null);
       }
+      if (!root || !target || !root.contains(target)) return;
       if (shouldBlockFlip(target, e.clientX, false)) {
         // Stop page-flip's native mousedown (which calls preventDefault & flips pages!)
         // Deliberately DO NOT call e.preventDefault() so native text selection works!
+        isDraggingFlipRef.current = false;
         e.stopPropagation();
+      } else {
+        // Allowed edge/corner drag — lock text selection until release so page-flip never gets stuck mid-air
+        isDraggingFlipRef.current = true;
+        document.body.classList.add("ir-book-flipping");
+        window.getSelection()?.removeAllRanges();
       }
     };
 
     const onTouchStartCapture = (e: TouchEvent) => {
+      const root = getRoot();
       const target = e.target as Element | null;
+      if (!root || !target || !root.contains(target)) return;
       if (e.touches.length === 1) {
         const t = e.touches[0];
         touchStartRef.current = { x: t.clientX, y: t.clientY, t: Date.now() };
@@ -181,7 +216,37 @@ export function BookHighlightsOverlay({
       }
     };
 
+    const onDragStart = (e: DragEvent) => {
+      if (isDraggingFlipRef.current) {
+        e.preventDefault();
+      }
+    };
+
+    const onWindowMouseMove = (e: MouseEvent) => {
+      // If mouse button was released outside browser or swallowed by a drag, force-finish the flip
+      if (isDraggingFlipRef.current && e.buttons === 0) {
+        endDragFlip(e.clientX, e.clientY, true);
+      }
+    };
+
+    const onWindowMouseUp = () => {
+      if (isDraggingFlipRef.current) {
+        // page-flip's own window mouseup runs cleanly; just release the selection lock
+        endDragFlip(undefined, undefined, false);
+      }
+    };
+
+    const onWindowPointerCancel = (e: PointerEvent) => {
+      endDragFlip(e.clientX, e.clientY, true);
+    };
+
+    const onWindowBlur = () => {
+      endDragFlip(0, 0, true);
+    };
+
     const handleSelection = () => {
+      const root = getRoot();
+      if (!root) return;
       const sel = window.getSelection();
       if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
       const range = sel.getRangeAt(0);
@@ -238,10 +303,18 @@ export function BookHighlightsOverlay({
       });
     };
 
-    const onMouseUpCapture = () => window.setTimeout(handleSelection, 15);
+    const onMouseUpCapture = () => {
+      if (isDraggingFlipRef.current) return;
+      window.setTimeout(handleSelection, 15);
+    };
+
     const onTouchEndCapture = (e: TouchEvent) => {
       const start = touchStartRef.current;
       touchStartRef.current = null;
+      const root = getRoot();
+      if (!root) return;
+      const target = e.target as Element | null;
+      if (!target || !root.contains(target)) return;
       const sel = window.getSelection();
       const hasSel = Boolean(sel && !sel.isCollapsed && sel.toString().trim().length >= 2);
       if (hasSel) {
@@ -261,6 +334,8 @@ export function BookHighlightsOverlay({
     };
 
     const onClickCapture = (e: MouseEvent) => {
+      const root = getRoot();
+      if (!root) return;
       const mark = (e.target as Element | null)?.closest(
         "mark.ir-user-hl"
       ) as HTMLElement | null;
@@ -280,28 +355,29 @@ export function BookHighlightsOverlay({
       });
     };
 
-    const onDocDown = (e: MouseEvent) => {
-      const target = e.target as Element | null;
-      if (target?.closest("[data-hl-ui]")) return;
-      if (!target?.closest("mark.ir-user-hl")) setEditing(null);
-      // Clear pending toolbar when clicking outside the toolbar (selection starts fresh)
-      setPending(null);
-    };
-
-    // Attach mousedown & touchstart in CAPTURE phase on root (parent of page-flip's .stf__block!)
-    root.addEventListener("mousedown", onMouseDownCapture, true);
-    root.addEventListener("touchstart", onTouchStartCapture, true);
-    root.addEventListener("mouseup", onMouseUpCapture, true);
-    root.addEventListener("touchend", onTouchEndCapture, true);
-    root.addEventListener("click", onClickCapture, true);
-    document.addEventListener("mousedown", onDocDown);
+    // Attach on `document` in CAPTURE phase so remounting `key={pageInstanceKey}` never drops the guard!
+    document.addEventListener("mousedown", onMouseDownCapture, true);
+    document.addEventListener("touchstart", onTouchStartCapture, true);
+    document.addEventListener("mouseup", onMouseUpCapture, true);
+    document.addEventListener("touchend", onTouchEndCapture, true);
+    document.addEventListener("click", onClickCapture, true);
+    document.addEventListener("dragstart", onDragStart, true);
+    window.addEventListener("mousemove", onWindowMouseMove, true);
+    window.addEventListener("mouseup", onWindowMouseUp, false);
+    window.addEventListener("pointercancel", onWindowPointerCancel, true);
+    window.addEventListener("blur", onWindowBlur);
     return () => {
-      root.removeEventListener("mousedown", onMouseDownCapture, true);
-      root.removeEventListener("touchstart", onTouchStartCapture, true);
-      root.removeEventListener("mouseup", onMouseUpCapture, true);
-      root.removeEventListener("touchend", onTouchEndCapture, true);
-      root.removeEventListener("click", onClickCapture, true);
-      document.removeEventListener("mousedown", onDocDown);
+      endDragFlip(undefined, undefined, false);
+      document.removeEventListener("mousedown", onMouseDownCapture, true);
+      document.removeEventListener("touchstart", onTouchStartCapture, true);
+      document.removeEventListener("mouseup", onMouseUpCapture, true);
+      document.removeEventListener("touchend", onTouchEndCapture, true);
+      document.removeEventListener("click", onClickCapture, true);
+      document.removeEventListener("dragstart", onDragStart, true);
+      window.removeEventListener("mousemove", onWindowMouseMove, true);
+      window.removeEventListener("mouseup", onWindowMouseUp, false);
+      window.removeEventListener("pointercancel", onWindowPointerCancel, true);
+      window.removeEventListener("blur", onWindowBlur);
     };
   }, [bookRootRef, findItemById, onFlipNext, onFlipPrev]);
 

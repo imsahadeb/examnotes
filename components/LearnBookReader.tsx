@@ -2210,8 +2210,8 @@ function BookReaderOverlay({
             props.allChapters?.find((c) => c.slug === activeChapterSlug)?.id ??
             activeBookChapterId
           }
-          lang={lang}
-          renderKey={`${pages.length}-${currentPage}-${fontSize}-${fontEn}-${fontBn}-${lang}`}
+          lang={supportsBn ? lang : "en"}
+          renderKey={`${pageInstanceKey}-${pages.length}-${currentPage}-${fontSize}-${fontEn}-${fontBn}-${supportsBn ? lang : "en"}`}
           onFlipPrev={flipPrev}
           onFlipNext={flipNext}
         />
