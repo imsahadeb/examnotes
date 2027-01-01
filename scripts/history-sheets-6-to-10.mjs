@@ -1059,6 +1059,27 @@ export const HISTORY_CH_6_TO_10 = [
   <p class="hand-note"><strong>Important Exam Note:</strong> <strong>Bal Gangadhar Tilak</strong> was <strong>NEVER</strong> elected President of the INC. Also do not confuse <strong>Rash Behari <u>Ghosh</u></strong> (1907 Surat President) with <strong>Rash Behari <u>Bose</u></strong> (revolutionary, INA).</p>
 
   <h2 class="hand-sec">3. Moderate Phase vs. Extremist Phase (1885–1907)</h2>
+  <div style="margin:0.5rem 0 0.75rem;border:1px solid #cbd5e1;border-radius:4px;background:#ffffff;padding:0.75rem 0.85rem;font-family:var(--font-inter),ui-sans-serif,system-ui,sans-serif;">
+    <div style="text-align:center;">
+      <span style="display:inline-block;border:1.5px solid #1e3a8a;background:#eff6ff;color:#1e3a8a;font-weight:700;font-size:12px;padding:3px 12px;border-radius:3px;">Indian National Congress (1885) &middot; Split at Surat (1907)</span>
+    </div>
+    <div style="display:flex;justify-content:center;gap:0;height:14px;">
+      <div style="width:50%;border-right:1px solid #94a3b8;border-bottom:1px solid #94a3b8;border-bottom-left-radius:0;"></div>
+      <div style="width:50%;border-bottom:1px solid #94a3b8;"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.5rem;">
+      <div style="border:1px solid #bfdbfe;border-top:2px solid #1e3a8a;background:#f8fafc;border-radius:3px;padding:0.5rem 0.65rem;font-size:12px;line-height:1.45;color:#1e293b;">
+        <div style="font-weight:700;color:#1e3a8a;margin-bottom:4px;">Moderates (1885–1905)</div>
+        <div>A. O. Hume &middot; W. C. Bonnerjee &middot; G. K. Gokhale &middot; Dadabhai Naoroji &middot; G. Subramania Iyer &middot; M. G. Ranade &middot; Badruddin Tyabji &middot; Madan Mohan Malaviya</div>
+        <div style="margin-top:4px;font-size:11px;color:#475569;"><em>3 Ps: Prayer, Petition, Protest</em></div>
+      </div>
+      <div style="border:1px solid #fecaca;border-top:2px solid #b91c1c;background:#fef2f2;border-radius:3px;padding:0.5rem 0.65rem;font-size:12px;line-height:1.45;color:#1e293b;">
+        <div style="font-weight:700;color:#b91c1c;margin-bottom:4px;">Extremists (1905 onwards)</div>
+        <div>Lala Lajpat Rai &middot; Bipin Chandra Pal &middot; Bal Gangadhar Tilak &middot; Aurobindo Ghosh</div>
+        <div style="margin-top:4px;font-size:11px;color:#7f1d1d;"><em>Surat Split (1907) &middot; Pres.: Dr. Rash Behari Ghosh</em></div>
+      </div>
+    </div>
+  </div>
       <div class="hand-float-pair"><div class="hand-mini-fig"><img src="/learn/history-leaders/dadabhai-naoroji.jpg" alt="Dadabhai Naoroji" loading="lazy" /><div class="hand-mini-cap">Dadabhai Naoroji</div></div><div class="hand-mini-fig"><img src="/learn/history-leaders/gopal-krishna-gokhale.jpg" alt="G. K. Gokhale" loading="lazy" /><div class="hand-mini-cap">G. K. Gokhale</div></div></div>
   <table class="hand-table">
     <thead>
@@ -1071,19 +1092,25 @@ export const HISTORY_CH_6_TO_10 = [
       <tr>
         <td><strong>Moderates (1885–1905)</strong><br /><em>Method: 3 Ps — Prayer, Petition, Protest</em></td>
         <td>
-          <strong>A. O. Hume</strong> (Founder &amp; Gen. Sec.) · <strong>W. C. Bonnerjee</strong> (1st Session President)<br />
-          <strong>G. K. Gokhale:</strong> Political guru of Mahatma Gandhi; newspaper: <strong><em>Sudharak</em></strong><br />
-          <strong>Dadabhai Naoroji:</strong> <strong>3&times; INC President</strong> · <em>&ldquo;Grand Old Man of India&rdquo;</em> · 1st Indian MP in British Parliament · Paper: <strong><em>Voice of India</em></strong> · Book: <strong><em>Poverty and Un-British Rule in India</em></strong> (Drain Theory)<br />
-          <strong>G. Subramania Iyer:</strong> <em>&ldquo;Grand Old Man of South India&rdquo;</em> · Founded <strong><em>The Hindu</em></strong> (English), <strong><em>Swadesamitran</em></strong> (Tamil) &amp; <strong>Madras Mahajana Sabha</strong><br />
-          <strong>Others:</strong> <strong>M. G. Ranade</strong>, <strong>Badruddin Tyabji</strong>, <strong>Madan Mohan Malaviya</strong>, Pherozeshah Mehta, S. N. Banerjee
+          <strong>A. O. Hume</strong> (Founder &amp; Gen. Sec.) · <strong>W. C. Bonnerjee</strong> (1st Session President, 1885)<br />
+          <strong>G. K. Gokhale:</strong> Political guru of Mahatma Gandhi; paper: <strong><em>Sudharak</em></strong> · Founded <strong>Servants of India Society (1905)</strong><br />
+          <strong>Dadabhai Naoroji:</strong> <strong>3&times; INC President (1886 Calcutta, 1893 Lahore, 1906 Calcutta)</strong> · <em>&ldquo;Grand Old Man of India&rdquo;</em> · 1st Indian MP in British Parliament · Paper: <strong><em>Voice of India</em></strong> · Book: <strong><em>Poverty and Un-British Rule in India</em></strong> (Drain Theory)<br />
+          <strong>G. Subramania Iyer:</strong> <em>&ldquo;Grand Old Man of South India&rdquo;</em> · Founded <strong><em>The Hindu</em> (1878)</strong>, <strong><em>Swadesamitran</em> (1882)</strong> &amp; <strong>Madras Mahajana Sabha (1884)</strong><br />
+          <strong>Others:</strong> <strong>M. G. Ranade</strong>, <strong>Badruddin Tyabji</strong> (1st Muslim Pres., 1887), <strong>Madan Mohan Malaviya</strong>, Pherozeshah Mehta, S. N. Banerjee
         </td>
       </tr>
       <tr>
         <td><strong>Extremists (1905 onwards)</strong><br /><em>Passive resistance, Swadeshi &amp; Boycott</em></td>
-        <td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" /><span>
+        <td>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <img class="hand-gg-photo" src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" />
+            <img class="hand-gg-photo" src="/learn/history-leaders/bipin-chandra-pal.jpg" alt="Bipin Chandra Pal" loading="lazy" />
+            <img class="hand-gg-photo" src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="Bal Gangadhar Tilak" loading="lazy" />
+            <img class="hand-gg-photo" src="/learn/history-leaders/aurobindo-ghosh.jpg" alt="Aurobindo Ghosh" loading="lazy" />
+          </div>
           <strong>Lala Lajpat Rai</strong> (Punjab) · <strong>Bipin Chandra Pal</strong> (Bengal) · <strong>Bal Gangadhar Tilak</strong> (Maharashtra) · <strong>Aurobindo Ghosh</strong> (Bengal)<br />
-          <em>Split from Moderates at the <strong>Surat Session (1907)</strong> under <strong>Rash Behari Ghosh</strong></em>
-        </span></div></td>
+          <em>Split from Moderates at the <strong>Surat Session (1907)</strong> under <strong>Dr. Rash Behari Ghosh</strong></em>
+        </td>
       </tr>
     </tbody>
   </table>

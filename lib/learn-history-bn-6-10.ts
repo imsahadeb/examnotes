@@ -1039,6 +1039,27 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   <p class="hand-note"><strong>গুরুত্বপূর্ণ নোট:</strong> <strong>বাল গঙ্গাধর তিলক</strong> <strong>কখনোই</strong> INC সভাপতি নির্বাচিত হননি। এছাড়া <strong>রাসবিহারী <u>ঘোষ</u></strong> (1907 সুরাট সভাপতি) এবং <strong>রাসবিহারী <u>বসু</u></strong> (বিপ্লবী, INA)-কে গুলিয়ে ফেলবেন না।</p>
 
   <h2 class="hand-sec">3. Moderate Phase vs. Extremist Phase (1885–1907)</h2>
+  <div style="margin:0.5rem 0 0.75rem;border:1px solid #cbd5e1;border-radius:4px;background:#ffffff;padding:0.75rem 0.85rem;font-family:var(--font-bengali),var(--font-inter),sans-serif;">
+    <div style="text-align:center;">
+      <span style="display:inline-block;border:1.5px solid #1e3a8a;background:#eff6ff;color:#1e3a8a;font-weight:700;font-size:12px;padding:3px 12px;border-radius:3px;">Indian National Congress (1885) &middot; সুরাট বিভাজন (1907)</span>
+    </div>
+    <div style="display:flex;justify-content:center;gap:0;height:14px;">
+      <div style="width:50%;border-right:1px solid #94a3b8;border-bottom:1px solid #94a3b8;"></div>
+      <div style="width:50%;border-bottom:1px solid #94a3b8;"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.5rem;">
+      <div style="border:1px solid #bfdbfe;border-top:2px solid #1e3a8a;background:#f8fafc;border-radius:3px;padding:0.5rem 0.65rem;font-size:12px;line-height:1.45;color:#1e293b;">
+        <div style="font-weight:700;color:#1e3a8a;margin-bottom:4px;">নরমপন্থী (1885–1905)</div>
+        <div>A. O. Hume &middot; W. C. Bonnerjee &middot; G. K. Gokhale &middot; Dadabhai Naoroji &middot; G. Subramania Iyer &middot; M. G. Ranade &middot; Badruddin Tyabji &middot; মদনমোহন মালব্য</div>
+        <div style="margin-top:4px;font-size:11px;color:#475569;"><em>3 Ps: Prayer, Petition, Protest</em></div>
+      </div>
+      <div style="border:1px solid #fecaca;border-top:2px solid #b91c1c;background:#fef2f2;border-radius:3px;padding:0.5rem 0.65rem;font-size:12px;line-height:1.45;color:#1e293b;">
+        <div style="font-weight:700;color:#b91c1c;margin-bottom:4px;">চরমপন্থী (1905 থেকে)</div>
+        <div>লালা লাজপত রায় &middot; বিপিনচন্দ্র পাল &middot; বাল গঙ্গাধর তিলক &middot; অরবিন্দ ঘোষ</div>
+        <div style="margin-top:4px;font-size:11px;color:#7f1d1d;"><em>সুরাট অধিবেশন (1907) &middot; সভাপতি: ড. রাসবিহারী ঘোষ</em></div>
+      </div>
+    </div>
+  </div>
       <div class="hand-float-pair"><div class="hand-mini-fig"><img src="/learn/history-leaders/dadabhai-naoroji.jpg" alt="Dadabhai Naoroji" loading="lazy" /><div class="hand-mini-cap">Dadabhai Naoroji</div></div><div class="hand-mini-fig"><img src="/learn/history-leaders/gopal-krishna-gokhale.jpg" alt="G. K. Gokhale" loading="lazy" /><div class="hand-mini-cap">G. K. Gokhale</div></div></div>
   <table class="hand-table">
     <thead>
@@ -1051,19 +1072,25 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
       <tr>
         <td><strong>নরমপন্থী (1885–1905)</strong><br /><em>পদ্ধতি: 3 Ps — Prayer, Petition, Protest</em></td>
         <td>
-          <strong>A. O. Hume</strong> (প্রতিষ্ঠাতা ও সাধারণ সম্পাদক) · <strong>W. C. Bonnerjee</strong> (1ম অধিবেশনের সভাপতি)<br />
-          <strong>G. K. Gokhale:</strong> গান্ধীজির রাজনৈতিক গুরু; পত্রিকা: <strong><em>Sudharak</em></strong><br />
-          <strong>Dadabhai Naoroji:</strong> <strong>3 বার INC সভাপতি</strong> · <em>&ldquo;Grand Old Man of India&rdquo;</em> · ব্রিটিশ পার্লামেন্টে 1ম ভারতীয় MP · পত্রিকা: <strong><em>Voice of India</em></strong> · বই: <strong><em>Poverty and Un-British Rule in India</em></strong><br />
-          <strong>G. Subramania Iyer:</strong> <em>&ldquo;Grand Old Man of South India&rdquo;</em> · প্রতিষ্ঠা: <strong><em>The Hindu</em></strong>, <strong><em>Swadesamitran</em></strong> (তামিল) ও <strong>Madras Mahajana Sabha</strong><br />
-          <strong>অন্যান্য:</strong> <strong>M. G. Ranade</strong>, <strong>Badruddin Tyabji</strong>, <strong>মদনমোহন মালব্য</strong>, Pherozeshah Mehta, S. N. Banerjee
+          <strong>A. O. Hume</strong> (প্রতিষ্ঠাতা ও সাধারণ সম্পাদক) · <strong>W. C. Bonnerjee</strong> (1ম অধিবেশনের সভাপতি, 1885)<br />
+          <strong>G. K. Gokhale:</strong> গান্ধীজির রাজনৈতিক গুরু; পত্রিকা: <strong><em>Sudharak</em></strong> · প্রতিষ্ঠা: <strong>Servants of India Society (1905)</strong><br />
+          <strong>Dadabhai Naoroji:</strong> <strong>3 বার INC সভাপতি (1886 কলকাতা, 1893 লাহোর, 1906 কলকাতা)</strong> · <em>&ldquo;Grand Old Man of India&rdquo;</em> · ব্রিটিশ পার্লামেন্টে 1ম ভারতীয় MP · পত্রিকা: <strong><em>Voice of India</em></strong> · বই: <strong><em>Poverty and Un-British Rule in India</em></strong><br />
+          <strong>G. Subramania Iyer:</strong> <em>&ldquo;Grand Old Man of South India&rdquo;</em> · প্রতিষ্ঠা: <strong><em>The Hindu</em> (1878)</strong>, <strong><em>Swadesamitran</em> (1882)</strong> ও <strong>Madras Mahajana Sabha (1884)</strong><br />
+          <strong>অন্যান্য:</strong> <strong>M. G. Ranade</strong>, <strong>Badruddin Tyabji</strong> (1ম মুসলিম সভাপতি, 1887), <strong>মদনমোহন মালব্য</strong>, Pherozeshah Mehta, S. N. Banerjee
         </td>
       </tr>
       <tr>
         <td><strong>চরমপন্থী (1905 থেকে)</strong><br /><em>স্বদেশী, বয়কট ও নিষ্ক্রিয় প্রতিরোধ</em></td>
-        <td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" /><span>
+        <td>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <img class="hand-gg-photo" src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" />
+            <img class="hand-gg-photo" src="/learn/history-leaders/bipin-chandra-pal.jpg" alt="Bipin Chandra Pal" loading="lazy" />
+            <img class="hand-gg-photo" src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="Bal Gangadhar Tilak" loading="lazy" />
+            <img class="hand-gg-photo" src="/learn/history-leaders/aurobindo-ghosh.jpg" alt="Aurobindo Ghosh" loading="lazy" />
+          </div>
           <strong>লালা লাজপত রায়</strong> (পাঞ্জাব) · <strong>বিপিনচন্দ্র পাল</strong> (বাংলা) · <strong>বাল গঙ্গাধর তিলক</strong> (মহারাষ্ট্র) · <strong>অরবিন্দ ঘোষ</strong> (বাংলা)<br />
-          <em><strong>1907 সুরাট অধিবেশনে</strong> (সভাপতি <strong>রাসবিহারী ঘোষ</strong>) নরমপন্থীদের থেকে আলাদা হয়</em>
-        </span></div></td>
+          <em><strong>1907 সুরাট অধিবেশনে</strong> (সভাপতি <strong>ড. রাসবিহারী ঘোষ</strong>) নরমপন্থীদের থেকে আলাদা হয়</em>
+        </td>
       </tr>
     </tbody>
   </table>
