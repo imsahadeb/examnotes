@@ -11,7 +11,6 @@ const bodySchema = z.object({
   text: z.string().trim().min(2).max(400),
   context: z.string().trim().max(400).optional(),
   lang: z.enum(["en", "bn"]).default("en"),
-  mode: z.enum(["summary", "mnemonic", "mcq"]).default("summary"),
 });
 
 export interface ExplainMcqPayload {
@@ -19,6 +18,12 @@ export interface ExplainMcqPayload {
   options: [string, string, string, string];
   answerIndex: number;
   explanation: string;
+}
+
+export interface ExplainBundlePayload {
+  overview: string;
+  mnemonic: string;
+  mcq: ExplainMcqPayload | null;
 }
 
 const RATE_WINDOW_MS = 60_000;
@@ -29,13 +34,14 @@ const COOLDOWN_RATE_MS = 60_000;
 const COOLDOWN_MISSING_MS = 5 * 60_000;
 const MODEL_ID_RE = /^[a-zA-Z0-9._-]+$/;
 
-type CacheEntry =
-  | { kind: "text"; answer: string; at: number }
-  | { kind: "mcq"; mcq: ExplainMcqPayload; at: number };
+interface CacheEntry {
+  bundle: ExplainBundlePayload;
+  at: number;
+}
 
 const globalExplain = globalThis as unknown as {
   __examNotesExplainRate?: Map<string, number[]>;
-  __examNotesExplainCacheV3?: Map<string, CacheEntry>;
+  __examNotesExplainCacheV4?: Map<string, CacheEntry>;
   __examNotesModelCursor?: number;
   __examNotesModelCooldown?: Map<string, number>;
 };
@@ -101,7 +107,7 @@ function checkRateLimit(userId: string): boolean {
 }
 
 function readCache(key: string): CacheEntry | null {
-  const map = globalExplain.__examNotesExplainCacheV3;
+  const map = globalExplain.__examNotesExplainCacheV4;
   if (!map) return null;
   const hit = map.get(key);
   if (!hit) return null;
@@ -113,10 +119,10 @@ function readCache(key: string): CacheEntry | null {
 }
 
 function writeCache(key: string, entry: CacheEntry) {
-  if (!globalExplain.__examNotesExplainCacheV3) {
-    globalExplain.__examNotesExplainCacheV3 = new Map();
+  if (!globalExplain.__examNotesExplainCacheV4) {
+    globalExplain.__examNotesExplainCacheV4 = new Map();
   }
-  const map = globalExplain.__examNotesExplainCacheV3;
+  const map = globalExplain.__examNotesExplainCacheV4;
   if (map.size >= MAX_CACHE) {
     const oldest = map.keys().next().value;
     if (oldest) map.delete(oldest);
@@ -124,15 +130,13 @@ function writeCache(key: string, entry: CacheEntry) {
   map.set(key, entry);
 }
 
-function buildGenerationConfig(model: string, isJson: boolean) {
+function buildGenerationConfig(model: string) {
   const m = model.toLowerCase();
   const config: Record<string, unknown> = {
-    temperature: isJson ? 0.3 : 0.25,
-    maxOutputTokens: 1200,
+    temperature: 0.25,
+    maxOutputTokens: 1600,
+    responseMimeType: "application/json",
   };
-  if (isJson) {
-    config.responseMimeType = "application/json";
-  }
   if (
     m.startsWith("gemma-4") ||
     m.startsWith("gemini-3") ||
@@ -151,7 +155,30 @@ function buildGenerationConfig(model: string, isJson: boolean) {
   return config;
 }
 
-function parseMcqJson(raw: string): ExplainMcqPayload | null {
+function normalizeMcq(raw: unknown): ExplainMcqPayload | null {
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw as {
+    question?: unknown;
+    options?: unknown;
+    answerIndex?: unknown;
+    explanation?: unknown;
+  };
+  if (typeof obj.question !== "string" || !obj.question.trim()) return null;
+  if (!Array.isArray(obj.options) || obj.options.length !== 4) return null;
+  const opts = obj.options.map((o) => String(o ?? "").trim());
+  if (opts.some((o) => !o)) return null;
+  const idx = Number(obj.answerIndex);
+  if (!Number.isInteger(idx) || idx < 0 || idx > 3) return null;
+  return {
+    question: obj.question.trim(),
+    options: [opts[0], opts[1], opts[2], opts[3]],
+    answerIndex: idx,
+    explanation:
+      typeof obj.explanation === "string" ? obj.explanation.trim() : "",
+  };
+}
+
+function parseBundleJson(raw: string): ExplainBundlePayload | null {
   const stripped = raw
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
@@ -162,24 +189,17 @@ function parseMcqJson(raw: string): ExplainMcqPayload | null {
 
   try {
     const obj = JSON.parse(stripped.slice(start, end + 1)) as {
-      question?: unknown;
-      options?: unknown;
-      answerIndex?: unknown;
-      explanation?: unknown;
+      overview?: unknown;
+      mnemonic?: unknown;
+      mcq?: unknown;
     };
-    if (typeof obj.question !== "string" || !obj.question.trim()) return null;
-    if (!Array.isArray(obj.options) || obj.options.length !== 4) return null;
-    const opts = obj.options.map((o) => String(o ?? "").trim());
-    if (opts.some((o) => !o)) return null;
-    const idx = Number(obj.answerIndex);
-    if (!Number.isInteger(idx) || idx < 0 || idx > 3) return null;
-    return {
-      question: obj.question.trim(),
-      options: [opts[0], opts[1], opts[2], opts[3]],
-      answerIndex: idx,
-      explanation:
-        typeof obj.explanation === "string" ? obj.explanation.trim() : "",
-    };
+    const overview =
+      typeof obj.overview === "string" ? obj.overview.trim() : "";
+    if (!overview) return null;
+    const mnemonic =
+      typeof obj.mnemonic === "string" ? obj.mnemonic.trim() : "";
+    const mcq = normalizeMcq(obj.mcq);
+    return { overview, mnemonic, mcq };
   } catch {
     return null;
   }
@@ -210,16 +230,14 @@ export async function POST(req: Request) {
     );
   }
 
-  const { text, context, lang, mode } = parsed.data;
-  const cacheKey = `v3::${mode}::${lang}::${text.toLowerCase()}::${(context || "")
+  const { text, context, lang } = parsed.data;
+  const cacheKey = `v4::all::${lang}::${text.toLowerCase()}::${(context || "")
     .slice(0, 60)
     .toLowerCase()}`;
   const cached = readCache(cacheKey);
   if (cached) {
     return NextResponse.json(
-      cached.kind === "mcq"
-        ? { mode: "mcq", mcq: cached.mcq, cached: true }
-        : { mode, explanation: cached.answer, cached: true },
+      { ...cached.bundle, cached: true },
       { headers: { "Cache-Control": "no-store" } }
     );
   }
@@ -258,58 +276,31 @@ export async function POST(req: Request) {
 
   const langRule =
     lang === "bn"
-      ? "Write in clear, natural Bengali (বাংলা) while keeping standard English exam terms/dates/names in brackets where helpful."
+      ? "Write in clear, natural Bengali (বাংলা), keeping standard English exam terms/dates/names in brackets where helpful."
       : "Write in clear, concise English.";
 
-  const prompt =
-    mode === "mcq"
-      ? [
-          "You are an Indian government exam question setter (UPSC, SSC, Railways, State PSC).",
-          langRule,
-          'Return ONLY valid JSON with this exact shape: {"question": "...", "options": ["A", "B", "C", "D"], "answerIndex": 0, "explanation": "..."}',
-          "Make 1 crisp factual exam MCQ based on the selected term. answerIndex must be 0, 1, 2, or 3. No markdown, no extra text.",
-          context ? `Surrounding context: ${context}` : "",
-          `Selected text: "${text}"`,
-        ]
-          .filter(Boolean)
-          .join("\n")
-      : mode === "mnemonic"
-      ? [
-          "You are an expert tutor for Indian government exams (UPSC, SSC, Railways, State PSC).",
-          langRule,
-          "Give a memorable exam revision trick (max 110 words) using ONLY plain lines with these 3 exact headings (no markdown ** or # symbols):",
-          lang === "bn"
-            ? "মনে রাখার কৌশল: (1 short crisp mnemonic/story/acronym)"
-            : "Memory Trick: (1 short crisp mnemonic/story/acronym)",
-          lang === "bn"
-            ? "দ্রুত সূত্র: (1–2 bullet points starting with • for exact year/order/person)"
-            : "Quick Cue: (1–2 bullet points starting with • for exact year/order/person)",
-          lang === "bn"
-            ? "সতর্কতা: (1 line on common exam confusion to avoid)"
-            : "Avoid Confusion: (1 line on common exam confusion to avoid)",
-          context ? `Surrounding context: ${context}` : "",
-          `Selected text: "${text}"`,
-        ]
-          .filter(Boolean)
-          .join("\n")
-      : [
-          "You are an expert tutor for Indian government exams (UPSC, SSC, Railways, Banking, State PSC).",
-          langRule,
-          "Explain the selected study-note term or line clearly and concisely (max 150 words) using ONLY plain lines with these 3 short headings (no markdown ** or # symbols):",
-          lang === "bn"
-            ? "অর্থ: (1–2 crisp sentences)"
-            : "Meaning: (1–2 crisp sentences)",
-          lang === "bn"
-            ? "মূল তথ্য: (2–3 short bullet points starting with •, include exact year/name/place)"
-            : "Key Exam Facts: (2–3 short bullet points starting with •, include exact year/name/place)",
-          lang === "bn"
-            ? "পরীক্ষার টিপ: (1 short line)"
-            : "Exam Tip / Trap: (1 short line)",
-          context ? `Surrounding context: ${context}` : "",
-          `Selected text: "${text}"`,
-        ]
-          .filter(Boolean)
-          .join("\n");
+  const overviewHeadings =
+    lang === "bn"
+      ? "অর্থ: ...\\nমূল তথ্য:\\n• ...\\n• ...\\n• ...\\nপরীক্ষার টিপ: ..."
+      : "Meaning: ...\\nKey Exam Facts:\\n• ...\\n• ...\\n• ...\\nExam Tip / Trap: ...";
+
+  const mnemonicHeadings =
+    lang === "bn"
+      ? "মনে রাখার কৌশল: ...\\nদ্রুত সূত্র:\\n• ...\\n• ...\\nসতর্কতা: ..."
+      : "Memory Trick: ...\\nQuick Cue:\\n• ...\\n• ...\\nAvoid Confusion: ...";
+
+  const prompt = [
+    "You are an expert tutor for Indian government exams (UPSC, SSC, Railways, Banking, State PSC).",
+    langRule,
+    "Return ONLY valid JSON with this exact structure (no markdown code fences around the JSON):",
+    `{"overview": "${overviewHeadings}", "mnemonic": "${mnemonicHeadings}", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "..."}}`,
+    "Highlighting rule (VERY IMPORTANT): Inside overview and mnemonic strings, wrap the 3–6 most exam-important terms (places, seas, leaders, acts, treaties, battles, articles, scientific terms, or centuries like **16th century**) in double asterisks **like this** so they highlight like a textbook marker. Do NOT wrap the section headings in **.",
+    "Keep overview under 140 words and mnemonic under 95 words. answerIndex must be 0, 1, 2, or 3. Keep mcq factual and exam-relevant.",
+    context ? `Surrounding context: ${context}` : "",
+    `Selected text: "${text}"`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   let lastStatus = 502;
   let allRateLimited = true;
@@ -325,7 +316,7 @@ export async function POST(req: Request) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: buildGenerationConfig(model, mode === "mcq"),
+          generationConfig: buildGenerationConfig(model),
         }),
       });
 
@@ -414,37 +405,22 @@ export async function POST(req: Request) {
         continue;
       }
 
-      if (mode === "mcq") {
-        const mcq = parseMcqJson(rawText);
-        if (!mcq) {
-          allRateLimited = false;
-          void recordGeminiModelUsage({
-            model,
-            inputTokens,
-            outputTokens,
-            thoughtTokens,
-            ok: false,
-          });
-          console.warn(
-            `[api/learn/explain] Invalid MCQ JSON from ${model}, trying next`
-          );
-          continue;
-        }
+      const bundle = parseBundleJson(rawText);
+      if (!bundle) {
+        allRateLimited = false;
         void recordGeminiModelUsage({
           model,
           inputTokens,
           outputTokens,
           thoughtTokens,
-          ok: true,
+          ok: false,
         });
-        writeCache(cacheKey, { kind: "mcq", mcq, at: Date.now() });
-        return NextResponse.json(
-          { mode: "mcq", mcq, cached: false },
-          { headers: { "Cache-Control": "no-store" } }
+        console.warn(
+          `[api/learn/explain] Invalid bundle JSON from ${model}, trying next`
         );
+        continue;
       }
 
-      const answer = rawText.replace(/\*\*/g, "").trim();
       void recordGeminiModelUsage({
         model,
         inputTokens,
@@ -453,9 +429,9 @@ export async function POST(req: Request) {
         ok: true,
       });
 
-      writeCache(cacheKey, { kind: "text", answer, at: Date.now() });
+      writeCache(cacheKey, { bundle, at: Date.now() });
       return NextResponse.json(
-        { mode, explanation: answer, cached: false },
+        { ...bundle, cached: false },
         { headers: { "Cache-Control": "no-store" } }
       );
     } catch (err) {

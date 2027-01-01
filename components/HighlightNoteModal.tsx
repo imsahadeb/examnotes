@@ -76,14 +76,14 @@ export function HighlightNoteModal({
       aria-modal="true"
       aria-label="Saved highlight note"
       onClick={onClose}
-      className="fixed inset-0 z-[180] flex items-center justify-center bg-[#0f172a]/45 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-[180] flex items-center justify-center bg-[#0f172a]/30 p-4 backdrop-blur-[4px]"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[520px] border border-[#cbd5e1] border-t-2 border-t-[#1e3a8a] bg-white shadow-2xl"
+        className="w-full max-w-[520px] overflow-hidden rounded-[10px] border border-white/75 bg-white/82 shadow-[0_24px_60px_rgba(15,23,42,0.22)] ring-1 ring-[#cbd5e1]/60 backdrop-blur-xl"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-[#e2e8f0] px-5 py-3.5">
+        <div className="flex items-start justify-between gap-3 border-b border-[#cbd5e1]/60 bg-white/55 px-5 py-3.5">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#1e3a8a]">
@@ -112,7 +112,7 @@ export function HighlightNoteModal({
         </div>
 
         {/* Highlight Color Bar */}
-        <div className="flex items-center justify-between gap-3 border-b border-[#e2e8f0] bg-[#f8fafc] px-5 py-2">
+        <div className="flex items-center justify-between gap-3 border-b border-[#cbd5e1]/50 bg-white/40 px-5 py-2">
           <span className="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#64748b]">
             Highlight Color
           </span>
@@ -158,7 +158,7 @@ export function HighlightNoteModal({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e2e8f0] bg-[#f8fafc] px-5 py-2.5 text-[12px]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#cbd5e1]/60 bg-white/55 px-5 py-2.5 text-[12px]">
           <button
             type="button"
             onClick={onDelete}
