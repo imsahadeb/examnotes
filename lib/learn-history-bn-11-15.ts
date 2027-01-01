@@ -9,6 +9,7 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Morley–Minto Reforms (Indian Councils Act, 1909)</h2>
+      <figure class="hand-float-fig"><img src="/learn/history-viceroys/lord-minto-ii.jpg" alt="Lord Minto II" loading="lazy" /><figcaption>Lord Minto II<span>Viceroy (1905–10)</span></figcaption></figure>
       <ul class="hand-list hand-arrow">
         <li><strong>Lord Morley</strong> (Secretary of State) ও <strong>Lord Minto</strong> (Viceroy)-এর নামে পরিচিত</li>
         <li><strong>প্রেক্ষাপট:</strong> 1906 সালের <em>Shimla Deputation</em> (Aga Khan) ও Muslim League গঠনের পর</li>
@@ -195,13 +196,54 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   "wwi-home-rule-lucknow-pact-and-rise-of-gandhi": {
     title: "WWI, Home Rule, Lucknow Pact & Rise of Gandhi (1914–1918)",
     summary:
-      "তিলক ও অ্যানি বেসান্তের Home Rule League (1916), Lucknow Pact (1916), গান্ধীজির প্রত্যাবর্তন (9 Jan 1915) এবং প্রথম তিনটি সত্যাগ্রহ — Champaran, Ahmedabad ও Kheda।",
+      "তিলক ও অ্যানি বেসান্তের Home Rule League (1916)-এর বিস্তারিত অধ্যায়, Lucknow Pact (1916), গান্ধীজির প্রত্যাবর্তন (9 Jan 1915) এবং প্রথম তিনটি সত্যাগ্রহ — Champaran, Ahmedabad ও Kheda।",
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Home Rule League Movement (1916)</h2>
       <div class="hand-float-pair"><div class="hand-mini-fig"><img src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><div class="hand-mini-cap">Annie Besant</div></div><div class="hand-mini-fig"><img src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="B. G. Tilak" loading="lazy" /><div class="hand-mini-cap">B. G. Tilak</div></div></div>
-  
 
-  <p class="hand-note"><strong>প্রথম বিশ্বযুদ্ধের (WWI)</strong> প্রতিক্রিয়ায় এবং <strong>আইরিশ Home Rule আন্দোলনের</strong> অনুপ্রেরণায় (<strong>Annie Besant</strong>) শুরু। মূল দাবি: <strong>ব্রিটিশ সাম্রাজ্যের অধীনে স্বশাসন</strong>, <strong>ভাষাভিত্তিক রাজ্য</strong> এবং <strong>মাতৃভাষায় শিক্ষা</strong>।</p>
+  <h3 class="hand-sub">1.1 পটভূমি, অনুপ্রেরণা ও মূল দাবি</h3>
+  <ul class="hand-list hand-arrow">
+    <li><strong>প্রথম বিশ্বযুদ্ধের (1914–1918) প্রতিক্রিয়া:</strong> যুদ্ধকালীন মুদ্রাস্ফীতি, করবৃদ্ধি, জোরপূর্বক সৈন্য নিয়োগ ও সংস্কারের অসম্পূর্ণ প্রতিশ্রুতি ভারতীয়দের মধ্যে তীব্র অসন্তোষ তৈরি করে।</li>
+    <li><strong>আইরিশ অনুপ্রেরণা:</strong> <strong>আইরিশ Home Rule আন্দোলনের</strong> আদলে শুরু — ভারতে এর প্রধান প্রবক্তা ছিলেন আইরিশ বংশোদ্ভূত থিওসফিস্ট <strong>Annie Besant</strong> (পত্রিকা: <em>Commonweal</em> ও <em>New India</em>, 1914)।</li>
+    <li><strong>রাজনৈতিক প্রেক্ষাপট:</strong> 6 বছর পর <strong>মান্দালয় জেল থেকে তিলকের মুক্তি (জুন 1914)</strong>, <strong>Morley–Minto সংস্কারে (1909)</strong> হতাশা এবং 1907 সুরাট ভাঙনের পর কংগ্রেসের নিষ্ক্রিয়তা।</li>
+    <li><strong>তিনটি মূল দাবি:</strong>
+      <ul>
+        <li><strong>ব্রিটিশ সাম্রাজ্যের অধীনে স্বশাসন (Swaraj)</strong> — কানাডা ও অস্ট্রেলিয়ার মতো ডোমিনিয়ন ধাঁচে (পূর্ণ স্বাধীনতা / <em>Purna Swaraj</em> দাবি আসে পরে 1929 লাহোরে)</li>
+        <li><strong>ভাষাভিত্তিক রাজ্য গঠন</strong> — প্রশাসনিক সুবিধা ও গণতান্ত্রিক অংশগ্রহণের জন্য</li>
+        <li><strong>মাতৃভাষায় (Vernacular) শিক্ষা</strong> — আঞ্চলিক ভাষায় শিক্ষার প্রসার</li>
+      </ul>
+    </li>
+    <li><strong>পদ্ধতি:</strong> সম্পূর্ণ সাংবিধানিক ও শান্তিপূর্ণ রাজনৈতিক শিক্ষা — জনসভা, প্রচারপত্র, পাঠাগার ও অধ্যয়নচক্র।</li>
+  </ul>
+
+  <div style="margin:0.65rem 0 0.9rem;border:1px solid #e5e7eb;border-radius:2px;background:#ffffff;padding:0.85rem 1rem;">
+    <div style="text-align:center;">
+      <span style="display:inline-block;border:1px solid #cbd5e1;background:#ffffff;color:#111827;font-weight:700;font-size:12.5px;letter-spacing:0.02em;padding:4px 14px;border-radius:2px;">Home Rule League Movement (1916) &middot; দুটি অ-সমব্যাপী শাখা</span>
+    </div>
+    <div style="display:flex;justify-content:center;height:14px;">
+      <div style="width:50%;border-right:1px solid #94a3b8;border-bottom:1px solid #94a3b8;"></div>
+      <div style="width:50%;border-bottom:1px solid #94a3b8;"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.55rem;">
+      <div style="border:1px solid #e5e7eb;background:#ffffff;border-radius:2px;padding:0.6rem 0.75rem;font-size:12.5px;line-height:1.5;color:#1f2937;">
+        <div style="font-weight:700;color:#b91c1c;margin-bottom:3px;">01 &middot; বাল গঙ্গাধর তিলক &mdash; পুনা</div>
+        <div><strong>সূচনা:</strong> এপ্রিল 1916 (বেলগাঁও)</div>
+        <div><strong>এলাকা:</strong> মহারাষ্ট্র (বোম্বে শহর বাদে), কর্ণাটক, CP ও Berar &middot; <strong>6টি শাখা</strong></div>
+        <div style="margin-top:3px;font-size:11.5px;color:#475569;"><em>পত্রিকা: Maharatta (Eng) ও Kesari (মারাঠি)</em></div>
+      </div>
+      <div style="border:1px solid #e5e7eb;background:#ffffff;border-radius:2px;padding:0.6rem 0.75rem;font-size:12.5px;line-height:1.5;color:#1f2937;">
+        <div style="font-weight:700;color:#1e3a8a;margin-bottom:3px;">02 &middot; অ্যানি বেসান্ত &mdash; Adyar, Madras</div>
+        <div><strong>সূচনা:</strong> সেপ্টেম্বর 1916 (Adyar)</div>
+        <div><strong>এলাকা:</strong> বোম্বেসহ অবশিষ্ট ভারত &middot; <strong>~200টি শাখা</strong></div>
+        <div style="margin-top:3px;font-size:11.5px;color:#475569;"><em>পত্রিকা: New India ও Commonweal</em></div>
+      </div>
+    </div>
+    <div style="margin-top:0.55rem;padding-top:0.45rem;border-top:1px solid #e5e7eb;text-align:center;font-size:11.5px;color:#475569;">
+      <strong>বিদেশের শাখা:</strong> Indian Home Rule League of America (New York, Oct 1917; প্রায়ই 1916/17 লেখা হয়) &mdash; প্রতিষ্ঠাতা <strong>লালা লাজপত রায়</strong> (পত্রিকা: <em>Young India</em>)
+    </div>
+  </div>
+
+  <h3 class="hand-sub">1.2 তিলকের লীগ বনাম অ্যানি বেসান্তের লীগ — বিস্তারিত তুলনা</h3>
   <table class="hand-table">
     <thead>
       <tr>
@@ -211,13 +253,34 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>HQ / Launch</strong></td><td><strong>পুনা</strong> (বেলগাঁও-এ সূচনা)</td><td><strong>Adyar, Madras</strong> (সম্পাদক: <em>George Arundale</em>)</td></tr>
-      <tr><td><strong>Area</strong></td><td>মহারাষ্ট্র (বোম্বে শহর বাদে), কর্ণাটক, CP ও Berar</td><td>বোম্বেসহ অবশিষ্ট ভারত</td></tr>
-      <tr><td><strong>Papers</strong></td><td><em>Maharatta</em> (Eng) ও <em>Kesari</em> (মারাঠি)</td><td><em>New India</em> ও <em>Commonweal</em></td></tr>
-      <tr><td><strong>Slogan / Fact</strong></td><td><mark>&ldquo;Swaraj is my birthright!&rdquo;</mark> (6টি শাখা)</td><td>200টি শাখা; 1917 কলকাতা INC-র 1ম মহিলা সভাপতি</td></tr>
+      <tr><td><strong>HQ ও সূচনা</strong></td><td><strong>পুনা</strong> (বেলগাঁও প্রাদেশিক সম্মেলনে সূচনা)</td><td><strong>Adyar, Madras</strong> (থিওসফিক্যাল সোসাইটির নেটওয়ার্কে)</td></tr>
+      <tr><td><strong>পদাধিকারী</strong></td><td>সভাপতি: <strong>Joseph Baptista</strong> &middot; সম্পাদক: <strong>N. C. Kelkar</strong> &middot; সহযোগী: <em>G. S. Khaparde, B. S. Moonje</em></td><td>সাংগঠনিক সম্পাদক: <strong>George Arundale</strong> &middot; সহযোগী: <em>B. P. Wadia, C. P. Ramaswami Aiyar</em></td></tr>
+      <tr><td><strong>এলাকা</strong></td><td>মহারাষ্ট্র (বোম্বে শহর বাদে), কর্ণাটক, CP ও Berar</td><td>বোম্বে শহরসহ অবশিষ্ট ভারত</td></tr>
+      <tr><td><strong>সংগঠন</strong></td><td><strong>6টি শাখা</strong> — সুসংহত ও মারাঠি/কন্নড় অঞ্চলে শক্তিশালী</td><td><strong>~200টি শাখা</strong> — সর্বভারতীয় বিস্তার, তুলনামূলক ঢিলেঢালা</td></tr>
+      <tr><td><strong>পত্রিকা</strong></td><td><em>Maharatta</em> (Eng) ও <em>Kesari</em> (মারাঠি)</td><td><em>New India</em> (দৈনিক) ও <em>Commonweal</em> (সাপ্তাহিক)</td></tr>
+      <tr><td><strong>স্লোগান / তথ্য</strong></td><td><mark>&ldquo;Swaraj is my birthright and I shall have it!&rdquo;</mark></td><td>1917 কলকাতা INC-র <strong>1ম মহিলা সভাপতি</strong></td></tr>
     </tbody>
   </table>
-  <p class="hand-note"><strong>বিদেশে (USA):</strong> <strong>লালা লাজপত রায়</strong> আমেরিকায় <strong>Indian Home Rule League of America (USA, 1916/17)</strong> প্রতিষ্ঠা করেন।</p>
+  <p class="hand-note"><strong>কেন দুটি আলাদা লীগ?</strong> তিলকের ভাষ্যমতে, বেসান্তের কিছু অনুসারী তিলককে ও তিলকের কিছু অনুসারী বেসান্তকে পছন্দ করতেন না — তাই আলাদা অঞ্চলে কাজ করে সংঘাত এড়িয়ে বিস্তার দ্বিগুণ করা হয়।</p>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sub">1.3 অংশগ্রহণ, দমননীতি ও অবসান (1916–1920)</h3>
+      <ul class="hand-list">
+        <li><strong>যুক্ত হওয়া প্রধান নেতারা:</strong> মতিলাল নেহরু, <strong>জওহরলাল নেহরু</strong>, <strong>M. A. Jinnah</strong> (বোম্বে শাখার নেতা), চিত্তরঞ্জন দাশ, ভুলাভাই দেশাই, তেজ বাহাদুর সপ্রু ও মদনমোহন মালব্য।</li>
+        <li><strong>যারা দূরে ছিলেন:</strong> অ্যাংলো-ইন্ডিয়ান, শুরুতে অধিকাংশ মুসলিম (লখনউ চুক্তির আগে), দক্ষিণ ভারতের অব্রাহ্মণ সমাজ এবং আনুষ্ঠানিকভাবে <em>Servants of India Society</em>।</li>
+        <li><strong>দমননীতি ও প্রতিবাদ (1916–1917):</strong> পাঞ্জাব ও দিল্লিতে তিলকের প্রবেশে নিষেধাজ্ঞা ও মামলা (আইনজীবী: <strong>M. A. Jinnah</strong>; তিলক খালাস পান)। জুন 1917-এ <strong>অ্যানি বেসান্ত, B. P. Wadia ও George Arundale</strong> গ্রেপ্তার হলে <strong>Sir S. Subramania Iyer নাইটহুড ত্যাগ</strong> করেন; সেপ্টেম্বর 1917-এ বেসান্ত মুক্তি পান।</li>
+        <li><strong>Montagu ঘোষণা (20 Aug 1917):</strong> ধাপে ধাপে দায়িত্বশীল সরকার গঠনের প্রতিশ্রুতিতে নরমপন্থীদের তাগিদ কমে আসে।</li>
+        <li><strong>পতন ও একীভবন:</strong> সেপ্টেম্বর 1918-এ <strong>Valentine Chirol</strong>-এর বিরুদ্ধে মানহানির মামলায় তিলক ইংল্যান্ডে যান (চিরোল তাঁকে <em>&ldquo;Father of Indian Unrest&rdquo;</em> বলেছিলেন)। 1918-র সংস্কার নিয়ে মতভেদে আন্দোলন দুর্বল হয়। <strong>1920 সালে গান্ধীজি</strong> সভাপতি হয়ে এর নাম দেন <mark class="hand-green">Swarajya Sabha</mark> (অক্টোবর 1920) এবং পরে তা কংগ্রেসে মিশে যায়।</li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">পরীক্ষার গুরুত্ব</span>
+      <strong>1.</strong> আবেদন-নিবেদন থেকে <em>সারা বছরের গণশিক্ষায়</em> উত্তরণ।<br />
+      <strong>2.</strong> <em>Lucknow Pact (1916)</em> ও <em>Montagu ঘোষণা (1917)</em>-র পথ তৈরি।<br />
+      <strong>3.</strong> গান্ধীজির <em>অসহযোগ আন্দোলনের (1920)</em> সাংগঠনিক ভিত্তি।
+    </div>
+  </div>
 
   <div class="hand-row">
     <div>
@@ -276,9 +339,10 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   
 </div>`,
     keyTakeaways: [
-      "1916 সালে দুটি Home Rule League: তিলক (এপ্রিল, বেলগাঁও) ও অ্যানি বেসান্ত (সেপ্টেম্বর, মাদ্রাজ)।",
+      "প্রথম বিশ্বযুদ্ধ ও আইরিশ Home Rule আন্দোলনের অনুপ্রেরণায় 1916 সালে Home Rule League শুরু হয়; মূল দাবি: ব্রিটিশ সাম্রাজ্যের অধীনে স্বশাসন, ভাষাভিত্তিক রাজ্য ও মাতৃভাষায় শিক্ষা।",
+      "দুটি ভারতীয় লীগ: তিলক (পুনা/বেলগাঁও, এপ্রিল 1916; 6টি শাখা) ও অ্যানি বেসান্ত (আদ্যার/মাদ্রাজ, সেপ্টেম্বর 1916; ~200টি শাখা); বিদেশে লালা লাজপত রায় (নিউ ইয়র্ক, 1917)।",
+      "বেসান্তের গ্রেপ্তারের (জুন 1917) প্রতিবাদে Sir S. Subramania Iyer নাইটহুড ত্যাগ করেন; 1920 সালে গান্ধীজি এর নাম দেন 'Swarajya Sabha'।",
       "Lucknow Pact (Dec 1916; A. C. Mazumdar) নরমপন্থী-চরমপন্থী ও INC-Muslim League উভয়ের মিলন ঘটায়।",
-      "গান্ধীজি 9 Jan 1915 ভারতে ফেরেন (Pravasi Bharatiya Divas); রাজনৈতিক গুরু Gopal Krishna Gokhale।",
       "C–A–K ট্রিক: Champaran (1917, নীল), Ahmedabad (1918, 1ম অনশন), Kheda (1918, কর মওকুফ)।",
     ],
     quiz: [],

@@ -1322,6 +1322,16 @@ export const HISTORY_CH_6_TO_10 = [
       </div>
     </div>
   </div>
+
+  <h2 class="hand-sec">4.1 Why the Swadeshi Movement Failed / Declined</h2>
+  <ul class="hand-list hand-arrow">
+    <li><strong>Severe British Repression &amp; Arrests:</strong> Top Extremist leaders were jailed or deported — <strong>Tilak</strong> sent to <strong>Mandalay Jail (6 yrs, 1908)</strong>, <strong>Lala Lajpat Rai &amp; Ajit Singh</strong> deported (1907), <em>Vande Mataram</em> banned, and students/teachers expelled</li>
+    <li><strong><mark class="hand-pink">Surat Split (1907):</mark></strong> INC broke into <strong>Moderates</strong> vs. <strong>Extremists</strong> under <strong>Dr. Rash Behari Ghosh</strong>, shattering unified leadership and giving the British room to crush the Extremists separately</li>
+    <li><strong>Leaderless After 1908:</strong> <strong>Aurobindo Ghosh</strong> retired to Pondicherry and <strong>Bipin Chandra Pal</strong> stepped back from active politics — leaving the movement with no strong central organisation</li>
+    <li><strong>Weak Rural &amp; Peasant Base:</strong> Remained confined mainly to <strong>urban middle-class students, lawyers &amp; professionals</strong>; peasants and rural masses were barely mobilized</li>
+    <li><strong>Limited Muslim Support:</strong> Heavy use of religious festivals/symbols (Ganpati, Shivaji, <em>Kali</em> imagery, <em>Raksha Bandhan</em>) distanced many Muslims while the <strong>Muslim League (1906)</strong> charted a separate path under British encouragement</li>
+    <li><strong>Costly Alternatives &amp; Weak Programme:</strong> Swadeshi cloth and goods were scarcer and costlier than British imports, and <em>Passive Resistance</em> lacked the disciplined nationwide strategy later built by Mahatma Gandhi</li>
+  </ul>
 </div>
 
 [[visual:history-timeline-1857-1909]]

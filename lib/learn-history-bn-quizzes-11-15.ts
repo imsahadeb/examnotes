@@ -303,6 +303,35 @@ export const HISTORY_BN_QUIZZES_11_15: Record<string, LearnQuizItem[]> = {
       examTag: "Practice MCQ",
       isPyq: false,
     },
+    {
+      question: "নিম্নলিখিত কোনটি 1916 সালের Home Rule League আন্দোলনের মূল দাবি ছিল না?",
+      options: [
+        "ব্রিটিশ সাম্রাজ্যের অধীনে স্বশাসন",
+        "ভাষাভিত্তিক রাজ্য গঠন",
+        "মাতৃভাষায় (Vernacular) শিক্ষা",
+        "তাৎক্ষণিক পূর্ণ স্বাধীনতা (Purna Swaraj)",
+      ],
+      correctIndex: 3,
+      explanation: "Home Rule আন্দোলনের দাবি ছিল ব্রিটিশ সাম্রাজ্যের অধীনে স্বশাসন, ভাষাভিত্তিক রাজ্য ও মাতৃভাষায় শিক্ষা — পূর্ণ স্বরাজের দাবি আসে 1929 লাহোর অধিবেশনে।",
+      examTag: "Practice MCQ",
+      isPyq: false,
+    },
+    {
+      question: "মাদ্রাজের আদ্যারে প্রতিষ্ঠিত অ্যানি বেসান্তের Home Rule League-এর সাংগঠনিক সম্পাদক কে ছিলেন?",
+      options: ["Joseph Baptista", "George Arundale", "N. C. Kelkar", "G. S. Khaparde"],
+      correctIndex: 1,
+      explanation: "George Arundale ছিলেন বেসান্তের লীগের সাংগঠনিক সম্পাদক (সহযোগী: B. P. Wadia ও C. P. Ramaswami Aiyar); আর Joseph Baptista ও N. C. Kelkar ছিলেন তিলকের লীগে।",
+      examTag: "Practice MCQ",
+      isPyq: false,
+    },
+    {
+      question: "জুন 1917-এ অ্যানি বেসান্তের গ্রেপ্তারের প্রতিবাদে কে তাঁর নাইটহুড (Knighthood) ত্যাগ করেন?",
+      options: ["রবীন্দ্রনাথ ঠাকুর", "Sir S. Subramania Iyer", "তেজ বাহাদুর সপ্রু", "C. Sankaran Nair"],
+      correctIndex: 1,
+      explanation: "1917-এ বেসান্তের গ্রেপ্তারের প্রতিবাদে Sir S. Subramania Iyer নাইটহুড ত্যাগ করেন; রবীন্দ্রনাথ ঠাকুর ত্যাগ করেন 1919 জালিয়ানওয়ালাবাগের পর।",
+      examTag: "Practice MCQ",
+      isPyq: false,
+    },
   ],
   "montagu-chelmsford-reforms-rowlatt-and-jallianwala-1919": [
     {

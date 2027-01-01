@@ -3,7 +3,7 @@
 import { Suspense, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { ArrowRight, BookOpen, ChevronDown, Home, Loader2, Menu, Search, X } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Home, Loader2, Menu, Search, X } from "lucide-react";
 import { HeaderAuthButton } from "@/components/HeaderAuthButton";
 import { HeaderContactButton } from "@/components/HeaderContactButton";
 import {
@@ -40,6 +40,9 @@ interface SearchHitChapter {
   moduleSlug: string;
   moduleNumber: number;
   moduleTitle: string;
+  sectionId?: string | null;
+  matchedHeading?: string | null;
+  snippet?: string;
 }
 
 interface SearchPayload {
@@ -685,18 +688,27 @@ export function SiteHeader({
                     {results.chapters.map((ch) => (
                       <Link
                         key={ch.id}
-                        href={`/learn/${ch.moduleSlug}/${ch.slug}`}
+                        href={`/learn/${ch.moduleSlug}/${ch.slug}${ch.sectionId ? `#${ch.sectionId}` : ""}`}
                         onClick={() => setDropdownOpen(false)}
                         className="flex items-start gap-2.5 rounded px-2 py-1.5 transition hover:bg-gray-50"
                       >
                         <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#b91c1c]" />
-                        <div className="min-w-0">
-                          <div className="truncate text-[12.5px] font-medium text-[#171725]">
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate text-[12.5px] font-semibold text-[#171725]">
                             {ch.chapterNumber}. {ch.title}
                           </div>
                           <div className="truncate text-[10.5px] text-gray-500">
                             {ch.moduleTitle} · {ch.readTimeMinutes} min read
                           </div>
+                          {ch.matchedHeading ? (
+                            <div className="mt-0.5 truncate text-[10.5px] font-medium text-[#1e3a8a]">
+                              Section: {ch.matchedHeading}
+                            </div>
+                          ) : ch.snippet ? (
+                            <div className="mt-0.5 line-clamp-1 text-[10.5px] text-[#64748b]">
+                              {ch.snippet}
+                            </div>
+                          ) : null}
                         </div>
                       </Link>
                     ))}
@@ -738,6 +750,14 @@ export function SiteHeader({
               <Search className="h-3.5 w-3.5" strokeWidth={2.2} />
             )}
           </button>
+
+          <Link
+            href="/progress?tab=test_series"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[4px] border border-[#cbd5e1] bg-white px-2.5 text-[12px] font-semibold text-[#1e3a8a] transition hover:border-[#1e3a8a] hover:bg-[#eff6ff] sm:px-3"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5 text-[#b91c1c]" />
+            <span className="hidden sm:inline">Test Series</span>
+          </Link>
 
           <HeaderContactButton />
 

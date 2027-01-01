@@ -320,6 +320,35 @@
       "explanation": "Tilak declared 'Swaraj is my birthright and I shall have it' during the Home Rule agitation.",
       "examTag": "Practice MCQ",
       "isPyq": false
+    },
+    {
+      "question": "Which of the following was NOT a core demand of the Home Rule League Movement (1916)?",
+      "options": [
+        "Self-government within the British Empire",
+        "Formation of linguistic-based states",
+        "Education in vernacular languages",
+        "Immediate complete independence (Purna Swaraj)"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Home Rule League demanded self-government (Swaraj) within the British Empire, linguistic states, and vernacular education — Purna Swaraj was demanded later at the 1929 Lahore Session.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who served as the Organising Secretary of Annie Besant's All-India Home Rule League founded at Adyar, Madras (1916)?",
+      "options": ["Joseph Baptista", "George Arundale", "N. C. Kelkar", "G. S. Khaparde"],
+      "correctIndex": 1,
+      "explanation": "George Arundale was the Organising Secretary of Besant's League (with B. P. Wadia and C. P. Ramaswami Aiyar). Joseph Baptista (President) and N. C. Kelkar (Secretary) served in Tilak's League.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who renounced his Knighthood in protest against the arrest of Annie Besant and her associates in June 1917?",
+      "options": ["Rabindranath Tagore", "Sir S. Subramania Iyer", "Tej Bahadur Sapru", "C. Sankaran Nair"],
+      "correctIndex": 1,
+      "explanation": "Sir S. Subramania Iyer renounced his Knighthood after Besant's internment in June 1917. Tagore renounced his Knighthood later after Jallianwala Bagh (1919).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
     }
   ],
   "14": [

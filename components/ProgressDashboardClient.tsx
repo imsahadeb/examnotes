@@ -115,6 +115,23 @@ export function ProgressDashboardClient({
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [prefs, setPrefs] = useState<PrefsMap>({});
   const [tab, setTab] = useState<SidebarTab>("overview");
+
+  useEffect(() => {
+    try {
+      const requested = new URLSearchParams(window.location.search).get("tab");
+      if (
+        requested === "overview" ||
+        requested === "subjects" ||
+        requested === "weak" ||
+        requested === "test_series" ||
+        requested === "history"
+      ) {
+        setTab(requested);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
   const [chapterFilter, setChapterFilter] = useState<ChapterFilter>("all");
   const [subjectFilter, setSubjectFilter] = useState<string>("all");
   const [onlyEnrolled, setOnlyEnrolled] = useState(false);

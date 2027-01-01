@@ -8,7 +8,7 @@ export const HISTORY_CH_11_TO_15 = [
     readTimeMinutes: 9,
     keyTakeaways: [
       "The Indian Councils Act 1909 (Morley–Minto Reforms) introduced separate electorates for Muslims — earning Lord Minto the label 'Father of Communal Electorate'.",
-      "1st time Indians were associated with both Executive & Legislative Councils: Satyendra Prasanna Sinha (1st Indian Law Member in Viceroy's Executive Council); K. C. Gupta & Syed Husain Bilgrami (Secretary of State's India Council).",
+      "1st time Indians were associated with both Executive & Legislative Councils: Satyendra Prasanna Sinha (1st Indian Law Member in Viceroy's Executive Council); K. G. Gupta & Syed Husain Bilgrami (Secretary of State's India Council).",
       "The 3rd Delhi Durbar (Dec 1911) celebrated King George V and Queen Mary — the only Durbar attended personally by a reigning British monarch.",
       "Lord Hardinge II (1910–16): Partition of Bengal annulled (1911), capital shifted from Calcutta to Delhi (effective 1912), Hindu Mahasabha (1915) & Banaras Hindu University (BHU, 1916) founded by Madan Mohan Malaviya.",
     ],
@@ -16,6 +16,7 @@ export const HISTORY_CH_11_TO_15 = [
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Morley–Minto Reforms (Indian Councils Act, 1909)</h2>
+      <figure class="hand-float-fig"><img src="/learn/history-viceroys/lord-minto-ii.jpg" alt="Lord Minto II" loading="lazy" /><figcaption>Lord Minto II<span>Viceroy (1905–10)</span></figcaption></figure>
       <ul class="hand-list hand-arrow">
         <li>Named after <strong>Lord Morley</strong> (Secretary of State) &amp; <strong>Lord Minto</strong> (Viceroy)</li>
         <li><strong>Context:</strong> Followed the 1906 <em>Shimla Deputation</em> led by Aga Khan and formation of the Muslim League</li>
@@ -199,21 +200,63 @@ export const HISTORY_CH_11_TO_15 = [
     slug: "wwi-home-rule-lucknow-pact-and-rise-of-gandhi",
     title: "WWI, Home Rule, Lucknow Pact & Rise of Gandhi (1914–1918)",
     summary:
-      "The two Home Rule Leagues (Tilak & Annie Besant, 1916), the historic Lucknow Pact (1916), Gandhi's return (9 Jan 1915), and his first three Indian satyagrahas — Champaran (1917), Ahmedabad Mill Strike (1918), and Kheda (1918).",
-    readTimeMinutes: 11,
+      "Detailed study of the Home Rule League Movement (1916 — Tilak & Annie Besant), the historic Lucknow Pact (1916), Gandhi's return (9 Jan 1915), and his first three Indian satyagrahas — Champaran (1917), Ahmedabad Mill Strike (1918), and Kheda (1918).",
+    readTimeMinutes: 14,
     keyTakeaways: [
-      "Home Rule League Movement (1916) arose in response to World War I (inspired by the Irish Home Rule Movement); demanded self-government within the British Empire, linguistic-based states, and education in vernacular languages.",
-      "Three Home Rule Leagues: B. G. Tilak (Poona, April 1916), Annie Besant (Adyar/Madras, Sept 1916), and Lala Lajpat Rai (Indian Home Rule League of America, USA, 1916/17).",
-      "Lucknow Pact (Dec 1916; INC President: Ambica Charan Mazumdar) achieved three outcomes: (1) Moderate–Extremist reunion, (2) Hindu–Muslim unity (INC–Muslim League pact), and (3) Congress accepted Separate Electorates.",
-      "Gandhian Phase began with Gandhi's return from South Africa on 9 January 1915 (Pravasi Bharatiya Divas); political guru: Gopal Krishna Gokhale.",
+      "Home Rule League Movement (1916) emerged as a response to World War I hardships and was modelled on the Irish Home Rule Movement (brought to India by Annie Besant).",
+      "Core demands: self-government (Swaraj) within the British Empire via constitutional means, formation of linguistic-based states, and education in vernacular languages.",
+      "Two non-overlapping Indian Leagues: B. G. Tilak's League (Poona/Belgaum, April 1916; 6 branches; Maharatta & Kesari) and Annie Besant's League (Adyar, Madras, Sept 1916; ~200 branches; New India & Commonweal); overseas Indian Home Rule League of America led by Lala Lajpat Rai (New York, 1917).",
+      "After Besant's arrest (June 1917), Sir S. Subramania Iyer renounced his Knighthood; the Montagu Declaration (20 Aug 1917), Tilak's 1918 libel suit against Valentine Chirol, and Gandhi renaming the League 'Swarajya Sabha' (1920) marked its transition into mass Gandhian politics.",
+      "Lucknow Pact (Dec 1916; INC President: Ambica Charan Mazumdar) achieved Moderate–Extremist reunion, Hindu–Muslim unity (INC–Muslim League pact), and Congress acceptance of Separate Electorates.",
       "C–A–K Trick: Champaran 1917 (1st Civil Disobedience, Tinkathia indigo), Ahmedabad Mill Strike 1918 (1st Hunger Strike, 35% bonus), Kheda 1918 (1st Non-Cooperation, Sardar Patel emerged).",
     ],
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Home Rule League Movement (1916)</h2>
       <div class="hand-float-pair"><div class="hand-mini-fig"><img src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><div class="hand-mini-cap">Annie Besant</div></div><div class="hand-mini-fig"><img src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="B. G. Tilak" loading="lazy" /><div class="hand-mini-cap">B. G. Tilak</div></div></div>
-  
 
-  <p class="hand-note">Launched in <strong>response to World War I</strong> and inspired by the <strong>Irish Home Rule Movement</strong> (via <strong>Annie Besant</strong>). Core demands: <strong>Self-government within the British Empire</strong>, <strong>linguistic-based states</strong>, and <strong>education in vernacular languages</strong>.</p>
+  <h3 class="hand-sub">1.1 Background, Inspiration &amp; Core Demands</h3>
+  <ul class="hand-list hand-arrow">
+    <li><strong>Response to World War I (1914–1918):</strong> Wartime inflation, heavy taxation, forced recruitment, and unfulfilled British promises of reform fuelled intense nationalist impatience.</li>
+    <li><strong>Irish Inspiration:</strong> Modelled on the <strong>Irish Home Rule Movement</strong> — introduced and popularised in India by Irish-born Theosophist <strong>Annie Besant</strong> (through her papers <em>Commonweal</em> &amp; <em>New India</em>, 1914).</li>
+    <li><strong>Political Catalysts:</strong> <strong>B. G. Tilak's release from Mandalay Jail (June 1914)</strong> after 6 years; disillusionment with the <strong>Morley–Minto Reforms (1909)</strong>; and the political vacuum left after the 1907 Surat Split.</li>
+    <li><strong>Three Core Demands:</strong>
+      <ul>
+        <li><strong>Self-Government (Swaraj) within the British Empire</strong> — on the lines of Canada and Australia (<em>not</em> complete independence / <em>Purna Swaraj</em>, which came later at Lahore 1929)</li>
+        <li><strong>Formation of linguistic-based states</strong> — reorganising provinces along language lines for democratic administration</li>
+        <li><strong>Education in vernacular languages</strong> — promoting regional mother tongues alongside modern education</li>
+      </ul>
+    </li>
+    <li><strong>Method:</strong> Strictly constitutional, peaceful political education — public lectures, pamphlets, reading rooms, study circles, and town-to-village campaigning.</li>
+  </ul>
+
+  <div style="margin:0.65rem 0 0.9rem;border:1px solid #e5e7eb;border-radius:2px;background:#ffffff;padding:0.85rem 1rem;">
+    <div style="text-align:center;">
+      <span style="display:inline-block;border:1px solid #cbd5e1;background:#ffffff;color:#111827;font-weight:700;font-size:12.5px;letter-spacing:0.02em;padding:4px 14px;border-radius:2px;">Home Rule League Movement (1916) &middot; Two Non-Overlapping Branches</span>
+    </div>
+    <div style="display:flex;justify-content:center;height:14px;">
+      <div style="width:50%;border-right:1px solid #94a3b8;border-bottom:1px solid #94a3b8;"></div>
+      <div style="width:50%;border-bottom:1px solid #94a3b8;"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.55rem;">
+      <div style="border:1px solid #e5e7eb;background:#ffffff;border-radius:2px;padding:0.6rem 0.75rem;font-size:12.5px;line-height:1.5;color:#1f2937;">
+        <div style="font-weight:700;color:#b91c1c;margin-bottom:3px;">01 &middot; Bal Gangadhar Tilak &mdash; Poona</div>
+        <div><strong>Launched:</strong> April 1916 (at Belgaum)</div>
+        <div><strong>Reach:</strong> Maharashtra (excl. Bombay city), Karnataka, CP &amp; Berar &middot; <strong>6 branches</strong></div>
+        <div style="margin-top:3px;font-size:11.5px;color:#475569;"><em>Papers: Maharatta (Eng) &amp; Kesari (Marathi)</em></div>
+      </div>
+      <div style="border:1px solid #e5e7eb;background:#ffffff;border-radius:2px;padding:0.6rem 0.75rem;font-size:12.5px;line-height:1.5;color:#1f2937;">
+        <div style="font-weight:700;color:#1e3a8a;margin-bottom:3px;">02 &middot; Annie Besant &mdash; Adyar, Madras</div>
+        <div><strong>Launched:</strong> September 1916 (Adyar)</div>
+        <div><strong>Reach:</strong> Rest of India (incl. Bombay city) &middot; <strong>~200 branches</strong></div>
+        <div style="margin-top:3px;font-size:11.5px;color:#475569;"><em>Papers: New India &amp; Commonweal</em></div>
+      </div>
+    </div>
+    <div style="margin-top:0.55rem;padding-top:0.45rem;border-top:1px solid #e5e7eb;text-align:center;font-size:11.5px;color:#475569;">
+      <strong>Overseas Wing:</strong> Indian Home Rule League of America (New York, Oct 1917; often listed 1916/17) &mdash; founded by <strong>Lala Lajpat Rai</strong> (journal: <em>Young India</em>)
+    </div>
+  </div>
+
+  <h3 class="hand-sub">1.2 Tilak's League vs. Annie Besant's League — Detailed Comparison</h3>
   <table class="hand-table">
     <thead>
       <tr>
@@ -223,13 +266,34 @@ export const HISTORY_CH_11_TO_15 = [
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>HQ / Launch</strong></td><td><strong>Poona</strong> (launched at Belgaum)</td><td><strong>Adyar, Madras</strong> (<em>George Arundale</em> = Secy)</td></tr>
-      <tr><td><strong>Area</strong></td><td>Maharashtra (excl. Bombay), Karnataka, CP &amp; Berar</td><td>Rest of India (incl. Bombay city)</td></tr>
-      <tr><td><strong>Papers</strong></td><td><em>Maharatta</em> (Eng) &amp; <em>Kesari</em> (Marathi)</td><td><em>New India</em> &amp; <em>Commonweal</em></td></tr>
-      <tr><td><strong>Slogan / Fact</strong></td><td><mark>&ldquo;Swaraj is my birthright!&rdquo;</mark> (6 branches)</td><td>200 branches; 1917 Calcutta INC President (1st woman)</td></tr>
+      <tr><td><strong>HQ &amp; Launch</strong></td><td><strong>Poona</strong> (launched at <strong>Belgaum</strong>, Bombay Provincial Conference)</td><td><strong>Adyar, Madras</strong> (built on Theosophical Society network)</td></tr>
+      <tr><td><strong>Office-Bearers</strong></td><td>President: <strong>Joseph Baptista</strong> &middot; Secy: <strong>N. C. Kelkar</strong> &middot; Key allies: <em>G. S. Khaparde, B. S. Moonje</em></td><td>Organising Secy: <strong>George Arundale</strong> &middot; Key aides: <em>B. P. Wadia, C. P. Ramaswami Aiyar</em></td></tr>
+      <tr><td><strong>Area / Jurisdiction</strong></td><td>Maharashtra (excl. Bombay city), Karnataka, Central Provinces &amp; Berar</td><td>Rest of India (including Bombay city)</td></tr>
+      <tr><td><strong>Organisation</strong></td><td><strong>6 branches</strong> — compact, tightly coordinated, strong Marathi/Kannada base</td><td><strong>~200 branches</strong> — wider all-India spread, loosely organised</td></tr>
+      <tr><td><strong>Newspapers</strong></td><td><em>Maharatta</em> (English) &amp; <em>Kesari</em> (Marathi)</td><td><em>New India</em> (daily) &amp; <em>Commonweal</em> (weekly)</td></tr>
+      <tr><td><strong>Slogan / Key Fact</strong></td><td><mark>&ldquo;Swaraj is my birthright and I shall have it!&rdquo;</mark></td><td>Became <strong>1st woman INC President</strong> (Calcutta, 1917)</td></tr>
     </tbody>
   </table>
-  <p class="hand-note"><strong>Overseas League (USA):</strong> <strong>Lala Lajpat Rai</strong> founded the <strong>Indian Home Rule League of America (USA, 1916/17)</strong>.</p>
+  <p class="hand-note"><strong>Why two separate leagues?</strong> As Tilak explained, some supporters of Besant disliked him and some of his supporters disliked Besant — working in non-overlapping regions prevented friction and doubled national reach.</p>
+
+  <div class="hand-row">
+    <div>
+      <h3 class="hand-sub">1.3 Participation, Repression &amp; Decline (1916–1920)</h3>
+      <ul class="hand-list">
+        <li><strong>Notable Leaders Who Joined:</strong> Motilal Nehru, <strong>Jawaharlal Nehru</strong>, <strong>M. A. Jinnah</strong> (led Bombay branch), Chittaranjan Das, Bhulabhai Desai, Tej Bahadur Sapru, and Madan Mohan Malaviya.</li>
+        <li><strong>Who Stayed Out:</strong> Anglo-Indians, most Muslims initially (prior to the Lucknow Pact), non-Brahmins in South India (viewing it as Brahmin-dominated), and initially the <em>Servants of India Society</em> (though they distributed its pamphlets).</li>
+        <li><strong>Repression &amp; Protest (1916–1917):</strong> Tilak was barred from Punjab &amp; Delhi and defended in a security case by <strong>M. A. Jinnah</strong> (acquitted Nov 1916). When Madras Govt arrested <strong>Annie Besant, B. P. Wadia &amp; George Arundale (June 1917)</strong>, <strong>Sir S. Subramania Iyer renounced his Knighthood</strong>; Besant was freed in Sept 1917.</li>
+        <li><strong>Montagu Declaration (20 Aug 1917):</strong> Secretary of State Edwin Montagu promised <em>progressive realisation of responsible government</em>, easing Moderate urgency.</li>
+        <li><strong>Decline &amp; Merger:</strong> In <strong>Sept 1918</strong>, Tilak sailed to England for a defamation case against <strong>Valentine Chirol</strong> (who called him <em>&ldquo;Father of Indian Unrest&rdquo;</em> in <em>Indian Unrest</em>). Differences over the 1918 Montagu–Chelmsford Reforms weakened both wings. In <strong>1920</strong>, <strong>Mahatma Gandhi</strong> became President of the League, renamed it <mark class="hand-green">Swarajya Sabha</mark> (Oct 1920), and folded its cadre into the Congress.</li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">Exam Significance</span>
+      <strong>1.</strong> Shifted politics from elite petitions to <em>year-round mass education</em>.<br />
+      <strong>2.</strong> Paved the way for <em>Lucknow Pact (1916)</em> &amp; <em>Montagu Declaration (1917)</em>.<br />
+      <strong>3.</strong> Built nationwide branches later used by Gandhi's <em>Non-Cooperation (1920)</em>.
+    </div>
+  </div>
 
   <div class="hand-row">
     <div>
