@@ -1,8 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Pencil, StickyNote, Trash2, X } from "lucide-react";
+import {
+  AlertTriangle,
+  Bold,
+  BookOpen,
+  CheckCircle2,
+  Eye,
+  Lightbulb,
+  List,
+  Loader2,
+  Pencil,
+  StickyNote,
+  Trash2,
+  X,
+} from "lucide-react";
 import { FormattedStudyNote } from "@/components/ExplainPopup";
 import { cn } from "@/lib/utils";
 
@@ -29,15 +42,18 @@ const MODAL_COLORS: Array<{
 
 interface HighlightNoteModalProps {
   item: HighlightModalItem;
+  /** True when composing a brand-new manual note before saving to DB */
+  isNew?: boolean;
   startInEdit?: boolean;
   onChangeColor: (color: HighlightColor) => void;
-  onSaveNote: (note: string) => void;
-  onDelete: () => void;
+  onSaveNote: (note: string, color: HighlightColor) => void | boolean | Promise<void | boolean>;
+  onDelete?: () => void;
   onClose: () => void;
 }
 
 export function HighlightNoteModal({
   item,
+  isNew = false,
   startInEdit = false,
   onChangeColor,
   onSaveNote,
@@ -45,8 +61,15 @@ export function HighlightNoteModal({
   onClose,
 }: HighlightNoteModalProps) {
   const [mounted, setMounted] = useState(false);
-  const [isEditing, setIsEditing] = useState(startInEdit || !item.note.trim());
+  const [isEditing, setIsEditing] = useState(
+    isNew || startInEdit || !item.note.trim()
+  );
+  const [previewMode, setPreviewMode] = useState(false);
   const [draft, setDraft] = useState(item.note || "");
+  const [color, setColor] = useState<HighlightColor>(item.color);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -54,8 +77,11 @@ export function HighlightNoteModal({
 
   useEffect(() => {
     setDraft(item.note || "");
-    setIsEditing(startInEdit || !item.note.trim());
-  }, [item.id, startInEdit]); // eslint-disable-line react-hooks/exhaustive-deps
+    setColor(item.color);
+    setPreviewMode(false);
+    setError(null);
+    setIsEditing(isNew || startInEdit || !item.note.trim());
+  }, [item.id, isNew, startInEdit]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -67,20 +93,99 @@ export function HighlightNoteModal({
 
   if (!mounted) return null;
 
-  const activeColor = MODAL_COLORS.find((c) => c.id === item.color) ?? MODAL_COLORS[0];
+  const activeColor = MODAL_COLORS.find((c) => c.id === color) ?? MODAL_COLORS[0];
+
+  function applySelectionWrap(prefix: string, suffix: string, placeholder: string) {
+    const el = textareaRef.current;
+    if (!el) return;
+    const start = el.selectionStart ?? draft.length;
+    const end = el.selectionEnd ?? draft.length;
+    const selected = draft.slice(start, end) || placeholder;
+    const next = draft.slice(0, start) + prefix + selected + suffix + draft.slice(end);
+    setDraft(next.slice(0, 2500));
+    window.requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(start + prefix.length, start + prefix.length + selected.length);
+    });
+  }
+
+  function insertBulletLines() {
+    const el = textareaRef.current;
+    if (!el) return;
+    const start = el.selectionStart ?? draft.length;
+    const end = el.selectionEnd ?? draft.length;
+    if (start === end) {
+      const needsNl = start > 0 && draft[start - 1] !== "\n";
+      const snippet = `${needsNl ? "\n" : ""}• `;
+      const next = draft.slice(0, start) + snippet + draft.slice(end);
+      setDraft(next.slice(0, 2500));
+      window.requestAnimationFrame(() => {
+        el.focus();
+        const pos = start + snippet.length;
+        el.setSelectionRange(pos, pos);
+      });
+      return;
+    }
+    const block = draft
+      .slice(start, end)
+      .split("\n")
+      .map((line) => (line.trim().startsWith("•") ? line : `• ${line.trim()}`))
+      .join("\n");
+    const next = draft.slice(0, start) + block + draft.slice(end);
+    setDraft(next.slice(0, 2500));
+    window.requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(start, start + block.length);
+    });
+  }
+
+  function insertSectionTemplate(template: string) {
+    const el = textareaRef.current;
+    const sep = draft.trim().length > 0 && !draft.endsWith("\n") ? "\n" : "";
+    const next = (draft + sep + template).slice(0, 2500);
+    setDraft(next);
+    window.requestAnimationFrame(() => {
+      if (!el) return;
+      el.focus();
+      const pos = next.length;
+      el.setSelectionRange(pos, pos);
+    });
+  }
+
+  async function handleSave() {
+    setSaving(true);
+    setError(null);
+    try {
+      const res = await onSaveNote(draft.trim(), color);
+      if (res === false) {
+        setError("Could not save note. Please try again.");
+        return;
+      }
+      if (isNew) {
+        onClose();
+      } else {
+        setPreviewMode(false);
+        setIsEditing(false);
+      }
+    } catch {
+      setError("Could not save note. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   return createPortal(
     <div
       data-hl-ui
       role="dialog"
       aria-modal="true"
-      aria-label="Saved highlight note"
+      aria-label={isNew ? "Add manual note" : "Saved highlight note"}
       onClick={onClose}
       className="fixed inset-0 z-[180] flex items-center justify-center bg-[#0f172a]/30 p-4 backdrop-blur-[4px]"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[520px] overflow-hidden rounded-[10px] border border-white/75 bg-white/82 shadow-[0_24px_60px_rgba(15,23,42,0.22)] ring-1 ring-[#cbd5e1]/60 backdrop-blur-xl"
+        className="w-full max-w-[540px] overflow-hidden rounded-[10px] border border-white/75 bg-white/85 shadow-[0_24px_60px_rgba(15,23,42,0.22)] ring-1 ring-[#cbd5e1]/60 backdrop-blur-xl"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#cbd5e1]/60 bg-white/55 px-5 py-3.5">
@@ -88,7 +193,7 @@ export function HighlightNoteModal({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#1e3a8a]">
                 <StickyNote className="h-3.5 w-3.5 text-[#b91c1c]" />
-                <span>Saved Note</span>
+                <span>{isNew ? "Add Personal Note" : "Saved Note"}</span>
               </span>
               <span
                 className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold text-[#111827]"
@@ -105,7 +210,7 @@ export function HighlightNoteModal({
             type="button"
             onClick={onClose}
             aria-label="Close note"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] text-[#64748b] transition hover:bg-[#f1f5f9] hover:text-[#111827]"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] text-[#64748b] transition hover:bg-white/80 hover:text-[#111827]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -121,12 +226,15 @@ export function HighlightNoteModal({
               <button
                 key={c.id}
                 type="button"
-                onClick={() => onChangeColor(c.id)}
+                onClick={() => {
+                  setColor(c.id);
+                  if (!isNew) onChangeColor(c.id);
+                }}
                 title={c.label}
                 aria-label={`Change highlight color to ${c.label}`}
                 className={cn(
                   "h-5 w-5 rounded-full border-2 transition",
-                  item.color === c.id ? "scale-110 ring-2 ring-[#1e3a8a]/35" : "hover:scale-105"
+                  color === c.id ? "scale-110 ring-2 ring-[#1e3a8a]/35" : "hover:scale-105"
                 )}
                 style={{ background: c.swatch, borderColor: c.border }}
               />
@@ -135,22 +243,125 @@ export function HighlightNoteModal({
         </div>
 
         {/* Body */}
-        <div className="max-h-[55vh] overflow-y-auto px-5 py-4">
+        <div className="max-h-[58vh] overflow-y-auto px-5 py-4">
           {isEditing ? (
-            <div className="space-y-1.5">
-              <textarea
-                rows={7}
-                autoFocus
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                placeholder="Write a personal note for this highlight..."
-                maxLength={2500}
-                className="w-full resize-y rounded-[3px] border border-[#cbd5e1] bg-white px-3 py-2 text-[13.5px] leading-relaxed text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
-              />
-              <div className="flex items-center justify-between text-[11px] text-[#64748b]">
-                <span>Visible only to you</span>
+            <div className="space-y-2">
+              {/* Rich Formatting Toolbar */}
+              <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-[6px] border border-[#cbd5e1]/80 bg-white/75 px-2 py-1.5">
+                <div className="flex flex-wrap items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => applySelectionWrap("**", "**", "key term")}
+                    title="Highlight / Bold (**text**)"
+                    className="inline-flex h-6 items-center gap-1 rounded border border-[#cbd5e1] bg-[#fef9c3] px-1.5 text-[11px] font-bold text-[#0f172a] hover:border-[#ca8a04]"
+                  >
+                    <Bold className="h-3 w-3" />
+                    <span>Mark</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={insertBulletLines}
+                    title="Add bullet point"
+                    className="inline-flex h-6 items-center gap-1 rounded border border-[#cbd5e1] bg-white px-1.5 text-[11px] font-semibold text-[#334155] hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
+                  >
+                    <List className="h-3 w-3" />
+                    <span>List</span>
+                  </button>
+                  <span className="mx-0.5 h-4 w-px bg-[#cbd5e1]" />
+                  <button
+                    type="button"
+                    onClick={() => insertSectionTemplate("Meaning: ")}
+                    title="Insert blue Meaning card"
+                    className="inline-flex h-6 items-center gap-1 rounded border border-[#bfdbfe] bg-[#eff6ff] px-1.5 text-[10.5px] font-semibold text-[#1e3a8a] hover:bg-[#dbeafe]"
+                  >
+                    <BookOpen className="h-3 w-3" />
+                    <span>Meaning</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => insertSectionTemplate("Key Exam Facts:\n• ")}
+                    title="Insert green Key Exam Facts card"
+                    className="inline-flex h-6 items-center gap-1 rounded border border-[#bbf7d0] bg-[#f0fdf4] px-1.5 text-[10.5px] font-semibold text-[#166534] hover:bg-[#dcfce7]"
+                  >
+                    <CheckCircle2 className="h-3 w-3" />
+                    <span>Facts</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => insertSectionTemplate("Memory Trick: ")}
+                    title="Insert amber Memory Trick card"
+                    className="inline-flex h-6 items-center gap-1 rounded border border-[#fde68a] bg-[#fffbeb] px-1.5 text-[10.5px] font-semibold text-[#b45309] hover:bg-[#fef3c7]"
+                  >
+                    <Lightbulb className="h-3 w-3" />
+                    <span>Trick</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => insertSectionTemplate("Exam Tip / Trap: ")}
+                    title="Insert red Exam Trap card"
+                    className="inline-flex h-6 items-center gap-1 rounded border border-[#fecaca] bg-[#fef2f2] px-1.5 text-[10.5px] font-semibold text-[#b91c1c] hover:bg-[#fee2e2]"
+                  >
+                    <AlertTriangle className="h-3 w-3" />
+                    <span>Trap</span>
+                  </button>
+                </div>
+
+                {/* Write / Preview Toggle */}
+                <button
+                  type="button"
+                  onClick={() => setPreviewMode((v) => !v)}
+                  className={cn(
+                    "inline-flex h-6 items-center gap-1 rounded border px-2 text-[11px] font-semibold transition",
+                    previewMode
+                      ? "border-[#1e3a8a] bg-[#1e3a8a] text-white"
+                      : "border-[#cbd5e1] bg-white text-[#475569] hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
+                  )}
+                >
+                  {previewMode ? <Pencil className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
+                  <span>{previewMode ? "Edit" : "Preview"}</span>
+                </button>
+              </div>
+
+              {previewMode ? (
+                <div className="min-h-[190px] rounded-[6px] border border-[#cbd5e1]/80 bg-white/75 p-3.5">
+                  {draft.trim() ? (
+                    <FormattedStudyNote text={draft} />
+                  ) : (
+                    <p className="text-[13px] italic text-[#94a3b8]">
+                      Nothing to preview yet. Click Edit to write your note.
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <textarea
+                  ref={textareaRef}
+                  rows={8}
+                  autoFocus
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                      e.preventDefault();
+                      void handleSave();
+                    }
+                  }}
+                  placeholder={
+                    "Write your personal study note...\n\nTip: Use the toolbar above to add **highlighted terms**, bullet lists, or color-coded Meaning / Facts / Trick / Trap cards."
+                  }
+                  maxLength={2500}
+                  className="w-full resize-y rounded-[6px] border border-[#cbd5e1] bg-white/90 px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+                />
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748b]">
+                <span>Private (visible only to you) · Ctrl+Enter to save</span>
                 <span className="tabular-nums">{draft.length} / 2500</span>
               </div>
+              {error && (
+                <div className="rounded-[4px] border border-[#fecaca] bg-[#fef2f2] px-2.5 py-1.5 text-[12px] text-[#991b1b]">
+                  {error}
+                </div>
+              )}
             </div>
           ) : (
             <FormattedStudyNote text={item.note} />
@@ -159,39 +370,47 @@ export function HighlightNoteModal({
 
         {/* Footer */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#cbd5e1]/60 bg-white/55 px-5 py-2.5 text-[12px]">
-          <button
-            type="button"
-            onClick={onDelete}
-            className="inline-flex items-center gap-1 rounded-[3px] px-2 py-1 font-semibold text-[#b91c1c] transition hover:bg-[#fef2f2]"
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-            <span>Delete Highlight</span>
-          </button>
+          {onDelete && !isNew ? (
+            <button
+              type="button"
+              onClick={onDelete}
+              className="inline-flex items-center gap-1 rounded-[5px] px-2 py-1 font-semibold text-[#b91c1c] transition hover:bg-[#fef2f2]"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              <span>Delete Highlight</span>
+            </button>
+          ) : (
+            <span className="text-[11px] text-[#64748b]">
+              Supports <code className="rounded bg-[#fef08a]/70 px-1">**highlight**</code> &amp; years
+            </span>
+          )}
 
           <div className="flex items-center gap-2">
             {isEditing ? (
               <>
-                {item.note.trim() && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setDraft(item.note);
-                      setIsEditing(false);
-                    }}
-                    className="rounded-[3px] border border-[#cbd5e1] bg-white px-3 py-1 font-semibold text-[#475569] hover:border-[#1e3a8a]"
-                  >
-                    Cancel
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={() => {
-                    onSaveNote(draft.trim());
-                    setIsEditing(false);
+                    if (isNew || !item.note.trim()) {
+                      onClose();
+                    } else {
+                      setDraft(item.note);
+                      setPreviewMode(false);
+                      setIsEditing(false);
+                    }
                   }}
-                  className="rounded-[3px] bg-[#1e3a8a] px-3.5 py-1 font-semibold text-white hover:bg-[#172e6e]"
+                  className="rounded-[5px] border border-[#cbd5e1]/80 bg-white/80 px-3 py-1 font-semibold text-[#475569] hover:border-[#1e3a8a] hover:bg-white"
                 >
-                  Save Note
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => void handleSave()}
+                  className="inline-flex items-center gap-1 rounded-[5px] bg-[#1e3a8a] px-3.5 py-1 font-semibold text-white hover:bg-[#172e6e] disabled:opacity-60"
+                >
+                  {saving && <Loader2 className="h-3 w-3 animate-spin" />}
+                  <span>Save Note</span>
                 </button>
               </>
             ) : (
@@ -200,9 +419,10 @@ export function HighlightNoteModal({
                   type="button"
                   onClick={() => {
                     setDraft(item.note);
+                    setPreviewMode(false);
                     setIsEditing(true);
                   }}
-                  className="inline-flex items-center gap-1 rounded-[3px] border border-[#1e3a8a] bg-white px-3 py-1 font-semibold text-[#1e3a8a] transition hover:bg-[#1e3a8a] hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-[5px] border border-[#1e3a8a] bg-white/85 px-3 py-1 font-semibold text-[#1e3a8a] transition hover:bg-[#1e3a8a] hover:text-white"
                 >
                   <Pencil className="h-3 w-3" />
                   <span>Edit Note</span>
@@ -210,7 +430,7 @@ export function HighlightNoteModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-[3px] border border-[#cbd5e1] bg-white px-3 py-1 font-semibold text-[#334155] transition hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
+                  className="rounded-[5px] border border-[#cbd5e1]/80 bg-white/80 px-3 py-1 font-semibold text-[#334155] transition hover:border-[#1e3a8a] hover:bg-white hover:text-[#1e3a8a]"
                 >
                   Close
                 </button>

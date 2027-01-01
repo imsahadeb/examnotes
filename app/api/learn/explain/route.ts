@@ -31,7 +31,10 @@ const RATE_MAX = 25;
 const CACHE_TTL_MS = 60 * 60_000;
 const MAX_CACHE = 300;
 const COOLDOWN_RATE_MS = 60_000;
+const COOLDOWN_OVERLOAD_MS = 120_000;
 const COOLDOWN_MISSING_MS = 5 * 60_000;
+const PER_MODEL_TIMEOUT_MS = 10_000;
+const TOTAL_DEADLINE_MS = 22_000;
 const MODEL_ID_RE = /^[a-zA-Z0-9._-]+$/;
 
 interface CacheEntry {
@@ -134,7 +137,7 @@ function buildGenerationConfig(model: string) {
   const m = model.toLowerCase();
   const config: Record<string, unknown> = {
     temperature: 0.25,
-    maxOutputTokens: 1600,
+    maxOutputTokens: 1100,
     responseMimeType: "application/json",
   };
   if (
@@ -304,8 +307,16 @@ export async function POST(req: Request) {
 
   let lastStatus = 502;
   let allRateLimited = true;
+  const deadlineAt = Date.now() + TOTAL_DEADLINE_MS;
 
   for (const model of candidateModels) {
+    const remainingMs = deadlineAt - Date.now();
+    if (remainingMs < 1500) break;
+
+    const controller = new AbortController();
+    const timeoutMs = Math.min(PER_MODEL_TIMEOUT_MS, remainingMs);
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
     try {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
         model
@@ -314,6 +325,7 @@ export async function POST(req: Request) {
       const gemRes = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           contents: [{ role: "user", parts: [{ text: prompt }] }],
           generationConfig: buildGenerationConfig(model),
@@ -335,7 +347,10 @@ export async function POST(req: Request) {
             ok: false,
             rateLimited: gemRes.status === 429,
           });
-          setModelCooldown(model, COOLDOWN_RATE_MS);
+          setModelCooldown(
+            model,
+            gemRes.status === 503 ? COOLDOWN_OVERLOAD_MS : COOLDOWN_RATE_MS
+          );
           continue;
         }
         allRateLimited = false;
@@ -435,9 +450,20 @@ export async function POST(req: Request) {
         { headers: { "Cache-Control": "no-store" } }
       );
     } catch (err) {
-      allRateLimited = false;
+      const isAbort = err instanceof Error && err.name === "AbortError";
+      if (isAbort) {
+        lastStatus = 503;
+        setModelCooldown(model, COOLDOWN_OVERLOAD_MS);
+        console.warn(
+          `[api/learn/explain] Timed out after ${timeoutMs}ms (${model}), trying next`
+        );
+      } else {
+        allRateLimited = false;
+        console.error(`[api/learn/explain POST] (${model})`, err);
+      }
       void recordGeminiModelUsage({ model, ok: false });
-      console.error(`[api/learn/explain POST] (${model})`, err);
+    } finally {
+      clearTimeout(timer);
     }
   }
 

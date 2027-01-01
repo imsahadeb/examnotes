@@ -448,8 +448,8 @@ export function ExplainPopup({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#1e3a8a]">
-                <BookOpen className="h-3.5 w-3.5 text-[#b91c1c]" />
-                <span>Quick Explain</span>
+                <Sparkles className="h-3.5 w-3.5 text-[#b91c1c]" />
+                <span>AI Explain</span>
               </span>
               {/* Live EN | বাংলা Switcher */}
               <div className="inline-flex overflow-hidden rounded-[4px] border border-[#cbd5e1]/80 bg-white/80 text-[10.5px] font-bold">

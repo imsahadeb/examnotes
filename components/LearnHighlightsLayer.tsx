@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { BookOpen, Highlighter, Loader2, StickyNote, Trash2, X } from "lucide-react";
+import { Highlighter, Loader2, Sparkles, StickyNote, Trash2, X } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { ExplainPopup } from "@/components/ExplainPopup";
 import { HighlightNoteModal } from "@/components/HighlightNoteModal";
@@ -534,9 +534,15 @@ export function LearnHighlightsSurface({
   const ctx = useContext(HighlightsCtx);
   const [mounted, setMounted] = useState(false);
   const [pending, setPending] = useState<PendingSelection | null>(null);
-  const [noteOpen, setNoteOpen] = useState(false);
-  const [draftNote, setDraftNote] = useState("");
   const [saving, setSaving] = useState(false);
+  const [manualNoteReq, setManualNoteReq] = useState<{
+    quote: string;
+    prefix: string;
+    suffix: string;
+    existingId?: string;
+    initialNote?: string;
+    initialColor?: HighlightColor;
+  } | null>(null);
   const [explainReq, setExplainReq] = useState<{
     text: string;
     context: string;
@@ -617,11 +623,9 @@ export function LearnHighlightsSurface({
       const rect = range.getBoundingClientRect();
       const top = Math.max(12, rect.top - 52);
       const left = Math.min(
-        Math.max(12, rect.left + rect.width / 2 - 120),
-        window.innerWidth - 260
+        Math.max(12, rect.left + rect.width / 2 - 170),
+        window.innerWidth - 356
       );
-      setNoteOpen(false);
-      setDraftNote("");
       setPending({ quote: raw, prefix, suffix, top, left });
     };
 
@@ -676,11 +680,9 @@ export function LearnHighlightsSurface({
         prefix: pending.prefix,
         suffix: pending.suffix,
         color,
-        note: draftNote.trim(),
+        note: "",
       });
       setPending(null);
-      setNoteOpen(false);
-      setDraftNote("");
       window.getSelection()?.removeAllRanges();
     } finally {
       setSaving(false);
@@ -705,7 +707,7 @@ export function LearnHighlightsSurface({
           <div
             data-hl-ui
             style={{ top: pending.top, left: pending.left }}
-            className="fixed z-[130] w-[310px] rounded-[4px] border border-[#cbd5e1] bg-white p-2 shadow-2xl"
+            className="fixed z-[130] w-[344px] rounded-[6px] border border-[#cbd5e1] bg-white p-2 shadow-2xl"
           >
             {ctx.isAuthed ? (
               <>
@@ -737,22 +739,32 @@ export function LearnHighlightsSurface({
                       window.getSelection()?.removeAllRanges();
                       setExplainReq(req);
                     }}
-                    title="Explain selected text"
-                    className="inline-flex h-6 items-center gap-1 rounded border border-[#1e3a8a] bg-[#eff6ff] px-1.5 text-[10.5px] font-semibold text-[#1e3a8a] transition hover:bg-[#1e3a8a] hover:text-white"
+                    title="Explain selected text with AI"
+                    className="inline-flex h-7 items-center gap-1 rounded-[4px] bg-[#1e3a8a] px-2.5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-[#172e6e]"
                   >
-                    <BookOpen className="h-3 w-3" />
-                    <span>Explain</span>
+                    <Sparkles className="h-3 w-3" />
+                    <span>AI Explain</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => setNoteOpen((v) => !v)}
-                    title="Add optional note"
-                    className={cn(
-                      "inline-flex h-6 w-6 items-center justify-center rounded border transition",
-                      noteOpen
-                        ? "border-[#1e3a8a] bg-[#eff6ff] text-[#1e3a8a]"
-                        : "border-[#cbd5e1] text-[#475569] hover:border-[#1e3a8a]"
-                    )}
+                    onClick={() => {
+                      const existing = ctx.highlights.find(
+                        (h) => h.quote.trim() === pending.quote.trim()
+                      );
+                      const req = {
+                        quote: pending.quote,
+                        prefix: pending.prefix,
+                        suffix: pending.suffix,
+                        existingId: existing?.id,
+                        initialNote: existing?.note ?? "",
+                        initialColor: existing?.color ?? "yellow",
+                      };
+                      setPending(null);
+                      window.getSelection()?.removeAllRanges();
+                      setManualNoteReq(req);
+                    }}
+                    title="Write a personal note"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-[4px] border border-[#cbd5e1] text-[#475569] transition hover:border-[#1e3a8a] hover:bg-[#eff6ff] hover:text-[#1e3a8a]"
                   >
                     <StickyNote className="h-3.5 w-3.5" />
                   </button>
@@ -765,18 +777,6 @@ export function LearnHighlightsSurface({
                     {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <X className="h-3.5 w-3.5" />}
                   </button>
                 </div>
-                {noteOpen && (
-                  <div className="mt-2 border-t border-[#e2e8f0] pt-2">
-                    <input
-                      type="text"
-                      value={draftNote}
-                      onChange={(e) => setDraftNote(e.target.value)}
-                      placeholder="Short note (then click a color)"
-                      maxLength={300}
-                      className="h-8 w-full rounded-[3px] border border-[#cbd5e1] px-2 text-[12px] text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
-                    />
-                  </div>
-                )}
               </>
             ) : (
               <div className="flex items-center justify-between gap-2 px-1">
@@ -809,8 +809,9 @@ export function LearnHighlightsSurface({
             onChangeColor={(color) => {
               void ctx.updateHighlight(modalItem.id, { color });
             }}
-            onSaveNote={(note) => {
-              void ctx.updateHighlight(modalItem.id, { note });
+            onSaveNote={async (note, color) => {
+              await ctx.updateHighlight(modalItem.id, { note, color });
+              return true;
             }}
             onDelete={() => {
               void ctx.deleteHighlight(modalItem.id);
@@ -820,6 +821,34 @@ export function LearnHighlightsSurface({
           />
         );
       })()}
+      {/* Rich Manual Note Composer Modal */}
+      {manualNoteReq && ctx && (
+        <HighlightNoteModal
+          isNew={!manualNoteReq.existingId}
+          startInEdit
+          item={{
+            id: manualNoteReq.existingId ?? "__new__",
+            quote: manualNoteReq.quote,
+            color: manualNoteReq.initialColor ?? "yellow",
+            note: manualNoteReq.initialNote ?? "",
+          }}
+          onChangeColor={() => {}}
+          onSaveNote={async (note, color) => {
+            if (manualNoteReq.existingId) {
+              await ctx.updateHighlight(manualNoteReq.existingId, { note, color });
+              return true;
+            }
+            return ctx.addHighlight({
+              quote: manualNoteReq.quote,
+              prefix: manualNoteReq.prefix,
+              suffix: manualNoteReq.suffix,
+              color,
+              note,
+            });
+          }}
+          onClose={() => setManualNoteReq(null)}
+        />
+      )}
       {explainReq && ctx && (
         <ExplainPopup
           text={explainReq.text}
