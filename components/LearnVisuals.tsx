@@ -768,7 +768,7 @@ function EditorialIllustration({
       <img
         src={src}
         alt={alt}
-        className="mx-auto block h-auto w-full max-w-[660px]"
+        className="mx-auto block h-auto w-full max-h-[82vh]"
         loading="lazy"
       />
       {caption && (
@@ -1469,7 +1469,7 @@ export function LearnVisualBlock({
         <figure className="my-7 text-center">
           <svg
             viewBox="0 0 640 160"
-            className="mx-auto h-auto w-full max-w-[600px]"
+            className="mx-auto h-auto w-full max-h-[82vh]"
             role="img"
             aria-label="Line-art progression of a small workshop growing into a funded factory and public exchange"
           >
@@ -1515,7 +1515,7 @@ export function LearnVisualBlock({
         <figure className="my-7 text-center">
           <svg
             viewBox="0 0 640 160"
-            className="mx-auto h-auto w-full max-w-[600px]"
+            className="mx-auto h-auto w-full max-h-[82vh]"
             role="img"
             aria-label="Line-art sketch of a company filing a prospectus, collecting bids, and listing on the exchange"
           >

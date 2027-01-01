@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { VisualLightbox } from "@/components/VisualLightbox";
 
 function HistoryFigureFrame({
   title,
@@ -10,20 +11,9 @@ function HistoryFigureFrame({
   children: ReactNode;
 }) {
   return (
-    <figure className="my-5 rounded-[6px] border-2 border-[#1e3a8a]/25 bg-white/95 p-3 sm:p-4">
-      <div className="mb-2.5 flex items-center gap-2 border-b border-[#cbd5e1] pb-1.5">
-        <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#b91c1c]" />
-        <div className="text-[12px] font-bold uppercase tracking-[0.05em] text-[#b91c1c]">
-          {title}
-        </div>
-      </div>
-      <div className="overflow-x-auto">{children}</div>
-      {caption && (
-        <figcaption className="mt-2.5 border-t border-dashed border-[#cbd5e1] pt-2 text-[12px] leading-relaxed text-[#26418f]">
-          {caption}
-        </figcaption>
-      )}
-    </figure>
+    <VisualLightbox title={title} caption={caption}>
+      {children}
+    </VisualLightbox>
   );
 }
 
@@ -145,7 +135,7 @@ function EuropeanChronology() {
       title="Timeline · Arrival vs. Departure Order of European Powers (1498–1961)"
       caption="Order of arrival follows P–D–E–Dan–Fren. *Exam trap: English EIC was chartered in 1600 (before Dutch VOC in 1602), yet the Dutch arrived and opened a factory first (1605). Portuguese came first and left last."
     >
-      <svg viewBox="0 0 660 286" className="mx-auto block w-full max-w-[650px]" role="img" aria-label="Chronology of arrival and departure of European powers in India">
+      <svg viewBox="0 0 660 286" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Chronology of arrival and departure of European powers in India">
         <rect x="0" y="0" width="660" height="286" fill="#ffffff" />
         {/* Top header rule */}
         <line x1="12" y1="30" x2="648" y2="30" stroke="#1e3a8a" strokeWidth="2" />
@@ -208,7 +198,7 @@ function EuropeanFactoriesMap() {
       title="Map · Key European Landing Points & First Factories in India"
       caption="West coast (Portuguese & Surat hubs) and east coast (Coromandel & Bengal factories). Color dots denote the primary European power associated with each early settlement."
     >
-      <svg viewBox="0 0 640 400" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Map of early European factories and landing sites in India">
+      <svg viewBox="0 0 640 400" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Map of early European factories and landing sites in India">
         <rect x="0" y="0" width="640" height="400" fill="#f8fafc" />
         <g transform="translate(10,0)">
           <path d={INDIA_OUTLINE_PATH} fill="#ffffff" stroke="#1e3a8a" strokeWidth="2" />
@@ -281,7 +271,7 @@ function CarnaticBengalMap() {
       title="Map 1 · Carnatic & Bengal War Theatres (1740–1772)"
       caption="Key coastal bases and decisive battlefields of Anglo-French rivalry (South India) and Company rule expansion (Bengal & Bihar)."
     >
-      <svg viewBox="0 0 640 400" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Map of Carnatic and Bengal war theatres">
+      <svg viewBox="0 0 640 400" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Map of Carnatic and Bengal war theatres">
         <rect x="0" y="0" width="640" height="400" fill="#f8fafc" rx="6" />
         {/* Map panel */}
         <g transform="translate(10,0)">
@@ -392,7 +382,7 @@ function CarnaticWarsMatrix() {
       title="Figure 2.1 · Anglo-French Carnatic Wars Ladder (1740–1763)"
       caption="Remember the treaty sequence A–P–P: Aix-la-Chapelle (1748) → Pondicherry (1754) → Paris (1763)."
     >
-      <svg viewBox="0 0 640 218" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Three Carnatic Wars comparison flow">
+      <svg viewBox="0 0 640 218" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Three Carnatic Wars comparison flow">
         {wars.map((w, i) => {
           const x = 14 + i * 210;
           return (
@@ -434,7 +424,7 @@ function DualSystemBengalFlow() {
       title="Figure 2.1 · Dual System of Bengal (1765–1772)"
       caption="Introduced by Robert Clive after the Treaty of Allahabad (1765); abolished by Warren Hastings in 1772."
     >
-      <svg viewBox="0 0 620 250" className="mx-auto block w-full max-w-[600px]" role="img" aria-label="Dual System of Bengal diagram">
+      <svg viewBox="0 0 620 250" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Dual System of Bengal diagram">
         {/* Top node */}
         <rect x="175" y="10" width="270" height="44" rx="6" fill="#1e3a8a" />
         <text x="310" y="29" textAnchor="middle" fontSize="13" fontWeight="700" fill="#ffffff">Treaty of Allahabad (1765)</text>
@@ -476,7 +466,7 @@ function AngloMysoreMap() {
       title="Map · Anglo-Mysore Wars, Shifting Borders & 1799 Partition"
       caption="Focused South India map showing Mysore's extent before 1792 (dashed), after the Treaty of Seringapatam (1792, lost half), and the key battle, treaty, and alliance territories."
     >
-      <svg viewBox="0 0 650 385" className="mx-auto block w-full max-w-[640px]" role="img" aria-label="Map of Anglo-Mysore Wars territories, alliances and treaty locations">
+      <svg viewBox="0 0 650 385" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Map of Anglo-Mysore Wars territories, alliances and treaty locations">
         <rect x="0" y="0" width="650" height="385" fill="#f8fafc" />
 
         {/* Simplified South India Peninsula (x: 20..360) */}
@@ -571,7 +561,7 @@ function AngloMarathaMap() {
       title="Map · Maratha Confederacy Seats & Anglo-Maratha Wars (1775–1818)"
       caption="The 5 Maratha Confederacy houses (Pune, Gwalior, Indore, Nagpur, Baroda) alongside decisive battle and treaty sites across Western and Central India."
     >
-      <svg viewBox="0 0 650 370" className="mx-auto block w-full max-w-[640px]" role="img" aria-label="Map of Maratha Confederacy seats and Anglo-Maratha Wars">
+      <svg viewBox="0 0 650 370" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Map of Maratha Confederacy seats and Anglo-Maratha Wars">
         <rect x="0" y="0" width="650" height="370" fill="#f8fafc" />
         <g transform="translate(8,6)">
           {/* Central/West India outline */}
@@ -642,7 +632,7 @@ function AngloBurmaMap() {
       title="Map · Three Stages of British Annexation of Burma (1824–1886)"
       caption="Konbaung Burma was absorbed in three steps: Arakan & Tenasserim (1826, Treaty of Yandabo), Lower Burma/Pegu (1852), and Upper Burma/Mandalay (1 Jan 1886). Burma was later separated from India in 1937."
     >
-      <svg viewBox="0 0 650 365" className="mx-auto block w-full max-w-[640px]" role="img" aria-label="Map of Anglo-Burmese Wars and 3-stage annexation">
+      <svg viewBox="0 0 650 365" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Map of Anglo-Burmese Wars and 3-stage annexation">
         <rect x="0" y="0" width="650" height="365" fill="#f8fafc" />
         <g transform="translate(8,6)">
           {/* NE India & Burma simplified shape */}
@@ -725,7 +715,7 @@ function AfghanSikhMap() {
       title="Map · North-West Frontier: Anglo-Afghan & Anglo-Sikh Wars (1839–1919)"
       caption="Shows Afghanistan (buffer against Russia, Durand Line 1893) and the Sikh Kingdom of Punjab along the River Sutlej boundary (Treaty of Amritsar, 1809)."
     >
-      <svg viewBox="0 0 650 365" className="mx-auto block w-full max-w-[640px]" role="img" aria-label="Map of Anglo-Afghan and Anglo-Sikh Wars on the North-West Frontier">
+      <svg viewBox="0 0 650 365" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Map of Anglo-Afghan and Anglo-Sikh Wars on the North-West Frontier">
         <rect x="0" y="0" width="650" height="365" fill="#f8fafc" />
         <g transform="translate(8,6)">
           <rect x="18" y="22" width="336" height="320" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.5" />
@@ -808,7 +798,7 @@ function ExpansionMap() {
       title="Map 2 · British Expansion: Mysore, Marathas & Annexations"
       caption="Shows major conflict zones (Mysore & Marathas), early Subsidiary Alliance states (Wellesley), and Doctrine of Lapse annexations (Dalhousie)."
     >
-      <svg viewBox="0 0 640 400" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Map of British expansion in India">
+      <svg viewBox="0 0 640 400" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Map of British expansion in India">
         <rect x="0" y="0" width="640" height="400" fill="#f8fafc" rx="6" />
         <g transform="translate(10,0)">
           <path d={INDIA_OUTLINE_PATH} fill="#ffffff" stroke="#1e3a8a" strokeWidth="2" />
@@ -1063,7 +1053,7 @@ function LandRevenueMap() {
       title="Map 3 · British Land Revenue Systems (19% / 51% / 30%)"
       caption="Approximate share of British India area under Permanent Settlement (19%), Ryotwari (51%), and Mahalwari (30%)."
     >
-      <svg viewBox="0 0 640 390" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Map of British land revenue systems">
+      <svg viewBox="0 0 640 390" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Map of British land revenue systems">
         <rect x="0" y="0" width="640" height="390" fill="#f8fafc" rx="6" />
         <g transform="translate(10,-6)">
           <path d={INDIA_OUTLINE_PATH} fill="#f1f5f9" stroke="#1e3a8a" strokeWidth="2" />
@@ -1138,7 +1128,7 @@ function PrincelyStatesStages() {
       title="Figure 5.1 · 5 Stages of British Policy Toward Princely States"
       caption="Mnemonic: E – R – SI – SU – EF (Equality → Ring Fence → Subordinate Isolation → Subordinate Union → Equal Federation)."
     >
-      <svg viewBox="0 0 640 132" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Five stages of British policy toward princely states">
+      <svg viewBox="0 0 640 132" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Five stages of British policy toward princely states">
         {stages.map((s, i) => {
           const x = 8 + i * 126;
           return (
@@ -1178,7 +1168,7 @@ function Revolt1857Map() {
       title="Map 4 · Revolt of 1857: Key Centres & Leaders"
       caption="Major epicentres of the 1857 uprising with Indian leaders and British commanders who suppressed them."
     >
-      <svg viewBox="0 0 640 400" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="Map of Revolt of 1857 centres and leaders">
+      <svg viewBox="0 0 640 400" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Map of Revolt of 1857 centres and leaders">
         <rect x="0" y="0" width="640" height="400" fill="#f8fafc" rx="6" />
         <g transform="translate(10,0)">
           <path d={INDIA_OUTLINE_PATH} fill="#ffffff" stroke="#1e3a8a" strokeWidth="2" />
@@ -1393,7 +1383,7 @@ function Timeline1857To1909() {
       title="Chronology 10.1 · Crown Rule to Morley–Minto (1857–1909)"
       caption="Clean vertical scan timeline linking Viceroys, reform acts, early nationalism, and Partition of Bengal."
     >
-      <svg viewBox={`0 0 600 ${H}`} className="mx-auto block w-full max-w-[590px]" role="img" aria-label="Vertical timeline 1857 to 1909">
+      <svg viewBox={`0 0 600 ${H}`} className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Vertical timeline 1857 to 1909">
         <line x1="128" y1="20" x2="128" y2={H - 18} stroke="#1e3a8a" strokeWidth="2.5" strokeDasharray="4 2" />
         {events.map((e, i) => {
           const y = startY + i * rowH;
@@ -1725,7 +1715,7 @@ function Timeline1909To1927() {
       title="Chronology 15.1 · Morley–Minto to Swarajists (1909–1927)"
       caption="Vertical revision timeline connecting separate electorates, revolutionary hubs, Gandhian mass politics, and council entry."
     >
-      <svg viewBox={`0 0 600 ${H}`} className="mx-auto block w-full max-w-[590px]" role="img" aria-label="Vertical timeline 1909 to 1927">
+      <svg viewBox={`0 0 600 ${H}`} className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Vertical timeline 1909 to 1927">
         <line x1="128" y1="20" x2="128" y2={H - 18} stroke="#1e3a8a" strokeWidth="2.5" strokeDasharray="4 2" />
         {events.map((e, i) => {
           const y = startY + i * rowH;
@@ -1857,7 +1847,7 @@ function InaCampaignFlow() {
       title="Figure 20.1 · Subhas Chandra Bose & INA Campaign Arc (1941–1945)"
       caption="Originally raised by Capt. Mohan Singh (1942), revitalised by Netaji in Singapore (1943), culminating in the Red Fort Trials (1945)."
     >
-      <svg viewBox="0 0 640 120" className="mx-auto block w-full max-w-[620px]" role="img" aria-label="INA campaign flow">
+      <svg viewBox="0 0 640 120" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="INA campaign flow">
         {steps.map((s, i) => {
           const x = 10 + i * 126;
           return (
@@ -1892,7 +1882,7 @@ function TitleEvolutionLadder() {
       title="Figure 22.1 · Evolution of the Top Executive Title (1757–1950)"
       caption="The single most tested Governor-General / Viceroy sequence across SSC, RRB, UPSC, and State PSC exams."
     >
-      <svg viewBox="0 0 600 220" className="mx-auto block w-full max-w-[590px]" role="img" aria-label="Evolution of Governor General and Viceroy titles">
+      <svg viewBox="0 0 600 220" className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Evolution of Governor General and Viceroy titles">
         <line x1="142" y1="20" x2="142" y2="198" stroke="#1e3a8a" strokeWidth="2.5" />
         {tiers.map((t, i) => {
           const y = 26 + i * 40;
@@ -1934,7 +1924,7 @@ function Timeline1927To1947() {
       title="Chronology 21.1 · Road to Independence (1927–1947)"
       caption="Complete high-yield vertical timeline spanning Simon Commission to Indian Independence."
     >
-      <svg viewBox={`0 0 600 ${H}`} className="mx-auto block w-full max-w-[590px]" role="img" aria-label="Vertical timeline 1927 to 1947">
+      <svg viewBox={`0 0 600 ${H}`} className="mx-auto block h-auto w-full max-h-[82vh]" role="img" aria-label="Vertical timeline 1927 to 1947">
         <line x1="128" y1="18" x2="128" y2={H - 16} stroke="#b91c1c" strokeWidth="2.5" strokeDasharray="4 2" />
         {events.map((e, i) => {
           const y = startY + i * rowH;
