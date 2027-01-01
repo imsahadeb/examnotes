@@ -447,14 +447,13 @@ function BookReaderOverlay({
   const currentPageRef = useRef(0);
   const pageCountRef = useRef(0);
   const pagesRef = useRef<BookPageModel[]>([]);
-  const savedAnchorRef = useRef<{ slug: string; fraction: number } | null>(null);
+  const readingAnchorRef = useRef<{ slug: string; fraction: number } | null>(null);
   const targetChapterSlugRef = useRef<string | null>(props.chapterSlug);
   const activeChapterSlugRef = useRef<string>(props.chapterSlug);
   const chapterStartPagesRef = useRef<Record<string, number>>({});
   const chapterCountsRef = useRef<Record<string, number>>({});
   const bookChaptersCountRef = useRef<number>(1);
   const [bookReady, setBookReady] = useState(false);
-  const [hasPaintedOnce, setHasPaintedOnce] = useState(false);
   const soundArmedRef = useRef(false);
   const soundArmTimerRef = useRef<number | null>(null);
   const lastFlipSoundAtRef = useRef(0);
@@ -739,8 +738,8 @@ function BookReaderOverlay({
         measurer.remove();
       }
 
-      // Snapshot exact chapter + in-chapter reading fraction (never a brittle global book ratio!)
-      if (!targetChapterSlugRef.current && pagesRef.current.length > 0) {
+      // Keep live reading anchor synced (never wiped until user flips to another page!)
+      if (!targetChapterSlugRef.current && pagesRef.current.length > 0 && !readingAnchorRef.current) {
         const idx = Math.max(0, Math.min(pagesRef.current.length - 1, currentPageRef.current));
         const active = pagesRef.current[idx];
         if (active?.chapterSlug) {
@@ -748,7 +747,7 @@ function BookReaderOverlay({
           const chCount = chapterCountsRef.current[active.chapterSlug] ?? 1;
           const offset = Math.max(0, idx - chStart);
           const fraction = chCount > 1 ? Math.min(1, offset / (chCount - 1)) : 0;
-          savedAnchorRef.current = { slug: active.chapterSlug, fraction };
+          readingAnchorRef.current = { slug: active.chapterSlug, fraction };
         }
       }
 
@@ -915,6 +914,7 @@ function BookReaderOverlay({
       pfRef.current.turnToPage(idx);
       setCurrentPage(idx);
       activeChapterSlugRef.current = slug;
+      readingAnchorRef.current = { slug, fraction: 0 };
       return true;
     }
     return false;
@@ -967,15 +967,15 @@ function BookReaderOverlay({
     );
   }, []);
 
-  // Single debounced ResizeObserver on stageRef so fullscreen/sidebar transitions
-  // settle cleanly and trigger AT MOST ONE re-measurement + PageFlip rebuild.
+  // Single debounced ResizeObserver on stageRef (240ms) so OS fullscreen animation
+  // and docked sidebar mount coalesce into ONE single re-measurement + PageFlip init.
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
     let timer: number | null = null;
     const schedule = () => {
       if (timer) window.clearTimeout(timer);
-      timer = window.setTimeout(computeBookBox, 180);
+      timer = window.setTimeout(computeBookBox, 240);
     };
     const ro =
       typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
@@ -1006,10 +1006,11 @@ function BookReaderOverlay({
     const dynamicPageW = isPortraitBox ? bookBox.w : Math.floor(bookBox.w / 2);
     const dynamicPageH = bookBox.h;
 
-    // Restore EXACT chapter + in-chapter fraction (never jumps to unrelated chapters!)
+    // Restore EXACT chapter + in-chapter fraction from persistent readingAnchorRef
+    // (never wiped prematurely if 2–3 resizes fire back-to-back during fullscreen animation!)
     let startPage = 0;
     const targetSlug = targetChapterSlugRef.current;
-    const anchor = savedAnchorRef.current;
+    const anchor = readingAnchorRef.current;
     if (targetSlug && typeof chapterStartPagesRef.current[targetSlug] === "number") {
       startPage = chapterStartPagesRef.current[targetSlug];
     } else if (anchor && typeof chapterStartPagesRef.current[anchor.slug] === "number") {
@@ -1017,7 +1018,6 @@ function BookReaderOverlay({
       const chCount = chapterCountsRef.current[anchor.slug] ?? 1;
       const offset = chCount > 1 ? Math.round(anchor.fraction * (chCount - 1)) : 0;
       startPage = Math.max(0, Math.min(pageNodes.length - 1, chStart + offset));
-      savedAnchorRef.current = null;
     } else {
       try {
         if (window.sessionStorage.getItem(START_FIRST_KEY) === "1" && pageNodes.length > 1) {
@@ -1028,7 +1028,11 @@ function BookReaderOverlay({
       }
     }
 
-    // Disarm sound & mark not-ready until PageFlip finishes init + settle window
+    // Set header label to restored startPage synchronously (prevents Cover · 1 / N flash!)
+    currentPageRef.current = startPage;
+    setCurrentPage(startPage);
+
+    // Hide inner raw DOM stack until PageFlip finishes init (outer white book frame stays visible!)
     soundArmedRef.current = false;
     setBookReady(false);
     if (soundArmTimerRef.current) {
@@ -1062,7 +1066,6 @@ function BookReaderOverlay({
       setCurrentPage(initIdx);
       setOrientation(pf.getOrientation());
       setBookReady(true);
-      setHasPaintedOnce(true);
       // Only clear targetChapterSlugRef once full module chapters have loaded (or fallback stays single-chapter)
       if (bookChaptersCountRef.current > 1) {
         targetChapterSlugRef.current = null;
@@ -1081,6 +1084,15 @@ function BookReaderOverlay({
       const idx = typeof e.data === "number" ? e.data : pf.getCurrentPageIndex();
       currentPageRef.current = idx;
       setCurrentPage(idx);
+      // Persist exact user reading anchor across any number of fullscreen/resize reflows
+      const flippedModel = pagesRef.current[Math.max(0, Math.min(pagesRef.current.length - 1, idx))];
+      if (flippedModel?.chapterSlug) {
+        const chStart = chapterStartPagesRef.current[flippedModel.chapterSlug] ?? 0;
+        const chCount = chapterCountsRef.current[flippedModel.chapterSlug] ?? 1;
+        const offset = Math.max(0, idx - chStart);
+        const fraction = chCount > 1 ? Math.min(1, offset / (chCount - 1)) : 0;
+        readingAnchorRef.current = { slug: flippedModel.chapterSlug, fraction };
+      }
       const now = Date.now();
       // Only play flip sound for real user flips after init settles (never on fullscreen/re-measure/turnToPage!)
       if (soundArmedRef.current && now - lastFlipSoundAtRef.current > 250) {
@@ -1193,7 +1205,7 @@ function BookReaderOverlay({
         webkitRequestFullscreen?: () => Promise<void> | void;
       };
       if (el.requestFullscreen) {
-        await el.requestFullscreen();
+        await el.requestFullscreen({ navigationUI: "hide" });
         return true;
       }
       if (anyEl.webkitRequestFullscreen) {
@@ -2235,18 +2247,31 @@ function BookReaderOverlay({
         ref={stageRef}
         className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden px-1 py-1.5 sm:px-6 sm:pb-11 sm:pt-4"
       >
+        {/* Keep outer white book spread frame visible while inner PageFlip initializes — zero Page-1 / blank flash! */}
         <div
-          className="relative mx-auto flex shrink-0 items-center justify-center shadow-[0_18px_38px_rgba(15,23,42,0.18)]"
+          className="relative mx-auto flex shrink-0 items-center justify-center bg-white shadow-[0_18px_38px_rgba(15,23,42,0.18)]"
           style={{
             width: `${bookBox.w}px`,
             height: `${bookBox.h}px`,
-            opacity: hasPaintedOnce || (flowPages && bookReady) ? 1 : 0,
           }}
         >
+          {(!flowPages || !bookReady) && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center border border-[#e2e8f0] bg-white"
+            >
+              {bookBox.w >= 780 && (
+                <div className="h-full w-px bg-gradient-to-b from-transparent via-[#cbd5e1] to-transparent" />
+              )}
+            </div>
+          )}
           <div
             key={pageInstanceKey}
             ref={bookRootRef}
             className="h-full w-full"
+            style={{
+              visibility: flowPages && bookReady ? "visible" : "hidden",
+            }}
           >
             {pages.map((page, idx) => {
               const isCover =
