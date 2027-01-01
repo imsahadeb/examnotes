@@ -893,7 +893,7 @@ export function LearnHighlightsSurface({
           lang={ctx.lang}
           onClose={() => setExplainReq(null)}
           onSaveNote={async (explanation, color, secondary) => {
-            const cleanNote = explanation.slice(0, 2500);
+            const cleanNote = explanation.slice(0, 5000);
             const existing = ctx.highlights.find(
               (h) => h.quote.trim() === explainReq.text.trim()
             );
@@ -911,7 +911,7 @@ export function LearnHighlightsSurface({
               });
             }
             if (ok && secondary?.note) {
-              const secNote = secondary.note.slice(0, 2500);
+              const secNote = secondary.note.slice(0, 5000);
               const listRes = await fetch(
                 `/api/learn/highlights?chapterId=${encodeURIComponent(
                   ctx.chapterId

@@ -790,7 +790,7 @@ export function BookHighlightsOverlay({
           onClose={() => setExplainReq(null)}
           onSaveNote={async (explanation, color, secondary) => {
             if (!isAuthed) return false;
-            const cleanNote = explanation.slice(0, 2500);
+            const cleanNote = explanation.slice(0, 5000);
             const key = `${explainReq.chapterId}::${lang}`;
             const existing = (byChapter[key] ?? []).find(
               (h) => h.quote.trim() === explainReq.text.trim()
@@ -825,7 +825,7 @@ export function BookHighlightsOverlay({
               }
             }
             if (ok && secondary?.note) {
-              const secNote = secondary.note.slice(0, 2500);
+              const secNote = secondary.note.slice(0, 5000);
               const secKey = `${explainReq.chapterId}::${secondary.lang}`;
               const secRes = await fetch(
                 `/api/learn/highlights?chapterId=${encodeURIComponent(

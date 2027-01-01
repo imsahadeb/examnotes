@@ -109,7 +109,7 @@ export function HighlightNoteModal({
     const end = el.selectionEnd ?? draft.length;
     const selected = draft.slice(start, end) || placeholder;
     const next = draft.slice(0, start) + prefix + selected + suffix + draft.slice(end);
-    setDraft(next.slice(0, 2500));
+    setDraft(next.slice(0, 5000));
     window.requestAnimationFrame(() => {
       el.focus();
       el.setSelectionRange(start + prefix.length, start + prefix.length + selected.length);
@@ -125,7 +125,7 @@ export function HighlightNoteModal({
       const needsNl = start > 0 && draft[start - 1] !== "\n";
       const snippet = `${needsNl ? "\n" : ""}• `;
       const next = draft.slice(0, start) + snippet + draft.slice(end);
-      setDraft(next.slice(0, 2500));
+      setDraft(next.slice(0, 5000));
       window.requestAnimationFrame(() => {
         el.focus();
         const pos = start + snippet.length;
@@ -139,7 +139,7 @@ export function HighlightNoteModal({
       .map((line) => (line.trim().startsWith("•") ? line : `• ${line.trim()}`))
       .join("\n");
     const next = draft.slice(0, start) + block + draft.slice(end);
-    setDraft(next.slice(0, 2500));
+    setDraft(next.slice(0, 5000));
     window.requestAnimationFrame(() => {
       el.focus();
       el.setSelectionRange(start, start + block.length);
@@ -149,7 +149,7 @@ export function HighlightNoteModal({
   function insertSectionTemplate(template: string) {
     const el = textareaRef.current;
     const sep = draft.trim().length > 0 && !draft.endsWith("\n") ? "\n" : "";
-    const next = (draft + sep + template).slice(0, 2500);
+    const next = (draft + sep + template).slice(0, 5000);
     setDraft(next);
     window.requestAnimationFrame(() => {
       if (!el) return;
@@ -383,14 +383,14 @@ export function HighlightNoteModal({
                   placeholder={
                     "Write your personal study note...\n\nTip: Use the toolbar above to add **highlighted terms**, bullet lists, or color-coded Meaning / Facts / Trick / Trap cards."
                   }
-                  maxLength={2500}
+                  maxLength={5000}
                   className="w-full resize-y rounded-[6px] border border-[#cbd5e1] bg-white/90 px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
                 />
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748b]">
                 <span>Private (visible only to you) · Ctrl+Enter to save</span>
-                <span className="tabular-nums">{draft.length} / 2500</span>
+                <span className="tabular-nums">{draft.length} / 5000</span>
               </div>
               {error && (
                 <div className="rounded-[4px] border border-[#fecaca] bg-[#fef2f2] px-2.5 py-1.5 text-[12px] text-[#991b1b]">

@@ -38,8 +38,8 @@ const MAX_CACHE = 300;
 const COOLDOWN_RATE_MS = 60_000;
 const COOLDOWN_OVERLOAD_MS = 120_000;
 const COOLDOWN_MISSING_MS = 5 * 60_000;
-const PER_MODEL_TIMEOUT_MS = 12_000;
-const TOTAL_DEADLINE_MS = 26_000;
+const PER_MODEL_TIMEOUT_MS = 16_000;
+const TOTAL_DEADLINE_MS = 32_000;
 const MODEL_ID_RE = /^[a-zA-Z0-9._-]+$/;
 
 interface CacheEntry {
@@ -49,7 +49,7 @@ interface CacheEntry {
 
 const globalExplain = globalThis as unknown as {
   __examNotesExplainRate?: Map<string, number[]>;
-  __examNotesExplainCacheV5?: Map<string, CacheEntry>;
+  __examNotesExplainCacheV6?: Map<string, CacheEntry>;
   __examNotesModelCursor?: number;
   __examNotesModelCooldown?: Map<string, number>;
 };
@@ -115,7 +115,7 @@ function checkRateLimit(userId: string): boolean {
 }
 
 function readCache(key: string): CacheEntry | null {
-  const map = globalExplain.__examNotesExplainCacheV5;
+  const map = globalExplain.__examNotesExplainCacheV6;
   if (!map) return null;
   const hit = map.get(key);
   if (!hit) return null;
@@ -127,10 +127,10 @@ function readCache(key: string): CacheEntry | null {
 }
 
 function writeCache(key: string, entry: CacheEntry) {
-  if (!globalExplain.__examNotesExplainCacheV5) {
-    globalExplain.__examNotesExplainCacheV5 = new Map();
+  if (!globalExplain.__examNotesExplainCacheV6) {
+    globalExplain.__examNotesExplainCacheV6 = new Map();
   }
-  const map = globalExplain.__examNotesExplainCacheV5;
+  const map = globalExplain.__examNotesExplainCacheV6;
   if (map.size >= MAX_CACHE) {
     const oldest = map.keys().next().value;
     if (oldest) map.delete(oldest);
@@ -142,7 +142,7 @@ function buildGenerationConfig(model: string, isBilingual: boolean) {
   const m = model.toLowerCase();
   const config: Record<string, unknown> = {
     temperature: 0.25,
-    maxOutputTokens: isBilingual ? 1800 : 1100,
+    maxOutputTokens: isBilingual ? 2600 : 1600,
     responseMimeType: "application/json",
   };
   if (
@@ -267,7 +267,7 @@ export async function POST(req: Request) {
 
   const { text, context, lang } = parsed.data;
   const isBilingual = lang === "bn";
-  const cacheKey = `v5::${isBilingual ? "both" : "en"}::${text.toLowerCase()}::${(context || "")
+  const cacheKey = `v6::${isBilingual ? "both" : "en"}::${text.toLowerCase()}::${(context || "")
     .slice(0, 60)
     .toLowerCase()}`;
   const cached = readCache(cacheKey);
@@ -312,24 +312,24 @@ export async function POST(req: Request) {
 
   const prompt = isBilingual
     ? [
-        "You are an expert tutor for Indian government exams (UPSC, SSC, Railways, Banking, State PSC).",
-        "Provide the explanation in BOTH Bengali (বাংলা, natural wording with key English exam terms in brackets where helpful) AND English in a single JSON response.",
+        "You are a senior faculty mentor for Indian government exams (UPSC Prelims/Mains, SSC CGL, Railways, Banking, WBCS / State PSC).",
+        "Provide an in-depth, high-yield, structured revision note in BOTH Bengali (বাংলা, natural wording keeping standard English exam terms/dates/names in brackets where helpful) AND English in a single JSON response.",
         "Return ONLY valid JSON with this exact structure (no markdown code fences around the JSON):",
-        `{"bn": {"overview": "অর্থ: ...\\nমূল তথ্য:\\n• ...\\n• ...\\n• ...\\nপরীক্ষার টিপ: ...", "mnemonic": "মনে রাখার কৌশল: ...\\nদ্রুত সূত্র:\\n• ...\\n• ...\\nসতর্কতা: ...", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "..."}}, "en": {"overview": "Meaning: ...\\nKey Exam Facts:\\n• ...\\n• ...\\n• ...\\nExam Tip / Trap: ...", "mnemonic": "Memory Trick: ...\\nQuick Cue:\\n• ...\\n• ...\\nAvoid Confusion: ...", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "..."}}}`,
-        "Highlighting rule (VERY IMPORTANT): Inside overview and mnemonic strings (for BOTH bn and en), wrap the 3–6 most exam-important terms (places, seas, leaders, acts, treaties, battles, articles, scientific terms, or centuries like **16th century**) in double asterisks **like this** so they highlight like a textbook marker. Do NOT wrap the section headings in **.",
-        "Keep each overview under 125 words and each mnemonic under 85 words. answerIndex must be 0, 1, 2, or 3.",
+        `{"bn": {"overview": "অর্থ: (2-3 crisp sentences giving background, who/what/where, and historical or conceptual significance)\\nমূল তথ্য:\\n• (5-6 rich, specific bullet points covering exact year, place, founder/leader, related act/treaty, cause, and long-term impact)\\nপরীক্ষার টিপ: (2 crisp lines covering common MCQ confusions, chronology traps, or 'first/only' distinctions)", "mnemonic": "মনে রাখার কৌশল: (vivid memory trick/acronym/story)\\nদ্রুত সূত্র:\\n• (2-3 crisp ordered cues with exact dates/names)\\nসতর্কতা: (1-2 lines on what exam setters commonly mix up)", "mcq": {"question": "(challenging factual or statement-based exam MCQ)", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(2 crisp sentences explaining why the answer is right and eliminating the main distractor)"}}, "en": {"overview": "Meaning: (2-3 crisp sentences giving background, who/what/where, and historical or conceptual significance)\\nKey Exam Facts:\\n• (5-6 rich, specific bullet points covering exact year, place, founder/leader, related act/treaty, cause, and long-term impact)\\nExam Tip / Trap: (2 crisp lines covering common MCQ confusions, chronology traps, or 'first/only' distinctions)", "mnemonic": "Memory Trick: (vivid memory trick/acronym/story)\\nQuick Cue:\\n• (2-3 crisp ordered cues with exact dates/names)\\nAvoid Confusion: (1-2 lines on what exam setters commonly mix up)", "mcq": {"question": "(challenging factual or statement-based exam MCQ)", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(2 crisp sentences explaining why the answer is right and eliminating the main distractor)"}}}`,
+        "Highlighting rule (VERY IMPORTANT): Inside overview and mnemonic strings (for BOTH bn and en), wrap the 5–9 most exam-important terms (places, seas, leaders, acts, treaties, battles, articles, scientific terms, or centuries like **16th century**) in double asterisks **like this** so they highlight like a textbook marker. Do NOT wrap the section headings in **.",
+        "Aim for ~200-260 words per overview (rich & thorough, zero fluff) and ~110-140 words per mnemonic. answerIndex must be 0, 1, 2, or 3.",
         context ? `Surrounding context: ${context}` : "",
         `Selected text: "${text}"`,
       ]
         .filter(Boolean)
         .join("\n")
     : [
-        "You are an expert tutor for Indian government exams (UPSC, SSC, Railways, Banking, State PSC).",
-        "Write in clear, concise English.",
+        "You are a senior faculty mentor for Indian government exams (UPSC Prelims/Mains, SSC CGL, Railways, Banking, WBCS / State PSC).",
+        "Write an in-depth, high-yield, structured revision note in clear, concise English.",
         "Return ONLY valid JSON with this exact structure (no markdown code fences around the JSON):",
-        `{"overview": "Meaning: ...\\nKey Exam Facts:\\n• ...\\n• ...\\n• ...\\nExam Tip / Trap: ...", "mnemonic": "Memory Trick: ...\\nQuick Cue:\\n• ...\\n• ...\\nAvoid Confusion: ...", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "..."}}`,
-        "Highlighting rule (VERY IMPORTANT): Inside overview and mnemonic strings, wrap the 3–6 most exam-important terms (places, seas, leaders, acts, treaties, battles, articles, scientific terms, or centuries like **16th century**) in double asterisks **like this** so they highlight like a textbook marker. Do NOT wrap the section headings in **.",
-        "Keep overview under 140 words and mnemonic under 95 words. answerIndex must be 0, 1, 2, or 3. Keep mcq factual and exam-relevant.",
+        `{"overview": "Meaning: (2-3 crisp sentences giving background, who/what/where, and historical or conceptual significance)\\nKey Exam Facts:\\n• (5-6 rich, specific bullet points covering exact year, place, founder/leader, related act/treaty, cause, and long-term impact)\\nExam Tip / Trap: (2 crisp lines covering common MCQ confusions, chronology traps, or 'first/only' distinctions)", "mnemonic": "Memory Trick: (vivid memory trick/acronym/story)\\nQuick Cue:\\n• (2-3 crisp ordered cues with exact dates/names)\\nAvoid Confusion: (1-2 lines on what exam setters commonly mix up)", "mcq": {"question": "(challenging factual or statement-based exam MCQ)", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(2 crisp sentences explaining why the answer is right and eliminating the main distractor)"}}`,
+        "Highlighting rule (VERY IMPORTANT): Inside overview and mnemonic strings, wrap the 5–9 most exam-important terms (places, seas, leaders, acts, treaties, battles, articles, scientific terms, or centuries like **16th century**) in double asterisks **like this** so they highlight like a textbook marker. Do NOT wrap the section headings in **.",
+        "Aim for ~220-280 words for overview (rich & thorough, zero fluff) and ~120-150 words for mnemonic. answerIndex must be 0, 1, 2, or 3.",
         context ? `Surrounding context: ${context}` : "",
         `Selected text: "${text}"`,
       ]

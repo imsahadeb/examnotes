@@ -2,9 +2,11 @@ import type { Session } from "next-auth";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
+import { getLearningChapters, getLearningModules } from "@/lib/db";
 import {
   createUserHighlight,
   deleteUserHighlight,
+  listAllUserHighlights,
   listUserHighlights,
   updateUserHighlight,
 } from "@/lib/learn-progress-db";
@@ -19,14 +21,14 @@ const createSchema = z.object({
   prefix: z.string().max(120).default(""),
   suffix: z.string().max(120).default(""),
   color: colorSchema.default("yellow"),
-  note: z.string().max(2500).optional(),
+  note: z.string().max(5000).optional(),
 });
 
 const patchSchema = z
   .object({
     id: z.string().min(1).max(120),
     color: colorSchema.optional(),
-    note: z.string().max(2500).optional(),
+    note: z.string().max(5000).optional(),
   })
   .refine((v) => v.color !== undefined || v.note !== undefined, {
     message: "Nothing to update",
@@ -43,6 +45,35 @@ export async function GET(req: Request) {
     return NextResponse.json({ highlights: [] }, { headers: { "Cache-Control": "no-store" } });
   }
   const url = new URL(req.url);
+  if (url.searchParams.get("all") === "1") {
+    try {
+      const [rows, modules, chapters] = await Promise.all([
+        listAllUserHighlights(userId),
+        getLearningModules({ includeDrafts: false }).catch(() => []),
+        getLearningChapters({ includeDrafts: false }).catch(() => []),
+      ]);
+      const modMap = new Map(modules.map((m) => [m.id, m]));
+      const chMap = new Map(chapters.map((c) => [c.id, c]));
+      const highlights = rows.map((h) => {
+        const ch = chMap.get(h.chapterId);
+        const mod = ch ? modMap.get(ch.moduleId) : undefined;
+        return {
+          ...h,
+          chapterTitle: ch?.title || h.chapterId,
+          chapterNumber: ch?.chapterNumber ?? null,
+          moduleTitle: mod?.title || "",
+          href: ch && mod ? `/learn/${mod.slug}/${ch.slug}` : null,
+        };
+      });
+      return NextResponse.json(
+        { highlights },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    } catch (err) {
+      console.error("[api/learn/highlights GET all]", err);
+      return NextResponse.json({ error: "Database error" }, { status: 500 });
+    }
+  }
   const chapterId = url.searchParams.get("chapterId")?.trim() || "";
   const rawLang = url.searchParams.get("lang");
   const lang = rawLang === "bn" ? "bn" : "en";

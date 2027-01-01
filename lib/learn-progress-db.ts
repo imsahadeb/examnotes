@@ -2151,6 +2151,34 @@ export async function listUserHighlights(
   return res.rows.map(mapHighlightRow);
 }
 
+export async function listAllUserHighlights(
+  userId: string
+): Promise<UserLearnHighlight[]> {
+  await ensureHighlightsSchema();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query<{
+      id: string;
+      chapter_id: string;
+      lang: string;
+      quote: string;
+      prefix: string;
+      suffix: string;
+      color: string;
+      note: string;
+      created_at: Date | string;
+      updated_at: Date | string;
+    }>(
+      `SELECT id, chapter_id, lang, quote, prefix, suffix, color, note, created_at, updated_at
+         FROM public.user_learn_highlights
+        WHERE user_id = $1
+        ORDER BY updated_at DESC`,
+      [userId]
+    )
+  );
+  return res.rows.map(mapHighlightRow);
+}
+
 export async function createUserHighlight(
   userId: string,
   input: {
