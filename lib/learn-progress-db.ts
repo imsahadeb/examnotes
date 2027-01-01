@@ -1188,7 +1188,9 @@ export type AuthSettingKey =
   | "resend_api_key"
   | "email_from"
   | "admin_emails"
-  | "session_days";
+  | "session_days"
+  | "gemini_api_key"
+  | "gemini_model";
 
 const AUTH_SETTING_KEYS: AuthSettingKey[] = [
   "auth_secret",
@@ -1197,9 +1199,15 @@ const AUTH_SETTING_KEYS: AuthSettingKey[] = [
   "email_from",
   "admin_emails",
   "session_days",
+  "gemini_api_key",
+  "gemini_model",
 ];
 
-const AUTH_SECRET_KEYS = new Set<AuthSettingKey>(["auth_secret", "resend_api_key"]);
+const AUTH_SECRET_KEYS = new Set<AuthSettingKey>([
+  "auth_secret",
+  "resend_api_key",
+  "gemini_api_key",
+]);
 
 function getEnvAuthSetting(key: AuthSettingKey): string {
   switch (key) {
@@ -1215,6 +1223,10 @@ function getEnvAuthSetting(key: AuthSettingKey): string {
       return (process.env.ADMIN_EMAILS || "").trim();
     case "session_days":
       return (process.env.AUTH_SESSION_DAYS || "7").trim();
+    case "gemini_api_key":
+      return (process.env.GEMINI_API_KEY || "").trim();
+    case "gemini_model":
+      return (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
   }
 }
 
@@ -1260,6 +1272,8 @@ export async function getAuthSettingsResolved(): Promise<Record<AuthSettingKey, 
     email_from: getEnvAuthSetting("email_from"),
     admin_emails: getEnvAuthSetting("admin_emails"),
     session_days: getEnvAuthSetting("session_days"),
+    gemini_api_key: getEnvAuthSetting("gemini_api_key"),
+    gemini_model: getEnvAuthSetting("gemini_model"),
   };
 
   try {
@@ -2230,4 +2244,285 @@ export async function deleteUserHighlight(
     )
   );
   return (res.rowCount ?? 0) > 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Gemini Model Usage & Daily RPD Limits (Pacific Time day bucket)            */
+/* -------------------------------------------------------------------------- */
+
+export interface GeminiModelUsageRow {
+  model: string;
+  requestsToday: number;
+  inputTokensToday: number;
+  outputTokensToday: number;
+  thoughtTokensToday: number;
+  errorsToday: number;
+  rateLimitedToday: number;
+  requestsTotal: number;
+  inputTokensTotal: number;
+  outputTokensTotal: number;
+  thoughtTokensTotal: number;
+  errorsTotal: number;
+  rateLimitedTotal: number;
+  lastUsedAt: string | null;
+  dailyLimit: number | null;
+  remainingToday: number | null;
+}
+
+export function getGeminiPacificDate(): string {
+  // Google resets Gemini RPD quotas at midnight Pacific Time
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const y = parts.find((p) => p.type === "year")?.value ?? "2027";
+  const m = parts.find((p) => p.type === "month")?.value ?? "01";
+  const d = parts.find((p) => p.type === "day")?.value ?? "01";
+  return `${y}-${m}-${d}`;
+}
+
+let geminiUsageSchemaReady: Promise<void> | null = null;
+async function ensureGeminiUsageSchema(): Promise<void> {
+  if (!geminiUsageSchemaReady) {
+    geminiUsageSchemaReady = (async () => {
+      const pool = getPool();
+      await withDbRetry(() =>
+        pool.query(`
+          CREATE TABLE IF NOT EXISTS public.gemini_model_usage (
+            usage_date DATE NOT NULL,
+            model TEXT NOT NULL,
+            requests INT NOT NULL DEFAULT 0,
+            input_tokens BIGINT NOT NULL DEFAULT 0,
+            output_tokens BIGINT NOT NULL DEFAULT 0,
+            thought_tokens BIGINT NOT NULL DEFAULT 0,
+            errors INT NOT NULL DEFAULT 0,
+            rate_limited INT NOT NULL DEFAULT 0,
+            last_used_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            PRIMARY KEY (usage_date, model)
+          );
+
+          CREATE TABLE IF NOT EXISTS public.gemini_model_limits (
+            model TEXT PRIMARY KEY,
+            daily_limit INT NOT NULL CHECK (daily_limit > 0),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+          );
+        `)
+      );
+    })().catch((err) => {
+      geminiUsageSchemaReady = null;
+      throw err;
+    });
+  }
+  await geminiUsageSchemaReady;
+}
+
+export async function recordGeminiModelUsage(input: {
+  model: string;
+  inputTokens?: number;
+  outputTokens?: number;
+  thoughtTokens?: number;
+  ok: boolean;
+  rateLimited?: boolean;
+}): Promise<void> {
+  try {
+    await ensureGeminiUsageSchema();
+    const pool = getPool();
+    const usageDate = getGeminiPacificDate();
+    const model = input.model.trim().replace(/^models\//i, "");
+    if (!model) return;
+    const reqInc = input.ok ? 1 : 0;
+    const errInc = input.ok || input.rateLimited ? 0 : 1;
+    const rlInc = input.rateLimited ? 1 : 0;
+    const inTok = Math.max(0, Math.floor(input.inputTokens ?? 0));
+    const outTok = Math.max(0, Math.floor(input.outputTokens ?? 0));
+    const thTok = Math.max(0, Math.floor(input.thoughtTokens ?? 0));
+
+    await withDbRetry(() =>
+      pool.query(
+        `INSERT INTO public.gemini_model_usage
+           (usage_date, model, requests, input_tokens, output_tokens, thought_tokens, errors, rate_limited, last_used_at)
+         VALUES ($1::date, $2, $3, $4, $5, $6, $7, $8, NOW())
+         ON CONFLICT (usage_date, model) DO UPDATE SET
+           requests = public.gemini_model_usage.requests + EXCLUDED.requests,
+           input_tokens = public.gemini_model_usage.input_tokens + EXCLUDED.input_tokens,
+           output_tokens = public.gemini_model_usage.output_tokens + EXCLUDED.output_tokens,
+           thought_tokens = public.gemini_model_usage.thought_tokens + EXCLUDED.thought_tokens,
+           errors = public.gemini_model_usage.errors + EXCLUDED.errors,
+           rate_limited = public.gemini_model_usage.rate_limited + EXCLUDED.rate_limited,
+           last_used_at = NOW()`,
+        [usageDate, model, reqInc, inTok, outTok, thTok, errInc, rlInc]
+      )
+    );
+  } catch (err) {
+    console.error("[gemini-usage] failed to record usage", err);
+  }
+}
+
+export async function listGeminiModelUsage(
+  configuredModels: string[] = []
+): Promise<{ usageDate: string; models: GeminiModelUsageRow[] }> {
+  await ensureGeminiUsageSchema();
+  const pool = getPool();
+  const usageDate = getGeminiPacificDate();
+
+  const [usageRes, limitsRes] = await Promise.all([
+    withDbRetry(() =>
+      pool.query<{
+        model: string;
+        requests_today: string;
+        input_tokens_today: string;
+        output_tokens_today: string;
+        thought_tokens_today: string;
+        errors_today: string;
+        rate_limited_today: string;
+        requests_total: string;
+        input_tokens_total: string;
+        output_tokens_total: string;
+        thought_tokens_total: string;
+        errors_total: string;
+        rate_limited_total: string;
+        last_used_at: Date | string | null;
+      }>(
+        `SELECT
+           model,
+           COALESCE(SUM(CASE WHEN usage_date = $1::date THEN requests ELSE 0 END), 0) AS requests_today,
+           COALESCE(SUM(CASE WHEN usage_date = $1::date THEN input_tokens ELSE 0 END), 0) AS input_tokens_today,
+           COALESCE(SUM(CASE WHEN usage_date = $1::date THEN output_tokens ELSE 0 END), 0) AS output_tokens_today,
+           COALESCE(SUM(CASE WHEN usage_date = $1::date THEN thought_tokens ELSE 0 END), 0) AS thought_tokens_today,
+           COALESCE(SUM(CASE WHEN usage_date = $1::date THEN errors ELSE 0 END), 0) AS errors_today,
+           COALESCE(SUM(CASE WHEN usage_date = $1::date THEN rate_limited ELSE 0 END), 0) AS rate_limited_today,
+           COALESCE(SUM(requests), 0) AS requests_total,
+           COALESCE(SUM(input_tokens), 0) AS input_tokens_total,
+           COALESCE(SUM(output_tokens), 0) AS output_tokens_total,
+           COALESCE(SUM(thought_tokens), 0) AS thought_tokens_total,
+           COALESCE(SUM(errors), 0) AS errors_total,
+           COALESCE(SUM(rate_limited), 0) AS rate_limited_total,
+           MAX(last_used_at) AS last_used_at
+         FROM public.gemini_model_usage
+         GROUP BY model`,
+        [usageDate]
+      )
+    ),
+    withDbRetry(() =>
+      pool.query<{ model: string; daily_limit: number }>(
+        `SELECT model, daily_limit FROM public.gemini_model_limits`
+      )
+    ),
+  ]);
+
+  const map = new Map<string, GeminiModelUsageRow>();
+  const ensureEntry = (model: string): GeminiModelUsageRow => {
+    let row = map.get(model);
+    if (!row) {
+      row = {
+        model,
+        requestsToday: 0,
+        inputTokensToday: 0,
+        outputTokensToday: 0,
+        thoughtTokensToday: 0,
+        errorsToday: 0,
+        rateLimitedToday: 0,
+        requestsTotal: 0,
+        inputTokensTotal: 0,
+        outputTokensTotal: 0,
+        thoughtTokensTotal: 0,
+        errorsTotal: 0,
+        rateLimitedTotal: 0,
+        lastUsedAt: null,
+        dailyLimit: null,
+        remainingToday: null,
+      };
+      map.set(model, row);
+    }
+    return row;
+  };
+
+  for (const m of configuredModels) {
+    const clean = m.trim().replace(/^models\//i, "");
+    if (clean) ensureEntry(clean);
+  }
+
+  for (const r of usageRes.rows) {
+    const entry = ensureEntry(r.model);
+    entry.requestsToday = Number(r.requests_today) || 0;
+    entry.inputTokensToday = Number(r.input_tokens_today) || 0;
+    entry.outputTokensToday = Number(r.output_tokens_today) || 0;
+    entry.thoughtTokensToday = Number(r.thought_tokens_today) || 0;
+    entry.errorsToday = Number(r.errors_today) || 0;
+    entry.rateLimitedToday = Number(r.rate_limited_today) || 0;
+    entry.requestsTotal = Number(r.requests_total) || 0;
+    entry.inputTokensTotal = Number(r.input_tokens_total) || 0;
+    entry.outputTokensTotal = Number(r.output_tokens_total) || 0;
+    entry.thoughtTokensTotal = Number(r.thought_tokens_total) || 0;
+    entry.errorsTotal = Number(r.errors_total) || 0;
+    entry.rateLimitedTotal = Number(r.rate_limited_total) || 0;
+    entry.lastUsedAt = r.last_used_at ? new Date(r.last_used_at).toISOString() : null;
+  }
+
+  for (const l of limitsRes.rows) {
+    const entry = ensureEntry(l.model);
+    const lim = Number(l.daily_limit);
+    entry.dailyLimit = Number.isFinite(lim) && lim > 0 ? lim : null;
+  }
+
+  const rows = Array.from(map.values()).map((row) => ({
+    ...row,
+    remainingToday:
+      row.dailyLimit !== null
+        ? Math.max(0, row.dailyLimit - row.requestsToday)
+        : null,
+  }));
+
+  rows.sort((a, b) => {
+    if (b.requestsToday !== a.requestsToday) return b.requestsToday - a.requestsToday;
+    if (b.requestsTotal !== a.requestsTotal) return b.requestsTotal - a.requestsTotal;
+    return a.model.localeCompare(b.model);
+  });
+
+  return { usageDate, models: rows };
+}
+
+export async function saveGeminiModelLimit(
+  model: string,
+  dailyLimit: number | null
+): Promise<void> {
+  await ensureGeminiUsageSchema();
+  const pool = getPool();
+  const clean = model.trim().replace(/^models\//i, "");
+  if (!clean) return;
+
+  if (dailyLimit === null) {
+    await withDbRetry(() =>
+      pool.query(`DELETE FROM public.gemini_model_limits WHERE model = $1`, [clean])
+    );
+    return;
+  }
+
+  const lim = Math.floor(dailyLimit);
+  if (!Number.isFinite(lim) || lim <= 0) return;
+
+  await withDbRetry(() =>
+    pool.query(
+      `INSERT INTO public.gemini_model_limits (model, daily_limit, updated_at)
+       VALUES ($1, $2, NOW())
+       ON CONFLICT (model) DO UPDATE SET
+         daily_limit = EXCLUDED.daily_limit,
+         updated_at = NOW()`,
+      [clean, lim]
+    )
+  );
+}
+
+export async function deleteGeminiModelUsage(model: string): Promise<void> {
+  await ensureGeminiUsageSchema();
+  const pool = getPool();
+  const clean = model.trim().replace(/^models\//i, "");
+  if (!clean) return;
+
+  await withDbRetry(async () => {
+    await pool.query(`DELETE FROM public.gemini_model_usage WHERE model = $1`, [clean]);
+    await pool.query(`DELETE FROM public.gemini_model_limits WHERE model = $1`, [clean]);
+  });
 }

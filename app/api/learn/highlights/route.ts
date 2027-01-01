@@ -19,14 +19,14 @@ const createSchema = z.object({
   prefix: z.string().max(120).default(""),
   suffix: z.string().max(120).default(""),
   color: colorSchema.default("yellow"),
-  note: z.string().max(600).optional(),
+  note: z.string().max(2500).optional(),
 });
 
 const patchSchema = z
   .object({
     id: z.string().min(1).max(120),
     color: colorSchema.optional(),
-    note: z.string().max(600).optional(),
+    note: z.string().max(2500).optional(),
   })
   .refine((v) => v.color !== undefined || v.note !== undefined, {
     message: "Nothing to update",

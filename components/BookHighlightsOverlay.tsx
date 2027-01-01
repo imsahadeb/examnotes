@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Loader2, StickyNote, Trash2, X } from "lucide-react";
+import { BookOpen, Loader2, StickyNote, X } from "lucide-react";
 import { useSession } from "next-auth/react";
+import { ExplainPopup } from "@/components/ExplainPopup";
+import { HighlightNoteModal } from "@/components/HighlightNoteModal";
 import {
   HIGHLIGHT_COLORS,
   collectTextSegments,
@@ -35,12 +37,6 @@ interface PendingSel {
   left: number;
 }
 
-interface ActiveEdit {
-  item: UserHighlightItem;
-  top: number;
-  left: number;
-}
-
 export function BookHighlightsOverlay({
   bookRootRef,
   activeChapterId,
@@ -58,8 +54,14 @@ export function BookHighlightsOverlay({
   const [noteOpen, setNoteOpen] = useState(false);
   const [draftNote, setDraftNote] = useState("");
   const [saving, setSaving] = useState(false);
-  const [editing, setEditing] = useState<ActiveEdit | null>(null);
-  const [editNote, setEditNote] = useState("");
+  const [editingItem, setEditingItem] = useState<UserHighlightItem | null>(null);
+  const [explainReq, setExplainReq] = useState<{
+    chapterId: string;
+    text: string;
+    context: string;
+    prefix: string;
+    suffix: string;
+  } | null>(null);
   const touchStartRef = useRef<{ x: number; y: number; t: number } | null>(null);
   const isDraggingFlipRef = useRef(false);
 
@@ -187,7 +189,6 @@ export function BookHighlightsOverlay({
       const target = e.target as Element | null;
       if (!target?.closest("[data-hl-ui]")) {
         setPending(null);
-        if (!target?.closest("mark.ir-user-hl")) setEditing(null);
       }
       if (!root || !target || !root.contains(target)) return;
       if (shouldBlockFlip(target, e.clientX, false)) {
@@ -287,7 +288,6 @@ export function BookHighlightsOverlay({
       }
 
       const rect = range.getBoundingClientRect();
-      setEditing(null);
       setNoteOpen(false);
       setDraftNote("");
       setPending({
@@ -345,14 +345,8 @@ export function BookHighlightsOverlay({
       const item = findItemById(id);
       if (!item) return;
       e.stopPropagation();
-      const rect = mark.getBoundingClientRect();
       setPending(null);
-      setEditNote(item.note || "");
-      setEditing({
-        item,
-        top: Math.max(58, Math.min(rect.bottom + 8, window.innerHeight - 190)),
-        left: Math.min(Math.max(12, rect.left), window.innerWidth - 275),
-      });
+      setEditingItem(item);
     };
 
     // Attach on `document` in CAPTURE phase so remounting `key={pageInstanceKey}` never drops the guard!
@@ -461,7 +455,7 @@ export function BookHighlightsOverlay({
           <div
             data-hl-ui
             style={{ top: pending.top, left: pending.left }}
-            className="fixed z-[160] w-[248px] rounded-[4px] border border-[#cbd5e1] bg-white p-2 shadow-2xl"
+            className="fixed z-[160] w-[310px] rounded-[4px] border border-[#cbd5e1] bg-white p-2 shadow-2xl"
           >
             {isAuthed ? (
               <>
@@ -480,6 +474,26 @@ export function BookHighlightsOverlay({
                       />
                     ))}
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const req = {
+                        chapterId: pending.chapterId,
+                        text: pending.quote,
+                        context: `${pending.prefix} ${pending.quote} ${pending.suffix}`.trim(),
+                        prefix: pending.prefix,
+                        suffix: pending.suffix,
+                      };
+                      setPending(null);
+                      window.getSelection()?.removeAllRanges();
+                      setExplainReq(req);
+                    }}
+                    title="Explain selected text"
+                    className="inline-flex h-6 items-center gap-1 rounded border border-[#1e3a8a] bg-[#eff6ff] px-1.5 text-[10.5px] font-semibold text-[#1e3a8a] transition hover:bg-[#1e3a8a] hover:text-white"
+                  >
+                    <BookOpen className="h-3 w-3" />
+                    <span>Explain</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => setNoteOpen((v) => !v)}
@@ -534,79 +548,67 @@ export function BookHighlightsOverlay({
           document.body
         )}
 
-      {editing &&
-        createPortal(
-          <div
-            data-hl-ui
-            style={{ top: editing.top, left: editing.left }}
-            className="fixed z-[160] w-[262px] rounded-[4px] border border-[#cbd5e1] bg-white p-3 shadow-2xl space-y-2.5"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#64748b]">
-                Edit Highlight
-              </span>
-              <button
-                type="button"
-                onClick={() => setEditing(null)}
-                className="rounded p-0.5 text-[#64748b] hover:bg-[#f1f5f9]"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
-            <div className="flex items-center gap-2">
-              {HIGHLIGHT_COLORS.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => {
-                    void updateHighlight(editing.item, { color: c.id });
-                    setEditing((prev) =>
-                      prev ? { ...prev, item: { ...prev.item, color: c.id } } : null
-                    );
-                  }}
-                  title={c.label}
-                  className={cn(
-                    "h-6 w-6 rounded-full border-2 transition",
-                    editing.item.color === c.id ? "scale-110 ring-2 ring-[#1e3a8a]/30" : ""
-                  )}
-                  style={{ background: c.swatch, borderColor: c.border }}
-                />
-              ))}
-            </div>
-            <input
-              type="text"
-              value={editNote}
-              onChange={(e) => setEditNote(e.target.value)}
-              placeholder="Optional personal note..."
-              maxLength={300}
-              className="h-8 w-full rounded-[3px] border border-[#cbd5e1] px-2 text-[12px] text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
-            />
-            <div className="flex items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  void deleteHighlight(editing.item);
-                  setEditing(null);
-                }}
-                className="inline-flex items-center gap-1 rounded-[3px] px-2 py-1 text-[11.5px] font-semibold text-[#b91c1c] hover:bg-[#fef2f2]"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-                Delete
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  void updateHighlight(editing.item, { note: editNote.trim() });
-                  setEditing(null);
-                }}
-                className="rounded-[3px] bg-[#1e3a8a] px-3 py-1 text-[11.5px] font-semibold text-white hover:bg-[#172e6e]"
-              >
-                Save Note
-              </button>
-            </div>
-          </div>,
-          document.body
-        )}
+      {editingItem && (
+        <HighlightNoteModal
+          item={editingItem}
+          onChangeColor={(color) => {
+            void updateHighlight(editingItem, { color });
+            setEditingItem((prev) => (prev ? { ...prev, color } : null));
+          }}
+          onSaveNote={(note) => {
+            void updateHighlight(editingItem, { note });
+            setEditingItem((prev) => (prev ? { ...prev, note } : null));
+          }}
+          onDelete={() => {
+            void deleteHighlight(editingItem);
+            setEditingItem(null);
+          }}
+          onClose={() => setEditingItem(null)}
+        />
+      )}
+      {explainReq && (
+        <ExplainPopup
+          text={explainReq.text}
+          context={explainReq.context}
+          lang={lang}
+          onClose={() => setExplainReq(null)}
+          onSaveNote={async (explanation, color) => {
+            if (!isAuthed) return false;
+            const cleanNote = explanation.slice(0, 2500);
+            const key = `${explainReq.chapterId}::${lang}`;
+            const existing = (byChapter[key] ?? []).find(
+              (h) => h.quote.trim() === explainReq.text.trim()
+            );
+            if (existing) {
+              await updateHighlight(existing, { note: cleanNote, color });
+              return true;
+            }
+            const res = await fetch("/api/learn/highlights", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                chapterId: explainReq.chapterId,
+                lang,
+                quote: explainReq.text,
+                prefix: explainReq.prefix,
+                suffix: explainReq.suffix,
+                color,
+                note: cleanNote,
+              }),
+            });
+            if (!res.ok) return false;
+            const data = (await res.json()) as { highlight?: UserHighlightItem };
+            if (data.highlight) {
+              setByChapter((prev) => ({
+                ...prev,
+                [key]: [...(prev[key] ?? []), data.highlight!],
+              }));
+              return true;
+            }
+            return false;
+          }}
+        />
+      )}
     </>
   );
 }

@@ -18,7 +18,9 @@ export type CoreKeyId =
   | "resend_api_key"
   | "email_from"
   | "site_url"
-  | "admin_emails";
+  | "admin_emails"
+  | "gemini_api_key"
+  | "gemini_model";
 
 interface CoreKeyItem {
   id: CoreKeyId;
@@ -92,6 +94,20 @@ const META: Record<
     isSecret: false,
     canRegenerate: false,
   },
+  gemini_api_key: {
+    env: "GEMINI_API_KEY",
+    label: "Gemini API Key (Study Explain)",
+    help: "Used server-side when signed-in readers select text and click Explain.",
+    isSecret: true,
+    canRegenerate: false,
+  },
+  gemini_model: {
+    env: "GEMINI_MODEL",
+    label: "Gemini Models (Round-Robin)",
+    help: "One or more API model IDs sharing the same Gemini API key. Rotates in round-robin order with automatic fallback on 429/503/404.",
+    isSecret: false,
+    canRegenerate: false,
+  },
 };
 
 const ORDER: CoreKeyId[] = [
@@ -103,6 +119,8 @@ const ORDER: CoreKeyId[] = [
   "email_from",
   "site_url",
   "admin_emails",
+  "gemini_api_key",
+  "gemini_model",
 ];
 
 async function buildCoreKeys(): Promise<CoreKeyItem[]> {
@@ -151,6 +169,8 @@ const putSchema = z.object({
     "email_from",
     "site_url",
     "admin_emails",
+    "gemini_api_key",
+    "gemini_model",
   ]),
   action: z.enum(["save", "clear", "regenerate"]).default("save"),
   value: z.string().max(1000).optional(),
@@ -220,6 +240,35 @@ export async function PUT(req: Request) {
           );
         }
         await saveAuthSetting("session_days", String(n));
+      } else if (id === "gemini_model") {
+        const seen = new Set<string>();
+        const cleaned: string[] = [];
+        const invalid: string[] = [];
+        for (const part of trimmed.split(/[\s,;]+/)) {
+          const item = part.trim().replace(/^models\//i, "");
+          if (!item) continue;
+          if (!/^[a-zA-Z0-9._-]+$/.test(item)) {
+            invalid.push(item);
+            continue;
+          }
+          const key = item.toLowerCase();
+          if (seen.has(key)) continue;
+          seen.add(key);
+          cleaned.push(item);
+        }
+        if (invalid.length > 0) {
+          return NextResponse.json(
+            { error: `Invalid model ID(s): ${invalid.slice(0, 3).join(", ")}` },
+            { status: 400 }
+          );
+        }
+        if (cleaned.length === 0) {
+          return NextResponse.json(
+            { error: "Enter at least one valid Gemini model ID." },
+            { status: 400 }
+          );
+        }
+        await saveAuthSetting("gemini_model", cleaned.join(", "));
       } else if (id === "admin_api_key" || id === "cron_secret") {
         await updateSecrets({ [id]: trimmed });
       } else {

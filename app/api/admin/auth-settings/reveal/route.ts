@@ -20,6 +20,8 @@ const revealSchema = z.discriminatedUnion("scope", [
       "email_from",
       "site_url",
       "admin_emails",
+      "gemini_api_key",
+      "gemini_model",
     ]),
   }),
   z.object({
