@@ -218,15 +218,19 @@ function parseBundleJson(
       unknown
     >;
 
-    if (expectBilingual && obj.bn && typeof obj.bn === "object") {
-      const bn = parseSingleBundle(obj.bn as Record<string, unknown>);
-      const en =
-        obj.en && typeof obj.en === "object"
-          ? parseSingleBundle(obj.en as Record<string, unknown>)
-          : null;
-      if (bn) {
-        return { ...bn, altEn: en };
+    if (expectBilingual) {
+      if (obj.bn && typeof obj.bn === "object" && obj.en && typeof obj.en === "object") {
+        const bn = parseSingleBundle(obj.bn as Record<string, unknown>);
+        const en = parseSingleBundle(obj.en as Record<string, unknown>);
+        if (bn && en) {
+          return { ...bn, altEn: en };
+        }
       }
+      console.warn(
+        "[api/learn/explain] Bilingual response missing 'bn' or 'en' block",
+        Object.keys(obj)
+      );
+      return null;
     }
 
     const single = parseSingleBundle(obj);

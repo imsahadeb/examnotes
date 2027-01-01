@@ -535,6 +535,10 @@ export function LearnHighlightsSurface({
   const [mounted, setMounted] = useState(false);
   const [pending, setPending] = useState<PendingSelection | null>(null);
   const [saving, setSaving] = useState(false);
+  const [modalAltNote, setModalAltNote] = useState<{
+    lang: "en" | "bn";
+    note: string;
+  } | null>(null);
   const [manualNoteReq, setManualNoteReq] = useState<{
     quote: string;
     prefix: string;
@@ -553,6 +557,43 @@ export function LearnHighlightsSurface({
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const activeModalItem = ctx?.activeModalId
+    ? ctx.highlights.find((h) => h.id === ctx.activeModalId) ?? null
+    : null;
+
+  useEffect(() => {
+    if (!ctx || !activeModalItem) {
+      setModalAltNote(null);
+      return;
+    }
+    const otherLang: "en" | "bn" = activeModalItem.lang === "bn" ? "en" : "bn";
+    let cancelled = false;
+    setModalAltNote(null);
+    fetch(
+      `/api/learn/highlights?chapterId=${encodeURIComponent(
+        ctx.chapterId
+      )}&lang=${otherLang}`,
+      { cache: "no-store" }
+    )
+      .then((r) => (r.ok ? r.json() : { highlights: [] }))
+      .then((d: { highlights?: UserHighlightItem[] }) => {
+        if (cancelled) return;
+        const match = (d.highlights ?? []).find(
+          (h) =>
+            h.quote.trim() === activeModalItem.quote.trim() && h.note.trim()
+        );
+        setModalAltNote(
+          match ? { lang: otherLang, note: match.note } : null
+        );
+      })
+      .catch(() => {
+        if (!cancelled) setModalAltNote(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [ctx, activeModalItem?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Re-apply private <mark class="ir-user-hl"> nodes whenever highlights or language/chapter changes
   useEffect(() => {
@@ -798,29 +839,25 @@ export function LearnHighlightsSurface({
         )}
 
       {/* Clean View/Edit Highlight Note Modal */}
-      {(() => {
-        const modalItem = ctx?.activeModalId
-          ? ctx.highlights.find((h) => h.id === ctx.activeModalId) ?? null
-          : null;
-        if (!modalItem || !ctx) return null;
-        return (
-          <HighlightNoteModal
-            item={modalItem}
-            onChangeColor={(color) => {
-              void ctx.updateHighlight(modalItem.id, { color });
-            }}
-            onSaveNote={async (note, color) => {
-              await ctx.updateHighlight(modalItem.id, { note, color });
-              return true;
-            }}
-            onDelete={() => {
-              void ctx.deleteHighlight(modalItem.id);
-              ctx.setActiveModalId(null);
-            }}
-            onClose={() => ctx.setActiveModalId(null)}
-          />
-        );
-      })()}
+      {activeModalItem && ctx && (
+        <HighlightNoteModal
+          item={activeModalItem}
+          primaryLang={activeModalItem.lang}
+          altNote={modalAltNote}
+          onChangeColor={(color) => {
+            void ctx.updateHighlight(activeModalItem.id, { color });
+          }}
+          onSaveNote={async (note, color) => {
+            await ctx.updateHighlight(activeModalItem.id, { note, color });
+            return true;
+          }}
+          onDelete={() => {
+            void ctx.deleteHighlight(activeModalItem.id);
+            ctx.setActiveModalId(null);
+          }}
+          onClose={() => ctx.setActiveModalId(null)}
+        />
+      )}
       {/* Rich Manual Note Composer Modal */}
       {manualNoteReq && ctx && (
         <HighlightNoteModal

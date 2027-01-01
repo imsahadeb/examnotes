@@ -59,6 +59,10 @@ export function BookHighlightsOverlay({
   const [pending, setPending] = useState<PendingSel | null>(null);
   const [saving, setSaving] = useState(false);
   const [editingItem, setEditingItem] = useState<UserHighlightItem | null>(null);
+  const [editingAltNote, setEditingAltNote] = useState<{
+    lang: "en" | "bn";
+    note: string;
+  } | null>(null);
   const [manualNoteReq, setManualNoteReq] = useState<{
     chapterId: string;
     quote: string;
@@ -79,6 +83,48 @@ export function BookHighlightsOverlay({
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (!editingItem) {
+      setEditingAltNote(null);
+      return;
+    }
+    const otherLang: "en" | "bn" = editingItem.lang === "bn" ? "en" : "bn";
+    const otherKey = `${editingItem.chapterId}::${otherLang}`;
+    const cachedMatch = (byChapter[otherKey] ?? []).find(
+      (h) => h.quote.trim() === editingItem.quote.trim() && h.note.trim()
+    );
+    if (cachedMatch) {
+      setEditingAltNote({ lang: otherLang, note: cachedMatch.note });
+      return;
+    }
+    let cancelled = false;
+    setEditingAltNote(null);
+    fetch(
+      `/api/learn/highlights?chapterId=${encodeURIComponent(
+        editingItem.chapterId
+      )}&lang=${otherLang}`,
+      { cache: "no-store" }
+    )
+      .then((r) => (r.ok ? r.json() : { highlights: [] }))
+      .then((d: { highlights?: UserHighlightItem[] }) => {
+        if (cancelled) return;
+        const list = Array.isArray(d.highlights) ? d.highlights : [];
+        if (list.length > 0) {
+          setByChapter((prev) => ({ ...prev, [otherKey]: list }));
+        }
+        const match = list.find(
+          (h) => h.quote.trim() === editingItem.quote.trim() && h.note.trim()
+        );
+        setEditingAltNote(match ? { lang: otherLang, note: match.note } : null);
+      })
+      .catch(() => {
+        if (!cancelled) setEditingAltNote(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [editingItem?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const activeList = activeChapterId ? byChapter[`${activeChapterId}::${lang}`] ?? [] : [];
 
@@ -673,6 +719,8 @@ export function BookHighlightsOverlay({
       {editingItem && (
         <HighlightNoteModal
           item={editingItem}
+          primaryLang={editingItem.lang}
+          altNote={editingAltNote}
           onChangeColor={(color) => {
             void updateHighlight(editingItem, { color });
             setEditingItem((prev) => (prev ? { ...prev, color } : null));

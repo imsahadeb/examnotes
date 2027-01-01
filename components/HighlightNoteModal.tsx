@@ -45,6 +45,9 @@ interface HighlightNoteModalProps {
   /** True when composing a brand-new manual note before saving to DB */
   isNew?: boolean;
   startInEdit?: boolean;
+  /** Optional saved translation note for viewing both BN & EN inside the same modal */
+  primaryLang?: "en" | "bn";
+  altNote?: { lang: "en" | "bn"; note: string } | null;
   onChangeColor: (color: HighlightColor) => void;
   onSaveNote: (note: string, color: HighlightColor) => void | boolean | Promise<void | boolean>;
   onDelete?: () => void;
@@ -55,12 +58,15 @@ export function HighlightNoteModal({
   item,
   isNew = false,
   startInEdit = false,
+  primaryLang = "en",
+  altNote = null,
   onChangeColor,
   onSaveNote,
   onDelete,
   onClose,
 }: HighlightNoteModalProps) {
   const [mounted, setMounted] = useState(false);
+  const [viewLang, setViewLang] = useState<"en" | "bn">(primaryLang);
   const [isEditing, setIsEditing] = useState(
     isNew || startInEdit || !item.note.trim()
   );
@@ -78,10 +84,11 @@ export function HighlightNoteModal({
   useEffect(() => {
     setDraft(item.note || "");
     setColor(item.color);
+    setViewLang(primaryLang);
     setPreviewMode(false);
     setError(null);
     setIsEditing(isNew || startInEdit || !item.note.trim());
-  }, [item.id, isNew, startInEdit]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [item.id, isNew, startInEdit, primaryLang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -201,6 +208,34 @@ export function HighlightNoteModal({
               >
                 {activeColor.label}
               </span>
+              {!isEditing && altNote && altNote.note.trim() && (
+                <div className="inline-flex overflow-hidden rounded-[4px] border border-[#cbd5e1]/80 bg-white/80 text-[10.5px] font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setViewLang("en")}
+                    className={cn(
+                      "px-2 py-0.5 transition",
+                      viewLang === "en"
+                        ? "bg-[#1e3a8a] text-white"
+                        : "text-[#475569] hover:bg-white"
+                    )}
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewLang("bn")}
+                    className={cn(
+                      "border-l border-[#cbd5e1]/80 px-2 py-0.5 transition",
+                      viewLang === "bn"
+                        ? "bg-[#b91c1c] text-white"
+                        : "text-[#475569] hover:bg-white"
+                    )}
+                  >
+                    বাংলা
+                  </button>
+                </div>
+              )}
             </div>
             <p className="mt-1.5 line-clamp-2 text-[14px] font-semibold leading-snug text-[#111827]">
               &ldquo;{item.quote}&rdquo;
@@ -364,7 +399,13 @@ export function HighlightNoteModal({
               )}
             </div>
           ) : (
-            <FormattedStudyNote text={item.note} />
+            <FormattedStudyNote
+              text={
+                altNote && altNote.note.trim() && viewLang === altNote.lang
+                  ? altNote.note
+                  : item.note
+              }
+            />
           )}
         </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   AlertTriangle,
@@ -334,6 +334,8 @@ export function ExplainPopup({
   const [bundlesByLang, setBundlesByLang] = useState<
     Partial<Record<"en" | "bn", ExplainBundle>>
   >({});
+  const bundlesRef = useRef<Partial<Record<"en" | "bn", ExplainBundle>>>({});
+  bundlesRef.current = bundlesByLang;
   const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -353,6 +355,7 @@ export function ExplainPopup({
   }, [lang]);
 
   useEffect(() => {
+    bundlesRef.current = {};
     setBundlesByLang({});
     setSelectedOpt(null);
     setSavedNote(false);
@@ -372,7 +375,7 @@ export function ExplainPopup({
   // When primary is Bengali, one API call fetches BOTH bn + en (so switching EN|বাংলা is instant).
   // When primary is English, only en is fetched (bn loads lazily only if user flips to বাংলা).
   useEffect(() => {
-    if (bundlesByLang[activeLang]) {
+    if (bundlesRef.current[activeLang]) {
       setLoading(false);
       setError(null);
       return;
@@ -413,13 +416,15 @@ export function ExplainPopup({
           mnemonic: data.mnemonic || "",
           mcq: data.mcq ?? null,
         };
-        setBundlesByLang((prev) => ({
-          ...prev,
+        const next: Partial<Record<"en" | "bn", ExplainBundle>> = {
+          ...bundlesRef.current,
           [activeLang]: primaryBundle,
           ...(activeLang === "bn" && data.altEn?.overview
             ? { en: data.altEn }
             : {}),
-        }));
+        };
+        bundlesRef.current = next;
+        setBundlesByLang(next);
       })
       .catch(() => {
         if (!cancelled) setError("Network error. Please try again.");
@@ -431,7 +436,7 @@ export function ExplainPopup({
     return () => {
       cancelled = true;
     };
-  }, [text, context, activeLang, bundlesByLang]);
+  }, [text, context, activeLang]);
 
   if (!mounted) return null;
 
@@ -794,6 +799,8 @@ export function ExplainPopup({
                     {savedNote
                       ? savedBoth
                         ? "Saved (BN + EN)"
+                        : lang === "bn"
+                        ? "Saved (BN only)"
                         : "Saved to Note"
                       : lang === "bn" && bundlesByLang.en?.overview
                       ? "Save Both (BN + EN)"
