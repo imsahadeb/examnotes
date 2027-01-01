@@ -319,23 +319,35 @@ export const HISTORY_CH_11_TO_15 = [
   </div>
 
   <h2 class="hand-sec">3. Gandhian Phase — Early Satyagrahas (1917–1918)</h2>
-      <figure class="hand-float-fig"><img src="/learn/history-leaders/mahatma-gandhi.jpg" alt="Mahatma Gandhi" loading="lazy" /><figcaption>Mahatma Gandhi<span>Champaran, 1917</span></figcaption></figure><figure class="hand-float-place"><img src="/learn/history-places/sabarmati-ashram.jpg" alt="Sabarmati Ashram" loading="lazy" /><figcaption>Sabarmati Ashram <span>&mdash; Ahmedabad</span></figcaption></figure>
-  
 
   [[visual:history-gandhi-early-satyagrahas]]
 
-  <h3 class="hand-sub">3.1 Champaran Satyagraha (1917, Bihar)</h3>
-  <ul class="hand-list hand-check">
-    <li>Invited by <mark>Rajkumar Shukla</mark>; against forced indigo cultivation (<em>Tinkathia</em>: 3/20th of land). Allies: Rajendra Prasad, J. B. Kripalani, Mahadev Desai &rarr; <strong>25% refund</strong> to ryots &amp; end of Tinkathia</li>
-  </ul>
-  <h3 class="hand-sub">3.2 Ahmedabad Mill Strike (1918, Gujarat)</h3>
-  <ul class="hand-list hand-check">
-    <li>Plague bonus dispute (workers wanted <strong>35%</strong>, owners offered 20%). Gandhi's <mark class="hand-pink">1st Hunger Strike</mark>; allied with <em>Anasuya Sarabhai</em> &rarr; 35% wage hike awarded</li>
-  </ul>
-  <h3 class="hand-sub">3.3 Kheda Satyagraha (1918, Gujarat)</h3>
-  <ul class="hand-list hand-check">
-    <li>Crop failure (&lt;25% normal yield) yet full land revenue demanded. <mark class="hand-green">1st Non-Cooperation</mark>; <strong>Sardar Vallabhbhai Patel</strong> &amp; Indulal Yagnik led revenue suspension for needy peasants</li>
-  </ul>
+  <div class="hand-row" style="align-items:start;">
+    <div>
+      <h3 class="hand-sub">3.1 Champaran Satyagraha (1917, Bihar)</h3>
+      <ul class="hand-list hand-check">
+        <li>Invited by <mark>Rajkumar Shukla</mark>; against forced indigo cultivation (<em>Tinkathia</em>: 3/20th of land). Allies: Rajendra Prasad, J. B. Kripalani, Mahadev Desai &rarr; <strong>25% refund</strong> to ryots &amp; end of Tinkathia</li>
+      </ul>
+      <h3 class="hand-sub">3.2 Ahmedabad Mill Strike (1918, Gujarat)</h3>
+      <ul class="hand-list hand-check">
+        <li>Plague bonus dispute (workers wanted <strong>35%</strong>, owners offered 20%). Gandhi's <mark class="hand-pink">1st Hunger Strike</mark>; allied with <em>Anasuya Sarabhai</em> &rarr; 35% wage hike awarded</li>
+      </ul>
+      <h3 class="hand-sub">3.3 Kheda Satyagraha (1918, Gujarat)</h3>
+      <ul class="hand-list hand-check">
+        <li>Crop failure (&lt;25% normal yield) yet full land revenue demanded. <mark class="hand-green">1st Non-Cooperation</mark>; <strong>Sardar Vallabhbhai Patel</strong> &amp; Indulal Yagnik led revenue suspension for needy peasants</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;border:1px solid #cbd5e1;border-radius:4px;background:#ffffff;padding:8px;">
+      <figure style="margin:0;width:96px;text-align:center;">
+        <img src="/learn/history-leaders/mahatma-gandhi.jpg" alt="Mahatma Gandhi" loading="lazy" style="display:block;width:96px;height:112px;object-fit:cover;object-position:top center;border-radius:3px;border:1px solid #e2e8f0;" />
+        <figcaption style="margin-top:3px;font-family:var(--font-inter),sans-serif;font-size:10px;font-weight:600;line-height:1.2;color:#1e3a8a;">Mahatma Gandhi<span style="display:block;font-weight:400;font-size:9px;color:#64748b;">Champaran, 1917</span></figcaption>
+      </figure>
+      <figure style="margin:0;flex:1;min-width:165px;text-align:center;">
+        <img src="/learn/history-places/sabarmati-ashram.jpg" alt="Sabarmati Ashram" loading="lazy" style="display:block;width:100%;height:112px;object-fit:cover;object-position:center;border-radius:3px;border:1px solid #e2e8f0;" />
+        <figcaption style="margin-top:3px;font-family:var(--font-inter),sans-serif;font-size:10px;font-weight:600;line-height:1.2;color:#1e3a8a;">Sabarmati Ashram <span style="font-weight:400;font-size:9px;color:#64748b;">&mdash; Ahmedabad</span></figcaption>
+      </figure>
+    </div>
+  </div>
 
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>

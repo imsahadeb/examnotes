@@ -306,23 +306,35 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   </div>
 
   <h2 class="hand-sec">3. Gandhian Phase — Early Satyagrahas (1917–1918)</h2>
-      <figure class="hand-float-fig"><img src="/learn/history-leaders/mahatma-gandhi.jpg" alt="Mahatma Gandhi" loading="lazy" /><figcaption>Mahatma Gandhi<span>Champaran, 1917</span></figcaption></figure><figure class="hand-float-place"><img src="/learn/history-places/sabarmati-ashram.jpg" alt="Sabarmati Ashram" loading="lazy" /><figcaption>Sabarmati Ashram <span>&mdash; Ahmedabad</span></figcaption></figure>
-  
 
   [[visual:history-gandhi-early-satyagrahas]]
 
-  <h3 class="hand-sub">3.1 Champaran Satyagraha (1917, বিহার)</h3>
-  <ul class="hand-list hand-check">
-    <li><mark>Rajkumar Shukla</mark>-র আমন্ত্রণে; জোরপূর্বক নীল চাষ (<em>Tinkathia</em>: 3/20 জমি)-এর বিরুদ্ধে &rarr; <strong>25% অর্থ ফেরত</strong> ও তিনকাঠিয়া প্রথা বাতিল</li>
-  </ul>
-  <h3 class="hand-sub">3.2 Ahmedabad Mill Strike (1918, গুজরাট)</h3>
-  <ul class="hand-list hand-check">
-    <li>প্লেগ বোনাস বিরোধ (দাবি <strong>35%</strong>, মালিক 20%)। গান্ধীজির <mark class="hand-pink">১ম অনশন (Hunger Strike)</mark>; সঙ্গী <em>অনসূয়া সারাভাই</em> &rarr; 35% মজুরি বৃদ্ধি মঞ্জুর</li>
-  </ul>
-  <h3 class="hand-sub">3.3 Kheda Satyagraha (1918, গুজরাট)</h3>
-  <ul class="hand-list hand-check">
-    <li>ফসল নষ্ট (&lt;25% ফলন) হলেও পূর্ণ কর দাবি। <mark class="hand-green">১ম অসহযোগ</mark>; <strong>সর্দার বল্লভভাই প্যাটেল</strong> ও ইন্দুলাল যাগনিকের নেতৃত্বে কর স্থগিত</li>
-  </ul>
+  <div class="hand-row" style="align-items:start;">
+    <div>
+      <h3 class="hand-sub">3.1 Champaran Satyagraha (1917, বিহার)</h3>
+      <ul class="hand-list hand-check">
+        <li><mark>Rajkumar Shukla</mark>-র আমন্ত্রণে; জোরপূর্বক নীল চাষ (<em>Tinkathia</em>: 3/20 জমি)-এর বিরুদ্ধে &rarr; <strong>25% অর্থ ফেরত</strong> ও তিনকাঠিয়া প্রথা বাতিল</li>
+      </ul>
+      <h3 class="hand-sub">3.2 Ahmedabad Mill Strike (1918, গুজরাট)</h3>
+      <ul class="hand-list hand-check">
+        <li>প্লেগ বোনাস বিরোধ (দাবি <strong>35%</strong>, মালিক 20%)। গান্ধীজির <mark class="hand-pink">১ম অনশন (Hunger Strike)</mark>; সঙ্গী <em>অনসূয়া সারাভাই</em> &rarr; 35% মজুরি বৃদ্ধি মঞ্জুর</li>
+      </ul>
+      <h3 class="hand-sub">3.3 Kheda Satyagraha (1918, গুজরাট)</h3>
+      <ul class="hand-list hand-check">
+        <li>ফসল নষ্ট (&lt;25% ফলন) হলেও পূর্ণ কর দাবি। <mark class="hand-green">১ম অসহযোগ</mark>; <strong>সর্দার বল্লভভাই প্যাটেল</strong> ও ইন্দুলাল যাগনিকের নেতৃত্বে কর স্থগিত</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;border:1px solid #cbd5e1;border-radius:4px;background:#ffffff;padding:8px;">
+      <figure style="margin:0;width:96px;text-align:center;">
+        <img src="/learn/history-leaders/mahatma-gandhi.jpg" alt="Mahatma Gandhi" loading="lazy" style="display:block;width:96px;height:112px;object-fit:cover;object-position:top center;border-radius:3px;border:1px solid #e2e8f0;" />
+        <figcaption style="margin-top:3px;font-family:var(--font-inter),sans-serif;font-size:10px;font-weight:600;line-height:1.2;color:#1e3a8a;">Mahatma Gandhi<span style="display:block;font-weight:400;font-size:9px;color:#64748b;">Champaran, 1917</span></figcaption>
+      </figure>
+      <figure style="margin:0;flex:1;min-width:165px;text-align:center;">
+        <img src="/learn/history-places/sabarmati-ashram.jpg" alt="Sabarmati Ashram" loading="lazy" style="display:block;width:100%;height:112px;object-fit:cover;object-position:center;border-radius:3px;border:1px solid #e2e8f0;" />
+        <figcaption style="margin-top:3px;font-family:var(--font-inter),sans-serif;font-size:10px;font-weight:600;line-height:1.2;color:#1e3a8a;">Sabarmati Ashram <span style="font-weight:400;font-size:9px;color:#64748b;">&mdash; Ahmedabad</span></figcaption>
+      </figure>
+    </div>
+  </div>
 
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
