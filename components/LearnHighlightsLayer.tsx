@@ -29,7 +29,7 @@ export interface UserHighlightItem {
   updatedAt: string;
 }
 
-const COLORS: Array<{
+export const HIGHLIGHT_COLORS: Array<{
   id: HighlightColor;
   label: string;
   swatch: string;
@@ -40,6 +40,7 @@ const COLORS: Array<{
   { id: "blue", label: "Concept", swatch: "#bfdbfe", border: "#1d4ed8" },
   { id: "green", label: "Revised", swatch: "#bbf7d0", border: "#15803d" },
 ];
+const COLORS = HIGHLIGHT_COLORS;
 
 interface HighlightsCtxValue {
   chapterId: string;
@@ -65,7 +66,7 @@ interface HighlightsCtxValue {
 
 const HighlightsCtx = createContext<HighlightsCtxValue | null>(null);
 
-function isIgnoredNode(node: Node): boolean {
+export function isIgnoredNode(node: Node): boolean {
   const el =
     node.nodeType === Node.ELEMENT_NODE
       ? (node as Element)
@@ -87,7 +88,7 @@ interface TextSeg {
   end: number;
 }
 
-function collectTextSegments(root: HTMLElement): {
+export function collectTextSegments(root: HTMLElement): {
   segments: TextSeg[];
   fullText: string;
 } {
@@ -112,7 +113,7 @@ function collectTextSegments(root: HTMLElement): {
   return { segments, fullText };
 }
 
-function unwrapAllHighlights(root: HTMLElement) {
+export function unwrapAllHighlights(root: HTMLElement) {
   const marks = root.querySelectorAll("mark.ir-user-hl");
   if (marks.length === 0) return;
   const parents = new Set<Node>();
@@ -134,7 +135,7 @@ function unwrapAllHighlights(root: HTMLElement) {
   });
 }
 
-function findBestMatchOffset(
+export function findBestMatchOffset(
   fullText: string,
   item: UserHighlightItem
 ): number {
@@ -179,7 +180,7 @@ function findBestMatchOffset(
   return bestIdx;
 }
 
-function wrapCharRange(
+export function wrapCharRange(
   segments: TextSeg[],
   start: number,
   end: number,

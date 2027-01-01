@@ -18,6 +18,7 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
+import { BookHighlightsOverlay } from "@/components/BookHighlightsOverlay";
 import { LearnChapterBody } from "@/components/LearnChapterBody";
 import { LearnLangToggle, useLearnLanguage } from "@/components/LearnLanguage";
 import { LearnQuiz, clearChapterSessionAnswers } from "@/components/LearnQuiz";
@@ -247,7 +248,33 @@ function calcInitialBookBox(dockedSidebar: boolean): { w: number; h: number } {
 
 function stopForInteractive(e: React.SyntheticEvent) {
   const target = e.target as HTMLElement | null;
-  if (target?.closest("button, a, input, label, select, textarea, table, #quick-quiz, [data-quiz-interactive]")) {
+  if (
+    target?.closest(
+      "button, a, input, label, select, textarea, table, #quick-quiz, [data-quiz-interactive], mark.ir-user-hl, [data-hl-ui]"
+    )
+  ) {
+    e.stopPropagation();
+    return;
+  }
+
+  // Always-on highlighting: never flip when clicking or selecting text in the content area.
+  // Outer 12% left/right edge zones on desktop mouse still pass through to page-flip corner/edge drag.
+  const pageEl = target?.closest(".ir-stf-page") as HTMLElement | null;
+  if (pageEl && target?.closest(".ir-book-page-scroll")) {
+    const clientX =
+      "clientX" in e.nativeEvent
+        ? (e.nativeEvent as MouseEvent | PointerEvent).clientX
+        : "touches" in e.nativeEvent && (e.nativeEvent as TouchEvent).touches[0]
+          ? (e.nativeEvent as TouchEvent).touches[0].clientX
+          : null;
+    if (clientX !== null && e.type !== "touchstart" && e.type !== "touchend") {
+      const rect = pageEl.getBoundingClientRect();
+      const rel = (clientX - rect.left) / Math.max(1, rect.width);
+      // Let outer 12% left/right edges drag-flip with mouse!
+      if (rel <= 0.12 || rel >= 0.88) {
+        return;
+      }
+    }
     e.stopPropagation();
   }
 }
@@ -2142,6 +2169,11 @@ function BookReaderOverlay({
                     {/* Clean zero-scroll book page body (overflow-hidden — content flows to next page!) */}
                     <div
                       className="ir-book-page-scroll min-h-0 flex-1 overflow-hidden select-text"
+                      data-book-chapter-id={
+                        props.allChapters?.find((c) => c.slug === page.chapterSlug)?.id ??
+                        activeBookChapterId ??
+                        ""
+                      }
                       onClick={stopForInteractive}
                       onMouseDown={stopForInteractive}
                       onMouseUp={stopForInteractive}
@@ -2172,6 +2204,17 @@ function BookReaderOverlay({
         </div>
 
         {/* Desktop Floating Prev / Next Pill tucked neatly at bottom margin */}
+        <BookHighlightsOverlay
+          bookRootRef={bookRootRef}
+          activeChapterId={
+            props.allChapters?.find((c) => c.slug === activeChapterSlug)?.id ??
+            activeBookChapterId
+          }
+          lang={lang}
+          renderKey={`${pages.length}-${currentPage}-${fontSize}-${fontEn}-${fontBn}-${lang}`}
+          onFlipPrev={flipPrev}
+          onFlipNext={flipNext}
+        />
         <div className="pointer-events-auto absolute bottom-2.5 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-[#d6d3d1] bg-white/92 px-1 py-0.5 shadow-lg backdrop-blur sm:flex">
           <button
             type="button"

@@ -1791,6 +1791,9 @@ mark.ir-user-hl.ir-user-hl-flash {
 .ir-book-page-scroll {
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
 }
 
 .rich-prose .hand-table tbody tr:nth-child(even),
