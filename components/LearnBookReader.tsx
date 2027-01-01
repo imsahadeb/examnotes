@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -20,6 +21,7 @@ import {
 } from "lucide-react";
 import { BookHighlightsOverlay } from "@/components/BookHighlightsOverlay";
 import { LearnChapterBody } from "@/components/LearnChapterBody";
+import { useLearnCompleted } from "@/components/LearnHubClient";
 import { LearnLangToggle, useLearnLanguage } from "@/components/LearnLanguage";
 import { LearnQuiz, clearChapterSessionAnswers } from "@/components/LearnQuiz";
 import { LearnChapterCoverGraphic } from "@/components/LearnVisuals";
@@ -290,6 +292,8 @@ function BookReaderOverlay({
   const hasCodeBn = hasBengaliSupport(props.moduleSlug);
   const prevLangRef = useRef(lang);
   const bookQuizStats = useLearnQuizStats();
+  const completedArr = useLearnCompleted();
+  const completedSet = useMemo(() => new Set(completedArr), [completedArr]);
   const activeBookChapterId = useMemo(() => {
     const found = props.allChapters?.find((c) => c.slug === props.chapterSlug);
     return found?.id;
@@ -2043,6 +2047,7 @@ function BookReaderOverlay({
                                   getBengaliChapter(m.slug, c.slug)?.title ??
                                   c.title
                                 : c.title;
+                            const isDone = completedSet.has(c.id);
                             if (isSameMod) {
                               return (
                                 <button
@@ -2053,15 +2058,19 @@ function BookReaderOverlay({
                                     jumpToChapterInBook(c.slug);
                                   }}
                                   className={cn(
-                                    "flex w-full items-baseline gap-2 border-l-[3px] px-4 py-2 text-left text-[12.5px] leading-snug transition",
+                                    "flex w-full items-start gap-2 border-l-[3px] px-4 py-2 text-left text-[12.5px] leading-snug transition",
                                     active
                                       ? "border-[#b91c1c] bg-[#fef2f2] font-semibold text-[#b91c1c]"
                                       : "border-transparent text-[#334155] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
                                   )}
                                 >
-                                  <span className="shrink-0 tabular-nums text-[11px] opacity-70">
-                                    {c.chapterNumber}.
-                                  </span>
+                                  {isDone ? (
+                                    <CheckCircle2 className="mt-[2px] h-3.5 w-3.5 shrink-0 text-[#15803d]" aria-label="Completed" />
+                                  ) : (
+                                    <span className="shrink-0 tabular-nums text-[11px] opacity-70">
+                                      {c.chapterNumber}.
+                                    </span>
+                                  )}
                                   <span>{tocLabel}</span>
                                 </button>
                               );
@@ -2075,13 +2084,17 @@ function BookReaderOverlay({
                                   markReopen();
                                 }}
                                 className={cn(
-                                  "flex items-baseline gap-2 border-l-[3px] px-4 py-2 text-[12.5px] leading-snug transition",
+                                  "flex items-start gap-2 border-l-[3px] px-4 py-2 text-[12.5px] leading-snug transition",
                                   "border-transparent text-[#334155] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
                                 )}
                               >
-                                <span className="shrink-0 tabular-nums text-[11px] opacity-70">
-                                  {c.chapterNumber}.
-                                </span>
+                                {isDone ? (
+                                  <CheckCircle2 className="mt-[2px] h-3.5 w-3.5 shrink-0 text-[#15803d]" aria-label="Completed" />
+                                ) : (
+                                  <span className="shrink-0 tabular-nums text-[11px] opacity-70">
+                                    {c.chapterNumber}.
+                                  </span>
+                                )}
                                 <span>{c.title}</span>
                               </Link>
                             );
@@ -2183,6 +2196,7 @@ function BookReaderOverlay({
                                   getBengaliChapter(m.slug, c.slug)?.title ??
                                   c.title
                                 : c.title;
+                            const isDone = completedSet.has(c.id);
                             if (isSameMod) {
                               return (
                                 <button
@@ -2190,15 +2204,19 @@ function BookReaderOverlay({
                                   type="button"
                                   onClick={() => jumpToChapterInBook(c.slug)}
                                   className={cn(
-                                    "flex w-full items-baseline gap-2 border-l-[3px] px-4 py-2 text-left text-[12.5px] leading-snug transition",
+                                    "flex w-full items-start gap-2 border-l-[3px] px-4 py-2 text-left text-[12.5px] leading-snug transition",
                                     active
                                       ? "border-[#b91c1c] bg-[#fef2f2] font-semibold text-[#b91c1c]"
                                       : "border-transparent text-[#334155] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
                                   )}
                                 >
-                                  <span className="shrink-0 tabular-nums text-[11px] opacity-70">
-                                    {c.chapterNumber}.
-                                  </span>
+                                  {isDone ? (
+                                    <CheckCircle2 className="mt-[2px] h-3.5 w-3.5 shrink-0 text-[#15803d]" aria-label="Completed" />
+                                  ) : (
+                                    <span className="shrink-0 tabular-nums text-[11px] opacity-70">
+                                      {c.chapterNumber}.
+                                    </span>
+                                  )}
                                   <span>{tocLabel}</span>
                                 </button>
                               );
@@ -2211,13 +2229,17 @@ function BookReaderOverlay({
                                   markReopen();
                                 }}
                                 className={cn(
-                                  "flex items-baseline gap-2 border-l-[3px] px-4 py-2 text-[12.5px] leading-snug transition",
+                                  "flex items-start gap-2 border-l-[3px] px-4 py-2 text-[12.5px] leading-snug transition",
                                   "border-transparent text-[#334155] hover:bg-[#f8fafc] hover:text-[#b91c1c]"
                                 )}
                               >
-                                <span className="shrink-0 tabular-nums text-[11px] opacity-70">
-                                  {c.chapterNumber}.
-                                </span>
+                                {isDone ? (
+                                  <CheckCircle2 className="mt-[2px] h-3.5 w-3.5 shrink-0 text-[#15803d]" aria-label="Completed" />
+                                ) : (
+                                  <span className="shrink-0 tabular-nums text-[11px] opacity-70">
+                                    {c.chapterNumber}.
+                                  </span>
+                                )}
                                 <span>{c.title}</span>
                               </Link>
                             );
