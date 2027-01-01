@@ -24,6 +24,11 @@ export interface ExplainBundlePayload {
   overview: string;
   mnemonic: string;
   mcq: ExplainMcqPayload | null;
+  altEn?: {
+    overview: string;
+    mnemonic: string;
+    mcq: ExplainMcqPayload | null;
+  } | null;
 }
 
 const RATE_WINDOW_MS = 60_000;
@@ -33,8 +38,8 @@ const MAX_CACHE = 300;
 const COOLDOWN_RATE_MS = 60_000;
 const COOLDOWN_OVERLOAD_MS = 120_000;
 const COOLDOWN_MISSING_MS = 5 * 60_000;
-const PER_MODEL_TIMEOUT_MS = 10_000;
-const TOTAL_DEADLINE_MS = 22_000;
+const PER_MODEL_TIMEOUT_MS = 12_000;
+const TOTAL_DEADLINE_MS = 26_000;
 const MODEL_ID_RE = /^[a-zA-Z0-9._-]+$/;
 
 interface CacheEntry {
@@ -44,7 +49,7 @@ interface CacheEntry {
 
 const globalExplain = globalThis as unknown as {
   __examNotesExplainRate?: Map<string, number[]>;
-  __examNotesExplainCacheV4?: Map<string, CacheEntry>;
+  __examNotesExplainCacheV5?: Map<string, CacheEntry>;
   __examNotesModelCursor?: number;
   __examNotesModelCooldown?: Map<string, number>;
 };
@@ -110,7 +115,7 @@ function checkRateLimit(userId: string): boolean {
 }
 
 function readCache(key: string): CacheEntry | null {
-  const map = globalExplain.__examNotesExplainCacheV4;
+  const map = globalExplain.__examNotesExplainCacheV5;
   if (!map) return null;
   const hit = map.get(key);
   if (!hit) return null;
@@ -122,10 +127,10 @@ function readCache(key: string): CacheEntry | null {
 }
 
 function writeCache(key: string, entry: CacheEntry) {
-  if (!globalExplain.__examNotesExplainCacheV4) {
-    globalExplain.__examNotesExplainCacheV4 = new Map();
+  if (!globalExplain.__examNotesExplainCacheV5) {
+    globalExplain.__examNotesExplainCacheV5 = new Map();
   }
-  const map = globalExplain.__examNotesExplainCacheV4;
+  const map = globalExplain.__examNotesExplainCacheV5;
   if (map.size >= MAX_CACHE) {
     const oldest = map.keys().next().value;
     if (oldest) map.delete(oldest);
@@ -133,11 +138,11 @@ function writeCache(key: string, entry: CacheEntry) {
   map.set(key, entry);
 }
 
-function buildGenerationConfig(model: string) {
+function buildGenerationConfig(model: string, isBilingual: boolean) {
   const m = model.toLowerCase();
   const config: Record<string, unknown> = {
     temperature: 0.25,
-    maxOutputTokens: 1100,
+    maxOutputTokens: isBilingual ? 1800 : 1100,
     responseMimeType: "application/json",
   };
   if (
@@ -181,7 +186,24 @@ function normalizeMcq(raw: unknown): ExplainMcqPayload | null {
   };
 }
 
-function parseBundleJson(raw: string): ExplainBundlePayload | null {
+function parseSingleBundle(obj: Record<string, unknown>): {
+  overview: string;
+  mnemonic: string;
+  mcq: ExplainMcqPayload | null;
+} | null {
+  const overview =
+    typeof obj.overview === "string" ? obj.overview.trim() : "";
+  if (!overview) return null;
+  const mnemonic =
+    typeof obj.mnemonic === "string" ? obj.mnemonic.trim() : "";
+  const mcq = normalizeMcq(obj.mcq);
+  return { overview, mnemonic, mcq };
+}
+
+function parseBundleJson(
+  raw: string,
+  expectBilingual: boolean
+): ExplainBundlePayload | null {
   const stripped = raw
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
@@ -191,18 +213,24 @@ function parseBundleJson(raw: string): ExplainBundlePayload | null {
   if (start === -1 || end === -1 || end <= start) return null;
 
   try {
-    const obj = JSON.parse(stripped.slice(start, end + 1)) as {
-      overview?: unknown;
-      mnemonic?: unknown;
-      mcq?: unknown;
-    };
-    const overview =
-      typeof obj.overview === "string" ? obj.overview.trim() : "";
-    if (!overview) return null;
-    const mnemonic =
-      typeof obj.mnemonic === "string" ? obj.mnemonic.trim() : "";
-    const mcq = normalizeMcq(obj.mcq);
-    return { overview, mnemonic, mcq };
+    const obj = JSON.parse(stripped.slice(start, end + 1)) as Record<
+      string,
+      unknown
+    >;
+
+    if (expectBilingual && obj.bn && typeof obj.bn === "object") {
+      const bn = parseSingleBundle(obj.bn as Record<string, unknown>);
+      const en =
+        obj.en && typeof obj.en === "object"
+          ? parseSingleBundle(obj.en as Record<string, unknown>)
+          : null;
+      if (bn) {
+        return { ...bn, altEn: en };
+      }
+    }
+
+    const single = parseSingleBundle(obj);
+    return single ? { ...single, altEn: null } : null;
   } catch {
     return null;
   }
@@ -234,7 +262,8 @@ export async function POST(req: Request) {
   }
 
   const { text, context, lang } = parsed.data;
-  const cacheKey = `v4::all::${lang}::${text.toLowerCase()}::${(context || "")
+  const isBilingual = lang === "bn";
+  const cacheKey = `v5::${isBilingual ? "both" : "en"}::${text.toLowerCase()}::${(context || "")
     .slice(0, 60)
     .toLowerCase()}`;
   const cached = readCache(cacheKey);
@@ -277,33 +306,31 @@ export async function POST(req: Request) {
     );
   }
 
-  const langRule =
-    lang === "bn"
-      ? "Write in clear, natural Bengali (বাংলা), keeping standard English exam terms/dates/names in brackets where helpful."
-      : "Write in clear, concise English.";
-
-  const overviewHeadings =
-    lang === "bn"
-      ? "অর্থ: ...\\nমূল তথ্য:\\n• ...\\n• ...\\n• ...\\nপরীক্ষার টিপ: ..."
-      : "Meaning: ...\\nKey Exam Facts:\\n• ...\\n• ...\\n• ...\\nExam Tip / Trap: ...";
-
-  const mnemonicHeadings =
-    lang === "bn"
-      ? "মনে রাখার কৌশল: ...\\nদ্রুত সূত্র:\\n• ...\\n• ...\\nসতর্কতা: ..."
-      : "Memory Trick: ...\\nQuick Cue:\\n• ...\\n• ...\\nAvoid Confusion: ...";
-
-  const prompt = [
-    "You are an expert tutor for Indian government exams (UPSC, SSC, Railways, Banking, State PSC).",
-    langRule,
-    "Return ONLY valid JSON with this exact structure (no markdown code fences around the JSON):",
-    `{"overview": "${overviewHeadings}", "mnemonic": "${mnemonicHeadings}", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "..."}}`,
-    "Highlighting rule (VERY IMPORTANT): Inside overview and mnemonic strings, wrap the 3–6 most exam-important terms (places, seas, leaders, acts, treaties, battles, articles, scientific terms, or centuries like **16th century**) in double asterisks **like this** so they highlight like a textbook marker. Do NOT wrap the section headings in **.",
-    "Keep overview under 140 words and mnemonic under 95 words. answerIndex must be 0, 1, 2, or 3. Keep mcq factual and exam-relevant.",
-    context ? `Surrounding context: ${context}` : "",
-    `Selected text: "${text}"`,
-  ]
-    .filter(Boolean)
-    .join("\n");
+  const prompt = isBilingual
+    ? [
+        "You are an expert tutor for Indian government exams (UPSC, SSC, Railways, Banking, State PSC).",
+        "Provide the explanation in BOTH Bengali (বাংলা, natural wording with key English exam terms in brackets where helpful) AND English in a single JSON response.",
+        "Return ONLY valid JSON with this exact structure (no markdown code fences around the JSON):",
+        `{"bn": {"overview": "অর্থ: ...\\nমূল তথ্য:\\n• ...\\n• ...\\n• ...\\nপরীক্ষার টিপ: ...", "mnemonic": "মনে রাখার কৌশল: ...\\nদ্রুত সূত্র:\\n• ...\\n• ...\\nসতর্কতা: ...", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "..."}}, "en": {"overview": "Meaning: ...\\nKey Exam Facts:\\n• ...\\n• ...\\n• ...\\nExam Tip / Trap: ...", "mnemonic": "Memory Trick: ...\\nQuick Cue:\\n• ...\\n• ...\\nAvoid Confusion: ...", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "..."}}}`,
+        "Highlighting rule (VERY IMPORTANT): Inside overview and mnemonic strings (for BOTH bn and en), wrap the 3–6 most exam-important terms (places, seas, leaders, acts, treaties, battles, articles, scientific terms, or centuries like **16th century**) in double asterisks **like this** so they highlight like a textbook marker. Do NOT wrap the section headings in **.",
+        "Keep each overview under 125 words and each mnemonic under 85 words. answerIndex must be 0, 1, 2, or 3.",
+        context ? `Surrounding context: ${context}` : "",
+        `Selected text: "${text}"`,
+      ]
+        .filter(Boolean)
+        .join("\n")
+    : [
+        "You are an expert tutor for Indian government exams (UPSC, SSC, Railways, Banking, State PSC).",
+        "Write in clear, concise English.",
+        "Return ONLY valid JSON with this exact structure (no markdown code fences around the JSON):",
+        `{"overview": "Meaning: ...\\nKey Exam Facts:\\n• ...\\n• ...\\n• ...\\nExam Tip / Trap: ...", "mnemonic": "Memory Trick: ...\\nQuick Cue:\\n• ...\\n• ...\\nAvoid Confusion: ...", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "..."}}`,
+        "Highlighting rule (VERY IMPORTANT): Inside overview and mnemonic strings, wrap the 3–6 most exam-important terms (places, seas, leaders, acts, treaties, battles, articles, scientific terms, or centuries like **16th century**) in double asterisks **like this** so they highlight like a textbook marker. Do NOT wrap the section headings in **.",
+        "Keep overview under 140 words and mnemonic under 95 words. answerIndex must be 0, 1, 2, or 3. Keep mcq factual and exam-relevant.",
+        context ? `Surrounding context: ${context}` : "",
+        `Selected text: "${text}"`,
+      ]
+        .filter(Boolean)
+        .join("\n");
 
   let lastStatus = 502;
   let allRateLimited = true;
@@ -328,7 +355,7 @@ export async function POST(req: Request) {
         signal: controller.signal,
         body: JSON.stringify({
           contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: buildGenerationConfig(model),
+          generationConfig: buildGenerationConfig(model, isBilingual),
         }),
       });
 
@@ -420,7 +447,7 @@ export async function POST(req: Request) {
         continue;
       }
 
-      const bundle = parseBundleJson(rawText);
+      const bundle = parseBundleJson(rawText, isBilingual);
       if (!bundle) {
         allRateLimited = false;
         void recordGeminiModelUsage({

@@ -12,6 +12,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Highlighter,
   List,
   Maximize2,
   Minimize2,
@@ -293,6 +294,8 @@ function BookReaderOverlay({
   const prevLangRef = useRef(lang);
   const bookQuizStats = useLearnQuizStats();
   const completedArr = useLearnCompleted();
+  const [hlListOpen, setHlListOpen] = useState(false);
+  const [hlCount, setHlCount] = useState(0);
   const completedSet = useMemo(() => new Set(completedArr), [completedArr]);
   const activeBookChapterId = useMemo(() => {
     const found = props.allChapters?.find((c) => c.slug === props.chapterSlug);
@@ -1836,6 +1839,27 @@ function BookReaderOverlay({
 
           <button
             type="button"
+            onClick={() => setHlListOpen((v) => !v)}
+            title="My private highlights & notes"
+            aria-expanded={hlListOpen}
+            className={cn(
+              "inline-flex h-8 items-center gap-1.5 rounded-[3px] border px-2.5 text-[11.5px] font-semibold transition",
+              hlListOpen
+                ? "border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c]"
+                : "border-[#d1d5db] bg-white text-[#374151] hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
+            )}
+          >
+            <Highlighter className="h-3.5 w-3.5" />
+            <span className="hidden lg:inline">Highlights</span>
+            {hlCount > 0 && (
+              <span className="rounded-full bg-[#1e3a8a] px-1.5 text-[10px] font-bold leading-4 text-white tabular-nums">
+                {hlCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
             onClick={() => void toggleFullscreen()}
             aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
             title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
@@ -2467,6 +2491,9 @@ function BookReaderOverlay({
           renderKey={`${pageInstanceKey}-${pages.length}-${currentPage}-${fontSize}-${fontEn}-${fontBn}-${supportsBn ? lang : "en"}`}
           onFlipPrev={flipPrev}
           onFlipNext={flipNext}
+          listOpen={hlListOpen}
+          onCloseList={() => setHlListOpen(false)}
+          onCountChange={setHlCount}
         />
         <div className="pointer-events-auto absolute bottom-1.5 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-[#d6d3d1] bg-white/95 px-1 py-0.5 shadow-md backdrop-blur sm:flex">
           <button

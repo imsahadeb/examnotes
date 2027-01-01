@@ -855,22 +855,63 @@ export function LearnHighlightsSurface({
           context={explainReq.context}
           lang={ctx.lang}
           onClose={() => setExplainReq(null)}
-          onSaveNote={async (explanation, color) => {
+          onSaveNote={async (explanation, color, secondary) => {
             const cleanNote = explanation.slice(0, 2500);
             const existing = ctx.highlights.find(
               (h) => h.quote.trim() === explainReq.text.trim()
             );
+            let ok = false;
             if (existing) {
               await ctx.updateHighlight(existing.id, { note: cleanNote, color });
-              return true;
+              ok = true;
+            } else {
+              ok = await ctx.addHighlight({
+                quote: explainReq.text,
+                prefix: explainReq.prefix,
+                suffix: explainReq.suffix,
+                color,
+                note: cleanNote,
+              });
             }
-            return ctx.addHighlight({
-              quote: explainReq.text,
-              prefix: explainReq.prefix,
-              suffix: explainReq.suffix,
-              color,
-              note: cleanNote,
-            });
+            if (ok && secondary?.note) {
+              const secNote = secondary.note.slice(0, 2500);
+              const listRes = await fetch(
+                `/api/learn/highlights?chapterId=${encodeURIComponent(
+                  ctx.chapterId
+                )}&lang=${secondary.lang}`,
+                { cache: "no-store" }
+              ).catch(() => null);
+              const listJson = listRes?.ok
+                ? ((await listRes.json().catch(() => ({}))) as {
+                    highlights?: UserHighlightItem[];
+                  })
+                : {};
+              const secMatch = (listJson.highlights ?? []).find(
+                (h) => h.quote.trim() === explainReq.text.trim()
+              );
+              if (secMatch) {
+                await fetch("/api/learn/highlights", {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ id: secMatch.id, note: secNote, color }),
+                }).catch(() => {});
+              } else {
+                await fetch("/api/learn/highlights", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    chapterId: ctx.chapterId,
+                    lang: secondary.lang,
+                    quote: explainReq.text,
+                    prefix: explainReq.prefix,
+                    suffix: explainReq.suffix,
+                    color,
+                    note: secNote,
+                  }),
+                }).catch(() => {});
+              }
+            }
+            return ok;
           }}
         />
       )}

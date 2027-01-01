@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Loader2, Sparkles, StickyNote, X } from "lucide-react";
+import { Loader2, Sparkles, StickyNote, Trash2, X } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { ExplainPopup } from "@/components/ExplainPopup";
 import { HighlightNoteModal } from "@/components/HighlightNoteModal";
@@ -26,6 +26,9 @@ interface BookHighlightsOverlayProps {
   renderKey: string;
   onFlipPrev: () => void;
   onFlipNext: () => void;
+  listOpen?: boolean;
+  onCloseList?: () => void;
+  onCountChange?: (count: number) => void;
 }
 
 interface PendingSel {
@@ -44,6 +47,9 @@ export function BookHighlightsOverlay({
   renderKey,
   onFlipPrev,
   onFlipNext,
+  listOpen = false,
+  onCloseList,
+  onCountChange,
 }: BookHighlightsOverlayProps) {
   const { status } = useSession();
   const isAuthed = status === "authenticated";
@@ -73,6 +79,21 @@ export function BookHighlightsOverlay({
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const activeList = activeChapterId ? byChapter[`${activeChapterId}::${lang}`] ?? [] : [];
+
+  useEffect(() => {
+    onCountChange?.(activeList.length);
+  }, [activeList.length, onCountChange]);
+
+  useEffect(() => {
+    if (!listOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCloseList?.();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [listOpen, onCloseList]);
 
   // Fetch private highlights for the currently active chapter + language (once per pair)
   useEffect(() => {
@@ -451,6 +472,108 @@ export function BookHighlightsOverlay({
 
   return (
     <>
+      {listOpen &&
+        createPortal(
+          <div
+            data-hl-ui
+            onClick={() => onCloseList?.()}
+            className="fixed inset-0 z-[155]"
+          >
+            <div
+              role="dialog"
+              aria-label="My private highlights"
+              onClick={(e) => e.stopPropagation()}
+              className="fixed right-3 top-14 max-h-[70vh] w-[340px] max-w-[calc(100vw-24px)] overflow-y-auto rounded-[6px] border border-[#cbd5e1] bg-white/95 p-3 shadow-2xl backdrop-blur-md"
+            >
+              <div className="mb-2 flex items-center justify-between border-b border-[#e2e8f0] pb-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#1e3a8a]">
+                  My Highlights (Private)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onCloseList?.()}
+                  aria-label="Close highlights"
+                  className="rounded p-0.5 text-[#64748b] hover:bg-[#f1f5f9]"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              {!isAuthed ? (
+                <div className="py-3 text-center">
+                  <p className="text-[12px] text-[#475569]">
+                    Sign in to highlight text and keep private notes visible only to you.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onCloseList?.();
+                      window.dispatchEvent(new Event("ir-open-signin"));
+                    }}
+                    className="mt-2.5 inline-flex items-center rounded-[3px] bg-[#1e3a8a] px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-[#172e6e]"
+                  >
+                    Sign In
+                  </button>
+                </div>
+              ) : activeList.length === 0 ? (
+                <p className="py-3 text-[12px] text-[#64748b]">
+                  Select any text on a page to highlight it, write a personal note, or use AI Explain. Only you can see your highlights.
+                </p>
+              ) : (
+                <ul className="space-y-2">
+                  {activeList.map((h) => {
+                    const c =
+                      HIGHLIGHT_COLORS.find((x) => x.id === h.color) ??
+                      HIGHLIGHT_COLORS[0];
+                    return (
+                      <li
+                        key={h.id}
+                        className="rounded-[4px] border border-[#e2e8f0] bg-[#f8fafc] p-2"
+                      >
+                        <div className="flex items-start gap-2">
+                          <span
+                            className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full border"
+                            style={{ background: c.swatch, borderColor: c.border }}
+                          />
+                          <span className="line-clamp-2 text-[12px] font-medium leading-snug text-[#111827]">
+                            {h.quote}
+                          </span>
+                        </div>
+                        {h.note && (
+                          <div className="mt-1 line-clamp-2 whitespace-pre-line pl-4 text-[11px] leading-snug text-[#475569]">
+                            {h.note.replace(/\*\*/g, "").replace(/^(Meaning|অর্থ):\s*/i, "")}
+                          </div>
+                        )}
+                        <div className="mt-1.5 flex items-center justify-between gap-1.5 border-t border-[#e2e8f0] pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onCloseList?.();
+                              setEditingItem(h);
+                            }}
+                            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-[#1e3a8a] hover:bg-[#eff6ff]"
+                          >
+                            <StickyNote className="h-3 w-3" />
+                            {h.note ? "View Note" : "Add Note"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void deleteHighlight(h)}
+                            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-[#b91c1c] hover:bg-[#fef2f2]"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                            Remove
+                          </button>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
       {pending &&
         createPortal(
           <div
@@ -617,40 +740,89 @@ export function BookHighlightsOverlay({
           context={explainReq.context}
           lang={lang}
           onClose={() => setExplainReq(null)}
-          onSaveNote={async (explanation, color) => {
+          onSaveNote={async (explanation, color, secondary) => {
             if (!isAuthed) return false;
             const cleanNote = explanation.slice(0, 2500);
             const key = `${explainReq.chapterId}::${lang}`;
             const existing = (byChapter[key] ?? []).find(
               (h) => h.quote.trim() === explainReq.text.trim()
             );
+            let ok = false;
             if (existing) {
               await updateHighlight(existing, { note: cleanNote, color });
-              return true;
+              ok = true;
+            } else {
+              const res = await fetch("/api/learn/highlights", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  chapterId: explainReq.chapterId,
+                  lang,
+                  quote: explainReq.text,
+                  prefix: explainReq.prefix,
+                  suffix: explainReq.suffix,
+                  color,
+                  note: cleanNote,
+                }),
+              });
+              if (res.ok) {
+                const data = (await res.json()) as { highlight?: UserHighlightItem };
+                if (data.highlight) {
+                  setByChapter((prev) => ({
+                    ...prev,
+                    [key]: [...(prev[key] ?? []), data.highlight!],
+                  }));
+                  ok = true;
+                }
+              }
             }
-            const res = await fetch("/api/learn/highlights", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                chapterId: explainReq.chapterId,
-                lang,
-                quote: explainReq.text,
-                prefix: explainReq.prefix,
-                suffix: explainReq.suffix,
-                color,
-                note: cleanNote,
-              }),
-            });
-            if (!res.ok) return false;
-            const data = (await res.json()) as { highlight?: UserHighlightItem };
-            if (data.highlight) {
-              setByChapter((prev) => ({
-                ...prev,
-                [key]: [...(prev[key] ?? []), data.highlight!],
-              }));
-              return true;
+            if (ok && secondary?.note) {
+              const secNote = secondary.note.slice(0, 2500);
+              const secKey = `${explainReq.chapterId}::${secondary.lang}`;
+              const secRes = await fetch(
+                `/api/learn/highlights?chapterId=${encodeURIComponent(
+                  explainReq.chapterId
+                )}&lang=${secondary.lang}`,
+                { cache: "no-store" }
+              ).catch(() => null);
+              const secJson = secRes?.ok
+                ? ((await secRes.json().catch(() => ({}))) as {
+                    highlights?: UserHighlightItem[];
+                  })
+                : {};
+              const secMatch = (secJson.highlights ?? []).find(
+                (h) => h.quote.trim() === explainReq.text.trim()
+              );
+              if (secMatch) {
+                await updateHighlight(secMatch, { note: secNote, color });
+              } else {
+                const postRes = await fetch("/api/learn/highlights", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    chapterId: explainReq.chapterId,
+                    lang: secondary.lang,
+                    quote: explainReq.text,
+                    prefix: explainReq.prefix,
+                    suffix: explainReq.suffix,
+                    color,
+                    note: secNote,
+                  }),
+                }).catch(() => null);
+                if (postRes?.ok) {
+                  const postJson = (await postRes.json().catch(() => ({}))) as {
+                    highlight?: UserHighlightItem;
+                  };
+                  if (postJson.highlight) {
+                    setByChapter((prev) => ({
+                      ...prev,
+                      [secKey]: [...(prev[secKey] ?? []), postJson.highlight!],
+                    }));
+                  }
+                }
+              }
             }
-            return false;
+            return ok;
           }}
         />
       )}

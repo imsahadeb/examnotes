@@ -311,7 +311,11 @@ interface ExplainPopupProps {
   context?: string;
   lang: "en" | "bn";
   onClose: () => void;
-  onSaveNote?: (explanation: string, color: HighlightColor) => Promise<boolean>;
+  onSaveNote?: (
+    explanation: string,
+    color: HighlightColor,
+    secondary?: { lang: "en" | "bn"; note: string }
+  ) => Promise<boolean>;
 }
 
 const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
@@ -327,12 +331,15 @@ export function ExplainPopup({
   const [activeLang, setActiveLang] = useState<"en" | "bn">(lang);
   const [mode, setMode] = useState<ExplainMode>("summary");
   const [loading, setLoading] = useState(true);
-  const [bundle, setBundle] = useState<ExplainBundle | null>(null);
+  const [bundlesByLang, setBundlesByLang] = useState<
+    Partial<Record<"en" | "bn", ExplainBundle>>
+  >({});
   const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const [saveColor, setSaveColor] = useState<HighlightColor>("blue");
   const [savingNote, setSavingNote] = useState(false);
+  const [savedBoth, setSavedBoth] = useState(false);
   const [savedNote, setSavedNote] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -346,6 +353,13 @@ export function ExplainPopup({
   }, [lang]);
 
   useEffect(() => {
+    setBundlesByLang({});
+    setSelectedOpt(null);
+    setSavedNote(false);
+    setSavedBoth(false);
+  }, [text, context]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -353,14 +367,23 @@ export function ExplainPopup({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  // Single combined request per (text, activeLang) — tab switches are instant (0 extra API calls!)
+  const bundle = bundlesByLang[activeLang] ?? null;
+
+  // When primary is Bengali, one API call fetches BOTH bn + en (so switching EN|বাংলা is instant).
+  // When primary is English, only en is fetched (bn loads lazily only if user flips to বাংলা).
   useEffect(() => {
+    if (bundlesByLang[activeLang]) {
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
     let cancelled = false;
     setLoading(true);
     setError(null);
-    setBundle(null);
     setSelectedOpt(null);
     setSavedNote(false);
+    setSavedBoth(false);
     setSaveError(null);
 
     fetch("/api/learn/explain", {
@@ -377,6 +400,7 @@ export function ExplainPopup({
           overview?: string;
           mnemonic?: string;
           mcq?: ExplainMcq | null;
+          altEn?: ExplainBundle | null;
           error?: string;
         };
         if (cancelled) return;
@@ -384,11 +408,18 @@ export function ExplainPopup({
           setError(data.error || "Could not explain this text right now.");
           return;
         }
-        setBundle({
+        const primaryBundle: ExplainBundle = {
           overview: data.overview || "",
           mnemonic: data.mnemonic || "",
           mcq: data.mcq ?? null,
-        });
+        };
+        setBundlesByLang((prev) => ({
+          ...prev,
+          [activeLang]: primaryBundle,
+          ...(activeLang === "bn" && data.altEn?.overview
+            ? { en: data.altEn }
+            : {}),
+        }));
       })
       .catch(() => {
         if (!cancelled) setError("Network error. Please try again.");
@@ -400,7 +431,7 @@ export function ExplainPopup({
     return () => {
       cancelled = true;
     };
-  }, [text, context, activeLang]);
+  }, [text, context, activeLang, bundlesByLang]);
 
   if (!mounted) return null;
 
@@ -718,9 +749,28 @@ export function ExplainPopup({
                     setSavingNote(true);
                     setSaveError(null);
                     try {
-                      const ok = await onSaveNote(activeText, saveColor);
-                      if (ok) setSavedNote(true);
-                      else setSaveError("Could not save note.");
+                      const primaryBundle = bundlesByLang[lang];
+                      const otherLang: "en" | "bn" = lang === "bn" ? "en" : "bn";
+                      const otherBundle = bundlesByLang[otherLang];
+                      const primaryNote =
+                        (mode === "mnemonic"
+                          ? primaryBundle?.mnemonic
+                          : primaryBundle?.overview) || activeText;
+                      const otherNote =
+                        mode === "mnemonic"
+                          ? otherBundle?.mnemonic
+                          : otherBundle?.overview;
+                      const secondary =
+                        lang === "bn" && otherNote
+                          ? { lang: otherLang, note: otherNote }
+                          : undefined;
+                      const ok = await onSaveNote(primaryNote, saveColor, secondary);
+                      if (ok) {
+                        setSavedNote(true);
+                        setSavedBoth(Boolean(secondary));
+                      } else {
+                        setSaveError("Could not save note.");
+                      }
                     } catch {
                       setSaveError("Could not save note.");
                     } finally {
@@ -740,7 +790,15 @@ export function ExplainPopup({
                   ) : (
                     <StickyNote className="h-3 w-3" />
                   )}
-                  <span>{savedNote ? "Saved to Note" : "Save as Note"}</span>
+                  <span>
+                    {savedNote
+                      ? savedBoth
+                        ? "Saved (BN + EN)"
+                        : "Saved to Note"
+                      : lang === "bn" && bundlesByLang.en?.overview
+                      ? "Save Both (BN + EN)"
+                      : "Save as Note"}
+                  </span>
                 </button>
               </div>
             )}
