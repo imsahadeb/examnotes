@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { Highlighter, Loader2, Sparkles, StickyNote, Trash2, X } from "lucide-react";
+import { Highlighter, Loader2, MoreVertical, Sparkles, StickyNote, Trash2, X } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { ExplainPopup } from "@/components/ExplainPopup";
 import { HighlightNoteModal } from "@/components/HighlightNoteModal";
@@ -552,6 +552,7 @@ export function LearnHighlightsSurface({
     context: string;
     prefix: string;
     suffix: string;
+    openSettings?: boolean;
   } | null>(null);
 
   useEffect(() => {
@@ -664,8 +665,8 @@ export function LearnHighlightsSurface({
       const rect = range.getBoundingClientRect();
       const top = Math.max(12, rect.top - 52);
       const left = Math.min(
-        Math.max(12, rect.left + rect.width / 2 - 195),
-        window.innerWidth - 404
+        Math.max(12, rect.left + rect.width / 2 - 208),
+        window.innerWidth - 432
       );
       setPending({ quote: raw, prefix, suffix, top, left });
     };
@@ -822,6 +823,26 @@ export function LearnHighlightsSurface({
                 </button>
                 <button
                   type="button"
+                  onClick={() => {
+                    const req = {
+                      text: pending.quote,
+                      context: `${pending.prefix} ${pending.quote} ${pending.suffix}`.trim(),
+                      prefix: pending.prefix,
+                      suffix: pending.suffix,
+                      openSettings: true,
+                    };
+                    setPending(null);
+                    window.getSelection()?.removeAllRanges();
+                    setExplainReq(req);
+                  }}
+                  title="AI Explain settings"
+                  aria-label="AI Explain settings"
+                  className="inline-flex h-7 w-6 items-center justify-center rounded-[5px] text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#1e3a8a]"
+                >
+                  <MoreVertical className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
                   onClick={() => setPending(null)}
                   className="inline-flex h-6 w-6 items-center justify-center rounded text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
                   aria-label="Cancel highlight"
@@ -901,6 +922,7 @@ export function LearnHighlightsSurface({
           text={explainReq.text}
           context={explainReq.context}
           lang={ctx.lang}
+          initialSettingsOpen={Boolean(explainReq.openSettings)}
           onClose={() => setExplainReq(null)}
           onSaveNote={async (explanation, color, secondary) => {
             const cleanNote = explanation.slice(0, 5000);

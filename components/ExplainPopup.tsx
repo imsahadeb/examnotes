@@ -355,6 +355,8 @@ interface ExplainPopupProps {
   text: string;
   context?: string;
   lang: "en" | "bn";
+  /** Open directly in the settings view without firing a Gemini API call */
+  initialSettingsOpen?: boolean;
   onClose: () => void;
   onSaveNote?: (
     explanation: string,
@@ -369,20 +371,21 @@ export function ExplainPopup({
   text,
   context,
   lang,
+  initialSettingsOpen = false,
   onClose,
   onSaveNote,
 }: ExplainPopupProps) {
   const [mounted, setMounted] = useState(false);
   const [prefs, setPrefs] = useState<ExplainPrefs>(DEFAULT_EXPLAIN_PREFS);
   const [prefsLoaded, setPrefsLoaded] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(initialSettingsOpen);
   const [draftPrefs, setDraftPrefs] = useState<ExplainPrefs>(
     DEFAULT_EXPLAIN_PREFS
   );
 
-  const [activeLang, setActiveLang] = useState<"en" | "bn">(lang);
+  const [activeLang, setActiveLang] = useState<"en" | "bn">("en");
   const [mode, setMode] = useState<ExplainMode>("summary");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialSettingsOpen);
   const [bundlesByLang, setBundlesByLang] = useState<
     Partial<Record<"en" | "bn", ExplainBundle>>
   >({});
@@ -404,12 +407,9 @@ export function ExplainPopup({
     setDraftPrefs(loaded);
     setMode(loaded.defaultTab);
     setSaveColor(loaded.defaultColor);
+    setActiveLang(loaded.langMode === "en-only" ? "en" : lang);
     setPrefsLoaded(true);
     setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    setActiveLang(lang);
   }, [lang]);
 
   useEffect(() => {
@@ -435,6 +435,11 @@ export function ExplainPopup({
 
   useEffect(() => {
     if (!prefsLoaded) return;
+    // Skip API call when opened solely to edit preferences before generation
+    if (settingsOpen && Object.keys(bundlesRef.current).length === 0) {
+      setLoading(false);
+      return;
+    }
     if (bundlesRef.current[activeLang]) {
       setLoading(false);
       setError(null);
@@ -449,6 +454,11 @@ export function ExplainPopup({
     setSavedBoth(false);
     setSaveError(null);
 
+    const requestLangMode =
+      prefs.langMode === "en-only" && activeLang === "bn"
+        ? "single"
+        : prefs.langMode;
+
     fetch("/api/learn/explain", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -457,7 +467,7 @@ export function ExplainPopup({
         context: context?.slice(0, 350),
         lang: activeLang,
         length: prefs.length,
-        langMode: prefs.langMode,
+        langMode: requestLangMode,
         customPrompt: prefs.customPrompt.trim() || undefined,
       }),
     })
@@ -499,7 +509,7 @@ export function ExplainPopup({
     return () => {
       cancelled = true;
     };
-  }, [text, context, activeLang, prefsLoaded, prefs.length, prefs.langMode, prefs.customPrompt]);
+  }, [text, context, activeLang, prefsLoaded, settingsOpen, prefs.length, prefs.langMode, prefs.customPrompt]);
 
   if (!mounted) return null;
 
@@ -661,8 +671,8 @@ export function ExplainPopup({
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
-                      { id: "auto", label: "Auto", sub: "Both on বাংলা" },
-                      { id: "single", label: "One Lang", sub: "Primary only" },
+                      { id: "en-only", label: "English Only", sub: "Default" },
+                      { id: "single", label: "Primary Lang", sub: "EN or বাংলা" },
                       { id: "both", label: "Both", sub: "EN + বাংলা" },
                     ] as Array<{
                       id: ExplainLangMode;
@@ -833,7 +843,12 @@ export function ExplainPopup({
                   setPrefs(fresh);
                   setMode(fresh.defaultTab);
                   setSaveColor(fresh.defaultColor);
-                  setSettingsOpen(false);
+                  setActiveLang("en");
+                  if (initialSettingsOpen && Object.keys(bundlesRef.current).length === 0) {
+                    onClose();
+                  } else {
+                    setSettingsOpen(false);
+                  }
                 }}
                 className="inline-flex items-center gap-1 rounded-[5px] px-2 py-1 font-semibold text-[#b91c1c] hover:bg-[#fef2f2]"
               >
@@ -843,7 +858,13 @@ export function ExplainPopup({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setSettingsOpen(false)}
+                  onClick={() => {
+                    if (initialSettingsOpen && Object.keys(bundlesRef.current).length === 0) {
+                      onClose();
+                    } else {
+                      setSettingsOpen(false);
+                    }
+                  }}
                   className="rounded-[5px] border border-[#cbd5e1]/80 bg-white/80 px-3 py-1 font-semibold text-[#475569] hover:border-[#1e3a8a]"
                 >
                   Cancel
@@ -860,6 +881,15 @@ export function ExplainPopup({
                     setPrefs(draftPrefs);
                     setMode(draftPrefs.defaultTab);
                     setSaveColor(draftPrefs.defaultColor);
+                    if (draftPrefs.langMode === "en-only") {
+                      setActiveLang("en");
+                    } else if (prefs.langMode === "en-only") {
+                      setActiveLang(lang);
+                    }
+                    if (initialSettingsOpen && Object.keys(bundlesRef.current).length === 0) {
+                      onClose();
+                      return;
+                    }
                     if (needsRefetch) {
                       bundlesRef.current = {};
                       setBundlesByLang({});

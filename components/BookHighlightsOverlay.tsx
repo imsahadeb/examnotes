@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Highlighter, Loader2, Sparkles, StickyNote, Trash2, X } from "lucide-react";
+import { Highlighter, Loader2, MoreVertical, Sparkles, StickyNote, Trash2, X } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { ExplainPopup } from "@/components/ExplainPopup";
 import { HighlightNoteModal } from "@/components/HighlightNoteModal";
@@ -76,6 +76,7 @@ export function BookHighlightsOverlay({
     context: string;
     prefix: string;
     suffix: string;
+    openSettings?: boolean;
   } | null>(null);
   const touchStartRef = useRef<{ x: number; y: number; t: number } | null>(null);
   const isDraggingFlipRef = useRef(false);
@@ -367,8 +368,8 @@ export function BookHighlightsOverlay({
         suffix,
         top: Math.max(58, rect.top - 52),
         left: Math.min(
-          Math.max(12, rect.left + rect.width / 2 - 195),
-          window.innerWidth - 404
+          Math.max(12, rect.left + rect.width / 2 - 208),
+          window.innerWidth - 432
         ),
       });
     };
@@ -700,6 +701,27 @@ export function BookHighlightsOverlay({
                 </button>
                 <button
                   type="button"
+                  onClick={() => {
+                    const req = {
+                      chapterId: pending.chapterId,
+                      text: pending.quote,
+                      context: `${pending.prefix} ${pending.quote} ${pending.suffix}`.trim(),
+                      prefix: pending.prefix,
+                      suffix: pending.suffix,
+                      openSettings: true,
+                    };
+                    setPending(null);
+                    window.getSelection()?.removeAllRanges();
+                    setExplainReq(req);
+                  }}
+                  title="AI Explain settings"
+                  aria-label="AI Explain settings"
+                  className="inline-flex h-7 w-6 items-center justify-center rounded-[5px] text-[#475569] transition hover:bg-[#f1f5f9] hover:text-[#1e3a8a]"
+                >
+                  <MoreVertical className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
                   onClick={() => setPending(null)}
                   className="inline-flex h-6 w-6 items-center justify-center rounded text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
                   aria-label="Cancel"
@@ -797,6 +819,7 @@ export function BookHighlightsOverlay({
           text={explainReq.text}
           context={explainReq.context}
           lang={lang}
+          initialSettingsOpen={Boolean(explainReq.openSettings)}
           onClose={() => setExplainReq(null)}
           onSaveNote={async (explanation, color, secondary) => {
             if (!isAuthed) return false;

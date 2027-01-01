@@ -12,7 +12,7 @@ const bodySchema = z.object({
   context: z.string().trim().max(400).optional(),
   lang: z.enum(["en", "bn"]).default("en"),
   length: z.enum(["short", "medium", "detailed"]).default("short"),
-  langMode: z.enum(["auto", "single", "both"]).default("auto"),
+  langMode: z.enum(["en-only", "single", "both", "auto"]).default("en-only"),
   customPrompt: z.string().trim().max(300).optional(),
 });
 
@@ -291,9 +291,15 @@ export async function POST(req: Request) {
 
   const { text, context, lang, length, langMode, customPrompt } = parsed.data;
   const isBilingual =
-    langMode === "both" ? true : langMode === "single" ? false : lang === "bn";
+    langMode === "both"
+      ? true
+      : langMode === "auto"
+      ? lang === "bn"
+      : false;
+  const effectiveLang: "en" | "bn" =
+    langMode === "en-only" ? "en" : lang;
   const customKey = (customPrompt || "").trim().toLowerCase().slice(0, 80);
-  const cacheKey = `v8::${isBilingual ? `both-${lang}` : lang}::${length}::${customKey}::${text.toLowerCase()}::${(
+  const cacheKey = `v8::${isBilingual ? `both-${effectiveLang}` : effectiveLang}::${length}::${customKey}::${text.toLowerCase()}::${(
     context || ""
   )
     .slice(0, 60)
@@ -386,11 +392,11 @@ export async function POST(req: Request) {
         .join("\n")
     : [
         "You are an expert tutor for Indian government exams (UPSC, SSC, Railways, Banking, State PSC).",
-        lang === "bn"
+        effectiveLang === "bn"
           ? "Write a structured revision note in clear, natural Bengali (বাংলা, keeping standard English exam terms/dates/names in brackets where helpful)."
           : "Write a structured revision note in clear English.",
         "Return ONLY valid JSON with this exact structure (no markdown code fences around the JSON):",
-        lang === "bn"
+        effectiveLang === "bn"
           ? `{"overview": "অর্থ: (${lenSpec.meaning})\\nমূল তথ্য:\\n• (${lenSpec.facts})\\nপরীক্ষার টিপ: (${lenSpec.tip})", "mnemonic": "মনে রাখার কৌশল: (1 short trick)\\nদ্রুত সূত্র:\\n• (2 short cues)\\nসতর্কতা: (1 short line)", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(1-2 short sentences)"}}`
           : `{"overview": "Meaning: (${lenSpec.meaning})\\nKey Exam Facts:\\n• (${lenSpec.facts})\\nExam Tip / Trap: (${lenSpec.tip})", "mnemonic": "Memory Trick: (1 short trick)\\nQuick Cue:\\n• (2 short cues)\\nAvoid Confusion: (1 short line)", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(1-2 short sentences)"}}`,
         `Highlighting rule: Inside overview and mnemonic, wrap only the ${lenSpec.hl} most important exam terms (do NOT highlight every noun or headings) in double asterisks **like this**.`,
@@ -517,7 +523,7 @@ export async function POST(req: Request) {
         continue;
       }
 
-      const bundle = parseBundleJson(rawText, isBilingual, lang);
+      const bundle = parseBundleJson(rawText, isBilingual, effectiveLang);
       if (!bundle) {
         allRateLimited = false;
         void recordGeminiModelUsage({

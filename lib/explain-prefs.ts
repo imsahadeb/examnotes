@@ -1,5 +1,5 @@
 export type ExplainLength = "short" | "medium" | "detailed";
-export type ExplainLangMode = "auto" | "single" | "both";
+export type ExplainLangMode = "en-only" | "single" | "both" | "auto";
 export type ExplainDefaultTab = "summary" | "mnemonic" | "mcq";
 export type ExplainHighlightStyle =
   | "navy-underline"
@@ -21,7 +21,7 @@ export const EXPLAIN_PREFS_KEY = "ir_explain_prefs_v1";
 
 export const DEFAULT_EXPLAIN_PREFS: ExplainPrefs = {
   length: "short",
-  langMode: "auto",
+  langMode: "en-only",
   defaultTab: "summary",
   highlightStyle: "navy-underline",
   defaultColor: "blue",
@@ -29,7 +29,7 @@ export const DEFAULT_EXPLAIN_PREFS: ExplainPrefs = {
 };
 
 const VALID_LENGTHS: ExplainLength[] = ["short", "medium", "detailed"];
-const VALID_LANG_MODES: ExplainLangMode[] = ["auto", "single", "both"];
+const VALID_LANG_MODES: ExplainLangMode[] = ["en-only", "single", "both", "auto"];
 const VALID_TABS: ExplainDefaultTab[] = ["summary", "mnemonic", "mcq"];
 const VALID_STYLES: ExplainHighlightStyle[] = [
   "navy-underline",
