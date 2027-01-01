@@ -664,8 +664,8 @@ export function LearnHighlightsSurface({
       const rect = range.getBoundingClientRect();
       const top = Math.max(12, rect.top - 52);
       const left = Math.min(
-        Math.max(12, rect.left + rect.width / 2 - 170),
-        window.innerWidth - 356
+        Math.max(12, rect.left + rect.width / 2 - 195),
+        window.innerWidth - 404
       );
       setPending({ quote: raw, prefix, suffix, top, left });
     };
@@ -748,77 +748,87 @@ export function LearnHighlightsSurface({
           <div
             data-hl-ui
             style={{ top: pending.top, left: pending.left }}
-            className="fixed z-[130] w-[344px] rounded-[6px] border border-[#cbd5e1] bg-white p-2 shadow-2xl"
+            className="fixed z-[130] max-w-[calc(100vw-24px)] rounded-[8px] border border-[#cbd5e1] bg-white/95 px-2 py-1.5 shadow-[0_10px_28px_rgba(15,23,42,0.14)] backdrop-blur-md"
           >
             {ctx.isAuthed ? (
-              <>
-                <div className="flex items-center justify-between gap-1.5">
-                  <div className="flex items-center gap-1.5">
-                    {COLORS.map((c) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        disabled={saving}
-                        onClick={() => void saveWithColor(c.id)}
-                        title={`Highlight: ${c.label}`}
-                        aria-label={`Highlight ${c.label}`}
-                        className="h-6 w-6 rounded-full border-2 transition hover:scale-110 disabled:opacity-60"
-                        style={{ background: c.swatch, borderColor: c.border }}
-                      />
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const req = {
-                        text: pending.quote,
-                        context: `${pending.prefix} ${pending.quote} ${pending.suffix}`.trim(),
-                        prefix: pending.prefix,
-                        suffix: pending.suffix,
-                      };
-                      setPending(null);
-                      window.getSelection()?.removeAllRanges();
-                      setExplainReq(req);
-                    }}
-                    title="Explain selected text with AI"
-                    className="inline-flex h-7 items-center gap-1 rounded-[4px] bg-[#1e3a8a] px-2.5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-[#172e6e]"
-                  >
-                    <Sparkles className="h-3 w-3" />
-                    <span>AI Explain</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const existing = ctx.highlights.find(
-                        (h) => h.quote.trim() === pending.quote.trim()
-                      );
-                      const req = {
-                        quote: pending.quote,
-                        prefix: pending.prefix,
-                        suffix: pending.suffix,
-                        existingId: existing?.id,
-                        initialNote: existing?.note ?? "",
-                        initialColor: existing?.color ?? "yellow",
-                      };
-                      setPending(null);
-                      window.getSelection()?.removeAllRanges();
-                      setManualNoteReq(req);
-                    }}
-                    title="Write a personal note"
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-[4px] border border-[#cbd5e1] text-[#475569] transition hover:border-[#1e3a8a] hover:bg-[#eff6ff] hover:text-[#1e3a8a]"
-                  >
-                    <StickyNote className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPending(null)}
-                    className="inline-flex h-6 w-6 items-center justify-center rounded text-[#64748b] hover:bg-[#f1f5f9]"
-                    aria-label="Cancel highlight"
-                  >
-                    {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <X className="h-3.5 w-3.5" />}
-                  </button>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => void saveWithColor("yellow")}
+                  title="Quick highlight (Yellow)"
+                  className="inline-flex h-7 items-center gap-1 rounded-[5px] border border-[#f59e0b] bg-[#fef9c3] px-2 text-[11.5px] font-semibold text-[#78350f] transition hover:bg-[#fef08a] disabled:opacity-60"
+                >
+                  <Highlighter className="h-3.5 w-3.5" />
+                  <span>Highlight</span>
+                </button>
+                <div className="flex items-center gap-1 px-0.5">
+                  {COLORS.map((c) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      disabled={saving}
+                      onClick={() => void saveWithColor(c.id)}
+                      title={`Highlight: ${c.label}`}
+                      aria-label={`Highlight ${c.label}`}
+                      className="h-[18px] w-[18px] rounded-full border-2 transition hover:scale-115 disabled:opacity-60"
+                      style={{ background: c.swatch, borderColor: c.border }}
+                    />
+                  ))}
                 </div>
-              </>
+                <span className="h-5 w-px bg-[#e2e8f0]" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const existing = ctx.highlights.find(
+                      (h) => h.quote.trim() === pending.quote.trim()
+                    );
+                    const req = {
+                      quote: pending.quote,
+                      prefix: pending.prefix,
+                      suffix: pending.suffix,
+                      existingId: existing?.id,
+                      initialNote: existing?.note ?? "",
+                      initialColor: existing?.color ?? "yellow",
+                    };
+                    setPending(null);
+                    window.getSelection()?.removeAllRanges();
+                    setManualNoteReq(req);
+                  }}
+                  title="Write a personal note"
+                  aria-label="Add personal note"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-[5px] border border-[#fdba74] bg-gradient-to-b from-[#fff7ed] to-[#ffedd5] text-[#c2410c] transition hover:border-[#ea580c] hover:from-[#ffedd5] hover:to-[#fed7aa]"
+                >
+                  <StickyNote className="h-3.5 w-3.5 fill-[#fde68a]" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const req = {
+                      text: pending.quote,
+                      context: `${pending.prefix} ${pending.quote} ${pending.suffix}`.trim(),
+                      prefix: pending.prefix,
+                      suffix: pending.suffix,
+                    };
+                    setPending(null);
+                    window.getSelection()?.removeAllRanges();
+                    setExplainReq(req);
+                  }}
+                  title="Explain selected text with AI"
+                  className="inline-flex h-7 items-center gap-1 rounded-[5px] border border-[#991b1b] bg-[#b91c1c] px-2.5 text-[11.5px] font-semibold text-white shadow-sm transition hover:bg-[#991b1b]"
+                >
+                  <Sparkles className="h-3 w-3" />
+                  <span>AI Explain</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPending(null)}
+                  className="inline-flex h-6 w-6 items-center justify-center rounded text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
+                  aria-label="Cancel highlight"
+                >
+                  {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <X className="h-3.5 w-3.5" />}
+                </button>
+              </div>
             ) : (
               <div className="flex items-center justify-between gap-2 px-1">
                 <span className="text-[11.5px] text-[#475569]">Sign in to highlight</span>
