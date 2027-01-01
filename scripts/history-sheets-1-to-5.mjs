@@ -196,6 +196,13 @@ export const HISTORY_CH_1_TO_5 = [
       Portuguese <strong>1st landing</strong> = Calicut (1498, Vasco da Gama), but <strong>1st permanent factory/fort</strong> = <strong>Cochin (1503)</strong> and <strong>2nd</strong> = <strong>Cannanore (1505)</strong>!
     </div>
   </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Key Personality</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/vasco-da-gama.jpg" alt="Vasco da Gama" loading="lazy" /><div class="hand-portrait-cap">Vasco da Gama<span class="hand-portrait-sub">Calicut, 1498</span></div></div>
+  </div>
+  </div>
 </div>`,
   },
 
@@ -507,6 +514,18 @@ export const HISTORY_CH_1_TO_5 = [
       <strong>Exam Trap Check!</strong>
       Who led the British at <strong>Buxar (1764)</strong>? <strong>Hector Munro</strong> — NOT Robert Clive! Clive returned later in 1765 to sign the Treaty of Allahabad!
     </div>
+  </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Key Figures & Historic Sites</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/siraj-ud-daulah.jpg" alt="Siraj-ud-Daulah" loading="lazy" /><div class="hand-portrait-cap">Siraj-ud-Daulah<span class="hand-portrait-sub">Nawab of Bengal</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/robert-clive.jpg" alt="Robert Clive" loading="lazy" /><div class="hand-portrait-cap">Robert Clive<span class="hand-portrait-sub">Battle of Plassey</span></div></div>
+  </div>
+  <div class="hand-place-row">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/battle-of-plassey.jpg" alt="Battle of Plassey (1757)" loading="lazy" /><figcaption class="hand-place-cap">Battle of Plassey (1757) <span class="hand-place-sub">&mdash; Robert Clive & Mir Jafar — painting</span></figcaption></figure>
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/fort-william-kolkata.jpg" alt="Fort William, Calcutta" loading="lazy" /><figcaption class="hand-place-cap">Fort William, Calcutta <span class="hand-place-sub">&mdash; 19th-century view</span></figcaption></figure>
+  </div>
   </div>
 </div>`,
   },
@@ -854,6 +873,15 @@ export const HISTORY_CH_1_TO_5 = [
       <strong>Exam Trap Check!</strong>
       Only <strong>3 of the 15 wars</strong> took place under <strong>Crown Rule (post-1858)</strong>: <em>2nd Afghan (1878–80), 3rd Burmese (1885), and 3rd Afghan (1919)</em>! The rest were under <strong>Company Rule</strong>!
     </div>
+  </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Key Rulers</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/hyder-ali.jpg" alt="Hyder Ali" loading="lazy" /><div class="hand-portrait-cap">Hyder Ali<span class="hand-portrait-sub">Mysore</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/tipu-sultan.jpg" alt="Tipu Sultan" loading="lazy" /><div class="hand-portrait-cap">Tipu Sultan<span class="hand-portrait-sub">Tiger of Mysore</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/ranjit-singh.jpg" alt="Maharaja Ranjit Singh" loading="lazy" /><div class="hand-portrait-cap">Maharaja Ranjit Singh<span class="hand-portrait-sub">Sikh Empire</span></div></div>
+  </div>
   </div>
 </div>`,
   },

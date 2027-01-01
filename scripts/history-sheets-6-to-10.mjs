@@ -527,6 +527,20 @@ export const HISTORY_CH_6_TO_10 = [
       <strong>Brahmo Samaj</strong> looked West + Upanishads; <strong>Arya Samaj</strong> rejected Western model and said <em>&ldquo;Go Back to the Vedas&rdquo;</em>!
     </div>
   </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Key Socio-Religious Reformers</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/raja-ram-mohan-roy.jpg" alt="Raja Ram Mohan Roy" loading="lazy" /><div class="hand-portrait-cap">Raja Ram Mohan Roy<span class="hand-portrait-sub">Brahmo Samaj</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/ishwar-chandra-vidyasagar.jpg" alt="I. C. Vidyasagar" loading="lazy" /><div class="hand-portrait-cap">I. C. Vidyasagar<span class="hand-portrait-sub">Widow Remarriage</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/swami-vivekananda.jpg" alt="Swami Vivekananda" loading="lazy" /><div class="hand-portrait-cap">Swami Vivekananda<span class="hand-portrait-sub">Ramakrishna Mission</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/dayananda-saraswati.jpg" alt="Dayananda Saraswati" loading="lazy" /><div class="hand-portrait-cap">Dayananda Saraswati<span class="hand-portrait-sub">Arya Samaj</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/jyotirao-phule.jpg" alt="Jyotirao Phule" loading="lazy" /><div class="hand-portrait-cap">Jyotirao Phule<span class="hand-portrait-sub">Satyashodhak Samaj</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/syed-ahmad-khan.jpg" alt="Sir Syed Ahmad Khan" loading="lazy" /><div class="hand-portrait-cap">Sir Syed Ahmad Khan<span class="hand-portrait-sub">Aligarh Movement</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><div class="hand-portrait-cap">Annie Besant<span class="hand-portrait-sub">Theosophical Society</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/keshab-chandra-sen.jpg" alt="Keshab Chandra Sen" loading="lazy" /><div class="hand-portrait-cap">Keshab Chandra Sen<span class="hand-portrait-sub">Brahmo Samaj</span></div></div>
+  </div>
+  </div>
 </div>`,
   },
 
@@ -962,6 +976,14 @@ export const HISTORY_CH_6_TO_10 = [
       The <strong>Arms Act (1878)</strong> &amp; <strong>VPA (1878)</strong> were both passed by <strong>Lord Lytton</strong> — whereas <strong>Local Self-Govt &amp; Ilbert Bill</strong> belong to <strong>Lord Ripon</strong>! Also remember: <strong>Impeached = Warren Hastings</strong>, <strong>Murdered = Lord Mayo</strong>.
     </div>
   </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Historic Seat of 1857 Revolt</div>
+  
+  <div class="hand-place-row single">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/red-fort-delhi.jpg" alt="Red Fort, Delhi" loading="lazy" /><figcaption class="hand-place-cap">Red Fort, Delhi <span class="hand-place-sub">&mdash; Seat of Bahadur Shah II in 1857</span></figcaption></figure>
+  </div>
+  </div>
 </div>`,
   },
 
@@ -1151,6 +1173,15 @@ export const HISTORY_CH_6_TO_10 = [
       </div>
     </div>
   </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Founders & Early Moderate Leaders</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/ao-hume.jpg" alt="A. O. Hume" loading="lazy" /><div class="hand-portrait-cap">A. O. Hume<span class="hand-portrait-sub">INC Founder, 1885</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/dadabhai-naoroji.jpg" alt="Dadabhai Naoroji" loading="lazy" /><div class="hand-portrait-cap">Dadabhai Naoroji<span class="hand-portrait-sub">Grand Old Man</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/gopal-krishna-gokhale.jpg" alt="G. K. Gokhale" loading="lazy" /><div class="hand-portrait-cap">G. K. Gokhale<span class="hand-portrait-sub">Servants of India</span></div></div>
+  </div>
+  </div>
 </div>`,
   },
 
@@ -1308,6 +1339,19 @@ export const HISTORY_CH_6_TO_10 = [
         Don't confuse <strong>Rash Behari <u>Ghosh</u></strong> (President at Surat Split 1907) with <strong>Rash Behari <u>Bose</u></strong> (revolutionary, INA/Azad Hind)!
       </div>
     </div>
+  </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Lal–Bal–Pal & Swadeshi Icons</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" /><div class="hand-portrait-cap">Lala Lajpat Rai<span class="hand-portrait-sub">Punjab Kesari</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="Bal Gangadhar Tilak" loading="lazy" /><div class="hand-portrait-cap">Bal Gangadhar Tilak<span class="hand-portrait-sub">Lokmanya</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bipin-chandra-pal.jpg" alt="Bipin Chandra Pal" loading="lazy" /><div class="hand-portrait-cap">Bipin Chandra Pal<span class="hand-portrait-sub">Bengal</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/aurobindo-ghosh.jpg" alt="Aurobindo Ghosh" loading="lazy" /><div class="hand-portrait-cap">Aurobindo Ghosh<span class="hand-portrait-sub">Alipore Case</span></div></div>
+  </div>
+  <div class="hand-place-row single">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/victoria-memorial.jpg" alt="Victoria Memorial, Kolkata" loading="lazy" /><figcaption class="hand-place-cap">Victoria Memorial, Kolkata <span class="hand-place-sub">&mdash; Commissioned by Lord Curzon</span></figcaption></figure>
+  </div>
   </div>
 </div>`,
   },

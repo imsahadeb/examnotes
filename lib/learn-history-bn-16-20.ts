@@ -77,6 +77,15 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
       <div>&#x2713; <strong>23 Mar 1931:</strong> ভগত সিং, সুখদেব, রাজগুরু</div>
     </div>
   </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">প্রধান নেতৃবৃন্দ (1927–1929)</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/jawaharlal-nehru.jpg" alt="Jawaharlal Nehru" loading="lazy" /><div class="hand-portrait-cap">Jawaharlal Nehru<span class="hand-portrait-sub">Lahore, 1929</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" /><div class="hand-portrait-cap">Lala Lajpat Rai<span class="hand-portrait-sub">Anti-Simon Protest</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bhagat-singh.jpg" alt="Bhagat Singh" loading="lazy" /><div class="hand-portrait-cap">Bhagat Singh<span class="hand-portrait-sub">Assembly Bomb, 1929</span></div></div>
+  </div>
+  </div>
 </div>`,
     keyTakeaways: [
       "Simon Commission (Nov 1927) ছিল সর্ব-শ্বেতাঙ্গ (7 ব্রিটিশ, 0 ভারতীয়); প্রতিবাদে লালা লাজপত রায় শহীদ হন।",
@@ -231,6 +240,18 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
       <div>&#x2713; <strong>Viceroy (1931–36):</strong> Lord Willingdon</div>
     </div>
   </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">লবণ সত্যাগ্রহ ও পুনা প্যাক্ট</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/sarojini-naidu.jpg" alt="Sarojini Naidu" loading="lazy" /><div class="hand-portrait-cap">Sarojini Naidu<span class="hand-portrait-sub">Dharasana Salt Works</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/abdul-ghaffar-khan.jpg" alt="Abdul Ghaffar Khan" loading="lazy" /><div class="hand-portrait-cap">Abdul Ghaffar Khan<span class="hand-portrait-sub">Frontier Gandhi</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/br-ambedkar.jpg" alt="Dr. B. R. Ambedkar" loading="lazy" /><div class="hand-portrait-cap">Dr. B. R. Ambedkar<span class="hand-portrait-sub">Poona Pact, 1932</span></div></div>
+  </div>
+  <div class="hand-place-row single">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/salt-march-dandi.jpg" alt="Dandi Salt March (1930)" loading="lazy" /><figcaption class="hand-place-cap">Dandi Salt March (1930) <span class="hand-place-sub">&mdash; Historical photograph</span></figcaption></figure>
+  </div>
+  </div>
 </div>`,
     keyTakeaways: [
       "ডান্ডি মার্চ (12 Mar–6 Apr 1930; 240 মাইল, 78 অনুসারী) লবণ কর ভঙ্গ করে আইন অমান্য শুরু করে।",
@@ -326,6 +347,14 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
       <div>&#x2713; <strong>22 Dec 1939:</strong> Day of Deliverance</div>
       <div>&#x2713; <strong>23 Mar 1940:</strong> লাহোর পাকিস্তান প্রস্তাব</div>
     </div>
+  </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">প্রধান নেতৃবৃন্দ</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/rajendra-prasad.jpg" alt="Dr. Rajendra Prasad" loading="lazy" /><div class="hand-portrait-cap">Dr. Rajendra Prasad<span class="hand-portrait-sub">INC President</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/muhammad-ali-jinnah.jpg" alt="M. A. Jinnah" loading="lazy" /><div class="hand-portrait-cap">M. A. Jinnah<span class="hand-portrait-sub">Muslim League</span></div></div>
+  </div>
   </div>
 </div>`,
     keyTakeaways: [
@@ -523,6 +552,13 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
       <div>&#x2713; <strong>Nov 1945:</strong> রেড ফোর্ট বিচার</div>
       <div>&#x2713; <strong>Viceroy (1943–47):</strong> Lord Wavell</div>
     </div>
+  </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">আজাদ হিন্দ ফৌজের নেতা</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/subhas-chandra-bose.jpg" alt="Subhas Chandra Bose" loading="lazy" /><div class="hand-portrait-cap">Subhas Chandra Bose<span class="hand-portrait-sub">Netaji & INA</span></div></div>
+  </div>
   </div>
 </div>`,
     keyTakeaways: [

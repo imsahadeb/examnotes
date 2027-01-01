@@ -168,6 +168,13 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       পর্তুগিজদের <strong>প্রথম অবতরণ</strong> = Calicut (1498), কিন্তু <strong>প্রথম স্থায়ী কারখানা/দুর্গ</strong> = <strong>Cochin (1503)</strong> এবং <strong>দ্বিতীয়</strong> = <strong>Cannanore (1505)</strong>!
     </div>
   </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">গুরুত্বপূর্ণ ব্যক্তিত্ব</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/vasco-da-gama.jpg" alt="Vasco da Gama" loading="lazy" /><div class="hand-portrait-cap">Vasco da Gama<span class="hand-portrait-sub">Calicut, 1498</span></div></div>
+  </div>
+  </div>
 </div>`,
     keyTakeaways: [
       "আগমন ক্রম (P–D–E–Dan–Fren): Portuguese (1498) → Dutch (1605) → English (1608/1611/1613) → Danes (1620) → French (1668)।",
@@ -511,6 +518,18 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       <strong>Exam Trap Check!</strong>
       <strong>Buxar (1764)</strong>-এ ব্রিটিশ সেনাপতি কে ছিলেন? <strong>Hector Munro</strong> — Robert Clive নন! Clive 1765-এ ফিরে এসে Treaty of Allahabad করেন!
     </div>
+  </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">গুরুত্বপূর্ণ ব্যক্তিত্ব ও ঐতিহাসিক স্থান</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/siraj-ud-daulah.jpg" alt="Siraj-ud-Daulah" loading="lazy" /><div class="hand-portrait-cap">Siraj-ud-Daulah<span class="hand-portrait-sub">Nawab of Bengal</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/robert-clive.jpg" alt="Robert Clive" loading="lazy" /><div class="hand-portrait-cap">Robert Clive<span class="hand-portrait-sub">Battle of Plassey</span></div></div>
+  </div>
+  <div class="hand-place-row">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/battle-of-plassey.jpg" alt="Battle of Plassey (1757)" loading="lazy" /><figcaption class="hand-place-cap">Battle of Plassey (1757) <span class="hand-place-sub">&mdash; Robert Clive & Mir Jafar — painting</span></figcaption></figure>
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/fort-william-kolkata.jpg" alt="Fort William, Calcutta" loading="lazy" /><figcaption class="hand-place-cap">Fort William, Calcutta <span class="hand-place-sub">&mdash; 19th-century view</span></figcaption></figure>
+  </div>
   </div>
 </div>`,
     keyTakeaways: [
@@ -889,6 +908,15 @@ export const HISTORY_BN_CHAPTERS: Record<string, BengaliChapterOverlay> = {
       <strong>Exam Trap Check!</strong>
       15টি যুদ্ধের মধ্যে কেবল <strong>3টি</strong> হয়েছিল <strong>Crown Rule (1858-পরবর্তী)</strong>-এ: <em>2nd Afghan (1878–80), 3rd Burmese (1885) ও 3rd Afghan (1919)</em>!
     </div>
+  </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">প্রধান শাসকবৃন্দ</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/hyder-ali.jpg" alt="Hyder Ali" loading="lazy" /><div class="hand-portrait-cap">Hyder Ali<span class="hand-portrait-sub">Mysore</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/tipu-sultan.jpg" alt="Tipu Sultan" loading="lazy" /><div class="hand-portrait-cap">Tipu Sultan<span class="hand-portrait-sub">Tiger of Mysore</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/ranjit-singh.jpg" alt="Maharaja Ranjit Singh" loading="lazy" /><div class="hand-portrait-cap">Maharaja Ranjit Singh<span class="hand-portrait-sub">Sikh Empire</span></div></div>
+  </div>
   </div>
 </div>`,
     keyTakeaways: [

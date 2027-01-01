@@ -77,6 +77,19 @@ export const HISTORY_BN_21_24: Record<string, BengaliChapterOverlay> = {
       <div>&#x2713; <strong>3 Jun 1947:</strong> Mountbatten Plan &rarr; 15 Aug</div>
     </div>
   </div>
+
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">স্বাধীনতার স্থপতি ও ঐতিহাসিক স্থান</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/jawaharlal-nehru.jpg" alt="Jawaharlal Nehru" loading="lazy" /><div class="hand-portrait-cap">Jawaharlal Nehru<span class="hand-portrait-sub">1st Prime Minister</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/vallabhbhai-patel.jpg" alt="Sardar Patel" loading="lazy" /><div class="hand-portrait-cap">Sardar Patel<span class="hand-portrait-sub">Iron Man of India</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/br-ambedkar.jpg" alt="Dr. B. R. Ambedkar" loading="lazy" /><div class="hand-portrait-cap">Dr. B. R. Ambedkar<span class="hand-portrait-sub">Constitution Drafting</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/muhammad-ali-jinnah.jpg" alt="M. A. Jinnah" loading="lazy" /><div class="hand-portrait-cap">M. A. Jinnah<span class="hand-portrait-sub">Pakistan, 1947</span></div></div>
+  </div>
+  <div class="hand-place-row single">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/gateway-of-india.jpg" alt="Gateway of India, Mumbai" loading="lazy" /><figcaption class="hand-place-cap">Gateway of India, Mumbai <span class="hand-place-sub">&mdash; Last British troops departed, 1948</span></figcaption></figure>
+  </div>
+  </div>
 </div>`,
     keyTakeaways: [
       "18 Feb 1946 HMIS Talwar-এ নৌবিদ্রোহ (RIN Mutiny) হয়; Mar 1946-এ আসে Cabinet Mission।",
@@ -102,12 +115,12 @@ export const HISTORY_BN_21_24: Record<string, BengaliChapterOverlay> = {
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>Warren Hastings</strong> (1773–85)</td><td>বাংলার 1ম GG; দ্বৈত শাসন বাতিল; Calcutta Madrasa (1781); SC (1774)</td></tr>
-      <tr><td><strong>Lord Cornwallis</strong> (1786–93)</td><td><mark>Father of Civil Services</mark>; <strong>Permanent Settlement (1793)</strong></td></tr>
-      <tr><td><strong>Lord Wellesley</strong> (1798–1805)</td><td><strong>Subsidiary Alliance</strong> (হায়দরাবাদ 1ম); Fort William College (1800)</td></tr>
-      <tr><td><strong>Lord William Bentinck</strong> (1828–35)</td><td><mark class="hand-green">ভারতের 1ম GG (1833)</mark>; <strong>সতীদাহ নিষিদ্ধ (1829)</strong>; Macaulay Minute</td></tr>
-      <tr><td><strong>Charles Metcalfe</strong> (1835–36)</td><td><strong>&ldquo;Liberator of the Indian Press&rdquo;</strong></td></tr>
-      <tr><td><strong>Lord Dalhousie</strong> (1848–56)</td><td><strong>Doctrine of Lapse</strong>; 1ম রেলপথ (1853); টেলিগ্রাফ ও ডাক (1854); Wood's Despatch</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/warren-hastings.jpg" alt="Warren Hastings" loading="lazy" /><span><strong>Warren Hastings</strong><br />(1773–85)</span></div></td><td>বাংলার 1ম GG; দ্বৈত শাসন বাতিল; Calcutta Madrasa (1781); SC (1774)</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-cornwallis.jpg" alt="Lord Cornwallis" loading="lazy" /><span><strong>Lord Cornwallis</strong><br />(1786–93)</span></div></td><td><mark>Father of Civil Services</mark>; <strong>Permanent Settlement (1793)</strong></td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-wellesley.jpg" alt="Lord Wellesley" loading="lazy" /><span><strong>Lord Wellesley</strong><br />(1798–1805)</span></div></td><td><strong>Subsidiary Alliance</strong> (হায়দরাবাদ 1ম); Fort William College (1800)</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/william-bentinck.jpg" alt="Lord William Bentinck" loading="lazy" /><span><strong>Lord William Bentinck</strong><br />(1828–35)</span></div></td><td><mark class="hand-green">ভারতের 1ম GG (1833)</mark>; <strong>সতীদাহ নিষিদ্ধ (1829)</strong>; Macaulay Minute</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/charles-metcalfe.jpg" alt="Charles Metcalfe" loading="lazy" /><span><strong>Charles Metcalfe</strong><br />(1835–36)</span></div></td><td><strong>&ldquo;Liberator of the Indian Press&rdquo;</strong></td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-dalhousie.jpg" alt="Lord Dalhousie" loading="lazy" /><span><strong>Lord Dalhousie</strong><br />(1848–56)</span></div></td><td><strong>Doctrine of Lapse</strong>; 1ম রেলপথ (1853); টেলিগ্রাফ ও ডাক (1854); Wood's Despatch</td></tr>
     </tbody>
   </table>
 
@@ -120,18 +133,24 @@ export const HISTORY_BN_21_24: Record<string, BengaliChapterOverlay> = {
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>Lord Canning</strong> (1856–62)</td><td>1857 বিদ্রোহ; <strong>1ম Viceroy (1858)</strong>; 1861 আইন</td></tr>
-      <tr><td><strong>Lord Mayo</strong> (1869–72)</td><td>1ম আদমশুমারি (1872); <em>কর্মরত অবস্থায় নিহত একমাত্র Viceroy</em></td></tr>
-      <tr><td><strong>Lord Lytton</strong> (1876–80)</td><td>দিল্লি দরবার (1877); <mark class="hand-pink">VPA (1878)</mark>; Arms Act</td></tr>
-      <tr><td><strong>Lord Ripon</strong> (1880–84)</td><td><strong>স্থানীয় স্বশাসনের জনক (1882)</strong>; VPA বাতিল (<strong>1882</strong>); <strong>Ilbert Bill (1883)</strong></td></tr>
-      <tr><td><strong>Lord Dufferin</strong> (1884–88)</td><td><strong>INC প্রতিষ্ঠা (1885)</strong></td></tr>
-      <tr><td><strong>Lord Lansdowne</strong> (1888–94)</td><td>2য় ফ্যাক্টরি আইন (1891); <strong>Durand Line (1893)</strong></td></tr>
-      <tr><td><strong>Lord Elgin II</strong> (<strong>1894–99</strong>)</td><td>চাপেকর ভ্রাতৃদ্বয় (1897); Lyall দুর্ভিক্ষ কমিশন</td></tr>
-      <tr><td><strong>Lord Curzon</strong> (1899–1905)</td><td><strong>বঙ্গভঙ্গ (1905)</strong>; বিশ্ববিদ্যালয় আইন (1904)</td></tr>
-      <tr><td><strong>Lord Hardinge II</strong> (1910–16)</td><td><strong>দিল্লি দরবার (1911)</strong>; বঙ্গভঙ্গ রদ; রাজধানী দিল্লি</td></tr>
-      <tr><td><strong>Lord Irwin</strong> (1926–31)</td><td>সাইমন কমিশন; ডান্ডি মার্চ; <strong>Gandhi–Irwin Pact (1931)</strong></td></tr>
-      <tr><td><strong>Lord Linlithgow</strong> (1936–43)</td><td>দীর্ঘতম মেয়াদ; 1937 ভোট; Aug Offer; Cripps; Quit India</td></tr>
-      <tr><td><strong>Lord Mountbatten</strong> (1947–48)</td><td><strong>শেষ ব্রিটিশ GG</strong> (&rarr; <em>রাজাগোপালাচারী</em>, 1ম ভারতীয় GG)</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-canning.jpg" alt="Lord Canning" loading="lazy" /><span><strong>Lord Canning</strong><br />(1856–62)</span></div></td><td>1857 বিদ্রোহ; <strong>1ম Viceroy (1858)</strong>; 1861 আইন</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-mayo.jpg" alt="Lord Mayo" loading="lazy" /><span><strong>Lord Mayo</strong><br />(1869–72)</span></div></td><td>1ম আদমশুমারি (1872); <em>কর্মরত অবস্থায় নিহত একমাত্র Viceroy</em></td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-lytton.jpg" alt="Lord Lytton" loading="lazy" /><span><strong>Lord Lytton</strong><br />(1876–80)</span></div></td><td>দিল্লি দরবার (1877); <mark class="hand-pink">VPA (1878)</mark>; Arms Act</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-ripon.jpg" alt="Lord Ripon" loading="lazy" /><span><strong>Lord Ripon</strong><br />(1880–84)</span></div></td><td><strong>স্থানীয় স্বশাসনের জনক (1882)</strong>; VPA বাতিল (<strong>1882</strong>); <strong>Ilbert Bill (1883)</strong></td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-dufferin.jpg" alt="Lord Dufferin" loading="lazy" /><span><strong>Lord Dufferin</strong><br />(1884–88)</span></div></td><td><strong>INC প্রতিষ্ঠা (1885)</strong></td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-lansdowne.jpg" alt="Lord Lansdowne" loading="lazy" /><span><strong>Lord Lansdowne</strong><br />(1888–94)</span></div></td><td>2য় ফ্যাক্টরি আইন (1891); <strong>Durand Line (1893)</strong></td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-elgin-ii.jpg" alt="Lord Elgin II" loading="lazy" /><span><strong>Lord Elgin II</strong><br />(<strong>1894–99</strong>)</span></div></td><td>চাপেকর ভ্রাতৃদ্বয় (1897); Lyall দুর্ভিক্ষ কমিশন</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-curzon.jpg" alt="Lord Curzon" loading="lazy" /><span><strong>Lord Curzon</strong><br />(1899–1905)</span></div></td><td><strong>বঙ্গভঙ্গ (1905)</strong>; বিশ্ববিদ্যালয় আইন (1904)</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-minto-ii.jpg" alt="Lord Minto II" loading="lazy" /><span><strong>Lord Minto II</strong><br />(1905–10)</span></div></td><td>মুসলিম লিগ (1906); সুরাট বিভাজন (1907); <strong>মর্লি-মিন্টো (1909)</strong></td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-hardinge-ii.jpg" alt="Lord Hardinge II" loading="lazy" /><span><strong>Lord Hardinge II</strong><br />(1910–16)</span></div></td><td><strong>দিল্লি দরবার (1911)</strong>; বঙ্গভঙ্গ রদ; রাজধানী দিল্লি</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-chelmsford.jpg" alt="Lord Chelmsford" loading="lazy" /><span><strong>Lord Chelmsford</strong><br />(1916–21)</span></div></td><td>লখনউ চুক্তি (1916); রাওলাট ও জালিয়ানওয়ালাবাগ (1919); GoI Act 1919</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-reading.jpg" alt="Lord Reading" loading="lazy" /><span><strong>Lord Reading</strong><br />(1921–26)</span></div></td><td>চৌরিচৌরা (1922); স্বরাজ পার্টি (1923); কাকোরি (1925)</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-irwin.jpg" alt="Lord Irwin" loading="lazy" /><span><strong>Lord Irwin</strong><br />(1926–31)</span></div></td><td>সাইমন কমিশন; ডান্ডি মার্চ; <strong>Gandhi–Irwin Pact (1931)</strong></td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-willingdon.jpg" alt="Lord Willingdon" loading="lazy" /><span><strong>Lord Willingdon</strong><br />(1931–36)</span></div></td><td>2য় ও 3য় গোলটেবিল; পুনা প্যাক্ট (1932); GoI Act 1935</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-linlithgow.jpg" alt="Lord Linlithgow" loading="lazy" /><span><strong>Lord Linlithgow</strong><br />(1936–43)</span></div></td><td>দীর্ঘতম মেয়াদ; 1937 ভোট; Aug Offer; Cripps; Quit India</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-wavell.jpg" alt="Lord Wavell" loading="lazy" /><span><strong>Lord Wavell</strong><br />(1943–47)</span></div></td><td>সিমলা সম্মেলন (1945); INA বিচার; নৌবিদ্রোহ ও ক্যাবিনেট মিশন (1946)</td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/lord-mountbatten.jpg" alt="Lord Mountbatten" loading="lazy" /><span><strong>Lord Mountbatten</strong><br />(1947–48)</span></div></td><td>3 জুনের পরিকল্পনা; দেশভাগ ও স্বাধীনতা; <strong>শেষ ব্রিটিশ GG</strong></td></tr>
+      <tr><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-viceroys/c-rajagopalachari.jpg" alt="C. Rajagopalachari" loading="lazy" /><span><strong>C. Rajagopalachari</strong><br />(1948–50)</span></div></td><td><mark class="hand-green">স্বাধীন ভারতের 1ম ও একমাত্র ভারতীয় GG</mark></td></tr>
     </tbody>
   </table>
 
