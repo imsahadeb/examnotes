@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ChevronRight, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, Clock, ListOrdered } from "lucide-react";
 import {
   LearnChapterBody,
   extractChapterHeadings,
@@ -88,6 +88,7 @@ export function LearnChapterView({
   onBack,
 }: LearnChapterViewProps) {
   const { lang } = useLearnLanguage();
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
 
   const hasDbBn = Boolean(chapter.bnContent);
   const supportsBn = hasDbBn || hasBengaliSupport(mod.slug);
@@ -162,27 +163,30 @@ export function LearnChapterView({
         <div className="px-3 sm:px-0">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-[12px] font-medium text-[#64748b]"
+            className="flex flex-wrap items-center gap-1 text-[11.5px] font-medium text-[#64748b] sm:gap-1.5 sm:text-[12px]"
           >
             <Link href="/" className="hover:text-[#b91c1c]">
               Subjects
             </Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <Link href={`/learn/${mod.slug}`} className="hover:text-[#b91c1c]">
+            <ChevronRight className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+            <Link
+              href={`/learn/${mod.slug}`}
+              className="max-w-[190px] truncate hover:text-[#b91c1c] sm:max-w-none"
+            >
               Module {mod.moduleNumber}: {mod.title}
             </Link>
-            <ChevronRight className="h-3.5 w-3.5" />
+            <ChevronRight className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
             <span className="font-semibold text-[#111827]">
               Ch. {chapter.chapterNumber}
             </span>
           </nav>
 
-          <div className="mt-4 flex items-center gap-2.5">
+          <div className="mt-3 flex items-center gap-2.5 sm:mt-4">
             <span
-              className="inline-block h-1 w-10"
+              className="inline-block h-1 w-8 sm:w-10"
               style={{ backgroundColor: mod.accentColor }}
             />
-            <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b]">
+            <span className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#64748b] sm:text-[11px]">
               Chapter {chapter.chapterNumber} · {mod.level}
             </span>
           </div>
@@ -190,8 +194,8 @@ export function LearnChapterView({
           <h1
             className={
               usingBn
-                ? "mt-2 text-[30px] font-bold leading-tight text-[#111827] sm:text-[36px]"
-                : "mt-2 font-serif text-[32px] font-semibold leading-tight text-[#111827] sm:text-[38px]"
+                ? "mt-2 text-[23px] font-bold leading-snug text-[#111827] sm:text-[36px] sm:leading-tight"
+                : "mt-2 font-serif text-[25px] font-semibold leading-snug text-[#111827] sm:text-[38px] sm:leading-tight"
             }
             style={
               usingBn
@@ -202,7 +206,7 @@ export function LearnChapterView({
             {activeTitle}
           </h1>
           <p
-            className="mt-2.5 text-[16px] leading-relaxed text-[#475569]"
+            className="mt-2 text-[14px] leading-relaxed text-[#475569] sm:mt-2.5 sm:text-[16px]"
             style={
               usingBn
                 ? { fontFamily: "var(--font-bengali), sans-serif" }
@@ -212,15 +216,15 @@ export function LearnChapterView({
             {activeSummary}
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-y border-[#e5e7eb] py-2.5 text-[12.5px] text-[#6b7280]">
-            <div className="flex flex-wrap items-center gap-4">
+          <div className="mt-3.5 flex flex-col gap-2.5 border-y border-[#e5e7eb] py-2.5 text-[12px] text-[#6b7280] sm:mt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:text-[12.5px]">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5" />
                 {chapter.readTimeMinutes} min read
               </span>
               <span>Updated {updatedLabel}</span>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               {supportsBn && <LearnLangToggle />}
               <LearnFontButton />
               <LearnHighlightsButton />
@@ -249,6 +253,44 @@ export function LearnChapterView({
               <LearnCompleteButton chapterId={chapter.id} />
             </div>
           </div>
+
+          {tocItems.length >= 2 && (
+            <div className="mt-3 xl:hidden">
+              <button
+                type="button"
+                onClick={() => setMobileTocOpen((v) => !v)}
+                aria-expanded={mobileTocOpen}
+                className="flex w-full items-center justify-between gap-2 rounded-[4px] border border-[#e2e8f0] bg-[#f8fafc] px-3 py-2 text-[12px] font-semibold text-[#1e3a8a]"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <ListOrdered className="h-3.5 w-3.5 text-[#b91c1c]" />
+                  <span>On this page ({tocItems.length})</span>
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 text-[#64748b] transition-transform ${
+                    mobileTocOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {mobileTocOpen && (
+                <nav
+                  aria-label="Jump to section"
+                  className="mt-1 divide-y divide-[#f1f5f9] rounded-[4px] border border-[#e2e8f0] bg-white px-3 py-1"
+                >
+                  {tocItems.map((item) => (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      onClick={() => setMobileTocOpen(false)}
+                      className="block py-2 text-[12.5px] font-medium text-[#334155] hover:text-[#b91c1c]"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              )}
+            </div>
+          )}
 
           {lang === "bn" && supportsBn && !usingBn && (
             <div className="mt-3 rounded-[3px] border border-[#fde68a] bg-[#fffbeb] px-3.5 py-2 text-[13px] font-medium text-[#92400e]">
@@ -355,7 +397,7 @@ export function LearnChapterView({
                 <button
                   type="button"
                   onClick={() => onSelectChapter(nextChapter.slug)}
-                  className="group flex h-full w-full flex-col items-end justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-right transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+                  className="group flex h-full w-full flex-col items-start justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3 text-left transition hover:border-[#b91c1c] hover:bg-[#fef2f2] sm:items-end sm:py-3.5 sm:text-right"
                 >
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
                     {usingBn ? "পরের অধ্যায়" : "Next Chapter"}
@@ -368,7 +410,7 @@ export function LearnChapterView({
               ) : (
                 <Link
                   href={`/learn/${mod.slug}/${nextChapter.slug}`}
-                  className="group flex h-full flex-col items-end justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-right transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+                  className="group flex h-full flex-col items-start justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3 text-left transition hover:border-[#b91c1c] hover:bg-[#fef2f2] sm:items-end sm:py-3.5 sm:text-right"
                 >
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
                     {usingBn ? "পরের অধ্যায়" : "Next Chapter"}
@@ -383,7 +425,7 @@ export function LearnChapterView({
               <button
                 type="button"
                 onClick={onBack}
-                className="group flex h-full w-full flex-col items-end justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-right transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+                className="group flex h-full w-full flex-col items-start justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3 text-left transition hover:border-[#b91c1c] hover:bg-[#fef2f2] sm:items-end sm:py-3.5 sm:text-right"
               >
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
                   Completed Subject
@@ -396,7 +438,7 @@ export function LearnChapterView({
             ) : (
               <Link
                 href="/"
-                className="group flex h-full flex-col items-end justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3.5 text-right transition hover:border-[#b91c1c] hover:bg-[#fef2f2]"
+                className="group flex h-full flex-col items-start justify-between rounded-[3px] border border-[#e5e7eb] bg-white px-4 py-3 text-left transition hover:border-[#b91c1c] hover:bg-[#fef2f2] sm:items-end sm:py-3.5 sm:text-right"
               >
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748b] group-hover:text-[#b91c1c]">
                   Completed Subject

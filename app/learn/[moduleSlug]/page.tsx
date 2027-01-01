@@ -67,28 +67,28 @@ async function ModuleDetailContent({ moduleSlug }: { moduleSlug: string }) {
     .sort((a, b) => a.sortOrder - b.sortOrder || a.chapterNumber - b.chapterNumber);
 
   return (
-    <div className="min-w-0 max-w-3xl py-1">
+    <div className="min-w-0 max-w-3xl px-4 py-1 sm:px-0">
       <div className="flex items-end gap-3">
-        <span className="text-[44px] font-normal leading-none text-[#171725] tabular-nums">
+        <span className="text-[36px] font-normal leading-none text-[#171725] tabular-nums sm:text-[44px]">
           {mod.moduleNumber}
         </span>
         <div
-          className="mb-2 h-[4px] w-40"
+          className="mb-1.5 h-[4px] w-24 sm:mb-2 sm:w-40"
           style={{ backgroundColor: mod.accentColor }}
         />
       </div>
 
-      <div className="mt-3 text-[12.5px] text-[#64748b] tabular-nums">
+      <div className="mt-3 text-[12px] text-[#64748b] tabular-nums sm:text-[12.5px]">
         {mod.level} · {modChapters.length} published
         {mod.plannedChapterCount > modChapters.length
           ? ` of ${mod.plannedChapterCount} chapters`
           : ` ${modChapters.length === 1 ? "chapter" : "chapters"}`}
       </div>
 
-      <h1 className="mt-2 font-serif text-[32px] font-semibold leading-tight text-[#111827] sm:text-[38px]">
+      <h1 className="mt-2 font-serif text-[26px] font-semibold leading-tight text-[#111827] sm:text-[38px]">
         {mod.title}
       </h1>
-      <p className="mt-3 text-[15.5px] leading-relaxed text-[#475569]">
+      <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#475569] sm:mt-3 sm:text-[15.5px]">
         {mod.description}
       </p>
 
@@ -96,7 +96,7 @@ async function ModuleDetailContent({ moduleSlug }: { moduleSlug: string }) {
         <div className="mt-5">
           <Link
             href={`/learn/${mod.slug}/${modChapters[0].slug}`}
-            className="inline-flex items-center gap-2 rounded-[3px] bg-[#b91c1c] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#991b1b]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-[3px] bg-[#b91c1c] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#991b1b] sm:w-auto"
           >
             <span>Start Chapter {modChapters[0].chapterNumber}</span>
             <ArrowRight className="h-4 w-4" />
@@ -104,26 +104,26 @@ async function ModuleDetailContent({ moduleSlug }: { moduleSlug: string }) {
         </div>
       )}
 
-      <div className="mt-8 divide-y divide-[#e5e7eb] border-y border-[#e5e7eb]">
+      <div className="mt-6 divide-y divide-[#e5e7eb] border-y border-[#e5e7eb] sm:mt-8">
         {modChapters.map((ch) => (
           <Link
             key={ch.id}
             href={`/learn/${mod.slug}/${ch.slug}`}
-            className="group flex items-start justify-between gap-4 py-5 transition hover:bg-[#f8fafc] sm:px-3"
+            className="group flex items-start justify-between gap-3 py-4 transition hover:bg-[#f8fafc] sm:gap-4 sm:px-3 sm:py-5"
           >
-            <div>
-              <h2 className="text-[17px] font-bold text-[#111827] transition group-hover:text-[#b91c1c]">
+            <div className="min-w-0 flex-1">
+              <h2 className="text-[15.5px] font-bold leading-snug text-[#111827] transition group-hover:text-[#b91c1c] sm:text-[17px]">
                 {ch.chapterNumber}. {ch.title}
               </h2>
-              <p className="mt-1 text-[13.5px] leading-relaxed text-[#475569]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[#475569] sm:text-[13.5px]">
                 {ch.summary}
               </p>
-              <div className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-medium text-[#64748b]">
+              <div className="mt-2 inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#64748b] sm:text-[12px]">
                 <Clock className="h-3.5 w-3.5" />
                 <span>{ch.readTimeMinutes} min read</span>
               </div>
             </div>
-            <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-[#94a3b8] transition group-hover:translate-x-1 group-hover:text-[#b91c1c]" />
+            <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[#94a3b8] transition group-hover:translate-x-1 group-hover:text-[#b91c1c] sm:h-5 sm:w-5" />
           </Link>
         ))}
 

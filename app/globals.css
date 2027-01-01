@@ -1068,6 +1068,8 @@ html[data-font-bn="noto-serif"] {
 .ir-stf-page .hand-sec,
 .ir-nb-article .hand-sec {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
   margin: 0.72rem 0 0.36rem !important;
   padding: 0.1rem 0.62rem;
   border: 1.6px solid var(--nb-red);
@@ -1388,21 +1390,29 @@ html[data-font-bn="noto-serif"] {
 @media (max-width: 560px) {
   .rich-prose .hand-float-fig,
   .ir-book-prose .hand-float-fig {
-    width: 92px;
-    margin-left: 0.65rem !important;
+    width: 88px;
+    margin-left: 0.6rem !important;
   }
   .rich-prose .hand-float-fig img,
   .ir-book-prose .hand-float-fig img {
-    height: 102px !important;
+    height: 98px !important;
+  }
+  .rich-prose .hand-float-pair,
+  .ir-book-prose .hand-float-pair {
+    float: none;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0.45rem auto 0.65rem !important;
   }
   .rich-prose .hand-float-pair .hand-mini-fig,
   .ir-book-prose .hand-float-pair .hand-mini-fig {
-    width: 72px;
+    width: 78px;
   }
   .rich-prose .hand-float-pair img,
   .ir-book-prose .hand-float-pair img {
-    width: 72px !important;
-    height: 86px !important;
+    width: 78px !important;
+    height: 92px !important;
   }
   .rich-prose .hand-float-place,
   .ir-book-prose .hand-float-place {
@@ -1410,6 +1420,14 @@ html[data-font-bn="noto-serif"] {
     width: 100%;
     max-width: 300px;
     margin: 0.5rem auto !important;
+  }
+  .rich-prose {
+    -webkit-overflow-scrolling: touch;
+  }
+  .rich-prose .hand-table thead th,
+  .rich-prose .hand-table tbody td {
+    padding: 0.34rem 0.44rem !important;
+    font-size: calc(var(--nb-fs) * 0.86) !important;
   }
 }
 

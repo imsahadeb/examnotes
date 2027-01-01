@@ -18,21 +18,23 @@ export function LearnCompleteButton({ chapterId }: { chapterId: string }) {
       type="button"
       onClick={toggle}
       className={cn(
-        "inline-flex items-center gap-2 rounded-[3px] border px-4 py-2 text-[13px] font-medium transition",
+        "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[3px] border px-2.5 text-[12px] font-semibold transition sm:px-3",
         done
-          ? "border-[#047857] bg-white text-[#047857] hover:bg-[#f8fafc]"
-          : "border-[#d1d5db] bg-white text-[#374151] hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
+          ? "border-[#047857] bg-[#f0fdf4] text-[#047857] hover:bg-[#dcfce7]"
+          : "border-[#cbd5e1] bg-white text-[#334155] hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
       )}
     >
       {done ? (
         <>
-          <CheckCircle2 className="h-4 w-4" />
-          Completed
+          <CheckCircle2 className="h-3.5 w-3.5" />
+          <span className="sm:hidden">Done</span>
+          <span className="hidden sm:inline">Completed</span>
         </>
       ) : (
         <>
-          <Circle className="h-4 w-4" />
-          Mark as Complete
+          <Circle className="h-3.5 w-3.5" />
+          <span className="sm:hidden">Complete</span>
+          <span className="hidden sm:inline">Mark as Complete</span>
         </>
       )}
     </button>

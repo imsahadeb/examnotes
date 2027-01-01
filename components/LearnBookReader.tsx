@@ -2705,10 +2705,11 @@ export function LearnBookReaderTrigger(props: LearnBookReaderProps) {
           if (ctx) ctx.openBook(props);
           else setLocalOpen(true);
         }}
-        className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#d1d5db] bg-white px-3.5 py-2 text-[13px] font-medium text-[#374151] transition hover:border-[#b91c1c] hover:text-[#b91c1c]"
+        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[3px] border border-[#cbd5e1] bg-white px-2.5 text-[12px] font-semibold text-[#334155] transition hover:border-[#b91c1c] hover:text-[#b91c1c] sm:px-3"
       >
-        <BookOpen className="h-4 w-4" />
-        <span>Read as Book</span>
+        <BookOpen className="h-3.5 w-3.5" />
+        <span className="sm:hidden">Book</span>
+        <span className="hidden sm:inline">Read as Book</span>
       </button>
 
       {!ctx &&

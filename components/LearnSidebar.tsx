@@ -156,16 +156,36 @@ export function LearnSidebar({
     activeChapterSlug ??
     (typeof params?.chapterSlug === "string" ? params.chapterSlug : undefined);
 
+  const activeModule = modules.find((m) => m.slug === resolvedModuleSlug);
+  const activeChapter = resolvedChapterSlug
+    ? chapters.find(
+        (c) =>
+          c.moduleId === activeModule?.id && c.slug === resolvedChapterSlug
+      )
+    : undefined;
+
   return (
     <>
-      <div className="mb-4 lg:hidden">
+      <div className="px-3 lg:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
-          className="inline-flex items-center gap-2 rounded-md border border-[#d1d5db] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#1e3a8a] shadow-sm"
+          className="flex w-full items-center justify-between gap-2 rounded-[4px] border border-[#cbd5e1] bg-white px-3 py-2 text-left text-[12.5px] font-semibold text-[#1e3a8a] shadow-sm active:bg-[#f8fafc]"
         >
-          <List className="h-4 w-4" />
-          <span>Browse Subjects &amp; Chapters</span>
+          <span className="inline-flex min-w-0 items-center gap-2">
+            <List className="h-4 w-4 shrink-0 text-[#b91c1c]" />
+            <span className="truncate">
+              {activeChapter
+                ? `Ch. ${activeChapter.chapterNumber}: ${activeChapter.title}`
+                : activeModule
+                ? activeModule.title
+                : "Browse Subjects & Chapters"}
+            </span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-[#64748b]">
+            Chapters
+            <ChevronRight className="h-3.5 w-3.5" />
+          </span>
         </button>
       </div>
 

@@ -42,7 +42,7 @@ export function LearnFontButton() {
         aria-expanded={open}
         title="Change English & Bengali reading fonts"
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-[12px] font-semibold transition",
+          "inline-flex h-8 items-center gap-1.5 rounded-[3px] border px-2.5 text-[12px] font-semibold transition",
           open
             ? "border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c]"
             : "border-[#cbd5e1] bg-white text-[#334155] hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
@@ -53,11 +53,17 @@ export function LearnFontButton() {
       </button>
 
       {open && (
-        <div
-          role="dialog"
-          aria-label="Reading font selector"
-          className="absolute right-0 top-[calc(100%+6px)] z-40 w-[280px] rounded-[4px] border border-[#cbd5e1] bg-white p-3 shadow-xl space-y-3"
-        >
+        <>
+          <div
+            className="fixed inset-0 z-[139] bg-black/25 sm:hidden"
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+          />
+          <div
+            role="dialog"
+            aria-label="Reading font selector"
+            className="fixed inset-x-3 top-20 z-[140] max-h-[75vh] overflow-y-auto rounded-[6px] border border-[#cbd5e1] bg-white p-3.5 shadow-2xl space-y-3 sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+6px)] sm:z-40 sm:w-[280px] sm:max-h-none sm:rounded-[4px] sm:p-3 sm:shadow-xl"
+          >
           <div>
             <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.07em] text-[#64748b]">
               English &middot; Handwritten
@@ -150,6 +156,7 @@ export function LearnFontButton() {
             </div>
           </div>
         </div>
+        </>
       )}
     </div>
   );
