@@ -1376,6 +1376,48 @@ html[data-font-bn="noto-serif"] {
   color: #475569 !important;
 }
 
+/* Private per-user personal highlights & annotations */
+mark.ir-user-hl {
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 0 2px;
+  color: inherit;
+  transition: filter 120ms ease;
+}
+
+mark.ir-user-hl:hover {
+  filter: brightness(0.95);
+}
+
+mark.ir-user-hl[data-hl-color="yellow"] {
+  background: rgba(254, 240, 138, 0.78);
+  border-bottom: 2px solid #ca8a04;
+}
+
+mark.ir-user-hl[data-hl-color="pink"] {
+  background: rgba(251, 207, 232, 0.78);
+  border-bottom: 2px solid #be185d;
+}
+
+mark.ir-user-hl[data-hl-color="blue"] {
+  background: rgba(191, 219, 254, 0.8);
+  border-bottom: 2px solid #1d4ed8;
+}
+
+mark.ir-user-hl[data-hl-color="green"] {
+  background: rgba(187, 247, 208, 0.8);
+  border-bottom: 2px solid #15803d;
+}
+
+@keyframes irHlPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.25); }
+}
+
+mark.ir-user-hl.ir-user-hl-flash {
+  animation: irHlPulse 650ms ease 2;
+}
+
 .rich-prose mark.hand-green,
 .ir-book-prose mark.hand-green {
   background: var(--nb-hl-green);

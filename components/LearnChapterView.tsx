@@ -15,6 +15,11 @@ import {
 import { LearnCompleteButton } from "@/components/LearnCompleteButton";
 import { markLearnChapterComplete } from "@/lib/learn-tracking";
 import { LearnFontButton } from "@/components/LearnFontButton";
+import {
+  LearnHighlightsButton,
+  LearnHighlightsProvider,
+  LearnHighlightsSurface,
+} from "@/components/LearnHighlightsLayer";
 import { LearnLangToggle, useLearnLanguage } from "@/components/LearnLanguage";
 import { LearnQuiz } from "@/components/LearnQuiz";
 import { LearnShareButtons } from "@/components/LearnShareButtons";
@@ -151,6 +156,7 @@ export function LearnChapterView({
   ];
 
   return (
+    <LearnHighlightsProvider chapterId={chapter.id} lang={usingBn ? "bn" : "en"}>
     <div className="flex flex-col gap-6 lg:flex-row">
       <article className="min-w-0 flex-1">
         <div className="px-3 sm:px-0">
@@ -217,6 +223,7 @@ export function LearnChapterView({
             <div className="flex flex-wrap items-center gap-2">
               {supportsBn && <LearnLangToggle />}
               <LearnFontButton />
+              <LearnHighlightsButton />
               <LearnBookReaderTrigger
                 moduleId={mod.id}
                 moduleSlug={mod.slug}
@@ -250,7 +257,7 @@ export function LearnChapterView({
           )}
         </div>
 
-        <div className="ir-nb-article mt-4 sm:mt-6">
+        <LearnHighlightsSurface className="ir-nb-article mt-4 sm:mt-6">
           <LearnChapterBody html={activeHtml} visuals={visuals} lang={lang} />
 
           {activeTakeaways.length > 0 && (
@@ -281,7 +288,7 @@ export function LearnChapterView({
             items={activeQuiz}
           />
           <AutoCompleteSentinel chapterId={chapter.id} />
-        </div>
+        </LearnHighlightsSurface>
 
         <div className="mt-8 border-t border-[#e5e7eb] px-3 pt-6 sm:mt-10 sm:px-0">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -414,6 +421,7 @@ export function LearnChapterView({
         </div>
       </aside>
     </div>
+    </LearnHighlightsProvider>
   );
 }
 

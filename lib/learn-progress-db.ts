@@ -2025,3 +2025,209 @@ export async function getTestAttemptCountsByTestId(): Promise<
     return {};
   }
 }
+
+export type HighlightColor = "yellow" | "pink" | "blue" | "green";
+
+export interface UserLearnHighlight {
+  id: string;
+  chapterId: string;
+  lang: "en" | "bn";
+  quote: string;
+  prefix: string;
+  suffix: string;
+  color: HighlightColor;
+  note: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+const globalForHighlights = globalThis as unknown as {
+  __learnHighlightsSchemaReady?: Promise<void> | null;
+};
+
+async function ensureHighlightsSchema(): Promise<void> {
+  if (!globalForHighlights.__learnHighlightsSchemaReady) {
+    globalForHighlights.__learnHighlightsSchemaReady = (async () => {
+      await ensureLearnProgressSchema();
+      const pool = getPool();
+      await withDbRetry(() =>
+        pool.query(`
+          CREATE TABLE IF NOT EXISTS public.user_learn_highlights (
+            id TEXT PRIMARY KEY,
+            user_id TEXT NOT NULL REFERENCES public.auth_users(id) ON DELETE CASCADE,
+            chapter_id TEXT NOT NULL,
+            lang TEXT NOT NULL DEFAULT 'en',
+            quote TEXT NOT NULL,
+            prefix TEXT NOT NULL DEFAULT '',
+            suffix TEXT NOT NULL DEFAULT '',
+            color TEXT NOT NULL DEFAULT 'yellow',
+            note TEXT NOT NULL DEFAULT '',
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+          );
+
+          CREATE INDEX IF NOT EXISTS idx_user_learn_highlights_lookup
+            ON public.user_learn_highlights (user_id, chapter_id, lang);
+        `)
+      );
+    })().catch((err) => {
+      globalForHighlights.__learnHighlightsSchemaReady = null;
+      throw err;
+    });
+  }
+  await globalForHighlights.__learnHighlightsSchemaReady;
+}
+
+function mapHighlightRow(r: {
+  id: string;
+  chapter_id: string;
+  lang: string;
+  quote: string;
+  prefix: string;
+  suffix: string;
+  color: string;
+  note: string;
+  created_at: Date | string;
+  updated_at: Date | string;
+}): UserLearnHighlight {
+  return {
+    id: r.id,
+    chapterId: r.chapter_id,
+    lang: r.lang === "bn" ? "bn" : "en",
+    quote: r.quote,
+    prefix: r.prefix || "",
+    suffix: r.suffix || "",
+    color:
+      r.color === "pink" || r.color === "blue" || r.color === "green"
+        ? r.color
+        : "yellow",
+    note: r.note || "",
+    createdAt: new Date(r.created_at).toISOString(),
+    updatedAt: new Date(r.updated_at).toISOString(),
+  };
+}
+
+export async function listUserHighlights(
+  userId: string,
+  chapterId: string,
+  lang: "en" | "bn"
+): Promise<UserLearnHighlight[]> {
+  await ensureHighlightsSchema();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query<{
+      id: string;
+      chapter_id: string;
+      lang: string;
+      quote: string;
+      prefix: string;
+      suffix: string;
+      color: string;
+      note: string;
+      created_at: Date | string;
+      updated_at: Date | string;
+    }>(
+      `SELECT id, chapter_id, lang, quote, prefix, suffix, color, note, created_at, updated_at
+         FROM public.user_learn_highlights
+        WHERE user_id = $1 AND chapter_id = $2 AND lang = $3
+        ORDER BY created_at ASC`,
+      [userId, chapterId, lang]
+    )
+  );
+  return res.rows.map(mapHighlightRow);
+}
+
+export async function createUserHighlight(
+  userId: string,
+  input: {
+    chapterId: string;
+    lang: "en" | "bn";
+    quote: string;
+    prefix: string;
+    suffix: string;
+    color: HighlightColor;
+    note?: string;
+  }
+): Promise<UserLearnHighlight> {
+  await ensureHighlightsSchema();
+  const pool = getPool();
+  const id = `hl_${crypto.randomUUID()}`;
+  const res = await withDbRetry(() =>
+    pool.query<{
+      id: string;
+      chapter_id: string;
+      lang: string;
+      quote: string;
+      prefix: string;
+      suffix: string;
+      color: string;
+      note: string;
+      created_at: Date | string;
+      updated_at: Date | string;
+    }>(
+      `INSERT INTO public.user_learn_highlights
+         (id, user_id, chapter_id, lang, quote, prefix, suffix, color, note)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+       RETURNING id, chapter_id, lang, quote, prefix, suffix, color, note, created_at, updated_at`,
+      [
+        id,
+        userId,
+        input.chapterId,
+        input.lang,
+        input.quote,
+        input.prefix,
+        input.suffix,
+        input.color,
+        input.note ?? "",
+      ]
+    )
+  );
+  return mapHighlightRow(res.rows[0]);
+}
+
+export async function updateUserHighlight(
+  userId: string,
+  id: string,
+  patch: { color?: HighlightColor; note?: string }
+): Promise<UserLearnHighlight | null> {
+  await ensureHighlightsSchema();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query<{
+      id: string;
+      chapter_id: string;
+      lang: string;
+      quote: string;
+      prefix: string;
+      suffix: string;
+      color: string;
+      note: string;
+      created_at: Date | string;
+      updated_at: Date | string;
+    }>(
+      `UPDATE public.user_learn_highlights
+          SET color = COALESCE($3, color),
+              note = COALESCE($4, note),
+              updated_at = NOW()
+        WHERE id = $1 AND user_id = $2
+        RETURNING id, chapter_id, lang, quote, prefix, suffix, color, note, created_at, updated_at`,
+      [id, userId, patch.color ?? null, patch.note ?? null]
+    )
+  );
+  return res.rows[0] ? mapHighlightRow(res.rows[0]) : null;
+}
+
+export async function deleteUserHighlight(
+  userId: string,
+  id: string
+): Promise<boolean> {
+  await ensureHighlightsSchema();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query(
+      `DELETE FROM public.user_learn_highlights WHERE id = $1 AND user_id = $2`,
+      [id, userId]
+    )
+  );
+  return (res.rowCount ?? 0) > 0;
+}
