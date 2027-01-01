@@ -219,7 +219,7 @@ function calcDynamicBookBox(
   isPhone: boolean
 ): { w: number; h: number } {
   const horizMargin = isPhone ? 8 : 48;
-  const vertMargin = isPhone ? 10 : 40;
+  const vertMargin = isPhone ? 10 : 64;
   const availW = Math.max(260, Math.floor(containerW - horizMargin));
   const availH = Math.max(300, Math.floor(containerH - vertMargin));
   const portrait = availW < 780;
@@ -446,10 +446,18 @@ function BookReaderOverlay({
   } | null>(null);
   const currentPageRef = useRef(0);
   const pageCountRef = useRef(0);
-  const savedRatioRef = useRef<number | null>(null);
+  const pagesRef = useRef<BookPageModel[]>([]);
+  const savedAnchorRef = useRef<{ slug: string; fraction: number } | null>(null);
   const targetChapterSlugRef = useRef<string | null>(props.chapterSlug);
   const activeChapterSlugRef = useRef<string>(props.chapterSlug);
   const chapterStartPagesRef = useRef<Record<string, number>>({});
+  const chapterCountsRef = useRef<Record<string, number>>({});
+  const bookChaptersCountRef = useRef<number>(1);
+  const [bookReady, setBookReady] = useState(false);
+  const [hasPaintedOnce, setHasPaintedOnce] = useState(false);
+  const soundArmedRef = useRef(false);
+  const soundArmTimerRef = useRef<number | null>(null);
+  const lastFlipSoundAtRef = useRef(0);
 
   const isDockedSidebar =
     isFullscreen &&
@@ -461,6 +469,7 @@ function BookReaderOverlay({
     !(isFullscreen && isDesktop) &&
     Boolean(props.allModules && props.allModules.length > 0);
 
+  const overlayRef = useRef<HTMLDivElement | null>(null);
   const bookRootRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const pfRef = useRef<PageFlip | null>(null);
@@ -470,6 +479,7 @@ function BookReaderOverlay({
   const onCloseRef = useRef(onClose);
   const tocOpenRef = useRef(tocOpen);
   const isDockedRef = useRef(isDockedSidebar);
+  const autoOpenedTocForFsRef = useRef(false);
 
   useEffect(() => {
     tocOpenRef.current = tocOpen;
@@ -575,6 +585,7 @@ function BookReaderOverlay({
             })
           );
         if (loaded.length > 0) {
+          bookChaptersCountRef.current = loaded.length;
           targetChapterSlugRef.current = activeChapterSlugRef.current;
           setBookChapters(loaded);
         }
@@ -728,9 +739,17 @@ function BookReaderOverlay({
         measurer.remove();
       }
 
-      if (pageCountRef.current > 2 && currentPageRef.current > 1 && !targetChapterSlugRef.current) {
-        savedRatioRef.current =
-          currentPageRef.current / (pageCountRef.current - 1);
+      // Snapshot exact chapter + in-chapter reading fraction (never a brittle global book ratio!)
+      if (!targetChapterSlugRef.current && pagesRef.current.length > 0) {
+        const idx = Math.max(0, Math.min(pagesRef.current.length - 1, currentPageRef.current));
+        const active = pagesRef.current[idx];
+        if (active?.chapterSlug) {
+          const chStart = chapterStartPagesRef.current[active.chapterSlug] ?? 0;
+          const chCount = chapterCountsRef.current[active.chapterSlug] ?? 1;
+          const offset = Math.max(0, idx - chStart);
+          const fraction = chCount > 1 ? Math.min(1, offset / (chCount - 1)) : 0;
+          savedAnchorRef.current = { slug: active.chapterSlug, fraction };
+        }
       }
 
       const nextKey = `${props.moduleSlug}-l${lang}-n${displayChapters.length}-${bookBox.w}x${bookBox.h}-f${fontSize}-en${fontEn}-bn${fontBn}-p${totalMeasuredPages}`;
@@ -865,7 +884,14 @@ function BookReaderOverlay({
 
   useEffect(() => {
     chapterStartPagesRef.current = chapterStartPages;
-  }, [chapterStartPages]);
+    pagesRef.current = pages;
+    const counts: Record<string, number> = {};
+    for (const p of pages) {
+      if (!p.chapterSlug || p.kind === "front-cover" || p.kind === "back-cover") continue;
+      counts[p.chapterSlug] = (counts[p.chapterSlug] ?? 0) + 1;
+    }
+    chapterCountsRef.current = counts;
+  }, [chapterStartPages, pages]);
 
   const activePageModel =
     pages[Math.max(0, Math.min(pages.length - 1, currentPage))] ?? pages[0];
@@ -884,6 +910,8 @@ function BookReaderOverlay({
   const jumpToChapterInBook = useCallback((slug: string) => {
     const idx = chapterStartPagesRef.current[slug];
     if (typeof idx === "number" && pfRef.current) {
+      // Suppress phantom flip sound on programmatic chapter jump
+      lastFlipSoundAtRef.current = Date.now();
       pfRef.current.turnToPage(idx);
       setCurrentPage(idx);
       activeChapterSlugRef.current = slug;
@@ -896,18 +924,22 @@ function BookReaderOverlay({
 
   useEffect(() => {
     currentPageRef.current = currentPage;
+    if (!bookReady) return;
     const model = pages[Math.max(0, Math.min(pages.length - 1, currentPage))];
     if (!model || !model.chapterSlug) return;
-    // Auto-mark chapter complete once reader reaches takeaways or quiz page
+    // Integrity guard: only auto-mark complete after 1.5s dwell on takeaways/quiz (never on transient reflow!)
     if (model.kind === "takeaways" || model.kind === "quiz") {
       const chId =
         props.allChapters?.find((c) => c.slug === model.chapterSlug)?.id ??
         model.chapterSlug;
-      if (chId) {
+      if (!chId) return;
+      const timer = window.setTimeout(() => {
         markLearnChapterComplete(chId);
-      }
+      }, 1500);
+      return () => window.clearTimeout(timer);
     }
-  }, [currentPage, pages, props.allChapters]);
+    return undefined;
+  }, [currentPage, pages, props.allChapters, bookReady]);
 
   useEffect(() => {
     pageCountRef.current = pages.length;
@@ -935,20 +967,29 @@ function BookReaderOverlay({
     );
   }, []);
 
+  // Single debounced ResizeObserver on stageRef so fullscreen/sidebar transitions
+  // settle cleanly and trigger AT MOST ONE re-measurement + PageFlip rebuild.
   useEffect(() => {
-    const raf = window.requestAnimationFrame(computeBookBox);
-    let resizeTimer: number | null = null;
-    const onResize = () => {
-      if (resizeTimer) window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(computeBookBox, 120);
+    const stage = stageRef.current;
+    if (!stage) return;
+    let timer: number | null = null;
+    const schedule = () => {
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(computeBookBox, 180);
     };
-    window.addEventListener("resize", onResize);
+    const ro =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    if (ro) ro.observe(stage);
+    window.addEventListener("resize", schedule);
+    // Initial immediate measure once mounted
+    const raf = window.requestAnimationFrame(computeBookBox);
     return () => {
       window.cancelAnimationFrame(raf);
-      if (resizeTimer) window.clearTimeout(resizeTimer);
-      window.removeEventListener("resize", onResize);
+      if (timer) window.clearTimeout(timer);
+      ro?.disconnect();
+      window.removeEventListener("resize", schedule);
     };
-  }, [computeBookBox, isFullscreen, isDockedSidebar, isDesktop]);
+  }, [computeBookBox]);
 
   // Initialize StPageFlip ONCE per paginated layout with the exact dynamic page dimensions
   useEffect(() => {
@@ -965,15 +1006,18 @@ function BookReaderOverlay({
     const dynamicPageW = isPortraitBox ? bookBox.w : Math.floor(bookBox.w / 2);
     const dynamicPageH = bookBox.h;
 
-    // Open directly on the chapter the user clicked "Read as Book" from (or preserve position on resize/font change)
+    // Restore EXACT chapter + in-chapter fraction (never jumps to unrelated chapters!)
     let startPage = 0;
     const targetSlug = targetChapterSlugRef.current;
+    const anchor = savedAnchorRef.current;
     if (targetSlug && typeof chapterStartPagesRef.current[targetSlug] === "number") {
       startPage = chapterStartPagesRef.current[targetSlug];
-    } else if (savedRatioRef.current !== null && pageNodes.length > 2) {
-      const approx = Math.round(savedRatioRef.current * (pageNodes.length - 1));
-      startPage = Math.max(0, Math.min(pageNodes.length - 1, approx));
-      savedRatioRef.current = null;
+    } else if (anchor && typeof chapterStartPagesRef.current[anchor.slug] === "number") {
+      const chStart = chapterStartPagesRef.current[anchor.slug];
+      const chCount = chapterCountsRef.current[anchor.slug] ?? 1;
+      const offset = chCount > 1 ? Math.round(anchor.fraction * (chCount - 1)) : 0;
+      startPage = Math.max(0, Math.min(pageNodes.length - 1, chStart + offset));
+      savedAnchorRef.current = null;
     } else {
       try {
         if (window.sessionStorage.getItem(START_FIRST_KEY) === "1" && pageNodes.length > 1) {
@@ -982,6 +1026,14 @@ function BookReaderOverlay({
       } catch {
         // Ignore storage restrictions
       }
+    }
+
+    // Disarm sound & mark not-ready until PageFlip finishes init + settle window
+    soundArmedRef.current = false;
+    setBookReady(false);
+    if (soundArmTimerRef.current) {
+      window.clearTimeout(soundArmTimerRef.current);
+      soundArmTimerRef.current = null;
     }
 
     const pf = new PageFlip(root, {
@@ -1005,9 +1057,19 @@ function BookReaderOverlay({
     pf.loadFromHTML(pageNodes);
 
     pf.on("init", () => {
-      setCurrentPage(pf.getCurrentPageIndex());
+      const initIdx = pf.getCurrentPageIndex();
+      currentPageRef.current = initIdx;
+      setCurrentPage(initIdx);
       setOrientation(pf.getOrientation());
-      targetChapterSlugRef.current = null;
+      setBookReady(true);
+      setHasPaintedOnce(true);
+      // Only clear targetChapterSlugRef once full module chapters have loaded (or fallback stays single-chapter)
+      if (bookChaptersCountRef.current > 1) {
+        targetChapterSlugRef.current = null;
+      }
+      soundArmTimerRef.current = window.setTimeout(() => {
+        soundArmedRef.current = true;
+      }, 350);
       try {
         window.sessionStorage.removeItem(START_FIRST_KEY);
       } catch {
@@ -1017,8 +1079,14 @@ function BookReaderOverlay({
 
     pf.on("flip", (e) => {
       const idx = typeof e.data === "number" ? e.data : pf.getCurrentPageIndex();
+      currentPageRef.current = idx;
       setCurrentPage(idx);
-      playPaperFlipSound(audioCtxRef, soundOnRef.current);
+      const now = Date.now();
+      // Only play flip sound for real user flips after init settles (never on fullscreen/re-measure/turnToPage!)
+      if (soundArmedRef.current && now - lastFlipSoundAtRef.current > 250) {
+        lastFlipSoundAtRef.current = now;
+        playPaperFlipSound(audioCtxRef, soundOnRef.current);
+      }
     });
 
     pf.on("changeOrientation", (e) => {
@@ -1030,6 +1098,11 @@ function BookReaderOverlay({
     pfRef.current = pf;
 
     return () => {
+      soundArmedRef.current = false;
+      if (soundArmTimerRef.current) {
+        window.clearTimeout(soundArmTimerRef.current);
+        soundArmTimerRef.current = null;
+      }
       try {
         pf.clear();
         pf.getUI()?.destroy();
@@ -1056,45 +1129,97 @@ function BookReaderOverlay({
         pfRef.current?.flipPrev("bottom");
       }
     };
+    const readFsEl = () => {
+      const d = document as Document & { webkitFullscreenElement?: Element | null };
+      return document.fullscreenElement ?? d.webkitFullscreenElement ?? null;
+    };
     const onFullscreenChange = () => {
-      const active = Boolean(document.fullscreenElement);
+      const active = Boolean(readFsEl());
       setIsFullscreen(active);
-      // Auto-open fixed Chapters sidebar when entering fullscreen on desktop
-      if (active && window.innerWidth >= 1024) {
-        setTocOpen(true);
+      if (active) {
+        // Option B: auto-dock Chapters sidebar on desktop in fullscreen
+        if (window.innerWidth >= 1024 && !tocOpenRef.current) {
+          autoOpenedTocForFsRef.current = true;
+          setTocOpen(true);
+        }
+      } else if (autoOpenedTocForFsRef.current) {
+        // Clean exit: auto-close so dimmed modal overlay never traps the screen
+        autoOpenedTocForFsRef.current = false;
+        setTocOpen(false);
       }
+    };
+    const onFullscreenError = (ev: Event) => {
+      console.warn("[BookMode] Browser rejected fullscreen request:", ev);
     };
     window.addEventListener("keydown", onKeyDown);
     document.addEventListener("fullscreenchange", onFullscreenChange);
+    document.addEventListener("webkitfullscreenchange", onFullscreenChange);
+    document.addEventListener("fullscreenerror", onFullscreenError);
 
     // Do NOT exitFullscreen() on unmount so chapter switches stay in fullscreen!
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("fullscreenchange", onFullscreenChange);
+      document.removeEventListener("webkitfullscreenchange", onFullscreenChange);
+      document.removeEventListener("fullscreenerror", onFullscreenError);
     };
   }, [handleClose]);
 
   const toggleFullscreen = useCallback(async () => {
-    try {
-      // Request fullscreen on documentElement so Next.js chapter switches stay in fullscreen!
-      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-        await document.documentElement.requestFullscreen();
-      } else if (document.fullscreenElement && document.exitFullscreen) {
-        await document.exitFullscreen();
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+    const fsEl = document.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+
+    if (fsEl) {
+      try {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (doc.webkitExitFullscreen) {
+          await doc.webkitExitFullscreen();
+        }
+        setIsFullscreen(Boolean(document.fullscreenElement ?? doc.webkitFullscreenElement));
+      } catch (err) {
+        console.warn("[BookMode] exitFullscreen failed:", err);
       }
-    } catch {
-      // Ignore fullscreen denial on restricted browsers
+      return;
+    }
+
+    const request = async (el: HTMLElement | null) => {
+      if (!el) return false;
+      const anyEl = el as HTMLElement & {
+        webkitRequestFullscreen?: () => Promise<void> | void;
+      };
+      if (el.requestFullscreen) {
+        await el.requestFullscreen();
+        return true;
+      }
+      if (anyEl.webkitRequestFullscreen) {
+        await anyEl.webkitRequestFullscreen();
+        return true;
+      }
+      return false;
+    };
+
+    try {
+      await request(document.documentElement);
+      setIsFullscreen(Boolean(document.fullscreenElement ?? doc.webkitFullscreenElement));
+      return;
+    } catch (err) {
+      console.warn("[BookMode] documentElement.requestFullscreen failed, trying overlay:", err);
+    }
+
+    try {
+      await request(overlayRef.current);
+      setIsFullscreen(Boolean(document.fullscreenElement ?? doc.webkitFullscreenElement));
+    } catch (err) {
+      console.warn("[BookMode] overlay.requestFullscreen failed:", err);
     }
   }, []);
 
-  // Recalculate & recenter StPageFlip directly (no synthetic resize event feedback loop!)
-  useEffect(() => {
-    const raf = window.requestAnimationFrame(() => {
-      pfRef.current?.update();
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [bookBox.w, bookBox.h]);
+  // (Removed redundant pfRef.current.update() effect — single PageFlip init owns exact bookBox sizing cleanly.)
 
   // Scroll inside long pages first; flip cleanly when hitting top/bottom boundary
   useEffect(() => {
@@ -1538,6 +1663,7 @@ function BookReaderOverlay({
 
   return (
     <div
+      ref={overlayRef}
       data-lang={lang}
       className={cn(
         themeClass,
@@ -2107,14 +2233,14 @@ function BookReaderOverlay({
       {/* Full-Height Centered Book Stage (tighter padding on phones for full-width pages) */}
       <div
         ref={stageRef}
-        className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden px-1 py-1.5 sm:px-6 sm:py-5"
+        className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden px-1 py-1.5 sm:px-6 sm:pb-11 sm:pt-4"
       >
         <div
           className="relative mx-auto flex shrink-0 items-center justify-center shadow-[0_18px_38px_rgba(15,23,42,0.18)]"
           style={{
             width: `${bookBox.w}px`,
             height: `${bookBox.h}px`,
-            opacity: flowPages ? 1 : 0,
+            opacity: hasPaintedOnce || (flowPages && bookReady) ? 1 : 0,
           }}
         >
           <div
@@ -2215,7 +2341,7 @@ function BookReaderOverlay({
           onFlipPrev={flipPrev}
           onFlipNext={flipNext}
         />
-        <div className="pointer-events-auto absolute bottom-2.5 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-[#d6d3d1] bg-white/92 px-1 py-0.5 shadow-lg backdrop-blur sm:flex">
+        <div className="pointer-events-auto absolute bottom-1.5 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-[#d6d3d1] bg-white/95 px-1 py-0.5 shadow-md backdrop-blur sm:flex">
           <button
             type="button"
             onClick={flipPrev}
