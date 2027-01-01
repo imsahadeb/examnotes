@@ -458,6 +458,8 @@ function BookReaderOverlay({
   const chapterCountsRef = useRef<Record<string, number>>({});
   const bookChaptersCountRef = useRef<number>(1);
   const [bookReady, setBookReady] = useState(false);
+  const [isReflowing, setIsReflowing] = useState(false);
+  const reflowFallbackTimerRef = useRef<number | null>(null);
   const soundArmedRef = useRef(false);
   const soundArmTimerRef = useRef<number | null>(null);
   const lastFlipSoundAtRef = useRef(0);
@@ -1070,6 +1072,11 @@ function BookReaderOverlay({
       setCurrentPage(initIdx);
       setOrientation(pf.getOrientation());
       setBookReady(true);
+      setIsReflowing(false);
+      if (reflowFallbackTimerRef.current) {
+        window.clearTimeout(reflowFallbackTimerRef.current);
+        reflowFallbackTimerRef.current = null;
+      }
       // Only clear targetChapterSlugRef once full module chapters have loaded (or fallback stays single-chapter)
       if (bookChaptersCountRef.current > 1) {
         targetChapterSlugRef.current = null;
@@ -1151,6 +1158,16 @@ function BookReaderOverlay({
     };
     const onFullscreenChange = () => {
       const active = Boolean(readFsEl());
+      // Cover the stage immediately on frame 0 with the open-book skeleton so the old-size
+      // spread never flickers during the browser fullscreen animation or ResizeObserver settle.
+      setIsReflowing(true);
+      if (reflowFallbackTimerRef.current) {
+        window.clearTimeout(reflowFallbackTimerRef.current);
+      }
+      reflowFallbackTimerRef.current = window.setTimeout(() => {
+        setIsReflowing(false);
+        reflowFallbackTimerRef.current = null;
+      }, 650);
       setIsFullscreen(active);
       if (active) {
         // Option B: auto-dock Chapters sidebar on desktop in fullscreen
@@ -1175,6 +1192,10 @@ function BookReaderOverlay({
     // Do NOT exitFullscreen() on unmount so chapter switches stay in fullscreen!
     return () => {
       document.body.style.overflow = prevOverflow;
+      if (reflowFallbackTimerRef.current) {
+        window.clearTimeout(reflowFallbackTimerRef.current);
+        reflowFallbackTimerRef.current = null;
+      }
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("fullscreenchange", onFullscreenChange);
       document.removeEventListener("webkitfullscreenchange", onFullscreenChange);
@@ -2269,30 +2290,89 @@ function BookReaderOverlay({
         ref={stageRef}
         className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden px-1 py-1.5 sm:px-6 sm:pb-11 sm:pt-4"
       >
-        {/* Keep outer white book spread frame visible while inner PageFlip initializes — zero Page-1 / blank flash! */}
+        {/* Keep outer book spread frame + realistic open-book skeleton visible during init/fullscreen reflow */}
         <div
-          className="relative mx-auto flex shrink-0 items-center justify-center bg-white shadow-[0_18px_38px_rgba(15,23,42,0.18)]"
+          className="relative mx-auto flex shrink-0 items-center justify-center shadow-[0_18px_38px_rgba(15,23,42,0.18)]"
           style={{
             width: `${bookBox.w}px`,
             height: `${bookBox.h}px`,
+            backgroundColor:
+              theme === "sepia"
+                ? "#f8f1e1"
+                : theme === "paper"
+                  ? "#faf8f3"
+                  : "#ffffff",
           }}
         >
-          {(!flowPages || !bookReady) && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center border border-[#e2e8f0] bg-white"
-            >
-              {bookBox.w >= 780 && (
-                <div className="h-full w-px bg-gradient-to-b from-transparent via-[#cbd5e1] to-transparent" />
-              )}
-            </div>
-          )}
+          <div
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-0 z-20 flex overflow-hidden border transition-opacity duration-150",
+              theme === "sepia"
+                ? "border-[#e2d3b3] bg-[#f8f1e1]"
+                : theme === "paper"
+                  ? "border-[#e5e1d5] bg-[#faf8f3]"
+                  : "border-[#e2e8f0] bg-white",
+              !flowPages || !bookReady || isReflowing
+                ? "opacity-100"
+                : "opacity-0"
+            )}
+          >
+            {(bookBox.w >= 780 ? [0, 1] : [0]).map((side) => (
+              <div
+                key={side}
+                className={cn(
+                  "flex h-full flex-1 flex-col justify-between p-5 sm:p-8",
+                  side === 0 && bookBox.w >= 780
+                    ? "border-r border-[#cbd5e1]/80 shadow-[inset_-12px_0_18px_-14px_rgba(15,23,42,0.18)]"
+                    : side === 1
+                      ? "shadow-[inset_12px_0_18px_-14px_rgba(15,23,42,0.14)]"
+                      : ""
+                )}
+              >
+                <div className="space-y-4 animate-pulse">
+                  {/* Running header bar */}
+                  <div className="flex items-center justify-between border-b border-[#cbd5e1]/60 pb-2">
+                    <div className="h-2.5 w-32 rounded bg-[#cbd5e1]/60" />
+                    <div className="h-2.5 w-16 rounded bg-[#cbd5e1]/50" />
+                  </div>
+                  {/* Chapter / section heading */}
+                  <div className="space-y-2 pt-2">
+                    <div className="h-5 w-3/4 rounded bg-[#1e3a8a]/15" />
+                    <div className="h-3 w-full rounded bg-[#cbd5e1]/55" />
+                    <div className="h-3 w-5/6 rounded bg-[#cbd5e1]/45" />
+                  </div>
+                  {/* Note lines */}
+                  <div className="space-y-2.5 pt-3">
+                    <div className="h-2.5 w-11/12 rounded bg-[#cbd5e1]/45" />
+                    <div className="h-2.5 w-4/5 rounded bg-[#cbd5e1]/45" />
+                    <div className="h-2.5 w-full rounded bg-[#cbd5e1]/40" />
+                    <div className="h-2.5 w-3/4 rounded bg-[#cbd5e1]/45" />
+                    <div className="h-2.5 w-10/12 rounded bg-[#cbd5e1]/40" />
+                    <div className="h-2.5 w-2/3 rounded bg-[#cbd5e1]/45" />
+                  </div>
+                  {/* Subtle callout box skeleton */}
+                  <div className="mt-4 h-20 w-full rounded-[4px] border border-[#cbd5e1]/50 bg-[#f1f5f9]/70" />
+                  <div className="space-y-2.5 pt-2">
+                    <div className="h-2.5 w-5/6 rounded bg-[#cbd5e1]/40" />
+                    <div className="h-2.5 w-11/12 rounded bg-[#cbd5e1]/45" />
+                    <div className="h-2.5 w-3/5 rounded bg-[#cbd5e1]/40" />
+                  </div>
+                </div>
+                {/* Footer folio skeleton */}
+                <div className="flex items-center justify-between border-t border-[#cbd5e1]/60 pt-2 animate-pulse">
+                  <div className="h-2 w-14 rounded bg-[#cbd5e1]/50" />
+                  <div className="h-2 w-6 rounded bg-[#cbd5e1]/50" />
+                </div>
+              </div>
+            ))}
+          </div>
           <div
             key={pageInstanceKey}
             ref={bookRootRef}
             className="h-full w-full"
             style={{
-              visibility: flowPages && bookReady ? "visible" : "hidden",
+              visibility: flowPages && bookReady && !isReflowing ? "visible" : "hidden",
             }}
           >
             {pages.map((page, idx) => {
