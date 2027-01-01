@@ -49,6 +49,15 @@ export const HISTORY_CH_11_TO_15 = [
   </div>
 
   <h2 class="hand-sec">3. Lord Hardinge II (1910–1916) &amp; 3rd Delhi Durbar (12 Dec 1911)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Delhi Durbar (1911) & New Capital</div>
+  
+  <div class="hand-place-row">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/delhi-durbar-1911.jpg" alt="Delhi Durbar (1911)" loading="lazy" /><figcaption class="hand-place-cap">Delhi Durbar (1911) <span class="hand-place-sub">&mdash; Capital shifted to Delhi</span></figcaption></figure>
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/rashtrapati-bhavan.jpg" alt="Rashtrapati Bhavan" loading="lazy" /><figcaption class="hand-place-cap">Rashtrapati Bhavan <span class="hand-place-sub">&mdash; Former Viceroy's House</span></figcaption></figure>
+  </div>
+  </div>
+
   <table class="hand-table">
     <thead>
       <tr>
@@ -94,14 +103,7 @@ export const HISTORY_CH_11_TO_15 = [
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Delhi Durbar & New Capital</div>
   
-  <div class="hand-place-row">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/delhi-durbar-1911.jpg" alt="Delhi Durbar (1911)" loading="lazy" /><figcaption class="hand-place-cap">Delhi Durbar (1911) <span class="hand-place-sub">&mdash; Capital shifted to Delhi</span></figcaption></figure>
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/rashtrapati-bhavan.jpg" alt="Rashtrapati Bhavan" loading="lazy" /><figcaption class="hand-place-cap">Rashtrapati Bhavan <span class="hand-place-sub">&mdash; Former Viceroy's House</span></figcaption></figure>
-  </div>
-  </div>
 </div>`,
   },
   {
@@ -121,6 +123,16 @@ export const HISTORY_CH_11_TO_15 = [
   [[visual:history-map-revolutionary-centres]]
 
   <h2 class="hand-sec">1. Domestic Secret Societies (1897–1912)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Early Revolutionary & Cellular Jail</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/khudiram-bose.jpg" alt="Khudiram Bose" loading="lazy" /><div class="hand-portrait-cap">Khudiram Bose<span class="hand-portrait-sub">Muzaffarpur, 1908</span></div></div>
+  </div>
+  <div class="hand-place-row single">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/cellular-jail.jpg" alt="Cellular Jail, Andaman" loading="lazy" /><figcaption class="hand-place-cap">Cellular Jail, Andaman <span class="hand-place-sub">&mdash; Kala Pani</span></figcaption></figure>
+  </div>
+  </div>
+
   <table class="hand-table">
     <thead>
       <tr>
@@ -142,6 +154,13 @@ export const HISTORY_CH_11_TO_15 = [
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">2. Overseas Hubs &amp; Ghadar Party (1913)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Ghadar Party Founder</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/lala-hardayal.jpg" alt="Lala Hardayal" loading="lazy" /><div class="hand-portrait-cap">Lala Hardayal<span class="hand-portrait-sub">Ghadar Party, 1913</span></div></div>
+  </div>
+  </div>
+
       <ul class="hand-list hand-arrow">
         <li><strong>India House, London (1905):</strong> <em>Shyamji Krishna Varma</em> (journal: <em>Indian Sociologist</em>); <strong>Madan Lal Dhingra</strong> shot Curzon Wyllie (1909)</li>
         <li><strong>Paris / Stuttgart (1907):</strong> <mark class="hand-pink">Madame Bhikaji Cama</mark> unfurled early Indian tricolour at Stuttgart Socialist Congress</li>
@@ -188,18 +207,7 @@ export const HISTORY_CH_11_TO_15 = [
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Revolutionaries & Cellular Jail</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/khudiram-bose.jpg" alt="Khudiram Bose" loading="lazy" /><div class="hand-portrait-cap">Khudiram Bose<span class="hand-portrait-sub">Muzaffarpur, 1908</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/lala-hardayal.jpg" alt="Lala Hardayal" loading="lazy" /><div class="hand-portrait-cap">Lala Hardayal<span class="hand-portrait-sub">Ghadar Party, 1913</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bhagat-singh.jpg" alt="Bhagat Singh" loading="lazy" /><div class="hand-portrait-cap">Bhagat Singh<span class="hand-portrait-sub">HSRA</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/chandrashekhar-azad.jpg" alt="Chandrashekhar Azad" loading="lazy" /><div class="hand-portrait-cap">Chandrashekhar Azad<span class="hand-portrait-sub">HSRA</span></div></div>
-  </div>
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/cellular-jail.jpg" alt="Cellular Jail, Andaman" loading="lazy" /><figcaption class="hand-place-cap">Cellular Jail, Andaman <span class="hand-place-sub">&mdash; Kala Pani</span></figcaption></figure>
-  </div>
-  </div>
+  
 </div>`,
   },
   {
@@ -218,6 +226,14 @@ export const HISTORY_CH_11_TO_15 = [
     ],
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Home Rule League Movement (1916)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Home Rule League Leaders (1916)</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><div class="hand-portrait-cap">Annie Besant<span class="hand-portrait-sub">Madras / All-India</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="B. G. Tilak" loading="lazy" /><div class="hand-portrait-cap">B. G. Tilak<span class="hand-portrait-sub">Poona / Maharashtra</span></div></div>
+  </div>
+  </div>
+
   <p class="hand-note">Launched in <strong>response to World War I</strong> and inspired by the <strong>Irish Home Rule Movement</strong> (via <strong>Annie Besant</strong>). Core demands: <strong>Self-government within the British Empire</strong>, <strong>linguistic-based states</strong>, and <strong>education in vernacular languages</strong>.</p>
   <table class="hand-table">
     <thead>
@@ -260,6 +276,16 @@ export const HISTORY_CH_11_TO_15 = [
   </div>
 
   <h2 class="hand-sec">3. Gandhian Phase — Early Satyagrahas (1917–1918)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Mahatma Gandhi & Sabarmati Ashram</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/mahatma-gandhi.jpg" alt="Mahatma Gandhi" loading="lazy" /><div class="hand-portrait-cap">Mahatma Gandhi<span class="hand-portrait-sub">Champaran, 1917</span></div></div>
+  </div>
+  <div class="hand-place-row single">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/sabarmati-ashram.jpg" alt="Sabarmati Ashram, Ahmedabad" loading="lazy" /><figcaption class="hand-place-cap">Sabarmati Ashram, Ahmedabad <span class="hand-place-sub">&mdash; Gandhi's headquarters</span></figcaption></figure>
+  </div>
+  </div>
+
   [[visual:history-gandhi-early-satyagrahas]]
 
   <h3 class="hand-sub">3.1 Champaran Satyagraha (1917, Bihar)</h3>
@@ -287,17 +313,7 @@ export const HISTORY_CH_11_TO_15 = [
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Home Rule & Rise of Gandhi</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/mahatma-gandhi.jpg" alt="Mahatma Gandhi" loading="lazy" /><div class="hand-portrait-cap">Mahatma Gandhi<span class="hand-portrait-sub">Champaran, 1917</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><div class="hand-portrait-cap">Annie Besant<span class="hand-portrait-sub">Home Rule, 1916</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="B. G. Tilak" loading="lazy" /><div class="hand-portrait-cap">B. G. Tilak<span class="hand-portrait-sub">Home Rule, 1916</span></div></div>
-  </div>
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/sabarmati-ashram.jpg" alt="Sabarmati Ashram, Ahmedabad" loading="lazy" /><figcaption class="hand-place-cap">Sabarmati Ashram, Ahmedabad <span class="hand-place-sub">&mdash; Gandhi's headquarters</span></figcaption></figure>
-  </div>
-  </div>
+  
 </div>`,
   },
   {
@@ -336,6 +352,14 @@ export const HISTORY_CH_11_TO_15 = [
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">2. Jallianwala Bagh Massacre (13 April 1919)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Jallianwala Bagh Memorial</div>
+  
+  <div class="hand-place-row single">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/jallianwala-bagh.jpg" alt="Jallianwala Bagh, Amritsar" loading="lazy" /><figcaption class="hand-place-cap">Jallianwala Bagh, Amritsar <span class="hand-place-sub">&mdash; 13 April 1919 massacre memorial</span></figcaption></figure>
+  </div>
+  </div>
+
       <ul class="hand-list">
         <li><strong>Venue &amp; Day:</strong> Amritsar, Punjab on <strong>Baisakhi day</strong> (13 April 1919)</li>
         <li><strong>Trigger:</strong> Peaceful assembly protesting Rowlatt Act &amp; arrests of <mark>Dr. Saifuddin Kitchlew &amp; Dr. Satya Pal</mark></li>
@@ -402,13 +426,7 @@ export const HISTORY_CH_11_TO_15 = [
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Historic Memorial</div>
   
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/jallianwala-bagh.jpg" alt="Jallianwala Bagh, Amritsar" loading="lazy" /><figcaption class="hand-place-cap">Jallianwala Bagh, Amritsar <span class="hand-place-sub">&mdash; 13 April 1919 massacre memorial</span></figcaption></figure>
-  </div>
-  </div>
 </div>`,
   },
   {
@@ -430,6 +448,13 @@ export const HISTORY_CH_11_TO_15 = [
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Khilafat Movement (1919–1920)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Key Khilafat & INC Leader</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/abul-kalam-azad.jpg" alt="Maulana A. K. Azad" loading="lazy" /><div class="hand-portrait-cap">Maulana A. K. Azad<span class="hand-portrait-sub">Khilafat & INC</span></div></div>
+  </div>
+  </div>
+
       <ul class="hand-list hand-arrow">
         <li><strong>Trigger:</strong> Harsh post-WWI treatment of Turkey &amp; threat to the Ottoman Caliph (spiritual head of Muslims)</li>
         <li><strong>Leaders:</strong> <strong>Ali Brothers</strong> (<em>Shaukat Ali &amp; Muhammad Ali</em>), Maulana Azad, Hakim Ajmal Khan, Hasrat Mohani</li>
@@ -466,6 +491,13 @@ export const HISTORY_CH_11_TO_15 = [
   </div>
 
   <h2 class="hand-sec">4. Pro-Changers vs No-Changers &amp; Swaraj Party (1923)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Swaraj Party Founder (1923)</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/cr-das.jpg" alt="C. R. Das" loading="lazy" /><div class="hand-portrait-cap">C. R. Das<span class="hand-portrait-sub">Deshbandhu</span></div></div>
+  </div>
+  </div>
+
   <table class="hand-table">
     <thead>
       <tr>
@@ -514,13 +546,7 @@ export const HISTORY_CH_11_TO_15 = [
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Key Leaders</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/cr-das.jpg" alt="C. R. Das" loading="lazy" /><div class="hand-portrait-cap">C. R. Das<span class="hand-portrait-sub">Swaraj Party, 1923</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/abul-kalam-azad.jpg" alt="Maulana A. K. Azad" loading="lazy" /><div class="hand-portrait-cap">Maulana A. K. Azad<span class="hand-portrait-sub">Khilafat & INC</span></div></div>
-  </div>
-  </div>
+  
 </div>`,
   },
 ];

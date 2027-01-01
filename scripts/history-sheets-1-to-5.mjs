@@ -20,6 +20,13 @@ export const HISTORY_CH_1_TO_5 = [
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Why Europeans Came &amp; Vasco da Gama (1498)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Key Explorer</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/vasco-da-gama.jpg" alt="Vasco da Gama" loading="lazy" /><div class="hand-portrait-cap">Vasco da Gama<span class="hand-portrait-sub">Calicut, 1498</span></div></div>
+  </div>
+  </div>
+
       <ul class="hand-list hand-arrow">
         <li><strong>Trigger:</strong> Fall of <strong>Constantinople (1453)</strong> to Ottoman Turks blocked old land spice routes to Europe</li>
         <li><strong>1487–88:</strong> Portuguese sailor <strong>Bartolomeu Dias</strong> rounded the southern tip of Africa (<em>Cape of Good Hope</em>)</li>
@@ -197,12 +204,7 @@ export const HISTORY_CH_1_TO_5 = [
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Key Personality</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/vasco-da-gama.jpg" alt="Vasco da Gama" loading="lazy" /><div class="hand-portrait-cap">Vasco da Gama<span class="hand-portrait-sub">Calicut, 1498</span></div></div>
-  </div>
-  </div>
+  
 </div>`,
   },
 
@@ -400,6 +402,18 @@ export const HISTORY_CH_1_TO_5 = [
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">2. Battle of Plassey (23 June 1757)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Battle of Plassey (1757) — Key Figures & Site</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/siraj-ud-daulah.jpg" alt="Siraj-ud-Daulah" loading="lazy" /><div class="hand-portrait-cap">Siraj-ud-Daulah<span class="hand-portrait-sub">Nawab of Bengal</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/robert-clive.jpg" alt="Robert Clive" loading="lazy" /><div class="hand-portrait-cap">Robert Clive<span class="hand-portrait-sub">East India Company</span></div></div>
+  </div>
+  <div class="hand-place-row">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/battle-of-plassey.jpg" alt="Battle of Plassey (1757)" loading="lazy" /><figcaption class="hand-place-cap">Battle of Plassey (1757) <span class="hand-place-sub">&mdash; Robert Clive & Mir Jafar — painting</span></figcaption></figure>
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/fort-william-kolkata.jpg" alt="Fort William, Calcutta" loading="lazy" /><figcaption class="hand-place-cap">Fort William, Calcutta <span class="hand-place-sub">&mdash; 19th-century view</span></figcaption></figure>
+  </div>
+  </div>
+
       <ul class="hand-list hand-arrow">
         <li><strong>Immediate Causes:</strong> Misuse of duty-free passes (<em>dastaks</em>) by EIC servants · Unauthorized <strong>Fort William moat/fortification</strong> · <strong>Black Hole tragedy (20 June 1756)</strong></li>
         <li>Nawab <strong>Siraj-ud-Daulah</strong> vs <mark>Robert Clive</mark> (River Bhagirathi, near Murshidabad)</li>
@@ -516,17 +530,7 @@ export const HISTORY_CH_1_TO_5 = [
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Key Figures & Historic Sites</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/siraj-ud-daulah.jpg" alt="Siraj-ud-Daulah" loading="lazy" /><div class="hand-portrait-cap">Siraj-ud-Daulah<span class="hand-portrait-sub">Nawab of Bengal</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/robert-clive.jpg" alt="Robert Clive" loading="lazy" /><div class="hand-portrait-cap">Robert Clive<span class="hand-portrait-sub">Battle of Plassey</span></div></div>
-  </div>
-  <div class="hand-place-row">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/battle-of-plassey.jpg" alt="Battle of Plassey (1757)" loading="lazy" /><figcaption class="hand-place-cap">Battle of Plassey (1757) <span class="hand-place-sub">&mdash; Robert Clive & Mir Jafar — painting</span></figcaption></figure>
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/fort-william-kolkata.jpg" alt="Fort William, Calcutta" loading="lazy" /><figcaption class="hand-place-cap">Fort William, Calcutta <span class="hand-place-sub">&mdash; 19th-century view</span></figcaption></figure>
-  </div>
-  </div>
+  
 </div>`,
   },
 
@@ -581,6 +585,14 @@ export const HISTORY_CH_1_TO_5 = [
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Anglo-Mysore Wars (1767–1799) — Empire Background</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Mysore Rulers</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/hyder-ali.jpg" alt="Hyder Ali" loading="lazy" /><div class="hand-portrait-cap">Hyder Ali<span class="hand-portrait-sub">Mysore</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/tipu-sultan.jpg" alt="Tipu Sultan" loading="lazy" /><div class="hand-portrait-cap">Tipu Sultan<span class="hand-portrait-sub">Tiger of Mysore</span></div></div>
+  </div>
+  </div>
+
       <ul class="hand-list hand-arrow">
         <li>Ruled by the Hindu <strong>Wodeyar dynasty</strong> (after Vijayanagara declined) &middot; capital: <strong>Seringapatam (Srirangapatna)</strong></li>
         <li><strong>Hyder Ali (1761–1782):</strong> Started as a soldier, became <em>de facto</em> ruler in <strong>1761</strong>; built a modern arms factory at <strong>Dindigul (TN)</strong> with <strong>French</strong> help</li>
@@ -800,6 +812,13 @@ export const HISTORY_CH_1_TO_5 = [
   </table>
 
   <h2 class="hand-sec">5. Anglo-Sikh Wars (1845–1849) — Fall of Punjab</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">Sikh Empire</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/ranjit-singh.jpg" alt="Maharaja Ranjit Singh" loading="lazy" /><div class="hand-portrait-cap">Maharaja Ranjit Singh<span class="hand-portrait-sub">Sher-e-Punjab</span></div></div>
+  </div>
+  </div>
+
   <p style="font-size:13px;margin:0 0 8px;color:#334155;"><strong>Empire Background:</strong> <strong>Maharaja Ranjit Singh</strong> (<em>Sukerchakia Misl</em>, &ldquo;Lion of Punjab&rdquo;) united the 12 Sikh misls, built the modern army <em>Fauj-i-Khas</em> (with French officers), capital: <strong>Lahore</strong> (religious: <strong>Amritsar</strong>), and signed the <strong>Treaty of Amritsar (1809)</strong> making <strong>River Sutlej</strong> the British–Sikh boundary. After his death (<strong>1839</strong>), chaos broke out around minor <strong>Maharaja Duleep Singh</strong> &amp; <strong>Rani Jindan</strong>.</p>
   <table class="hand-table">
     <thead>
@@ -875,14 +894,7 @@ export const HISTORY_CH_1_TO_5 = [
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Key Rulers</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/hyder-ali.jpg" alt="Hyder Ali" loading="lazy" /><div class="hand-portrait-cap">Hyder Ali<span class="hand-portrait-sub">Mysore</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/tipu-sultan.jpg" alt="Tipu Sultan" loading="lazy" /><div class="hand-portrait-cap">Tipu Sultan<span class="hand-portrait-sub">Tiger of Mysore</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/ranjit-singh.jpg" alt="Maharaja Ranjit Singh" loading="lazy" /><div class="hand-portrait-cap">Maharaja Ranjit Singh<span class="hand-portrait-sub">Sikh Empire</span></div></div>
-  </div>
-  </div>
+  
 </div>`,
   },
 

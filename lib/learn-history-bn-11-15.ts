@@ -42,6 +42,15 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   </div>
 
   <h2 class="hand-sec">3. Lord Hardinge II (1910–1916) &amp; 3rd Delhi Durbar (12 Dec 1911)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">দিল্লি দরবার (1911) ও নতুন রাজধানী</div>
+  
+  <div class="hand-place-row">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/delhi-durbar-1911.jpg" alt="Delhi Durbar (1911)" loading="lazy" /><figcaption class="hand-place-cap">Delhi Durbar (1911) <span class="hand-place-sub">&mdash; Capital shifted to Delhi</span></figcaption></figure>
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/rashtrapati-bhavan.jpg" alt="Rashtrapati Bhavan" loading="lazy" /><figcaption class="hand-place-cap">Rashtrapati Bhavan <span class="hand-place-sub">&mdash; Former Viceroy's House</span></figcaption></figure>
+  </div>
+  </div>
+
   <table class="hand-table">
     <thead>
       <tr>
@@ -87,14 +96,7 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">দিল্লি দরবার ও নতুন রাজধানী</div>
   
-  <div class="hand-place-row">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/delhi-durbar-1911.jpg" alt="Delhi Durbar (1911)" loading="lazy" /><figcaption class="hand-place-cap">Delhi Durbar (1911) <span class="hand-place-sub">&mdash; Capital shifted to Delhi</span></figcaption></figure>
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/rashtrapati-bhavan.jpg" alt="Rashtrapati Bhavan" loading="lazy" /><figcaption class="hand-place-cap">Rashtrapati Bhavan <span class="hand-place-sub">&mdash; Former Viceroy's House</span></figcaption></figure>
-  </div>
-  </div>
 </div>`,
     keyTakeaways: [
       "Morley–Minto Reforms (1909) মুসলিমদের জন্য পৃথক নির্বাচন চালু করে; Lord Minto হন 'Father of Communal Electorate'।",
@@ -112,6 +114,16 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   [[visual:history-map-revolutionary-centres]]
 
   <h2 class="hand-sec">1. Domestic Secret Societies (1897–1912)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">প্রারম্ভিক বিপ্লবী ও সেলুলার জেল</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/khudiram-bose.jpg" alt="Khudiram Bose" loading="lazy" /><div class="hand-portrait-cap">Khudiram Bose<span class="hand-portrait-sub">Muzaffarpur, 1908</span></div></div>
+  </div>
+  <div class="hand-place-row single">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/cellular-jail.jpg" alt="Cellular Jail, Andaman" loading="lazy" /><figcaption class="hand-place-cap">Cellular Jail, Andaman <span class="hand-place-sub">&mdash; Kala Pani</span></figcaption></figure>
+  </div>
+  </div>
+
   <table class="hand-table">
     <thead>
       <tr>
@@ -133,6 +145,13 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">2. Overseas Hubs &amp; Ghadar Party (1913)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">গদর পার্টির প্রতিষ্ঠাতা</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/lala-hardayal.jpg" alt="Lala Hardayal" loading="lazy" /><div class="hand-portrait-cap">Lala Hardayal<span class="hand-portrait-sub">Ghadar Party, 1913</span></div></div>
+  </div>
+  </div>
+
       <ul class="hand-list hand-arrow">
         <li><strong>India House, London (1905):</strong> <em>Shyamji Krishna Varma</em> (পত্রিকা: <em>Indian Sociologist</em>); <strong>Madan Lal Dhingra</strong> Curzon Wyllie-কে হত্যা করেন (1909)</li>
         <li><strong>Paris / Stuttgart (1907):</strong> <mark class="hand-pink">Madame Bhikaji Cama</mark> স্টুটগার্ট সম্মেলনে প্রথম ভারতের পতাকা উত্তোলন করেন</li>
@@ -179,18 +198,7 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">বিপ্লবী ও সেলুলার জেল</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/khudiram-bose.jpg" alt="Khudiram Bose" loading="lazy" /><div class="hand-portrait-cap">Khudiram Bose<span class="hand-portrait-sub">Muzaffarpur, 1908</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/lala-hardayal.jpg" alt="Lala Hardayal" loading="lazy" /><div class="hand-portrait-cap">Lala Hardayal<span class="hand-portrait-sub">Ghadar Party, 1913</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bhagat-singh.jpg" alt="Bhagat Singh" loading="lazy" /><div class="hand-portrait-cap">Bhagat Singh<span class="hand-portrait-sub">HSRA</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/chandrashekhar-azad.jpg" alt="Chandrashekhar Azad" loading="lazy" /><div class="hand-portrait-cap">Chandrashekhar Azad<span class="hand-portrait-sub">HSRA</span></div></div>
-  </div>
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/cellular-jail.jpg" alt="Cellular Jail, Andaman" loading="lazy" /><figcaption class="hand-place-cap">Cellular Jail, Andaman <span class="hand-place-sub">&mdash; Kala Pani</span></figcaption></figure>
-  </div>
-  </div>
+  
 </div>`,
     keyTakeaways: [
       "সঠিক ক্রম: Mitra Mela (1899) → Anushilan Samiti (1902) → Abhinav Bharat (1904) → India House (1905) → Ghadar Party (1913)।",
@@ -206,6 +214,14 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
       "তিলক ও অ্যানি বেসান্তের Home Rule League (1916), Lucknow Pact (1916), গান্ধীজির প্রত্যাবর্তন (9 Jan 1915) এবং প্রথম তিনটি সত্যাগ্রহ — Champaran, Ahmedabad ও Kheda।",
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Home Rule League Movement (1916)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">হোম রুল লিগের নেতা (1916)</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><div class="hand-portrait-cap">Annie Besant<span class="hand-portrait-sub">Madras / All-India</span></div></div>
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="B. G. Tilak" loading="lazy" /><div class="hand-portrait-cap">B. G. Tilak<span class="hand-portrait-sub">Poona / Maharashtra</span></div></div>
+  </div>
+  </div>
+
   <p class="hand-note"><strong>প্রথম বিশ্বযুদ্ধের (WWI)</strong> প্রতিক্রিয়ায় এবং <strong>আইরিশ Home Rule আন্দোলনের</strong> অনুপ্রেরণায় (<strong>Annie Besant</strong>) শুরু। মূল দাবি: <strong>ব্রিটিশ সাম্রাজ্যের অধীনে স্বশাসন</strong>, <strong>ভাষাভিত্তিক রাজ্য</strong> এবং <strong>মাতৃভাষায় শিক্ষা</strong>।</p>
   <table class="hand-table">
     <thead>
@@ -248,6 +264,16 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   </div>
 
   <h2 class="hand-sec">3. Gandhian Phase — Early Satyagrahas (1917–1918)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">মহাত্মা গান্ধী ও সবরমতী আশ্রম</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/mahatma-gandhi.jpg" alt="Mahatma Gandhi" loading="lazy" /><div class="hand-portrait-cap">Mahatma Gandhi<span class="hand-portrait-sub">Champaran, 1917</span></div></div>
+  </div>
+  <div class="hand-place-row single">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/sabarmati-ashram.jpg" alt="Sabarmati Ashram, Ahmedabad" loading="lazy" /><figcaption class="hand-place-cap">Sabarmati Ashram, Ahmedabad <span class="hand-place-sub">&mdash; Gandhi's headquarters</span></figcaption></figure>
+  </div>
+  </div>
+
   [[visual:history-gandhi-early-satyagrahas]]
 
   <h3 class="hand-sub">3.1 Champaran Satyagraha (1917, বিহার)</h3>
@@ -275,17 +301,7 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">হোম রুল ও গান্ধীজির উত্থান</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/mahatma-gandhi.jpg" alt="Mahatma Gandhi" loading="lazy" /><div class="hand-portrait-cap">Mahatma Gandhi<span class="hand-portrait-sub">Champaran, 1917</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><div class="hand-portrait-cap">Annie Besant<span class="hand-portrait-sub">Home Rule, 1916</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="B. G. Tilak" loading="lazy" /><div class="hand-portrait-cap">B. G. Tilak<span class="hand-portrait-sub">Home Rule, 1916</span></div></div>
-  </div>
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/sabarmati-ashram.jpg" alt="Sabarmati Ashram, Ahmedabad" loading="lazy" /><figcaption class="hand-place-cap">Sabarmati Ashram, Ahmedabad <span class="hand-place-sub">&mdash; Gandhi's headquarters</span></figcaption></figure>
-  </div>
-  </div>
+  
 </div>`,
     keyTakeaways: [
       "1916 সালে দুটি Home Rule League: তিলক (এপ্রিল, বেলগাঁও) ও অ্যানি বেসান্ত (সেপ্টেম্বর, মাদ্রাজ)।",
@@ -322,6 +338,14 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">2. Jallianwala Bagh Massacre (13 April 1919)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">জালিয়ানওয়ালাবাগ স্মারক</div>
+  
+  <div class="hand-place-row single">
+    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/jallianwala-bagh.jpg" alt="Jallianwala Bagh, Amritsar" loading="lazy" /><figcaption class="hand-place-cap">Jallianwala Bagh, Amritsar <span class="hand-place-sub">&mdash; 13 April 1919 massacre memorial</span></figcaption></figure>
+  </div>
+  </div>
+
       <ul class="hand-list">
         <li><strong>স্থান ও দিন:</strong> অমৃতসর, পাঞ্জাব — <strong>বৈশাখী উৎসবের দিনে</strong> (13 April 1919)</li>
         <li><strong>কারণ:</strong> Rowlatt Act ও <mark>Dr. Saifuddin Kitchlew ও Dr. Satya Pal</mark>-এর গ্রেফতারের প্রতিবাদে শান্তিপূর্ণ সমাবেশ</li>
@@ -388,13 +412,7 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">ঐতিহাসিক স্মারক</div>
   
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/jallianwala-bagh.jpg" alt="Jallianwala Bagh, Amritsar" loading="lazy" /><figcaption class="hand-place-cap">Jallianwala Bagh, Amritsar <span class="hand-place-sub">&mdash; 13 April 1919 massacre memorial</span></figcaption></figure>
-  </div>
-  </div>
 </div>`,
     keyTakeaways: [
       "Rowlatt Act (1919) বিনা বিচারে 2 বছর আটক রাখার ক্ষমতা দেয় — 'Black Act' নামে পরিচিত।",
@@ -414,6 +432,13 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Khilafat Movement (1919–1920)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">খিলাফত ও কংগ্রেস নেতা</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/abul-kalam-azad.jpg" alt="Maulana A. K. Azad" loading="lazy" /><div class="hand-portrait-cap">Maulana A. K. Azad<span class="hand-portrait-sub">Khilafat & INC</span></div></div>
+  </div>
+  </div>
+
       <ul class="hand-list hand-arrow">
         <li><strong>কারণ:</strong> প্রথম বিশ্বযুদ্ধের পর তুরস্ক ও খলিফার মর্যাদার ওপর আঘাত</li>
         <li><strong>নেতৃবৃন্দ:</strong> <strong>আলি ভ্রাতৃদ্বয়</strong> (<em>শওকত ও মহম্মদ আলি</em>), মৌলানা আজাদ, হাকিম আজমল খান</li>
@@ -450,6 +475,13 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   </div>
 
   <h2 class="hand-sec">4. Pro-Changers vs No-Changers &amp; Swaraj Party (1923)</h2>
+  <div class="hand-gallery">
+    <div class="hand-gallery-title">স্বরাজ পার্টির প্রতিষ্ঠাতা (1923)</div>
+  <div class="hand-gallery-row">
+    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/cr-das.jpg" alt="C. R. Das" loading="lazy" /><div class="hand-portrait-cap">C. R. Das<span class="hand-portrait-sub">Deshbandhu</span></div></div>
+  </div>
+  </div>
+
   <table class="hand-table">
     <thead>
       <tr>
@@ -498,13 +530,7 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">প্রধান নেতৃবৃন্দ</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/cr-das.jpg" alt="C. R. Das" loading="lazy" /><div class="hand-portrait-cap">C. R. Das<span class="hand-portrait-sub">Swaraj Party, 1923</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/abul-kalam-azad.jpg" alt="Maulana A. K. Azad" loading="lazy" /><div class="hand-portrait-cap">Maulana A. K. Azad<span class="hand-portrait-sub">Khilafat & INC</span></div></div>
-  </div>
-  </div>
+  
 </div>`,
     keyTakeaways: [
       "খিলাফত ও অসহযোগ আন্দোলন 1920 সালে একত্রিত হয় এবং নাগপুর অধিবেশনে অনুমোদিত হয়।",
