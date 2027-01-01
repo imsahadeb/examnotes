@@ -1,3 +1,4 @@
+import { getGeneratedPyqTestById } from "@/lib/learn-progress-db";
 import {
   getCachedLearningChapters,
   getCachedLearningModules,
@@ -20,7 +21,20 @@ export interface BuiltExamQuestion {
   bnOptions?: string[];
   bnExplanation?: string;
   examTag?: string;
+  examName?: string;
+  examYear?: string;
+  examShift?: string;
+  paperUrl?: string;
   chapterTitle: string;
+}
+
+function buildVerifyPaperUrl(
+  examTag: string | undefined,
+  question: string
+): string {
+  const shortQ = question.replace(/\s+/g, " ").trim().split(" ").slice(0, 14).join(" ");
+  const query = [examTag || "", shortQ, "question paper"].filter(Boolean).join(" ");
+  return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
 }
 
 export interface BuiltExamPaper {
@@ -63,6 +77,54 @@ export async function buildExamPaperById(
   testId: string,
   seed?: string
 ): Promise<BuiltExamPaper | null> {
+  if (testId.startsWith("pyq-")) {
+    const record = await getGeneratedPyqTestById(testId);
+    if (!record) return null;
+    const isPyq = record.testKind !== "practice";
+    const sectionName = record.examTag || (isPyq ? "PYQ" : "Practice");
+    const meta: TestSeriesCatalogItem = {
+      id: record.id,
+      kind: "subject",
+      title: record.title,
+      subtitle: `${record.questionCount} ${isPyq ? "Previous Year Questions" : "Practice Questions"}`,
+      examTag: record.examTag,
+      questionCount: record.questionCount,
+      maxMarks: record.maxMarks,
+      durationMinutes: record.durationMinutes,
+      positiveMark: record.positiveMark,
+      negativeMark: record.negativeMark,
+      languages: record.languages.includes("বাংলা") ? ["EN", "BN"] : ["EN"],
+      sections: [{ name: sectionName, moduleId: record.moduleId, questions: record.questionCount }],
+      ready: true,
+    };
+    const questions: BuiltExamQuestion[] = record.questions.map((q, idx) => ({
+      id: q.id,
+      sectionIndex: 0,
+      sectionName,
+      questionNumber: idx + 1,
+      question: q.question,
+      options: q.options,
+      correctIndex: q.correctIndex,
+      explanation: q.explanation,
+      bnQuestion: q.bnQuestion,
+      bnOptions: q.bnOptions,
+      bnExplanation: q.bnExplanation,
+      examTag: q.examTag || record.examTag,
+      examName: q.examName,
+      examYear: q.examYear,
+      examShift: q.examShift,
+      paperUrl: isPyq
+        ? q.paperUrl || buildVerifyPaperUrl(q.examTag || record.examTag, q.question)
+        : undefined,
+      chapterTitle: record.chapterTitle || record.title,
+    }));
+    return {
+      meta,
+      sections: [{ name: sectionName, count: questions.length }],
+      questions,
+    };
+  }
+
   const [modules, chapters] = await Promise.all([
     getCachedLearningModules(),
     getCachedLearningChapters(),

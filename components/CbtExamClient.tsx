@@ -12,6 +12,7 @@ import {
   ChevronRight,
   ChevronUp,
   Clock,
+  ExternalLink,
   Eye,
   Flag,
   Info,
@@ -58,6 +59,10 @@ interface SafeQuestion {
   bnQuestion?: string;
   bnOptions?: string[];
   examTag?: string;
+  examName?: string;
+  examYear?: string;
+  examShift?: string;
+  paperUrl?: string;
 }
 
 interface TestMeta {
@@ -117,6 +122,11 @@ interface SolutionRow {
   isAttempted: boolean;
   explanation: string;
   bnExplanation?: string;
+  examTag?: string;
+  examName?: string;
+  examYear?: string;
+  examShift?: string;
+  paperUrl?: string;
   chapterTitle: string;
   timeSpentSec?: number;
 }
@@ -1245,9 +1255,21 @@ export function CbtExamClient({ testId }: { testId: string }) {
                     -{meta.negativeMark}
                   </span>
                   {currentQ.examTag && (
-                    <span className="rounded bg-[#f8fafc] px-2 py-0.5 text-[11px] text-[#64748b]">
+                    <span className="rounded border border-[#cbd5e1] bg-[#f8fafc] px-2 py-0.5 text-[11px] font-medium text-[#475569]">
                       {currentQ.examTag}
                     </span>
+                  )}
+                  {currentQ.paperUrl && (
+                    <a
+                      href={currentQ.paperUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Cross-verify this question paper online"
+                      className="inline-flex items-center gap-1 rounded border border-[#bfdbfe] bg-[#eff6ff] px-2 py-0.5 text-[11px] font-semibold text-[#1e3a8a] transition hover:bg-[#1e3a8a] hover:text-white"
+                    >
+                      <span>Verify Paper</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
                   )}
                 </div>
 
@@ -2373,11 +2395,29 @@ export function CbtExamClient({ testId }: { testId: string }) {
                             {String.fromCharCode(65 + activeSol.correctIndex)}. {qOpts[activeSol.correctIndex]}
                           </strong>
                         </div>
-                        {activeSol.chapterTitle && (
-                          <span className="rounded border border-[#cbd5e1] bg-white px-2.5 py-0.5 text-[12px] font-semibold text-[#1e3a8a]">
-                            Chapter: {activeSol.chapterTitle}
-                          </span>
-                        )}
+                        <div className="flex flex-wrap items-center gap-2">
+                          {activeSol.examTag && (
+                            <span className="rounded border border-[#cbd5e1] bg-[#f8fafc] px-2 py-0.5 text-[11.5px] font-medium text-[#475569]">
+                              {activeSol.examTag}
+                            </span>
+                          )}
+                          {activeSol.paperUrl && (
+                            <a
+                              href={activeSol.paperUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded border border-[#bfdbfe] bg-[#eff6ff] px-2 py-0.5 text-[11.5px] font-semibold text-[#1e3a8a] transition hover:bg-[#1e3a8a] hover:text-white"
+                            >
+                              <span>Verify Paper</span>
+                              <ExternalLink className="h-3 w-3" />
+                            </a>
+                          )}
+                          {activeSol.chapterTitle && (
+                            <span className="rounded border border-[#cbd5e1] bg-white px-2.5 py-0.5 text-[12px] font-semibold text-[#1e3a8a]">
+                              Chapter: {activeSol.chapterTitle}
+                            </span>
+                          )}
+                        </div>
                       </div>
                       {qExp ? (
                         <div>

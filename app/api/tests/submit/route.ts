@@ -104,6 +104,11 @@ export async function POST(req: Request) {
         isAttempted,
         explanation: q.explanation,
         bnExplanation: q.bnExplanation,
+        examTag: q.examTag,
+        examName: q.examName,
+        examYear: q.examYear,
+        examShift: q.examShift,
+        paperUrl: q.paperUrl,
         chapterTitle: q.chapterTitle,
         timeSpentSec: Math.round(Number(questionTimes?.[q.id] ?? 0)),
       };

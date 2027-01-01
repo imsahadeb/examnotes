@@ -1137,6 +1137,12 @@ export function ProgressDashboardClient({
           <TestSeriesSection
             seriesList={testSeries}
             testCounts={testCounts}
+            chapters={chapters.map((c) => ({
+              id: c.id,
+              moduleId: c.moduleId,
+              chapterNumber: c.chapterNumber,
+              title: c.title,
+            }))}
             enrolledModuleIds={
               new Set(subjectRows.filter((s) => s.enrolled).map((s) => s.id))
             }

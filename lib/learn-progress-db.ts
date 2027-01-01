@@ -33,6 +33,8 @@ export async function ensureLearnProgressSchema(): Promise<void> {
             email_verified TIMESTAMPTZ,
             role TEXT NOT NULL DEFAULT 'user',
             is_blocked BOOLEAN NOT NULL DEFAULT FALSE,
+            can_generate_pyq BOOLEAN NOT NULL DEFAULT FALSE,
+            gemini_api_key_enc TEXT NOT NULL DEFAULT '',
             provider TEXT NOT NULL,
             provider_account_id TEXT NOT NULL,
             created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -50,6 +52,12 @@ export async function ensureLearnProgressSchema(): Promise<void> {
 
           ALTER TABLE public.auth_users
             ADD COLUMN IF NOT EXISTS is_blocked BOOLEAN NOT NULL DEFAULT FALSE;
+
+          ALTER TABLE public.auth_users
+            ADD COLUMN IF NOT EXISTS can_generate_pyq BOOLEAN NOT NULL DEFAULT FALSE;
+
+          ALTER TABLE public.auth_users
+            ADD COLUMN IF NOT EXISTS gemini_api_key_enc TEXT NOT NULL DEFAULT '';
 
           CREATE TABLE IF NOT EXISTS public.auth_tokens (
             token_hash TEXT PRIMARY KEY,
@@ -512,6 +520,8 @@ export async function listUsersForAdmin(query?: string): Promise<AdminUserRow[]>
       provider: string;
       role: string;
       is_blocked: boolean;
+      can_generate_pyq: boolean;
+      has_own_gemini_key: boolean;
       email_verified: string | null;
       created_at: string;
       last_login_at: string;
@@ -527,6 +537,8 @@ export async function listUsersForAdmin(query?: string): Promise<AdminUserRow[]>
          u.provider,
          u.role,
          u.is_blocked,
+         COALESCE(u.can_generate_pyq, FALSE) AS can_generate_pyq,
+         (COALESCE(u.gemini_api_key_enc, '') <> '') AS has_own_gemini_key,
          u.email_verified,
          u.created_at,
          u.last_login_at,
@@ -557,6 +569,8 @@ export async function listUsersForAdmin(query?: string): Promise<AdminUserRow[]>
       provider: r.provider,
       role: r.role === "admin" ? "admin" : "user",
       isBlocked: Boolean(r.is_blocked),
+      canGeneratePyq: Boolean(r.can_generate_pyq),
+      hasOwnGeminiKey: Boolean(r.has_own_gemini_key),
       emailVerified: Boolean(r.email_verified),
       createdAt: String(r.created_at),
       lastLoginAt: String(r.last_login_at),
@@ -620,6 +634,7 @@ export async function updateUserByAdmin(
     name?: string;
     email?: string;
     isBlocked?: boolean;
+    canGeneratePyq?: boolean;
     role?: "user" | "admin";
     verifyEmail?: boolean;
   }
@@ -654,6 +669,10 @@ export async function updateUserByAdmin(
     if (patch.isBlocked !== undefined) {
       sets.push(`is_blocked = $${idx++}`);
       values.push(patch.isBlocked);
+    }
+    if (patch.canGeneratePyq !== undefined) {
+      sets.push(`can_generate_pyq = $${idx++}`);
+      values.push(patch.canGeneratePyq);
     }
     if (patch.role !== undefined) {
       sets.push(`role = $${idx++}`);
@@ -2553,4 +2572,506 @@ export async function deleteGeminiModelUsage(model: string): Promise<void> {
     await pool.query(`DELETE FROM public.gemini_model_usage WHERE model = $1`, [clean]);
     await pool.query(`DELETE FROM public.gemini_model_limits WHERE model = $1`, [clean]);
   });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Per-User Encrypted Gemini API Key + Global Generated PYQ Tests             */
+/* -------------------------------------------------------------------------- */
+
+function maskApiKey(raw: string): string {
+  const s = raw.trim();
+  if (!s) return "";
+  if (s.length <= 8) return "••••";
+  return `${s.slice(0, 4)}••••${s.slice(-4)}`;
+}
+
+async function deriveUserKeyCipher(): Promise<Buffer> {
+  const secret = await getOrCreateAuthSecret();
+  return crypto.createHash("sha256").update(`pyq-key:${secret}`).digest();
+}
+
+async function encryptUserApiKey(plain: string): Promise<string> {
+  const key = await deriveUserKeyCipher();
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+  const enc = Buffer.concat([cipher.update(plain, "utf8"), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return `v1:${iv.toString("base64url")}:${tag.toString("base64url")}:${enc.toString("base64url")}`;
+}
+
+async function decryptUserApiKey(stored: string): Promise<string> {
+  if (!stored || !stored.startsWith("v1:")) return "";
+  const parts = stored.split(":");
+  if (parts.length !== 4) return "";
+  try {
+    const key = await deriveUserKeyCipher();
+    const iv = Buffer.from(parts[1], "base64url");
+    const tag = Buffer.from(parts[2], "base64url");
+    const enc = Buffer.from(parts[3], "base64url");
+    const decipher = crypto.createDecipheriv("aes-256-gcm", key, iv);
+    decipher.setAuthTag(tag);
+    return Buffer.concat([decipher.update(enc), decipher.final()]).toString("utf8");
+  } catch {
+    return "";
+  }
+}
+
+export interface UserPyqAccess {
+  isAdmin: boolean;
+  canGeneratePyq: boolean;
+  canUseSiteKey: boolean;
+  hasOwnKey: boolean;
+  ownKeyMask: string;
+  ownKeyDecrypted: string;
+}
+
+export async function getUserPyqAccess(userId: string): Promise<UserPyqAccess | null> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query<{
+      role: string;
+      can_generate_pyq: boolean;
+      gemini_api_key_enc: string;
+    }>(
+      `SELECT role, COALESCE(can_generate_pyq, FALSE) AS can_generate_pyq, COALESCE(gemini_api_key_enc, '') AS gemini_api_key_enc
+         FROM public.auth_users
+        WHERE id = $1
+        LIMIT 1`,
+      [userId]
+    )
+  );
+  const row = res.rows[0];
+  if (!row) return null;
+  const isAdmin = row.role === "admin";
+  const canGeneratePyq = Boolean(row.can_generate_pyq);
+  const ownKeyDecrypted = row.gemini_api_key_enc
+    ? await decryptUserApiKey(row.gemini_api_key_enc)
+    : "";
+  return {
+    isAdmin,
+    canGeneratePyq,
+    canUseSiteKey: isAdmin || canGeneratePyq,
+    hasOwnKey: Boolean(ownKeyDecrypted),
+    ownKeyMask: ownKeyDecrypted ? maskApiKey(ownKeyDecrypted) : "",
+    ownKeyDecrypted,
+  };
+}
+
+export async function saveUserGeminiKey(
+  userId: string,
+  apiKey: string | null
+): Promise<{ hasOwnKey: boolean; ownKeyMask: string }> {
+  await ensureLearnProgressSchema();
+  const pool = getPool();
+  if (!apiKey || !apiKey.trim()) {
+    await withDbRetry(() =>
+      pool.query(
+        `UPDATE public.auth_users SET gemini_api_key_enc = '' WHERE id = $1`,
+        [userId]
+      )
+    );
+    return { hasOwnKey: false, ownKeyMask: "" };
+  }
+  const clean = apiKey.trim();
+  const enc = await encryptUserApiKey(clean);
+  await withDbRetry(() =>
+    pool.query(
+      `UPDATE public.auth_users SET gemini_api_key_enc = $2 WHERE id = $1`,
+      [userId, enc]
+    )
+  );
+  return { hasOwnKey: true, ownKeyMask: maskApiKey(clean) };
+}
+
+export interface StoredPyqQuestion {
+  id: string;
+  question: string;
+  options: [string, string, string, string];
+  correctIndex: number;
+  explanation: string;
+  bnQuestion?: string;
+  bnOptions?: [string, string, string, string];
+  bnExplanation?: string;
+  examTag?: string;
+  examName?: string;
+  examYear?: string;
+  examShift?: string;
+  paperUrl?: string;
+}
+
+export interface GeneratedPyqTestRecord {
+  id: string;
+  moduleId: string;
+  moduleSlug: string;
+  testKind: "pyq" | "practice";
+  scope: "subject" | "chapter" | "exam";
+  chapterId: string | null;
+  chapterTitle: string | null;
+  title: string;
+  examTag: string;
+  questionCount: number;
+  targetCount: number;
+  durationMinutes: number;
+  maxMarks: number;
+  positiveMark: number;
+  negativeMark: number;
+  languages: string[];
+  noveltyPct: number;
+  createdByUserId: string | null;
+  questions: StoredPyqQuestion[];
+  createdAt: string;
+}
+
+let pyqTestsSchemaReady: Promise<void> | null = null;
+async function ensureGeneratedPyqSchema(): Promise<void> {
+  if (!pyqTestsSchemaReady) {
+    pyqTestsSchemaReady = (async () => {
+      const pool = getPool();
+      await withDbRetry(() =>
+        pool.query(`
+          CREATE TABLE IF NOT EXISTS public.generated_pyq_tests (
+            id TEXT PRIMARY KEY,
+            module_id TEXT NOT NULL,
+            module_slug TEXT NOT NULL,
+            test_kind TEXT NOT NULL DEFAULT 'pyq',
+            scope TEXT NOT NULL DEFAULT 'subject',
+            chapter_id TEXT,
+            chapter_title TEXT,
+            title TEXT NOT NULL,
+            exam_tag TEXT NOT NULL DEFAULT 'PYQ',
+            question_count INT NOT NULL,
+            target_count INT,
+            duration_minutes INT NOT NULL,
+            max_marks NUMERIC(8,2) NOT NULL,
+            positive_mark NUMERIC(5,2) NOT NULL DEFAULT 1,
+            negative_mark NUMERIC(5,2) NOT NULL DEFAULT 0.25,
+            languages TEXT[] NOT NULL DEFAULT ARRAY['English'],
+            novelty_pct INT NOT NULL DEFAULT 100,
+            created_by_user_id TEXT,
+            questions_json JSONB NOT NULL,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+          );
+
+          ALTER TABLE public.generated_pyq_tests
+            ADD COLUMN IF NOT EXISTS test_kind TEXT NOT NULL DEFAULT 'pyq';
+          ALTER TABLE public.generated_pyq_tests
+            ADD COLUMN IF NOT EXISTS scope TEXT NOT NULL DEFAULT 'subject';
+          ALTER TABLE public.generated_pyq_tests
+            ADD COLUMN IF NOT EXISTS chapter_id TEXT;
+          ALTER TABLE public.generated_pyq_tests
+            ADD COLUMN IF NOT EXISTS chapter_title TEXT;
+          ALTER TABLE public.generated_pyq_tests
+            ADD COLUMN IF NOT EXISTS target_count INT;
+          ALTER TABLE public.generated_pyq_tests
+            ADD COLUMN IF NOT EXISTS positive_mark NUMERIC(5,2) NOT NULL DEFAULT 1;
+          ALTER TABLE public.generated_pyq_tests
+            ADD COLUMN IF NOT EXISTS negative_mark NUMERIC(5,2) NOT NULL DEFAULT 0.25;
+          ALTER TABLE public.generated_pyq_tests
+            ALTER COLUMN max_marks TYPE NUMERIC(8,2) USING max_marks::numeric(8,2);
+
+          CREATE INDEX IF NOT EXISTS idx_generated_pyq_module
+            ON public.generated_pyq_tests (module_id, created_at DESC);
+        `)
+      );
+    })().catch((err) => {
+      pyqTestsSchemaReady = null;
+      throw err;
+    });
+  }
+  await pyqTestsSchemaReady;
+}
+
+const PYQ_SELECT_COLS = `id, module_id, module_slug, test_kind, scope, chapter_id, chapter_title, title, exam_tag, question_count, target_count, duration_minutes, max_marks, positive_mark, negative_mark, languages, novelty_pct, created_by_user_id, questions_json, created_at`;
+
+function mapPyqRow(r: {
+  id: string;
+  module_id: string;
+  module_slug: string;
+  test_kind?: string | null;
+  scope?: string | null;
+  chapter_id?: string | null;
+  chapter_title?: string | null;
+  title: string;
+  exam_tag: string;
+  question_count: number;
+  target_count?: number | null;
+  duration_minutes: number;
+  max_marks: number | string;
+  positive_mark?: number | string | null;
+  negative_mark?: number | string | null;
+  languages: string[] | null;
+  novelty_pct: number;
+  created_by_user_id: string | null;
+  questions_json: StoredPyqQuestion[] | string;
+  created_at: Date | string;
+}): GeneratedPyqTestRecord {
+  const qs = Array.isArray(r.questions_json)
+    ? r.questions_json
+    : typeof r.questions_json === "string"
+    ? (JSON.parse(r.questions_json) as StoredPyqQuestion[])
+    : [];
+  const testKind = r.test_kind === "practice" ? "practice" : "pyq";
+  const scope =
+    r.scope === "chapter" || r.scope === "exam" ? r.scope : "subject";
+  const qCount = Number(r.question_count) || qs.length;
+  const posMarkRaw = Number(r.positive_mark);
+  const negMarkRaw = Number(r.negative_mark);
+  const positiveMark = Number.isFinite(posMarkRaw) && posMarkRaw > 0 ? posMarkRaw : 1;
+  const negativeMark = Number.isFinite(negMarkRaw) && negMarkRaw >= 0 ? negMarkRaw : 0.25;
+  const maxMarksRaw = Number(r.max_marks);
+  const maxMarks = Number.isFinite(maxMarksRaw) && maxMarksRaw > 0
+    ? Number(maxMarksRaw.toFixed(2))
+    : Number((qCount * positiveMark).toFixed(2));
+  const targetCount =
+    r.target_count != null && Number(r.target_count) > 0
+      ? Number(r.target_count)
+      : qCount;
+  return {
+    id: r.id,
+    moduleId: r.module_id,
+    moduleSlug: r.module_slug,
+    testKind,
+    scope,
+    chapterId: r.chapter_id ?? null,
+    chapterTitle: r.chapter_title ?? null,
+    title: r.title,
+    examTag: r.exam_tag || (testKind === "pyq" ? "PYQ" : "Practice"),
+    questionCount: qCount,
+    targetCount,
+    durationMinutes: Number(r.duration_minutes) || 20,
+    maxMarks,
+    positiveMark,
+    negativeMark,
+    languages: Array.isArray(r.languages) && r.languages.length > 0 ? r.languages : ["English"],
+    noveltyPct: Number(r.novelty_pct) || 100,
+    createdByUserId: r.created_by_user_id,
+    questions: qs,
+    createdAt: new Date(r.created_at).toISOString(),
+  };
+}
+
+export async function saveGeneratedPyqTest(input: {
+  moduleId: string;
+  moduleSlug: string;
+  testKind?: "pyq" | "practice";
+  scope?: "subject" | "chapter" | "exam";
+  chapterId?: string | null;
+  chapterTitle?: string | null;
+  title: string;
+  examTag: string;
+  targetCount?: number;
+  durationMinutes?: number;
+  positiveMark?: number;
+  negativeMark?: number;
+  languages: string[];
+  noveltyPct: number;
+  createdByUserId: string;
+  questions: StoredPyqQuestion[];
+}): Promise<GeneratedPyqTestRecord> {
+  await ensureGeneratedPyqSchema();
+  const pool = getPool();
+  const testKind = input.testKind === "practice" ? "practice" : "pyq";
+  const scope = input.scope === "chapter" || input.scope === "exam" ? input.scope : "subject";
+  const id = `pyq-${testKind === "practice" ? "prac-" : ""}${input.moduleSlug.slice(0, 20)}-${crypto.randomUUID().slice(0, 8)}`;
+  const count = input.questions.length;
+  const targetCount =
+    input.targetCount != null && input.targetCount > 0
+      ? Math.max(count, Math.round(input.targetCount))
+      : count;
+  const positiveMark =
+    input.positiveMark != null && Number.isFinite(input.positiveMark) && input.positiveMark > 0
+      ? Number(input.positiveMark.toFixed(2))
+      : 1;
+  const negativeMark =
+    input.negativeMark != null && Number.isFinite(input.negativeMark) && input.negativeMark >= 0
+      ? Number(input.negativeMark.toFixed(2))
+      : 0.25;
+  const maxMarks = Number((count * positiveMark).toFixed(2));
+  const durationMinutes =
+    input.durationMinutes != null && Number.isFinite(input.durationMinutes) && input.durationMinutes >= 5
+      ? Math.round(input.durationMinutes)
+      : Math.max(10, Math.round(count * 0.8));
+
+  const res = await withDbRetry(() =>
+    pool.query(
+      `INSERT INTO public.generated_pyq_tests
+         (id, module_id, module_slug, test_kind, scope, chapter_id, chapter_title, title, exam_tag, question_count, target_count, duration_minutes, max_marks, positive_mark, negative_mark, languages, novelty_pct, created_by_user_id, questions_json)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19::jsonb)
+       RETURNING ${PYQ_SELECT_COLS}`,
+      [
+        id,
+        input.moduleId,
+        input.moduleSlug,
+        testKind,
+        scope,
+        input.chapterId ?? null,
+        input.chapterTitle ?? null,
+        input.title,
+        input.examTag,
+        count,
+        targetCount,
+        durationMinutes,
+        maxMarks,
+        positiveMark,
+        negativeMark,
+        input.languages,
+        Math.round(input.noveltyPct),
+        input.createdByUserId,
+        JSON.stringify(input.questions),
+      ]
+    )
+  );
+  return mapPyqRow(res.rows[0] as Parameters<typeof mapPyqRow>[0]);
+}
+
+function normalizeExactQuestionKey(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0980-\u09ff]+/g, " ")
+    .trim();
+}
+
+export async function appendQuestionsToPyqTest(input: {
+  id: string;
+  newQuestions: StoredPyqQuestion[];
+  newTargetCount?: number;
+  durationMinutes?: number;
+}): Promise<GeneratedPyqTestRecord | null> {
+  await ensureGeneratedPyqSchema();
+  const pool = getPool();
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const existingRes = await client.query(
+      `SELECT ${PYQ_SELECT_COLS}
+         FROM public.generated_pyq_tests
+        WHERE id = $1
+        FOR UPDATE`,
+      [input.id]
+    );
+    if (!existingRes.rows[0]) {
+      await client.query("ROLLBACK");
+      return null;
+    }
+    const existing = mapPyqRow(existingRes.rows[0] as Parameters<typeof mapPyqRow>[0]);
+    const exactSeen = new Set(existing.questions.map((q) => normalizeExactQuestionKey(q.question)));
+    const merged: StoredPyqQuestion[] = [...existing.questions];
+    for (const q of input.newQuestions) {
+      const k = normalizeExactQuestionKey(q.question);
+      if (!k || exactSeen.has(k)) continue;
+      exactSeen.add(k);
+      merged.push(q);
+    }
+
+    const newCount = merged.length;
+    const newTarget = Math.max(
+      existing.targetCount,
+      input.newTargetCount != null ? Math.round(input.newTargetCount) : 0,
+      newCount
+    );
+    const newMaxMarks = Number((newCount * existing.positiveMark).toFixed(2));
+    const newDuration =
+      input.durationMinutes != null && Number.isFinite(input.durationMinutes) && input.durationMinutes >= 5
+        ? Math.round(input.durationMinutes)
+        : existing.durationMinutes;
+
+    const updatedRes = await client.query(
+      `UPDATE public.generated_pyq_tests
+          SET questions_json = $2::jsonb,
+              question_count = $3,
+              target_count = $4,
+              max_marks = $5,
+              duration_minutes = $6
+        WHERE id = $1
+        RETURNING ${PYQ_SELECT_COLS}`,
+      [
+        input.id,
+        JSON.stringify(merged),
+        newCount,
+        newTarget,
+        newMaxMarks,
+        newDuration,
+      ]
+    );
+    await client.query("COMMIT");
+    return mapPyqRow(updatedRes.rows[0] as Parameters<typeof mapPyqRow>[0]);
+  } catch (err) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+export async function listGeneratedPyqTests(
+  moduleId?: string
+): Promise<GeneratedPyqTestRecord[]> {
+  await ensureGeneratedPyqSchema();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    moduleId
+      ? pool.query(
+          `SELECT ${PYQ_SELECT_COLS}
+             FROM public.generated_pyq_tests
+            WHERE module_id = $1
+            ORDER BY created_at DESC`,
+          [moduleId]
+        )
+      : pool.query(
+          `SELECT ${PYQ_SELECT_COLS}
+             FROM public.generated_pyq_tests
+            ORDER BY created_at DESC`
+        )
+  );
+  return res.rows.map((r) => mapPyqRow(r as Parameters<typeof mapPyqRow>[0]));
+}
+
+export async function getGeneratedPyqTestById(
+  id: string
+): Promise<GeneratedPyqTestRecord | null> {
+  await ensureGeneratedPyqSchema();
+  const pool = getPool();
+  const res = await withDbRetry(() =>
+    pool.query(
+      `SELECT ${PYQ_SELECT_COLS}
+         FROM public.generated_pyq_tests
+        WHERE id = $1
+        LIMIT 1`,
+      [id]
+    )
+  );
+  return res.rows[0] ? mapPyqRow(res.rows[0] as Parameters<typeof mapPyqRow>[0]) : null;
+}
+
+export async function countRecentPyqGenerations(
+  userId: string,
+  moduleId: string
+): Promise<{ userLastHour: number; moduleLast10Min: number }> {
+  await ensureGeneratedPyqSchema();
+  const pool = getPool();
+  const [uRes, mRes] = await Promise.all([
+    withDbRetry(() =>
+      pool.query<{ cnt: string }>(
+        `SELECT COUNT(*)::text AS cnt
+           FROM public.generated_pyq_tests
+          WHERE created_by_user_id = $1
+            AND created_at > NOW() - INTERVAL '1 hour'`,
+        [userId]
+      )
+    ),
+    withDbRetry(() =>
+      pool.query<{ cnt: string }>(
+        `SELECT COUNT(*)::text AS cnt
+           FROM public.generated_pyq_tests
+          WHERE module_id = $1
+            AND created_at > NOW() - INTERVAL '10 minutes'`,
+        [moduleId]
+      )
+    ),
+  ]);
+  return {
+    userLastHour: Number(uRes.rows[0]?.cnt ?? 0) || 0,
+    moduleLast10Min: Number(mRes.rows[0]?.cnt ?? 0) || 0,
+  };
 }

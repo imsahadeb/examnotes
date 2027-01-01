@@ -1,9 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Lock, Share2 } from "lucide-react";
+import Link from "next/link";
+import { Check, KeyRound, Loader2, Lock, Plus, RotateCcw, Share2, Sparkles, X } from "lucide-react";
+import { computeExamTiming, formatMark } from "@/lib/exam-presets";
 import type {
   SeriesTestCategory,
+  SeriesTestEntry,
   SeriesTestMode,
   TestSeriesCollection,
 } from "@/lib/test-series-catalog";
@@ -13,14 +16,58 @@ export type TestCountsMap = Record<
   { totalAttempts: number; uniqueUsers: number }
 >;
 
+export interface ChapterOption {
+  id: string;
+  moduleId: string;
+  chapterNumber: number;
+  title: string;
+}
+
+const EXAM_GROUPS: Array<{ label: string; exams: string[] }> = [
+  {
+    label: "SSC",
+    exams: ["SSC CGL", "SSC CHSL", "SSC MTS", "SSC CPO", "SSC GD", "SSC JE"],
+  },
+  {
+    label: "Railways",
+    exams: ["RRB NTPC", "RRB Group D", "RRB ALP", "RRB JE"],
+  },
+  {
+    label: "Central / Tech / Intelligence",
+    exams: [
+      "ISRO ICRB",
+      "IB ACIO",
+      "IB Security Assistant",
+      "UPSC Prelims",
+      "UPSC CDS / CAPF",
+      "EPFO",
+    ],
+  },
+  {
+    label: "State PSC & Police",
+    exams: [
+      "WBCS / State PSC",
+      "WBPSC Clerkship / Misc",
+      "WBP / KP SI & Constable",
+      "BPSC / UPPSC",
+    ],
+  },
+  {
+    label: "Banking",
+    exams: ["SBI PO / Clerk", "IBPS PO / Clerk"],
+  },
+];
+
 export function TestSeriesSection({
   seriesList,
   testCounts,
+  chapters = [],
   enrolledModuleIds,
   onToggleEnroll,
 }: {
   seriesList: TestSeriesCollection[];
   testCounts: TestCountsMap;
+  chapters?: ChapterOption[];
   enrolledModuleIds: Set<string>;
   onToggleEnroll?: (moduleId: string, nextEnrolled: boolean) => void;
 }) {
@@ -30,13 +77,96 @@ export function TestSeriesSection({
   const [category, setCategory] = useState<SeriesTestCategory | "">("");
   const [addedLocal, setAddedLocal] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [localPyqs, setLocalPyqs] = useState<Record<string, SeriesTestEntry[]>>({});
+  const [updatedPyqs, setUpdatedPyqs] = useState<Record<string, SeriesTestEntry>>({});
+
+  // Top-up ("Add Remaining" / "+ Add Qs") State
+  const [topupTestId, setTopupTestId] = useState<string | null>(null);
+  const [customAddTestId, setCustomAddTestId] = useState<string | null>(null);
+  const [customAddCount, setCustomAddCount] = useState<number>(3);
+  const [topupMsg, setTopupMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  // Generate Test Modal State
+  const [pyqModalOpen, setPyqModalOpen] = useState(false);
+  const [testKind, setTestKind] = useState<"pyq" | "practice">("pyq");
+  const [genScope, setGenScope] = useState<"subject" | "chapter" | "exam">("subject");
+  const [selectedChapterId, setSelectedChapterId] = useState("");
+  const [pyqCount, setPyqCount] = useState<number>(15);
+  const [pyqExam, setPyqExam] = useState("All");
+  const [examNameInput, setExamNameInput] = useState("");
+  const [durationOverride, setDurationOverride] = useState<string>("");
+  const [posMarkOverride, setPosMarkOverride] = useState<string>("");
+  const [negMarkOverride, setNegMarkOverride] = useState<string>("");
+  const [pyqIncludeBn, setPyqIncludeBn] = useState(false);
+  const [pyqAccess, setPyqAccess] = useState<{
+    loading: boolean;
+    canUseSiteKey: boolean;
+    hasOwnKey: boolean;
+    keyMask: string;
+    canGenerate: boolean;
+  }>({
+    loading: false,
+    canUseSiteKey: false,
+    hasOwnKey: false,
+    keyMask: "",
+    canGenerate: false,
+  });
+  const [generatingPyq, setGeneratingPyq] = useState(false);
+  const [pyqMsg, setPyqMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const clampedPyqCount = Math.min(100, Math.max(5, Math.floor(Number(pyqCount) || 15)));
+  const examTiming = useMemo(
+    () => computeExamTiming(examNameInput.trim() || pyqExam, clampedPyqCount),
+    [examNameInput, pyqExam, clampedPyqCount]
+  );
+  const hasTimingOverride =
+    durationOverride.trim() !== "" ||
+    posMarkOverride.trim() !== "" ||
+    negMarkOverride.trim() !== "";
+  const effectiveDuration =
+    durationOverride.trim() !== ""
+      ? Math.max(5, Math.min(360, Math.round(Number(durationOverride) || examTiming.durationMinutes)))
+      : examTiming.durationMinutes;
+  const effectivePosMark =
+    posMarkOverride.trim() !== ""
+      ? Math.max(0.25, Math.min(10, Number(posMarkOverride) || examTiming.positiveMark))
+      : examTiming.positiveMark;
+  const parsedNeg = Number(negMarkOverride);
+  const effectiveNegMark =
+    negMarkOverride.trim() !== "" && Number.isFinite(parsedNeg) && parsedNeg >= 0
+      ? Math.min(5, parsedNeg)
+      : examTiming.negativeMark;
+  const previewMaxMarks = Number((clampedPyqCount * effectivePosMark).toFixed(2));
+
+  const mergedSeriesList = useMemo(
+    () =>
+      seriesList.map((s) => {
+        const extra = localPyqs[s.id];
+        const baseTests = extra && extra.length > 0 ? [...s.tests, ...extra] : s.tests;
+        const combined = baseTests.map((t) => updatedPyqs[t.id] ?? t);
+        if ((!extra || extra.length === 0) && !baseTests.some((t) => updatedPyqs[t.id])) {
+          return s;
+        }
+        return {
+          ...s,
+          counts: {
+            ...s.counts,
+            chapter: combined.filter((t) => t.category === "Chapter Test").length,
+            subject: combined.filter((t) => t.category === "Subject Test").length,
+            pyq: combined.filter((t) => t.category === "PYQ").length,
+          },
+          tests: combined,
+        };
+      }),
+    [seriesList, localPyqs, updatedPyqs]
+  );
 
   const filteredSeries = useMemo(
     () =>
       seriesFilter === "all"
-        ? seriesList
-        : seriesList.filter((s) => s.kind === seriesFilter),
-    [seriesList, seriesFilter]
+        ? mergedSeriesList
+        : mergedSeriesList.filter((s) => s.kind === seriesFilter),
+    [mergedSeriesList, seriesFilter]
   );
 
   function getSeriesBadgeLabel(s: TestSeriesCollection): string {
@@ -45,9 +175,148 @@ export function TestSeriesSection({
   }
 
   const selected = useMemo(
-    () => seriesList.find((s) => s.id === selectedId) ?? null,
-    [seriesList, selectedId]
+    () => mergedSeriesList.find((s) => s.id === selectedId) ?? null,
+    [mergedSeriesList, selectedId]
   );
+
+  const subjectChapters = useMemo(() => {
+    if (!selected?.moduleId) return [];
+    return chapters
+      .filter((c) => c.moduleId === selected.moduleId)
+      .sort((a, b) => a.chapterNumber - b.chapterNumber);
+  }, [chapters, selected?.moduleId]);
+
+  async function openPyqModal() {
+    setPyqMsg(null);
+    if (subjectChapters.length > 0 && !selectedChapterId) {
+      setSelectedChapterId(subjectChapters[0].id);
+    }
+    setPyqModalOpen(true);
+    setPyqAccess((prev) => ({ ...prev, loading: true }));
+    try {
+      const res = await fetch("/api/account/gemini-key", { cache: "no-store" });
+      if (res.ok) {
+        const d = (await res.json()) as {
+          canUseSiteKey?: boolean;
+          hasOwnKey?: boolean;
+          keyMask?: string;
+          canGenerate?: boolean;
+        };
+        setPyqAccess({
+          loading: false,
+          canUseSiteKey: Boolean(d.canUseSiteKey),
+          hasOwnKey: Boolean(d.hasOwnKey),
+          keyMask: d.keyMask || "",
+          canGenerate: Boolean(d.canGenerate),
+        });
+        return;
+      }
+    } catch {
+      // ignore
+    }
+    setPyqAccess({
+      loading: false,
+      canUseSiteKey: false,
+      hasOwnKey: false,
+      keyMask: "",
+      canGenerate: false,
+    });
+  }
+
+  async function handleGeneratePyq() {
+    if (!selected?.moduleId) return;
+    const clampedCount = clampedPyqCount;
+    if (genScope === "chapter" && !selectedChapterId) {
+      setPyqMsg({ ok: false, text: "Please select a chapter first." });
+      return;
+    }
+    if (genScope === "exam" && pyqExam === "All" && !examNameInput.trim()) {
+      setPyqMsg({ ok: false, text: "Select an exam or enter an exam name." });
+      return;
+    }
+
+    setGeneratingPyq(true);
+    setPyqMsg(null);
+    try {
+      const res = await fetch("/api/tests/generate-pyq", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          moduleId: selected.moduleId,
+          testKind,
+          scope: genScope,
+          chapterId: genScope === "chapter" ? selectedChapterId : undefined,
+          count: clampedCount,
+          durationMinutes: effectiveDuration,
+          positiveMark: effectivePosMark,
+          negativeMark: effectiveNegMark,
+          examTag: pyqExam === "Custom" ? examNameInput.trim() : pyqExam,
+          examName: examNameInput.trim() || (pyqExam !== "All" && pyqExam !== "Custom" ? pyqExam : undefined),
+          includeBn: pyqIncludeBn,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        test?: SeriesTestEntry;
+        error?: string;
+      };
+      if (!res.ok || !data.test) {
+        setPyqMsg({ ok: false, text: data.error || "Could not generate test." });
+        return;
+      }
+      setLocalPyqs((prev) => ({
+        ...prev,
+        [selected.id]: [data.test!, ...(prev[selected.id] ?? [])],
+      }));
+      setMode(data.test.mode);
+      setCategory(data.test.category);
+      setPyqModalOpen(false);
+      if (data.test.targetCount && data.test.questionCount < data.test.targetCount) {
+        const miss = data.test.targetCount - data.test.questionCount;
+        setTopupMsg({
+          ok: true,
+          text: `Saved ${data.test.questionCount} of ${data.test.targetCount} questions. Use "Add Remaining (${miss})" to finish the set with no duplicates.`,
+        });
+      }
+    } catch {
+      setPyqMsg({ ok: false, text: "Network error. Please try again." });
+    } finally {
+      setGeneratingPyq(false);
+    }
+  }
+
+  async function handleTopupPyq(test: SeriesTestEntry, addCount?: number) {
+    setTopupTestId(test.id);
+    setTopupMsg(null);
+    try {
+      const res = await fetch("/api/tests/topup-pyq", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          testId: test.id,
+          ...(addCount != null ? { addCount } : {}),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        addedCount?: number;
+        test?: SeriesTestEntry;
+        error?: string;
+      };
+      if (!res.ok || !data.test) {
+        setTopupMsg({ ok: false, text: data.error || "Could not add remaining questions." });
+        return;
+      }
+      setUpdatedPyqs((prev) => ({ ...prev, [data.test!.id]: data.test! }));
+      setCustomAddTestId(null);
+      setTopupMsg({
+        ok: true,
+        text: `Added ${data.addedCount ?? 0} unique questions — now ${data.test.questionCount} Questions (${data.test.durationMinutes} Mins, ${formatMark(data.test.maxMarks)} Marks).`,
+      });
+    } catch {
+      setTopupMsg({ ok: false, text: "Network error. Please try again." });
+    } finally {
+      setTopupTestId(null);
+    }
+  }
 
   function shareSeries(seriesId: string) {
     const url =
@@ -207,11 +476,424 @@ export function TestSeriesSection({
               <Share2 className="h-3.5 w-3.5" />
               {copiedId === selected.id ? "Link Copied" : "Share"}
             </button>
+            {selected.kind === "subject" && selected.moduleId && (
+              <button
+                type="button"
+                onClick={() => void openPyqModal()}
+                className="inline-flex h-9 items-center gap-1.5 rounded bg-[#b91c1c] px-4 text-[12.5px] font-semibold text-white transition hover:bg-[#991b1b]"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Generate Test
+              </button>
+            )}
           </div>
         </div>
 
+        {/* Generate Test Modal */}
+        {pyqModalOpen && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Generate test"
+            onClick={() => !generatingPyq && setPyqModalOpen(false)}
+            className="fixed inset-0 z-[180] flex items-center justify-center bg-[#0f172a]/35 p-4 backdrop-blur-[4px]"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[92vh] w-full max-w-[500px] flex-col overflow-hidden rounded-[10px] border border-white/75 bg-white/92 shadow-2xl ring-1 ring-[#cbd5e1] backdrop-blur-xl"
+            >
+              <div className="flex items-start justify-between gap-3 border-b border-[#e2e8f0] bg-white/60 px-5 py-3.5">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#b91c1c]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>Generate {testKind === "pyq" ? "PYQ" : "Practice"} Test</span>
+                  </div>
+                  <p className="mt-0.5 text-[13px] font-semibold text-[#111827]">
+                    {selected.title}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={generatingPyq}
+                  onClick={() => setPyqModalOpen(false)}
+                  className="rounded p-1 text-[#64748b] hover:bg-[#f1f5f9]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="flex-1 space-y-3.5 overflow-y-auto px-5 py-4 text-[12.5px]">
+                {pyqAccess.loading ? (
+                  <div className="flex items-center gap-2 rounded border border-[#e2e8f0] bg-[#f8fafc] px-3 py-2.5 text-[#64748b]">
+                    <Loader2 className="h-4 w-4 animate-spin text-[#1e3a8a]" />
+                    <span>Checking generation access...</span>
+                  </div>
+                ) : pyqAccess.canUseSiteKey ? (
+                  <div className="rounded border border-[#bbf7d0] bg-[#f0fdf4] px-3 py-2 text-[#166534]">
+                    Approved account — uses the ExamNotes key and saves globally for all signed-in learners.
+                  </div>
+                ) : pyqAccess.hasOwnKey ? (
+                  <div className="rounded border border-[#bfdbfe] bg-[#eff6ff] px-3 py-2 text-[#1e3a8a]">
+                    Uses your personal Gemini API key ({pyqAccess.keyMask}). Saved globally for all signed-in learners.
+                  </div>
+                ) : (
+                  <div className="space-y-2 rounded border border-[#fde68a] bg-[#fffbeb] px-3 py-2.5 text-[#78350f]">
+                    <div className="flex items-center gap-1.5 font-semibold">
+                      <KeyRound className="h-3.5 w-3.5" />
+                      <span>Permission or personal API key required</span>
+                    </div>
+                    <p className="text-[12px]">
+                      Ask an admin for generator access, or add your own Gemini API key in Account settings.
+                    </p>
+                    <Link
+                      href="/account"
+                      className="inline-flex items-center rounded bg-[#1e3a8a] px-3 py-1 text-[11.5px] font-semibold text-white hover:bg-[#172e6e]"
+                    >
+                      Add Key in Account
+                    </Link>
+                  </div>
+                )}
+
+                {/* Question Type */}
+                <div>
+                  <div className="mb-1.5 font-semibold text-[#334155]">Question Type</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setTestKind("pyq")}
+                      className={`rounded border px-3 py-2 text-left transition ${
+                        testKind === "pyq"
+                          ? "border-[#b91c1c] bg-[#fef2f2] text-[#b91c1c]"
+                          : "border-[#cbd5e1] bg-white text-[#334155] hover:border-[#b91c1c]/60"
+                      }`}
+                    >
+                      <div className="font-bold">PYQ</div>
+                      <div className="text-[10.5px] opacity-80">Previous Year Questions</div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTestKind("practice")}
+                      className={`rounded border px-3 py-2 text-left transition ${
+                        testKind === "practice"
+                          ? "border-[#1e3a8a] bg-[#eff6ff] text-[#1e3a8a]"
+                          : "border-[#cbd5e1] bg-white text-[#334155] hover:border-[#1e3a8a]/60"
+                      }`}
+                    >
+                      <div className="font-bold">Practice</div>
+                      <div className="text-[10.5px] opacity-80">Normal Mock MCQs</div>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Scope */}
+                <div>
+                  <div className="mb-1.5 font-semibold text-[#334155]">Generation Scope</div>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {(
+                      [
+                        { id: "subject", label: "Subject-wise" },
+                        { id: "chapter", label: "Chapter-wise" },
+                        { id: "exam", label: "Exam-wise" },
+                      ] as const
+                    ).map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => {
+                          setGenScope(s.id);
+                          if (s.id === "chapter" && subjectChapters.length > 0 && !selectedChapterId) {
+                            setSelectedChapterId(subjectChapters[0].id);
+                          }
+                        }}
+                        className={`rounded border py-1.5 text-[12px] font-semibold transition ${
+                          genScope === s.id
+                            ? "border-[#1e3a8a] bg-[#1e3a8a] text-white"
+                            : "border-[#cbd5e1] bg-white text-[#334155] hover:border-[#1e3a8a]"
+                        }`}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Chapter Picker (only for Chapter-wise) */}
+                {genScope === "chapter" && (
+                  <div>
+                    <label className="mb-1 block font-semibold text-[#334155]">
+                      Select Chapter
+                    </label>
+                    <select
+                      value={selectedChapterId}
+                      onChange={(e) => setSelectedChapterId(e.target.value)}
+                      className="h-9 w-full rounded border border-[#cbd5e1] bg-white px-2.5 text-[12.5px] text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+                    >
+                      {subjectChapters.map((ch) => (
+                        <option key={ch.id} value={ch.id}>
+                          Ch. {ch.chapterNumber}: {ch.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                {/* Exam Focus */}
+                <div>
+                  <label className="mb-1 block font-semibold text-[#334155]">
+                    Exam Focus
+                  </label>
+                  <select
+                    value={pyqExam}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setPyqExam(val);
+                      setDurationOverride("");
+                      setPosMarkOverride("");
+                      setNegMarkOverride("");
+                      if (val === "All" || val === "Custom") {
+                        setExamNameInput("");
+                      } else {
+                        setExamNameInput(val);
+                      }
+                    }}
+                    className="h-9 w-full rounded border border-[#cbd5e1] bg-white px-2.5 text-[12.5px] text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+                  >
+                    <option value="All">All Exams (UPSC / SSC / RRB / IB / ICRB)</option>
+                    {EXAM_GROUPS.map((grp) => (
+                      <optgroup key={grp.label} label={grp.label}>
+                        {grp.exams.map((ex) => (
+                          <option key={ex} value={ex}>
+                            {ex}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                    <option value="Custom">Custom Exam...</option>
+                  </select>
+                </div>
+
+                {/* Exam Name Box synced to selected exam */}
+                <div>
+                  <label className="mb-1 block font-semibold text-[#334155]">
+                    Exam Name{" "}
+                    <span className="font-normal text-[#64748b]">
+                      (auto-filled, editable)
+                    </span>
+                  </label>
+                  <input
+                    type="text"
+                    value={examNameInput}
+                    onChange={(e) => setExamNameInput(e.target.value)}
+                    maxLength={80}
+                    placeholder="e.g. ISRO ICRB Scientist/Engineer, IB ACIO Grade-II, SSC CGL Tier-1"
+                    className="h-9 w-full rounded border border-[#cbd5e1] bg-white px-2.5 text-[12.5px] text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+                  />
+                </div>
+
+                {/* Question Count: quick pills + custom input */}
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <span className="font-semibold text-[#334155]">Number of Questions</span>
+                    <span className="text-[11px] text-[#64748b]">Custom: 5–100</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {([10, 15, 20, 25, 30, 50, 100] as const).map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => setPyqCount(n)}
+                        className={`min-w-[40px] rounded border px-2 py-1.5 text-[12px] font-bold tabular-nums transition ${
+                          clampedPyqCount === n
+                            ? "border-[#1e3a8a] bg-[#1e3a8a] text-white"
+                            : "border-[#cbd5e1] bg-white text-[#334155] hover:border-[#1e3a8a]"
+                        }`}
+                      >
+                        {n}
+                      </button>
+                    ))}
+                    <input
+                      type="number"
+                      min={5}
+                      max={100}
+                      value={pyqCount}
+                      onChange={(e) => setPyqCount(Number(e.target.value))}
+                      aria-label="Custom question count"
+                      className="h-8 w-[64px] rounded border border-[#cbd5e1] bg-white px-2 text-center font-mono text-[12.5px] font-bold tabular-nums text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+                    />
+                  </div>
+                  {clampedPyqCount > 50 && (
+                    <p className="mt-1 text-[11px] text-[#64748b]">
+                      Large sets (51–100 Qs) run in multiple batches and may take ~30–60s.
+                    </p>
+                  )}
+                </div>
+
+                {/* Timing & Marking (auto-scaled from real exam pattern, editable) */}
+                <div className="rounded border border-[#e2e8f0] bg-[#f8fafc] p-3">
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-[#334155]">Timing &amp; Marking</span>
+                    <div className="flex items-center gap-2 text-[11px]">
+                      <span className="font-semibold text-[#1e3a8a]">
+                        Total: {formatMark(previewMaxMarks)} Marks
+                      </span>
+                      {hasTimingOverride && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDurationOverride("");
+                            setPosMarkOverride("");
+                            setNegMarkOverride("");
+                          }}
+                          className="inline-flex items-center gap-0.5 font-semibold text-[#b91c1c] hover:underline"
+                        >
+                          <RotateCcw className="h-3 w-3" />
+                          Reset
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <div>
+                      <label className="mb-1 block text-[11px] font-medium text-[#475569]">
+                        Time (min)
+                      </label>
+                      <input
+                        type="number"
+                        min={5}
+                        max={360}
+                        value={durationOverride !== "" ? durationOverride : String(examTiming.durationMinutes)}
+                        onChange={(e) => setDurationOverride(e.target.value)}
+                        className="h-8 w-full rounded border border-[#cbd5e1] bg-white px-2 text-center font-mono text-[12px] font-bold tabular-nums text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11px] font-medium text-[#166534]">
+                        + Marks / Q
+                      </label>
+                      <input
+                        type="number"
+                        step="0.25"
+                        min={0.25}
+                        max={10}
+                        value={posMarkOverride !== "" ? posMarkOverride : String(examTiming.positiveMark)}
+                        onChange={(e) => setPosMarkOverride(e.target.value)}
+                        className="h-8 w-full rounded border border-[#cbd5e1] bg-white px-2 text-center font-mono text-[12px] font-bold tabular-nums text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11px] font-medium text-[#b91c1c]">
+                        − Negative / Q
+                      </label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        min={0}
+                        max={5}
+                        value={negMarkOverride !== "" ? negMarkOverride : String(examTiming.negativeMark)}
+                        onChange={(e) => setNegMarkOverride(e.target.value)}
+                        className="h-8 w-full rounded border border-[#cbd5e1] bg-white px-2 text-center font-mono text-[12px] font-bold tabular-nums text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                  <p className="mt-1.5 text-[11px] text-[#64748b]">
+                    {examTiming.isMatched ? (
+                      <>
+                        Scaled from <strong>{examTiming.label}</strong> ({examTiming.totalQuestions} Q /{" "}
+                        {examTiming.totalMinutes} min → {examTiming.minutesPerQuestion} min/Q).
+                      </>
+                    ) : (
+                      <>
+                        Default ratio ({examTiming.totalQuestions} Q / {examTiming.totalMinutes} min →{" "}
+                        {examTiming.minutesPerQuestion} min/Q). Select an exam above for its real pattern.
+                      </>
+                    )}
+                  </p>
+                </div>
+
+                <label className="flex cursor-pointer items-center gap-2 text-[#334155]">
+                  <input
+                    type="checkbox"
+                    checked={pyqIncludeBn}
+                    onChange={(e) => setPyqIncludeBn(e.target.checked)}
+                    className="h-4 w-4 accent-[#b91c1c]"
+                  />
+                  <span>Include Bengali (বাংলা) translation</span>
+                </label>
+
+                <p className="text-[11.5px] text-[#64748b]">
+                  Automatically checked against existing questions so at least 70% are new before
+                  saving globally under{" "}
+                  <strong>
+                    {testKind === "pyq"
+                      ? "PYPs → PYQ"
+                      : genScope === "chapter"
+                      ? "Mock Tests → Chapter Test"
+                      : "Mock Tests → Subject Test"}
+                  </strong>
+                  .
+                </p>
+
+                {pyqMsg && (
+                  <div
+                    className={`rounded border px-3 py-2 text-[12px] ${
+                      pyqMsg.ok
+                        ? "border-[#bbf7d0] bg-[#f0fdf4] text-[#166534]"
+                        : "border-[#fecaca] bg-[#fef2f2] text-[#991b1b]"
+                    }`}
+                  >
+                    {pyqMsg.text}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center justify-end gap-2 border-t border-[#e2e8f0] bg-white/60 px-5 py-3">
+                <button
+                  type="button"
+                  disabled={generatingPyq}
+                  onClick={() => setPyqModalOpen(false)}
+                  className="rounded border border-[#cbd5e1] bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#334155]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={generatingPyq || !pyqAccess.canGenerate}
+                  onClick={() => void handleGeneratePyq()}
+                  className="inline-flex items-center gap-1.5 rounded bg-[#b91c1c] px-4 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#991b1b] disabled:opacity-50"
+                >
+                  {generatingPyq ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Sparkles className="h-3.5 w-3.5" />
+                  )}
+                  <span>{generatingPyq ? "Generating..." : "Generate & Save"}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Tab-wise Test List */}
         <div className="space-y-3">
+          {topupMsg && (
+            <div
+              className={`flex items-center justify-between gap-3 rounded border px-3.5 py-2.5 text-[12.5px] ${
+                topupMsg.ok
+                  ? "border-[#bbf7d0] bg-[#f0fdf4] text-[#166534]"
+                  : "border-[#fecaca] bg-[#fef2f2] text-[#991b1b]"
+              }`}
+            >
+              <span>{topupMsg.text}</span>
+              <button
+                type="button"
+                onClick={() => setTopupMsg(null)}
+                className="rounded p-0.5 hover:bg-black/5"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-[15.5px] font-bold text-[#111827]">
               {selected.title} — All Tests ({selected.tests.length})
@@ -316,9 +998,22 @@ export function TestSeriesSection({
                         )}
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-3 text-[12px] text-[#64748b]">
-                        <span>{t.questionCount} Questions</span>
-                        <span>{t.maxMarks} Marks</span>
+                        <span>
+                          {t.targetCount && t.questionCount < t.targetCount ? (
+                            <span className="font-semibold text-[#b45309]">
+                              {t.questionCount} / {t.targetCount} Questions
+                            </span>
+                          ) : (
+                            `${t.questionCount} Questions`
+                          )}
+                        </span>
+                        <span>{formatMark(t.maxMarks)} Marks</span>
                         <span>{t.durationMinutes} Mins</span>
+                        {t.isGenerated && (t.positiveMark != null || t.negativeMark != null) && (
+                          <span className="text-[11.5px] text-[#475569]">
+                            +{formatMark(t.positiveMark ?? 1)} / −{formatMark(t.negativeMark ?? 0.25)}
+                          </span>
+                        )}
                       </div>
                       <div className="mt-2 flex flex-wrap items-center gap-3 text-[12px]">
                         <span className="text-[#1e3a8a]">
@@ -332,7 +1027,84 @@ export function TestSeriesSection({
                       </div>
                     </div>
 
-                    <div className="shrink-0">
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {!isUpcoming && !t.locked && t.isGenerated && t.questionCount < 100 && (
+                        <>
+                          {t.targetCount && t.questionCount < t.targetCount ? (
+                            <button
+                              type="button"
+                              disabled={topupTestId !== null}
+                              onClick={() => void handleTopupPyq(t)}
+                              className="inline-flex h-8 items-center gap-1.5 rounded border border-[#b91c1c] bg-white px-3 text-[12px] font-semibold text-[#b91c1c] hover:bg-[#fef2f2] disabled:opacity-50"
+                            >
+                              {topupTestId === t.id ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                <Plus className="h-3.5 w-3.5" />
+                              )}
+                              <span>
+                                Add Remaining ({t.targetCount - t.questionCount})
+                              </span>
+                            </button>
+                          ) : customAddTestId === t.id ? (
+                            <div className="flex items-center gap-1.5">
+                              <input
+                                type="number"
+                                min={1}
+                                max={100 - t.questionCount}
+                                value={customAddCount}
+                                onChange={(e) => setCustomAddCount(Number(e.target.value))}
+                                aria-label="Questions to add"
+                                className="h-8 w-[56px] rounded border border-[#cbd5e1] bg-white px-1.5 text-center font-mono text-[12px] font-bold text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+                              />
+                              <button
+                                type="button"
+                                disabled={topupTestId !== null}
+                                onClick={() => {
+                                  const n = Math.min(
+                                    100 - t.questionCount,
+                                    Math.max(1, Math.floor(Number(customAddCount) || 1))
+                                  );
+                                  void handleTopupPyq(t, n);
+                                }}
+                                className="inline-flex h-8 items-center gap-1 rounded bg-[#b91c1c] px-2.5 text-[11.5px] font-semibold text-white hover:bg-[#991b1b] disabled:opacity-50"
+                              >
+                                {topupTestId === t.id ? (
+                                  <Loader2 className="h-3 w-3 animate-spin" />
+                                ) : (
+                                  "Add"
+                                )}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setCustomAddTestId(null)}
+                                className="rounded p-1 text-[#64748b] hover:bg-[#f1f5f9]"
+                                aria-label="Cancel add questions"
+                              >
+                                <X className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              disabled={topupTestId !== null}
+                              onClick={() => {
+                                const suggested =
+                                  t.questionCount < 50
+                                    ? 50 - t.questionCount
+                                    : 100 - t.questionCount;
+                                setCustomAddCount(Math.max(1, Math.min(50, suggested)));
+                                setCustomAddTestId(t.id);
+                              }}
+                              className="inline-flex h-8 items-center gap-1 rounded border border-[#cbd5e1] bg-white px-2.5 text-[11.5px] font-semibold text-[#334155] hover:border-[#b91c1c] hover:text-[#b91c1c] disabled:opacity-50"
+                            >
+                              <Plus className="h-3 w-3" />
+                              <span>Add Qs</span>
+                            </button>
+                          )}
+                        </>
+                      )}
+
                       {isUpcoming ? (
                         <button
                           type="button"

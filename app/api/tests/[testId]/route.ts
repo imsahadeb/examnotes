@@ -36,6 +36,10 @@ export async function GET(
       bnQuestion: q.bnQuestion,
       bnOptions: q.bnOptions,
       examTag: q.examTag,
+      examName: q.examName,
+      examYear: q.examYear,
+      examShift: q.examShift,
+      paperUrl: q.paperUrl,
     }));
 
     return NextResponse.json(

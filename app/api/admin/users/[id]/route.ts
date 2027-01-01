@@ -13,6 +13,7 @@ const patchSchema = z.object({
   name: z.string().trim().min(1).max(80).optional(),
   email: z.string().trim().email().max(160).optional(),
   isBlocked: z.boolean().optional(),
+  canGeneratePyq: z.boolean().optional(),
   role: z.enum(["user", "admin"]).optional(),
   verifyEmail: z.boolean().optional(),
 });

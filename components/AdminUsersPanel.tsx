@@ -10,6 +10,7 @@ import {
   RefreshCw,
   Search,
   Shield,
+  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
@@ -22,6 +23,8 @@ interface AdminUserRow {
   provider: string;
   role: "user" | "admin";
   isBlocked: boolean;
+  canGeneratePyq: boolean;
+  hasOwnGeminiKey: boolean;
   emailVerified: boolean;
   createdAt: string;
   lastLoginAt: string;
@@ -299,6 +302,16 @@ export function AdminUsersPanel({
                               Unverified
                             </span>
                           )}
+                          {(u.role === "admin" || u.canGeneratePyq) && (
+                            <span className="rounded bg-[#eff6ff] px-2 py-0.5 text-[11px] font-semibold text-[#1e3a8a]">
+                              PYQ Allowed
+                            </span>
+                          )}
+                          {u.hasOwnGeminiKey && (
+                            <span className="rounded bg-[#f1f5f9] px-2 py-0.5 text-[11px] font-semibold text-[#475569]">
+                              Own Key
+                            </span>
+                          )}
                         </div>
                       </td>
                       <td className="px-4 py-3 tabular-nums text-[12.5px] text-[#334155]">
@@ -342,6 +355,33 @@ export function AdminUsersPanel({
                               <CheckCircle2 className="h-3.5 w-3.5" />
                             </button>
                           )}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void patchUser(
+                                u.id,
+                                { canGeneratePyq: !u.canGeneratePyq },
+                                u.canGeneratePyq
+                                  ? "Revoked PYQ generator access."
+                                  : "Granted PYQ generator access (site key)."
+                              )
+                            }
+                            title={
+                              u.role === "admin"
+                                ? "Admins always have PYQ access"
+                                : u.canGeneratePyq
+                                ? "Revoke PYQ generator access (site key)"
+                                : "Allow PYQ generation with site key"
+                            }
+                            disabled={u.role === "admin"}
+                            className={`rounded border p-1.5 transition disabled:opacity-50 ${
+                              u.role === "admin" || u.canGeneratePyq
+                                ? "border-[#fecaca] bg-[#fef2f2] text-[#b91c1c] hover:bg-[#fee2e2]"
+                                : "border-[#cbd5e1] bg-white text-[#64748b] hover:border-[#b91c1c] hover:text-[#b91c1c]"
+                            }`}
+                          >
+                            <Sparkles className="h-3.5 w-3.5" />
+                          </button>
                           <button
                             type="button"
                             onClick={() =>

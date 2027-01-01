@@ -180,14 +180,19 @@ export interface SeriesTestEntry {
   mode: SeriesTestMode;
   category: SeriesTestCategory;
   title: string;
+  examTag?: string;
   questionCount: number;
+  targetCount?: number;
   maxMarks: number;
+  positiveMark?: number;
+  negativeMark?: number;
   durationMinutes: number;
   languages: string[];
   free: boolean;
   locked?: boolean;
   availableAt?: string;
   launchable: boolean;
+  isGenerated?: boolean;
 }
 
 export interface TestSeriesCollection {
@@ -218,9 +223,26 @@ function makeAbbr(title: string): string {
   return title.slice(0, 2).toUpperCase();
 }
 
+export interface ExternalPyqTestSummary {
+  id: string;
+  moduleId: string;
+  testKind?: "pyq" | "practice";
+  scope?: "subject" | "chapter" | "exam";
+  title: string;
+  examTag: string;
+  questionCount: number;
+  targetCount?: number;
+  maxMarks: number;
+  positiveMark?: number;
+  negativeMark?: number;
+  durationMinutes: number;
+  languages: string[];
+}
+
 export function buildTestSeriesCollections(
   modules: ModuleSummary[],
-  chapters: ChapterSummary[]
+  chapters: ChapterSummary[],
+  generatedPyqTests: ExternalPyqTestSummary[] = []
 ): TestSeriesCollection[] {
   const { subjectTests, fullLengthTests } = buildTestSeriesCatalog(modules, chapters);
   const updatedLabel = new Date().toLocaleDateString("en-US", {
@@ -250,7 +272,37 @@ export function buildTestSeriesCollections(
       launchable: true,
     }));
 
-    const subjCount = entries.length;
+    const genEntries: SeriesTestEntry[] = generatedPyqTests
+      .filter((p) => p.moduleId === mod.id)
+      .map((p) => {
+        const isPractice = p.testKind === "practice";
+        return {
+          id: p.id,
+          mode: isPractice ? "mock" : "pyp",
+          category: isPractice
+            ? p.scope === "chapter"
+              ? "Chapter Test"
+              : "Subject Test"
+            : "PYQ",
+          title: p.title,
+          examTag: p.examTag,
+          questionCount: p.questionCount,
+          targetCount: p.targetCount ?? p.questionCount,
+          maxMarks: p.maxMarks,
+          positiveMark: p.positiveMark ?? 1,
+          negativeMark: p.negativeMark ?? 0.25,
+          durationMinutes: p.durationMinutes,
+          languages: p.languages,
+          free: true,
+          launchable: true,
+          isGenerated: true,
+        };
+      });
+
+    const allModEntries = [...entries, ...genEntries];
+    const chapterCount = allModEntries.filter((e) => e.category === "Chapter Test").length;
+    const subjCount = allModEntries.filter((e) => e.category === "Subject Test").length;
+    const pyqCount = allModEntries.filter((e) => e.category === "PYQ").length;
     collections.push({
       id: `series-${mod.slug}`,
       kind: "subject",
@@ -260,14 +312,14 @@ export function buildTestSeriesCollections(
       updatedLabel,
       languages: ["English", "বাংলা"],
       counts: {
-        chapter: 0,
+        chapter: chapterCount,
         subject: subjCount,
         full: 0,
-        pyq: 0,
+        pyq: pyqCount,
         pyst: 0,
       },
-      subjectBreakdown: [{ name: mod.title, count: subjCount }],
-      tests: entries,
+      subjectBreakdown: [{ name: mod.title, count: allModEntries.length }],
+      tests: allModEntries,
     });
   }
 

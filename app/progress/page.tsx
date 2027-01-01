@@ -6,7 +6,10 @@ import { connection } from "next/server";
 import { auth } from "@/auth";
 import { ProgressDashboardClient } from "@/components/ProgressDashboardClient";
 import { SiteHeader } from "@/components/SiteHeader";
-import { getTestAttemptCountsByTestId } from "@/lib/learn-progress-db";
+import {
+  getTestAttemptCountsByTestId,
+  listGeneratedPyqTests,
+} from "@/lib/learn-progress-db";
 import {
   getCachedLearningChapters,
   getCachedLearningModules,
@@ -41,10 +44,11 @@ async function ProgressContent({
     redirect(`/login?callbackUrl=${encodeURIComponent(callbackPath)}`);
   }
 
-  const [modules, chapters, testCounts] = await Promise.all([
+  const [modules, chapters, testCounts, pyqTests] = await Promise.all([
     getCachedLearningModules(),
     getCachedLearningChapters(),
     getTestAttemptCountsByTestId(),
+    listGeneratedPyqTests().catch(() => []),
   ]);
 
   const lightweightModules = modules.map((m) => ({
@@ -71,7 +75,22 @@ async function ProgressContent({
   );
   const testSeries = buildTestSeriesCollections(
     lightweightModules,
-    lightweightChapters
+    lightweightChapters,
+    pyqTests.map((p) => ({
+      id: p.id,
+      moduleId: p.moduleId,
+      testKind: p.testKind,
+      scope: p.scope,
+      title: p.title,
+      examTag: p.examTag,
+      questionCount: p.questionCount,
+      targetCount: p.targetCount,
+      maxMarks: p.maxMarks,
+      positiveMark: p.positiveMark,
+      negativeMark: p.negativeMark,
+      durationMinutes: p.durationMinutes,
+      languages: p.languages,
+    }))
   );
 
   return (

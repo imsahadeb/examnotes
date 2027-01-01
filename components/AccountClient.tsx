@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, Volume2, VolumeX } from "lucide-react";
+import { KeyRound, Loader2, Trash2, Volume2, VolumeX } from "lucide-react";
 import {
   isQuizSoundEnabled,
   playQuizSound,
@@ -39,9 +39,83 @@ export function AccountClient({
   const [soundOn, setSoundOn] = useState(true);
   const { en: fontEn, bn: fontBn, setEn: setFontEn, setBn: setFontBn } = useLearnFontPrefs();
 
+  const [pyqCanUseSiteKey, setPyqCanUseSiteKey] = useState(false);
+  const [hasOwnKey, setHasOwnKey] = useState(false);
+  const [ownKeyMask, setOwnKeyMask] = useState("");
+  const [keyInput, setKeyInput] = useState("");
+  const [savingKey, setSavingKey] = useState(false);
+  const [keyMsg, setKeyMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
   useEffect(() => {
     setSoundOn(isQuizSoundEnabled());
+    fetch("/api/account/gemini-key", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then(
+        (
+          d: {
+            canUseSiteKey?: boolean;
+            hasOwnKey?: boolean;
+            keyMask?: string;
+          } | null
+        ) => {
+          if (!d) return;
+          setPyqCanUseSiteKey(Boolean(d.canUseSiteKey));
+          setHasOwnKey(Boolean(d.hasOwnKey));
+          setOwnKeyMask(d.keyMask || "");
+        }
+      )
+      .catch(() => {});
   }, []);
+
+  async function handleSaveGeminiKey(e: React.FormEvent) {
+    e.preventDefault();
+    setKeyMsg(null);
+    if (!keyInput.trim()) return;
+    setSavingKey(true);
+    try {
+      const res = await fetch("/api/account/gemini-key", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ apiKey: keyInput.trim() }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        hasOwnKey?: boolean;
+        keyMask?: string;
+        error?: string;
+      };
+      if (!res.ok) {
+        setKeyMsg({ ok: false, text: data.error || "Could not save API key." });
+      } else {
+        setHasOwnKey(Boolean(data.hasOwnKey));
+        setOwnKeyMask(data.keyMask || "");
+        setKeyInput("");
+        setKeyMsg({ ok: true, text: "Personal Gemini API key saved (encrypted)." });
+      }
+    } catch {
+      setKeyMsg({ ok: false, text: "Network error. Please try again." });
+    } finally {
+      setSavingKey(false);
+    }
+  }
+
+  async function handleRemoveGeminiKey() {
+    setKeyMsg(null);
+    setSavingKey(true);
+    try {
+      const res = await fetch("/api/account/gemini-key", { method: "DELETE" });
+      if (res.ok) {
+        setHasOwnKey(false);
+        setOwnKeyMask("");
+        setKeyMsg({ ok: true, text: "Personal Gemini API key removed." });
+      } else {
+        setKeyMsg({ ok: false, text: "Could not remove API key." });
+      }
+    } catch {
+      setKeyMsg({ ok: false, text: "Network error. Please try again." });
+    } finally {
+      setSavingKey(false);
+    }
+  }
 
   function handleSoundToggle() {
     const next = !soundOn;
@@ -319,6 +393,90 @@ export function AccountClient({
             </p>
           </div>
         </div>
+      </div>
+
+      <div className="border border-[#cbd5e1] border-t-2 border-t-[#1e3a8a] bg-white p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-2">
+            <KeyRound className="h-4 w-4 text-[#b91c1c]" />
+            <h2 className="text-[15px] font-bold text-[#111827]">
+              Personal Gemini API Key (PYQ Generator)
+            </h2>
+          </div>
+          {pyqCanUseSiteKey ? (
+            <span className="rounded border border-[#bbf7d0] bg-[#f0fdf4] px-2 py-0.5 text-[11px] font-semibold text-[#166534]">
+              Approved for Site Key
+            </span>
+          ) : hasOwnKey ? (
+            <span className="rounded border border-[#bfdbfe] bg-[#eff6ff] px-2 py-0.5 text-[11px] font-semibold text-[#1e3a8a]">
+              Own Key Active
+            </span>
+          ) : (
+            <span className="rounded border border-[#e2e8f0] bg-[#f8fafc] px-2 py-0.5 text-[11px] font-semibold text-[#64748b]">
+              Not Configured
+            </span>
+          )}
+        </div>
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#64748b]">
+          Add your own Google AI Studio Gemini API key to generate new subject PYQ test sets
+          (stored encrypted and never shown in plain text). Generated PYQ tests are saved globally
+          so all signed-in learners can practice them.
+          {pyqCanUseSiteKey
+            ? " Your account is already approved by admin to use the site key."
+            : ""}
+        </p>
+
+        {hasOwnKey && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-[#e2e8f0] bg-[#f8fafc] px-3 py-2 text-[12.5px]">
+            <span className="font-mono font-semibold text-[#111827]">
+              Saved key: {ownKeyMask}
+            </span>
+            <button
+              type="button"
+              disabled={savingKey}
+              onClick={() => void handleRemoveGeminiKey()}
+              className="inline-flex items-center gap-1 rounded-[3px] border border-[#fecaca] bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#b91c1c] hover:bg-[#fef2f2] disabled:opacity-60"
+            >
+              <Trash2 className="h-3 w-3" />
+              Remove Key
+            </button>
+          </div>
+        )}
+
+        <form onSubmit={handleSaveGeminiKey} className="mt-3 flex flex-wrap items-center gap-2">
+          <input
+            type="password"
+            value={keyInput}
+            onChange={(e) => setKeyInput(e.target.value)}
+            placeholder={
+              hasOwnKey
+                ? "Paste a new key to replace existing..."
+                : "Paste your Gemini API key (from Google AI Studio)"
+            }
+            autoComplete="off"
+            className="h-9 min-w-[240px] flex-1 rounded-[3px] border border-[#cbd5e1] bg-white px-3 font-mono text-[12.5px] text-[#111827] focus:border-[#1e3a8a] focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={savingKey || !keyInput.trim()}
+            className="inline-flex h-9 items-center gap-1.5 rounded-[3px] bg-[#1e3a8a] px-4 text-[12.5px] font-semibold text-white transition hover:bg-[#172e6e] disabled:opacity-60"
+          >
+            {savingKey && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+            <span>{hasOwnKey ? "Update Key" : "Save Key"}</span>
+          </button>
+        </form>
+
+        {keyMsg && (
+          <div
+            className={`mt-3 rounded-[3px] border px-3 py-2 text-[12.5px] font-medium ${
+              keyMsg.ok
+                ? "border-[#bbf7d0] bg-[#f0fdf4] text-[#14532d]"
+                : "border-[#fca5a5] bg-[#fef2f2] text-[#991b1b]"
+            }`}
+          >
+            {keyMsg.text}
+          </div>
+        )}
       </div>
 
       {hasPassword && (
