@@ -122,7 +122,7 @@ export function ProgressDashboardClient({
       if (
         requested === "overview" ||
         requested === "subjects" ||
-        requested === "weak" ||
+        requested === "weak_topics" ||
         requested === "test_series" ||
         requested === "history"
       ) {
