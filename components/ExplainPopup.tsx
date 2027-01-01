@@ -49,7 +49,7 @@ const SAVE_COLORS: Array<{
 
 // Auto-highlights 4-digit years (English/Bengali) & ordinal centuries
 const DATE_CENTURY_RE =
-  /(\b(?:[1-9]|1[0-9]|2[0-1])(?:st|nd|rd|th)\s+century\b|\b(?:1[0-9]{3}|20[0-9]{2})\b|[১-২][০-৯]শ\s+(?:শতাব্দী|শতক)|[১][০-৯]{3}|[২][০][০-৯]{2})/gi;
+  /(\b(?:[1-9]|1[0-9]|2[0-1])(?:st|nd|rd|th)[\s-]+century\b|\b(?:1[0-9]{3}|20[0-9]{2})\b|[১-২][০-৯]শ\s+(?:শতাব্দী|শতক)|[১][০-৯]{3}|[২][০][০-৯]{2})/gi;
 
 function renderDatesAndCenturies(text: string, keyPrefix: string): React.ReactNode {
   const parts = text.split(DATE_CENTURY_RE);
@@ -186,7 +186,7 @@ export function FormattedStudyNote({ text }: { text: string }) {
           return (
             <div
               key={idx}
-              className="rounded-[6px] border border-[#bfdbfe]/90 border-l-[3px] border-l-[#1e3a8a] bg-[#eff6ff]/85 px-3.5 py-2.5 backdrop-blur-sm"
+              className="rounded-[6px] border border-[#bfdbfe]/90 bg-[#eff6ff]/85 px-3.5 py-2.5 backdrop-blur-sm"
             >
               <div className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#1e3a8a]">
                 <BookOpen className="h-3.5 w-3.5" />
@@ -205,7 +205,7 @@ export function FormattedStudyNote({ text }: { text: string }) {
           return (
             <div
               key={idx}
-              className="rounded-[6px] border border-[#fde68a]/90 border-l-[3px] border-l-[#d97706] bg-[#fffbeb]/85 px-3.5 py-2.5 backdrop-blur-sm"
+              className="rounded-[6px] border border-[#fde68a]/90 bg-[#fffbeb]/85 px-3.5 py-2.5 backdrop-blur-sm"
             >
               <div className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#b45309]">
                 <Lightbulb className="h-3.5 w-3.5" />
@@ -236,7 +236,7 @@ export function FormattedStudyNote({ text }: { text: string }) {
           return (
             <div
               key={idx}
-              className="rounded-[6px] border border-[#bbf7d0]/90 border-l-[3px] border-l-[#15803d] bg-[#f0fdf4]/85 px-3.5 py-2.5 backdrop-blur-sm"
+              className="rounded-[6px] border border-[#bbf7d0]/90 bg-[#f0fdf4]/85 px-3.5 py-2.5 backdrop-blur-sm"
             >
               <div className="mb-1.5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#166534]">
                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -267,7 +267,7 @@ export function FormattedStudyNote({ text }: { text: string }) {
           return (
             <div
               key={idx}
-              className="rounded-[6px] border border-[#fecaca]/90 border-l-[3px] border-l-[#b91c1c] bg-[#fef2f2]/85 px-3.5 py-2.5 backdrop-blur-sm"
+              className="rounded-[6px] border border-[#fecaca]/90 bg-[#fef2f2]/85 px-3.5 py-2.5 backdrop-blur-sm"
             >
               <div className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#b91c1c]">
                 <AlertTriangle className="h-3.5 w-3.5" />
@@ -556,13 +556,13 @@ export function ExplainPopup({
               </div>
             </div>
           ) : error ? (
-            <div className="rounded-[6px] border border-[#fecaca] border-l-[3px] border-l-[#b91c1c] bg-[#fef2f2]/90 px-3.5 py-2.5 text-[13px] text-[#991b1b]">
+            <div className="rounded-[6px] border border-[#fecaca] bg-[#fef2f2]/90 px-3.5 py-2.5 text-[13px] text-[#991b1b]">
               {error}
             </div>
           ) : mode === "mcq" ? (
             mcq ? (
               <div className="space-y-3">
-                <div className="rounded-[6px] border border-[#bfdbfe]/90 border-l-[3px] border-l-[#1e3a8a] bg-[#eff6ff]/85 px-3.5 py-2.5">
+                <div className="rounded-[6px] border border-[#bfdbfe]/90 bg-[#eff6ff]/85 px-3.5 py-2.5">
                   <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[#1e3a8a]">
                     Practice Question
                   </div>
@@ -624,8 +624,8 @@ export function ExplainPopup({
                     className={cn(
                       "rounded-[6px] border px-3.5 py-2.5 text-[13px] leading-relaxed",
                       selectedOpt === mcq.answerIndex
-                        ? "border-[#bbf7d0] border-l-[3px] border-l-[#15803d] bg-[#f0fdf4]/90 text-[#14532d]"
-                        : "border-[#fecaca] border-l-[3px] border-l-[#b91c1c] bg-[#fef2f2]/90 text-[#7f1d1d]"
+                        ? "border-[#bbf7d0] bg-[#f0fdf4]/90 text-[#14532d]"
+                        : "border-[#fecaca] bg-[#fef2f2]/90 text-[#7f1d1d]"
                     )}
                   >
                     <span className="font-bold">
