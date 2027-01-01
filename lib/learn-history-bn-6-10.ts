@@ -572,8 +572,166 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
       <tr><td><strong>Jhansi &amp; Gwalior</strong></td><td><strong>Rani Lakshmibai</strong> ও <strong>Tatya Tope</strong></td><td><strong>Sir Hugh Rose</strong> (ঝাঁসি ও গোয়ালিয়রে রানি লক্ষ্মীবাইয়ের বিরুদ্ধে যুদ্ধ করেন)</td></tr>
       <tr><td><strong>Allahabad (Prayagraj)</strong></td><td><strong>Maulvi Liaquat Ali</strong></td><td>দমনের আগে এলাহাবাদে স্বাধীনতা ঘোষণা করেন</td></tr>
       <tr><td><strong>Bihar (Arrah / Jagdishpur)</strong></td><td><strong>Kunwar Singh</strong></td><td>বৃদ্ধ জমিদার, পূর্বাঞ্চলে সবচেয়ে শক্তিশালী প্রতিরোধ গড়েন</td></tr>
+      <tr><td><strong>Bareilly (Rohilkhand)</strong></td><td><strong>Khan Bahadur Khan</strong></td><td>রোহিলা শাসকের বংশধর; স্বাধীন প্রশাসন গড়ে তোলেন</td></tr>
+      <tr><td><strong>Faizabad</strong></td><td><strong>Maulvi Ahmadullah Shah</strong></td><td>&ldquo;Lighthouse of Rebellion&rdquo; নামে পরিচিত; 50,000 টাকা পুরস্কার ঘোষণা</td></tr>
     </tbody>
   </table>
+
+  <h2 class="hand-sec">1.2 Short Notes — Key Personalities of 1857</h2>
+  <p class="hand-note"><strong>বাহাদুর শাহ II</strong> ও <strong>তাঁতিয়া টোপির</strong> আসল 1858–59 সালের ছবি পাওয়া যায়; অন্যদের ক্ষেত্রে উনিশ শতকের ঐতিহাসিক চিত্র/প্রতিকৃতি ব্যবহৃত হয়েছে।</p>
+  <div class="hand-leader-grid">
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/rani-lakshmibai.jpg" alt="Rani Lakshmibai of Jhansi portrait" loading="lazy" />
+        <div class="hand-leader-cap">ঐতিহাসিক চিত্র</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">রানি লক্ষ্মীবাই (Rani Lakshmibai)</div>
+        <span class="hand-leader-meta">Jhansi &amp; Gwalior</span>
+        <ul class="hand-leader-points">
+          <li>জন্মনাম <strong>মণিকর্ণিকা তাম্বে</strong> (<em>মনু</em>, বারাণসী, 1828); স্বামী <strong>গঙ্গাধর রাও</strong></li>
+          <li>দত্তক পুত্র <strong>দামোদর রাওকে</strong> <strong>Doctrine of Lapse</strong>-এর কারণে ব্রিটিশরা অস্বীকার করে</li>
+          <li><strong>তাঁতিয়া টোপির</strong> সাথে গোয়ালিয়র দখল করেন; <strong>18 June 1858</strong> শহিদ হন</li>
+          <li><strong>Sir Hugh Rose:</strong> <em>&ldquo;বিদ্রোহীদের মধ্যে একমাত্র পুরুষ&rdquo;</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/mangal-pandey.jpg" alt="Mangal Pandey historical sketch" loading="lazy" />
+        <div class="hand-leader-cap">ঐতিহাসিক স্কেচ</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">মঙ্গল পাণ্ডে (Mangal Pandey)</div>
+        <span class="hand-leader-meta">Barrackpore &middot; 34th NI</span>
+        <ul class="hand-leader-points">
+          <li><strong>34th Bengal Native Infantry</strong>-র সিপাহি; জন্ম উত্তরপ্রদেশের বালিয়ায়</li>
+          <li>চর্বিযুক্ত কার্তুজের বিরোধিতা করে <strong>29 March 1857</strong> ব্রিটিশ অফিসারদের আক্রমণ করেন</li>
+          <li><strong>8 April 1857</strong> ফাঁসি হয় এবং তাঁর রেজিমেন্ট ভেঙে দেওয়া হয়</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/bahadur-shah-zafar.jpg" alt="Bahadur Shah II Zafar 1858 photograph" loading="lazy" />
+        <div class="hand-leader-cap">1858 সালের ছবি</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">বাহাদুর শাহ II &ldquo;জাফর&rdquo;</div>
+        <span class="hand-leader-meta">Delhi &middot; শেষ মুঘল</span>
+        <ul class="hand-leader-points">
+          <li>বিদ্রোহের প্রতীকী প্রধান (<strong>Shahenshah-e-Hindustan</strong>) ঘোষিত হন</li>
+          <li>দিল্লিতে প্রকৃত সামরিক নেতৃত্ব দেন <strong>বখত খান (Bakht Khan)</strong></li>
+          <li><strong>হুমায়ুনের সমাধি</strong> থেকে <strong>William Hodson</strong> বন্দি করেন; <strong>রেঙ্গুনে</strong> নির্বাসন (মৃত্যু 1862)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/nana-saheb.jpg" alt="Nana Saheb historical engraving" loading="lazy" />
+        <div class="hand-leader-cap">উনিশ শতকের চিত্র</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">নানা সাহেব (Nana Saheb)</div>
+        <span class="hand-leader-meta">Kanpur (Bithoor)</span>
+        <ul class="hand-leader-points">
+          <li>প্রকৃত নাম <strong>ধোন্দু পন্থ</strong>; শেষ পেশওয়া <strong>বাজিরাও II</strong>-এর দত্তক পুত্র</li>
+          <li>বার্ষিক <strong>8 লক্ষ টাকা পেনশন</strong> বন্ধ হওয়ায় বিদ্রোহে যোগ দেন</li>
+          <li>সহযোগী ছিলেন <strong>আজিমুল্লাহ খান</strong> ও <strong>তাঁতিয়া টোপি</strong>; পরে <strong>নেপালে</strong> পালিয়ে যান (1859)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/tatya-tope.jpg" alt="Tatya Tope 1859 photograph" loading="lazy" />
+        <div class="hand-leader-cap">1859 সালের ছবি</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">তাঁতিয়া টোপি (Tatya Tope)</div>
+        <span class="hand-leader-meta">Kanpur &amp; Gwalior</span>
+        <ul class="hand-leader-points">
+          <li>প্রকৃত নাম <strong>রামচন্দ্র পাণ্ডুরঙ্গ</strong>; দক্ষ <strong>গেরিলা সেনাপতি</strong></li>
+          <li>কানপুরে <strong>নানা সাহেব</strong> ও ঝাঁসি/গোয়ালিয়রে <strong>রানি লক্ষ্মীবাইয়ের</strong> প্রধান শক্তি</li>
+          <li>বন্ধু <strong>মান সিংয়ের</strong> বিশ্বাসঘাতকতায় ধরা পড়েন; <strong>18 April 1859</strong> ফাঁসি হয়</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/begum-hazrat-mahal.jpg" alt="Begum Hazrat Mahal portrait" loading="lazy" />
+        <div class="hand-leader-cap">ঐতিহাসিক চিত্র</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">বেগম হজরত মহল</div>
+        <span class="hand-leader-meta">Lucknow (Awadh)</span>
+        <ul class="hand-leader-points">
+          <li>অযোধ্যার নবাব <strong>ওয়াজিদ আলি শাহের</strong> স্ত্রী (1856 সালে রাজ্য দখল হয়)</li>
+          <li>নাবালক পুত্র <strong>বিরজিস কাদরের</strong> নামে শাসন চালান ও ব্রিটিশদের প্রতিরোধ করেন</li>
+          <li>ক্ষমা প্রত্যাখ্যান করে <strong>নেপালে</strong> আশ্রয় নেন (মৃত্যু 1879)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/kunwar-singh.jpg" alt="Veer Kunwar Singh 1858 engraving" loading="lazy" />
+        <div class="hand-leader-cap">1858 সালের চিত্র</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">বীর কুনওয়ার সিং (Kunwar Singh)</div>
+        <span class="hand-leader-meta">Bihar (Jagdishpur)</span>
+        <ul class="hand-leader-points">
+          <li>জগদীশপুরের (আরা) ~<strong>80 বছর বয়সি</strong> জমিদার; সবচেয়ে প্রবীণ নেতা</li>
+          <li>বিহার ও আজমগড়ে ব্রিটিশদের বিরুদ্ধে তীব্র লড়াই চালান; গঙ্গা পার হওয়ার সময় আহত হাত নিজেই কেটে ফেলেন</li>
+          <li><strong>April 1858</strong>-এ ব্রিটিশ বাহিনীকে পরাজিত করার কিছুদিন পর মৃত্যুবরণ করেন</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="hand-note"><strong>অন্যান্য উল্লেখযোগ্য নেতা:</strong> <strong>শাহ মাল</strong> (বারাউত, UP — জাট কৃষকদের নেতৃত্ব) · <strong>দেবী সিং</strong> (মথুরা) · <strong>কদম সিং</strong> (মিরাট) · <strong>রাও তুলা রাম</strong> (হরিয়ানা/রেওয়ারি) · <strong>আজিমুল্লাহ খান</strong> (নানা সাহেবের উপদেষ্টা)।</p>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">1.3 Important Exam Facts, Quotes &amp; Books</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>বিদ্রোহের প্রতীক:</strong> <mark>পদ্মফুল (Lotus)</mark> (সিপাহিদের ঐক্য) ও <strong>রুটি (Chapati)</strong> (গ্রামে বার্তা ছড়ানোর মাধ্যম)</li>
+        <li><strong>গুরুত্বপূর্ণ পদাধিকারী (1857):</strong> ভারতের GG: <strong>Lord Canning</strong> · ব্রিটিশ PM: <strong>Lord Palmerston</strong> · রানি: <strong>Victoria</strong></li>
+        <li><strong>বিখ্যাত বই ও ঐতিহাসিক মতামত (PYQ):</strong>
+          <ul>
+            <li><strong>V. D. Savarkar:</strong> <em>The First War of Indian Independence</em> (1909)</li>
+            <li><strong>S. N. Sen:</strong> <em>Eighteen Fifty-Seven</em> (ভারত সরকারের সরকারি ইতিহাস)</li>
+            <li><strong>R. C. Majumdar:</strong> <em>&ldquo;প্রথম নয়, জাতীয় নয়, স্বাধীনতার যুদ্ধও নয়&rdquo;</em></li>
+            <li><strong>Sir John Lawrence / Seeley:</strong> কেবল <em>&ldquo;স্বার্থপর সিপাহি বিদ্রোহ&rdquo;</em></li>
+            <li><strong>Benjamin Disraeli:</strong> ব্রিটিশ পার্লামেন্টে এটিকে <em>&ldquo;National Revolt&rdquo;</em> বলেন</li>
+          </ul>
+        </li>
+        <li><strong>ব্রিটিশদের সাহায্যকারী:</strong> <strong>গোয়ালিয়রের সিন্ধিয়া</strong>, <strong>ইন্দোরের হোলকার</strong>, <strong>হায়দরাবাদের নিজাম</strong>, <strong>পাতিয়ালা-নাভা-জিন্দ</strong>, <strong>নেপালের রানা</strong> (গুর্খা সেনা) এবং অধিকাংশ <strong>পাঞ্জাব/শিখ সেনা</strong></li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">Quick PYQ Facts</span>
+      &#x2713; প্রতীক: <strong>পদ্মফুল ও রুটি</strong><br />
+      &#x2713; পরিকল্পিত তারিখ: <strong>31 May 1857</strong><br />
+      &#x2713; প্রকৃত শুরু: <strong>10 May 1857</strong><br />
+      &#x2713; ব্রিটিশ PM: <strong>Lord Palmerston</strong><br />
+      &#x2713; সরকারি বই: <strong>S. N. Sen</strong>
+    </div>
+  </div>
+
+  <h2 class="hand-sec">1.4 Why the Revolt of 1857 Failed</h2>
+  <ul class="hand-list hand-arrow">
+    <li><strong>সীমিত ভৌগোলিক বিস্তার:</strong> মূলত <strong>উত্তর ও মধ্য ভারতে</strong> (দিল্লি, UP, বিহার, MP) সীমাবদ্ধ ছিল; <strong>দক্ষিণ ভারত, পশ্চিম (বোম্বে), পূর্ব (বাংলা) ও পাঞ্জাব</strong> বেশিরভাগই শান্ত বা ব্রিটিশ-অনুগত ছিল</li>
+    <li><strong>সময়ের আগে শুরু ও সমন্বয়ের অভাব:</strong> পরিকল্পিত <strong>31 May</strong>-এর বদলে <mark>10 May</mark> বিদ্রোহ শুরু হয়ে যায়; কেন্দ্রীয় নেতৃত্ব বা একটি অভিন্ন পরিকল্পনা ছিল না</li>
+    <li><strong>ব্যক্তিগত ও আঞ্চলিক স্বার্থ:</strong> নেতারা মূলত নিজস্ব রাজ্য, সিংহাসন বা পেনশনের জন্য লড়েছিলেন (ঝাঁসি, কানপুর, অযোধ্যা) — সর্বভারতীয় আধুনিক লক্ষ্য ছিল না</li>
+    <li><strong>সকল শ্রেণি ও দেশীয় রাজাদের সমর্থনের অভাব:</strong> বড় রাজন্যবর্গ (<strong>সিন্ধিয়া, হোলকার, নিজাম, পাতিয়ালা</strong>) ব্রিটিশদের পাশে ছিলেন; <strong>শিক্ষিত মধ্যবিত্ত শ্রেণি</strong> বেশিরভাগই নিরপেক্ষ থাকে</li>
+    <li><strong>দুর্বল অস্ত্রশস্ত্র ও ব্রিটিশ টেলিগ্রাফ সুবিধা:</strong> বিদ্রোহীদের কাছে আধুনিক কামান-অস্ত্রের অভাব ছিল; ব্রিটিশদের ছিল <strong>Enfield রাইফেল, রেল, ডাক ও টেলিগ্রাফ</strong> ব্যবস্থা</li>
+    <li><strong>দক্ষ ব্রিটিশ সেনাপতি:</strong> <strong>Colin Campbell, Hugh Rose, John Nicholson, Outram, Havelock</strong>-এর মতো অভিজ্ঞ অফিসার এবং <strong>ক্রিমিয়ার যুদ্ধ (1853–56)</strong> শেষে অতিরিক্ত ব্রিটিশ সেনা</li>
+  </ul>
 </div>
 
 [[visual:history-map-1857-revolt]]

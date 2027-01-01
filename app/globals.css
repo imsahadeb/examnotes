@@ -1118,6 +1118,113 @@ html[data-font-bn="noto-serif"] {
   color: var(--nb-navy);
 }
 
+/* Compact historical personality cards (1857 Revolt etc.) */
+.rich-prose .hand-leader-grid,
+.ir-book-prose .hand-leader-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0.5rem 0 0.7rem;
+}
+
+@media (max-width: 720px) {
+  .rich-prose .hand-leader-grid,
+  .ir-book-prose .hand-leader-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ir-book-prose .hand-leader-grid {
+  grid-template-columns: 1fr;
+}
+
+.rich-prose .hand-leader-card,
+.ir-book-prose .hand-leader-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 0.55rem 0.65rem;
+  break-inside: avoid;
+}
+
+.rich-prose .hand-leader-photo-wrap,
+.ir-book-prose .hand-leader-photo-wrap {
+  flex: 0 0 82px;
+  width: 82px;
+  text-align: center;
+}
+
+.rich-prose img.hand-leader-photo,
+.ir-book-prose img.hand-leader-photo {
+  display: block;
+  width: 82px !important;
+  height: 98px !important;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  margin: 0 !important;
+  background: #f8fafc;
+}
+
+.rich-prose .hand-leader-cap,
+.ir-book-prose .hand-leader-cap {
+  margin-top: 2px;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 9.5px !important;
+  line-height: 1.2 !important;
+  color: #64748b !important;
+}
+
+.rich-prose .hand-leader-body,
+.ir-book-prose .hand-leader-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.rich-prose .hand-leader-name,
+.ir-book-prose .hand-leader-name {
+  margin: 0 0 2px !important;
+  font-family: var(--nb-font) !important;
+  font-size: calc(var(--nb-fs) * 0.98) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #1e3a8a !important;
+}
+
+.rich-prose .hand-leader-meta,
+.ir-book-prose .hand-leader-meta {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 6px;
+  border: 1px solid #fecaca;
+  border-radius: 2px;
+  background: #fef2f2;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  color: #b91c1c !important;
+}
+
+.rich-prose .hand-leader-points,
+.ir-book-prose .hand-leader-points {
+  margin: 0 !important;
+  padding-left: 1.05rem !important;
+  list-style: disc;
+  font-size: calc(var(--nb-fs) * 0.88) !important;
+  line-height: 1.38 !important;
+  color: var(--nb-ink) !important;
+}
+
+.rich-prose .hand-leader-points li,
+.ir-book-prose .hand-leader-points li {
+  margin: 0.12rem 0 !important;
+}
+
 .rich-prose mark.hand-green,
 .ir-book-prose mark.hand-green {
   background: var(--nb-hl-green);

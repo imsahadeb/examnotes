@@ -536,10 +536,13 @@ export const HISTORY_CH_6_TO_10 = [
     title: "Revolt of 1857, Councils Acts & Ilbert Bill (1857–1892)",
     summary:
       "Causes, centres, leaders & impact of the 1857 Revolt, post-1857 army reorganisation, Indian Councils Acts 1861 & 1892, Lord Canning (ASI, IPC, CrPC), Lord Lawrence, Lord Mayo, Lord Lytton (3 Delhi Durbars), Lord Ripon, and Ilbert Bill Controversy (1883–84).",
-    readTimeMinutes: 14,
+    readTimeMinutes: 18,
     keyTakeaways: [
       "The Revolt of 1857 (also called the Sepoy Mutiny, Great Rebellion, or India's First War of Independence) began with Mangal Pandey (34th Native Infantry) at Barrackpore on 29 March 1857 (hanged 8 April), followed by the Meerut refusal (24 April) and outbreak/march to Delhi (10 May 1857).",
-      "Key 1857 leaders: Bakht Khan & Bahadur Shah II (Delhi), Begum Hazrat Mahal (Lucknow vs. Henry Lawrence), Nana Saheb & Tatya Tope (Kanpur), Rani Lakshmibai & Tatya Tope (Jhansi & Gwalior vs. Hugh Rose), Maulvi Liaquat Ali (Allahabad), and Kunwar Singh (Bihar).",
+      "Key 1857 leaders: Bakht Khan & Bahadur Shah II (Delhi), Begum Hazrat Mahal (Lucknow vs. Henry Lawrence), Nana Saheb & Tatya Tope (Kanpur), Rani Lakshmibai & Tatya Tope (Jhansi & Gwalior vs. Hugh Rose), Maulvi Liaquat Ali (Allahabad), Kunwar Singh (Bihar), Khan Bahadur Khan (Bareilly), and Maulvi Ahmadullah Shah (Faizabad).",
+      "Rani Lakshmibai (born Manikarnika Tambe) died fighting Sir Hugh Rose at Gwalior (18 June 1858); Hugh Rose called her 'the only man among the rebels'. Symbols of the revolt were the Lotus and Chapati.",
+      "Famous 1857 books/views: V. D. Savarkar ('The First War of Indian Independence', 1909), S. N. Sen ('Eighteen Fifty-Seven', official history), and R. C. Majumdar ('Neither first, nor national, nor a war of independence').",
+      "Main reasons 1857 failed: premature outbreak (10 May vs. planned 31 May), limited geography (South, West, Punjab & Bengal largely quiet), no unified command, support of princes like Scindia, Holkar & Nizam to the British, inferior weapons, and British control over the electric telegraph.",
       "After 1857, Indian artillery units were disbanded, Indian troops were cut from 2,38,000 to 1,40,000, European troops rose from 45,000 to 65,000, and all senior military positions were reserved for Europeans.",
       "Indian Councils Act 1861 introduced the portfolio system and 6-month Viceroy ordinance power; the first 3 Indians nominated (1862) were Maharaja Narendra Singh (Patiala), Sir Dinkar Rao (Gwalior), and Raja Sir Deo Narayan Singh (Benares).",
       "Lord Canning (1856–62) was the last Governor-General of India and 1st Viceroy of India; he withdrew the Doctrine of Lapse (1858), set up the Archaeological Survey of India (1861; 1st DG: Alexander Cunningham), and enacted IPC (1860, enforced 1862) & CrPC (1861).",
@@ -587,8 +590,166 @@ export const HISTORY_CH_6_TO_10 = [
       <tr><td><strong>Jhansi &amp; Gwalior</strong></td><td><strong>Rani Lakshmibai</strong> &amp; <strong>Tatya Tope</strong></td><td><strong>Sir Hugh Rose</strong> (fought Rani Lakshmibai at Jhansi &amp; Gwalior)</td></tr>
       <tr><td><strong>Allahabad (Prayagraj)</strong></td><td><strong>Maulvi Liaquat Ali</strong></td><td>Declared independence in Allahabad before suppression</td></tr>
       <tr><td><strong>Bihar (Arrah / Jagdishpur)</strong></td><td><strong>Kunwar Singh</strong></td><td>Octogenarian zamindar who led the strongest eastern resistance</td></tr>
+      <tr><td><strong>Bareilly (Rohilkhand)</strong></td><td><strong>Khan Bahadur Khan</strong></td><td>Descendant of Rohilla ruler; set up independent rule</td></tr>
+      <tr><td><strong>Faizabad</strong></td><td><strong>Maulvi Ahmadullah Shah</strong></td><td>Known as the &ldquo;Lighthouse of Rebellion&rdquo;; Rs. 50,000 bounty</td></tr>
     </tbody>
   </table>
+
+  <h2 class="hand-sec">1.2 Short Notes — Key Personalities of 1857</h2>
+  <p class="hand-note">Authentic 1858–59 photographs exist for <strong>Bahadur Shah II</strong> and <strong>Tatya Tope</strong>; others show well-known public-domain 19th-century portraits/engravings.</p>
+  <div class="hand-leader-grid">
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/rani-lakshmibai.jpg" alt="Rani Lakshmibai of Jhansi portrait" loading="lazy" />
+        <div class="hand-leader-cap">19th-c. portrait</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">Rani Lakshmibai</div>
+        <span class="hand-leader-meta">Jhansi &amp; Gwalior</span>
+        <ul class="hand-leader-points">
+          <li>Born <strong>Manikarnika Tambe</strong> (<em>Manu</em>, Benares, 1828); married <strong>Gangadhar Rao</strong></li>
+          <li>Adopted son <strong>Damodar Rao</strong> rejected under <strong>Doctrine of Lapse</strong></li>
+          <li>Defended Jhansi &amp; captured Gwalior with <strong>Tatya Tope</strong>; martyred <strong>18 June 1858</strong></li>
+          <li><strong>Sir Hugh Rose:</strong> <em>&ldquo;The only man among the rebels&rdquo;</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/mangal-pandey.jpg" alt="Mangal Pandey historical sketch" loading="lazy" />
+        <div class="hand-leader-cap">Historical sketch</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">Mangal Pandey</div>
+        <span class="hand-leader-meta">Barrackpore &middot; 34th NI</span>
+        <ul class="hand-leader-points">
+          <li>Sepoy of <strong>34th Bengal Native Infantry</strong>; born at Nagwa (Ballia, UP)</li>
+          <li>Opposed greased Enfield cartridges; attacked <strong>Sgt. Maj. Hewson &amp; Lt. Baugh</strong> on <strong>29 March 1857</strong></li>
+          <li>Hanged on <strong>8 April 1857</strong>; his regiment was disbanded</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/bahadur-shah-zafar.jpg" alt="Bahadur Shah II Zafar 1858 photograph" loading="lazy" />
+        <div class="hand-leader-cap">1858 photo</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">Bahadur Shah II &ldquo;Zafar&rdquo;</div>
+        <span class="hand-leader-meta">Delhi &middot; Last Mughal</span>
+        <ul class="hand-leader-points">
+          <li>Proclaimed <strong>Shahenshah-e-Hindustan</strong> (symbolic head of revolt)</li>
+          <li>Real military command in Delhi held by <strong>Bakht Khan</strong> (Bareilly artillery)</li>
+          <li>Captured at <strong>Humayun&rsquo;s Tomb</strong> by <strong>William Hodson</strong>; exiled to <strong>Rangoon</strong> (died 1862)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/nana-saheb.jpg" alt="Nana Saheb historical engraving" loading="lazy" />
+        <div class="hand-leader-cap">19th-c. engraving</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">Nana Saheb</div>
+        <span class="hand-leader-meta">Kanpur (Bithoor)</span>
+        <ul class="hand-leader-points">
+          <li>Original name: <strong>Dhondu Pant</strong>; adopted son of last Peshwa <strong>Baji Rao II</strong></li>
+          <li>Joined revolt after British stopped his <strong>Rs. 8 lakh pension</strong></li>
+          <li>Assisted by <strong>Azimullah Khan</strong> &amp; <strong>Tatya Tope</strong>; later escaped to <strong>Nepal</strong> (1859)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/tatya-tope.jpg" alt="Tatya Tope 1859 photograph" loading="lazy" />
+        <div class="hand-leader-cap">April 1859 photo</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">Tatya Tope</div>
+        <span class="hand-leader-meta">Kanpur &amp; Gwalior</span>
+        <ul class="hand-leader-points">
+          <li>Real name: <strong>Ramachandra Pandurang</strong>; brilliant <strong>guerrilla strategist</strong></li>
+          <li>Led forces for <strong>Nana Saheb</strong> at Kanpur and aided <strong>Rani Lakshmibai</strong> at Jhansi/Gwalior</li>
+          <li>Betrayed by friend <strong>Man Singh</strong>; hanged at Shivpuri on <strong>18 April 1859</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/begum-hazrat-mahal.jpg" alt="Begum Hazrat Mahal portrait" loading="lazy" />
+        <div class="hand-leader-cap">19th-c. portrait</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">Begum Hazrat Mahal</div>
+        <span class="hand-leader-meta">Lucknow (Awadh)</span>
+        <ul class="hand-leader-points">
+          <li>Wife of deposed Nawab <strong>Wajid Ali Shah</strong> (annexed on misgovernance, 1856)</li>
+          <li>Ruled as regent for minor son <strong>Birjis Qadr</strong>; fierce resistance against <strong>Henry Lawrence &amp; Colin Campbell</strong></li>
+          <li>Refused British pardon; took refuge in <strong>Nepal</strong> (died 1879)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hand-leader-card">
+      <div class="hand-leader-photo-wrap">
+        <img class="hand-leader-photo" src="/learn/history-1857/kunwar-singh.jpg" alt="Veer Kunwar Singh 1858 engraving" loading="lazy" />
+        <div class="hand-leader-cap">1858 engraving</div>
+      </div>
+      <div class="hand-leader-body">
+        <div class="hand-leader-name">Veer Kunwar Singh</div>
+        <span class="hand-leader-meta">Bihar (Jagdishpur)</span>
+        <ul class="hand-leader-points">
+          <li>~<strong>80-year-old</strong> zamindar of Jagdishpur (Arrah); oldest prominent leader of 1857</li>
+          <li>Led eastern resistance across Bihar &amp; Azamgarh; cut off his own wounded arm while crossing the Ganga</li>
+          <li>Defeated British forces shortly before dying in <strong>April 1858</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="hand-note"><strong>Other Notable Leaders:</strong> <strong>Shah Mal</strong> (Baraut, UP — mobilized Jat peasants) · <strong>Devi Singh</strong> (Mathura) · <strong>Kadam Singh</strong> (Meerut) · <strong>Rao Tula Ram</strong> (Haryana/Rewari) · <strong>Azimullah Khan</strong> (advisor to Nana Saheb).</p>
+
+  <div class="hand-row">
+    <div>
+      <h2 class="hand-sec">1.3 Important Exam Facts, Quotes &amp; Books</h2>
+      <ul class="hand-list hand-check">
+        <li><strong>Symbols of the Revolt:</strong> <mark>Lotus</mark> (unity among sepoys) &amp; <strong>Chapati</strong> (roti — message circulation in villages)</li>
+        <li><strong>Key Officials in 1857:</strong> GG of India: <strong>Lord Canning</strong> · British PM: <strong>Lord Palmerston</strong> · Queen: <strong>Victoria</strong></li>
+        <li><strong>Famous Books &amp; Historians (PYQ Favorites):</strong>
+          <ul>
+            <li><strong>V. D. Savarkar:</strong> <em>The First War of Indian Independence</em> (1909)</li>
+            <li><strong>S. N. Sen:</strong> <em>Eighteen Fifty-Seven</em> (Official Government of India history)</li>
+            <li><strong>R. C. Majumdar:</strong> <em>&ldquo;Neither first, nor national, nor a war of independence&rdquo;</em></li>
+            <li><strong>Sir John Lawrence / Seeley:</strong> <em>&ldquo;Wholly unpatriotic and selfish Sepoy Mutiny&rdquo;</em></li>
+            <li><strong>Benjamin Disraeli:</strong> Called it a <em>&ldquo;National Revolt&rdquo;</em> in the British Parliament</li>
+          </ul>
+        </li>
+        <li><strong>Who Helped the British?</strong> <strong>Scindia (Gwalior)</strong>, <strong>Holkar (Indore)</strong>, <strong>Nizam (Hyderabad)</strong>, rulers of <strong>Patiala, Nabha, Jind</strong>, <strong>Rana of Nepal</strong> (Gurkhas), and many <strong>Punjab/Sikh troops</strong></li>
+      </ul>
+    </div>
+    <div class="hand-sticky">
+      <span class="hand-sticky-title">Quick PYQ Facts</span>
+      &#x2713; Symbol: <strong>Lotus &amp; Chapati</strong><br />
+      &#x2713; Planned date: <strong>31 May 1857</strong><br />
+      &#x2713; Actual start: <strong>10 May 1857</strong><br />
+      &#x2713; British PM: <strong>Lord Palmerston</strong><br />
+      &#x2713; Official book: <strong>S. N. Sen</strong>
+    </div>
+  </div>
+
+  <h2 class="hand-sec">1.4 Why the Revolt of 1857 Failed</h2>
+  <ul class="hand-list hand-arrow">
+    <li><strong>Limited Geographical Spread:</strong> Confined mostly to <strong>North &amp; Central India</strong> (Delhi, UP, Bihar, MP); <strong>South India, West (Bombay), East (Bengal), and Punjab</strong> largely remained calm or loyal to the British</li>
+    <li><strong>Premature Outbreak &amp; Weak Coordination:</strong> Broke out early on <mark>10 May</mark> instead of the planned <strong>31 May 1857</strong>; no central high command or unified national plan</li>
+    <li><strong>Personal / Regional Grievances:</strong> Leaders fought mainly for local thrones, pensions, or annexed states (Jhansi, Kanpur, Awadh) rather than a single modern vision of India</li>
+    <li><strong>Lack of All-Class &amp; Princely Support:</strong> Big princely states (<strong>Scindia, Holkar, Nizam, Patiala</strong>) sided with the British; <strong>educated middle class</strong> largely stayed aloof; merchants &amp; big zamindars feared instability</li>
+    <li><strong>Inferior Weapons &amp; British Telegraph Advantage:</strong> Rebels lacked modern artillery, funds &amp; rifles, while the British had <strong>Enfield rifles, railways, postal service &amp; electric telegraph</strong> (keeping commanders coordinated)</li>
+    <li><strong>Experienced British Command:</strong> Able officers (<strong>Colin Campbell, Hugh Rose, John Nicholson, Outram, Havelock</strong>) plus fresh troops freed after the <strong>Crimean War (1853–56)</strong></li>
+  </ul>
 </div>
 
 [[visual:history-map-1857-revolt]]
