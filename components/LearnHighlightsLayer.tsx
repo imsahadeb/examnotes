@@ -901,6 +901,7 @@ export function LearnHighlightsSurface({
       {activeModalItem && ctx && (
         <HighlightNoteModal
           item={activeModalItem}
+          context={`${activeModalItem.prefix} ${activeModalItem.quote} ${activeModalItem.suffix}`.trim()}
           primaryLang={activeModalItem.lang}
           altNote={modalAltNote}
           onChangeColor={(color) => {

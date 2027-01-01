@@ -12,12 +12,15 @@ import {
   List,
   Loader2,
   Pencil,
+  RefreshCw,
+  Sparkles,
   StickyNote,
   Trash2,
   X,
 } from "lucide-react";
 import { FormattedStudyNote } from "@/components/ExplainPopup";
 import { DeleteHighlightConfirm } from "@/components/DeleteHighlightConfirm";
+import { loadExplainPrefs } from "@/lib/explain-prefs";
 import { cn } from "@/lib/utils";
 
 type HighlightColor = "yellow" | "pink" | "blue" | "green";
@@ -48,6 +51,7 @@ interface HighlightNoteModalProps {
   startInEdit?: boolean;
   /** Optional saved translation note for viewing both BN & EN inside the same modal */
   primaryLang?: "en" | "bn";
+  context?: string;
   altNote?: { lang: "en" | "bn"; note: string } | null;
   onChangeColor: (color: HighlightColor) => void;
   onSaveNote: (note: string, color: HighlightColor) => void | boolean | Promise<void | boolean>;
@@ -60,6 +64,7 @@ export function HighlightNoteModal({
   isNew = false,
   startInEdit = false,
   primaryLang = "en",
+  context,
   altNote = null,
   onChangeColor,
   onSaveNote,
@@ -75,6 +80,7 @@ export function HighlightNoteModal({
   const [draft, setDraft] = useState(item.note || "");
   const [color, setColor] = useState<HighlightColor>(item.color);
   const [saving, setSaving] = useState(false);
+  const [generatingAi, setGeneratingAi] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -159,6 +165,58 @@ export function HighlightNoteModal({
       const pos = next.length;
       el.setSelectionRange(pos, pos);
     });
+  }
+
+  async function handleGenerateAi(isRegenerate: boolean) {
+    setGeneratingAi(true);
+    setError(null);
+    try {
+      const prefs = loadExplainPrefs();
+      const targetLang: "en" | "bn" =
+        prefs.langMode === "en-only" ? "en" : primaryLang;
+      const requestLangMode =
+        prefs.langMode === "en-only" && targetLang === "bn"
+          ? "single"
+          : prefs.langMode;
+
+      const res = await fetch("/api/learn/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: item.quote.slice(0, 400),
+          context: context?.slice(0, 350),
+          lang: targetLang,
+          length: prefs.length,
+          langMode: requestLangMode,
+          customPrompt: prefs.customPrompt.trim() || undefined,
+          fresh: isRegenerate,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        overview?: string;
+        mnemonic?: string;
+        error?: string;
+      };
+      if (!res.ok) {
+        setError(data.error || "Could not generate note with AI.");
+        setIsEditing(true);
+        return;
+      }
+      const generated = (data.overview || data.mnemonic || "").trim();
+      if (!generated) {
+        setError("AI returned an empty note. Please try again.");
+        setIsEditing(true);
+        return;
+      }
+      setDraft(generated.slice(0, 5000));
+      setIsEditing(true);
+      setPreviewMode(true);
+    } catch {
+      setError("Network error while contacting AI.");
+      setIsEditing(true);
+    } finally {
+      setGeneratingAi(false);
+    }
   }
 
   async function handleSave() {
@@ -343,20 +401,48 @@ export function HighlightNoteModal({
                   </button>
                 </div>
 
-                {/* Write / Preview Toggle */}
-                <button
-                  type="button"
-                  onClick={() => setPreviewMode((v) => !v)}
-                  className={cn(
-                    "inline-flex h-6 items-center gap-1 rounded border px-2 text-[11px] font-semibold transition",
-                    previewMode
-                      ? "border-[#1e3a8a] bg-[#1e3a8a] text-white"
-                      : "border-[#cbd5e1] bg-white text-[#475569] hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
-                  )}
-                >
-                  {previewMode ? <Pencil className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                  <span>{previewMode ? "Edit" : "Preview"}</span>
-                </button>
+                {/* Right toolbar controls: Generate/Regenerate + Write/Preview */}
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    disabled={generatingAi}
+                    onClick={() => void handleGenerateAi(Boolean(draft.trim()))}
+                    className={cn(
+                      "inline-flex h-6 items-center gap-1 rounded border px-2 text-[11px] font-semibold transition disabled:opacity-60",
+                      draft.trim()
+                        ? "border-[#fecaca] bg-[#fef2f2] text-[#b91c1c] hover:bg-[#b91c1c] hover:text-white"
+                        : "border-[#991b1b] bg-[#b91c1c] text-white hover:bg-[#991b1b]"
+                    )}
+                  >
+                    {generatingAi ? (
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                    ) : draft.trim() ? (
+                      <RefreshCw className="h-3 w-3" />
+                    ) : (
+                      <Sparkles className="h-3 w-3" />
+                    )}
+                    <span>
+                      {generatingAi
+                        ? "Generating..."
+                        : draft.trim()
+                        ? "Regenerate"
+                        : "Generate with AI"}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMode((v) => !v)}
+                    className={cn(
+                      "inline-flex h-6 items-center gap-1 rounded border px-2 text-[11px] font-semibold transition",
+                      previewMode
+                        ? "border-[#1e3a8a] bg-[#1e3a8a] text-white"
+                        : "border-[#cbd5e1] bg-white text-[#475569] hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
+                    )}
+                  >
+                    {previewMode ? <Pencil className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
+                    <span>{previewMode ? "Edit" : "Preview"}</span>
+                  </button>
+                </div>
               </div>
 
               {previewMode ? (
@@ -458,6 +544,19 @@ export function HighlightNoteModal({
               </>
             ) : (
               <>
+                <button
+                  type="button"
+                  disabled={generatingAi}
+                  onClick={() => void handleGenerateAi(true)}
+                  className="inline-flex items-center gap-1 rounded-[5px] border border-[#fecaca] bg-[#fef2f2] px-3 py-1 font-semibold text-[#b91c1c] transition hover:bg-[#b91c1c] hover:text-white disabled:opacity-60"
+                >
+                  {generatingAi ? (
+                    <Loader2 className="h-3 w-3 animate-spin" />
+                  ) : (
+                    <RefreshCw className="h-3 w-3" />
+                  )}
+                  <span>{generatingAi ? "Generating..." : "Regenerate"}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {

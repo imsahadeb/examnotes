@@ -793,6 +793,7 @@ export function BookHighlightsOverlay({
       {editingItem && (
         <HighlightNoteModal
           item={editingItem}
+          context={`${editingItem.prefix} ${editingItem.quote} ${editingItem.suffix}`.trim()}
           primaryLang={editingItem.lang}
           altNote={editingAltNote}
           onChangeColor={(color) => {

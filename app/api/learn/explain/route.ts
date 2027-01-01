@@ -14,6 +14,7 @@ const bodySchema = z.object({
   length: z.enum(["short", "medium", "detailed"]).default("short"),
   langMode: z.enum(["en-only", "single", "both", "auto"]).default("en-only"),
   customPrompt: z.string().trim().max(300).optional(),
+  fresh: z.boolean().optional(),
 });
 
 export interface ExplainMcqPayload {
@@ -289,7 +290,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const { text, context, lang, length, langMode, customPrompt } = parsed.data;
+  const { text, context, lang, length, langMode, customPrompt, fresh } = parsed.data;
   const isBilingual =
     langMode === "both"
       ? true
@@ -304,7 +305,7 @@ export async function POST(req: Request) {
   )
     .slice(0, 60)
     .toLowerCase()}`;
-  const cached = readCache(cacheKey);
+  const cached = fresh ? null : readCache(cacheKey);
   if (cached) {
     return NextResponse.json(
       { ...cached.bundle, cached: true },
