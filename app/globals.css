@@ -1246,6 +1246,186 @@ html[data-font-bn="noto-serif"] {
   background: #f8fafc;
 }
 
+/* Compact textbook-style floating portrait & place figures (never full-width) */
+.rich-prose h2.hand-sec,
+.ir-book-prose h2.hand-sec,
+.rich-prose h3.hand-sub,
+.ir-book-prose h3.hand-sub {
+  clear: both;
+}
+
+.rich-prose .hand-float-fig,
+.ir-book-prose .hand-float-fig {
+  float: right;
+  clear: right;
+  width: 108px;
+  margin: 0.15rem 0 0.55rem 0.95rem !important;
+  padding: 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  background: #ffffff;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.rich-prose .hand-float-fig img,
+.ir-book-prose .hand-float-fig img {
+  display: block;
+  width: 100% !important;
+  height: 118px !important;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 2px;
+  margin: 0 !important;
+  background: #f8fafc;
+}
+
+.rich-prose .hand-float-fig figcaption,
+.ir-book-prose .hand-float-fig figcaption {
+  margin-top: 3px;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 9.8px !important;
+  font-weight: 600 !important;
+  line-height: 1.22 !important;
+  color: #1e3a8a !important;
+}
+
+.rich-prose .hand-float-fig figcaption span,
+.ir-book-prose .hand-float-fig figcaption span {
+  display: block;
+  font-weight: 400 !important;
+  font-size: 8.8px !important;
+  color: #64748b !important;
+}
+
+.rich-prose .hand-float-pair,
+.ir-book-prose .hand-float-pair {
+  float: right;
+  clear: right;
+  display: flex;
+  gap: 6px;
+  margin: 0.15rem 0 0.55rem 0.95rem !important;
+  padding: 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  background: #ffffff;
+  break-inside: avoid;
+}
+
+.rich-prose .hand-float-pair .hand-mini-fig,
+.ir-book-prose .hand-float-pair .hand-mini-fig {
+  width: 82px;
+  text-align: center;
+}
+
+.rich-prose .hand-float-pair img,
+.ir-book-prose .hand-float-pair img {
+  display: block;
+  width: 82px !important;
+  height: 98px !important;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 2px;
+  margin: 0 !important;
+}
+
+.rich-prose .hand-float-pair .hand-mini-cap,
+.ir-book-prose .hand-float-pair .hand-mini-cap {
+  margin-top: 2px;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  color: #1e3a8a !important;
+}
+
+.rich-prose .hand-float-place,
+.ir-book-prose .hand-float-place {
+  float: right;
+  clear: right;
+  width: 215px;
+  margin: 0.2rem 0 0.55rem 0.95rem !important;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  background: #ffffff;
+  break-inside: avoid;
+}
+
+.rich-prose .hand-float-place img,
+.ir-book-prose .hand-float-place img {
+  display: block;
+  width: 100% !important;
+  height: 122px !important;
+  object-fit: cover;
+  object-position: center;
+  margin: 0 !important;
+  border: 0 !important;
+}
+
+.rich-prose .hand-float-place figcaption,
+.ir-book-prose .hand-float-place figcaption {
+  padding: 3px 6px;
+  border-top: 1px solid #e2e8f0;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 9.8px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: #1e3a8a !important;
+}
+
+.rich-prose .hand-float-place figcaption span,
+.ir-book-prose .hand-float-place figcaption span {
+  font-weight: 400 !important;
+  color: #64748b !important;
+}
+
+.rich-prose .hand-clearfix,
+.ir-book-prose .hand-clearfix {
+  clear: both;
+}
+
+@media (max-width: 560px) {
+  .rich-prose .hand-float-fig,
+  .ir-book-prose .hand-float-fig {
+    width: 92px;
+    margin-left: 0.65rem !important;
+  }
+  .rich-prose .hand-float-fig img,
+  .ir-book-prose .hand-float-fig img {
+    height: 102px !important;
+  }
+  .rich-prose .hand-float-pair .hand-mini-fig,
+  .ir-book-prose .hand-float-pair .hand-mini-fig {
+    width: 72px;
+  }
+  .rich-prose .hand-float-pair img,
+  .ir-book-prose .hand-float-pair img {
+    width: 72px !important;
+    height: 86px !important;
+  }
+  .rich-prose .hand-float-place,
+  .ir-book-prose .hand-float-place {
+    float: none;
+    width: 100%;
+    max-width: 300px;
+    margin: 0.5rem auto !important;
+  }
+}
+
+.ir-book-prose .hand-float-fig {
+  width: 82px;
+}
+.ir-book-prose .hand-float-fig img {
+  height: 96px !important;
+}
+.ir-book-prose .hand-float-place {
+  width: 175px;
+}
+.ir-book-prose .hand-float-place img {
+  height: 98px !important;
+}
+
 /* Compact historical portrait & place gallery strips */
 .rich-prose .hand-gallery,
 .ir-book-prose .hand-gallery {

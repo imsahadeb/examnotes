@@ -9,12 +9,8 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Simon Commission (1927–1928)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">সাইমন-বিরোধী আন্দোলনের নেতা</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" /><div class="hand-portrait-cap">Lala Lajpat Rai<span class="hand-portrait-sub">Punjab Kesari</span></div></div>
-  </div>
-  </div>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" /><figcaption>Lala Lajpat Rai<span>Anti-Simon</span></figcaption></figure>
+  
 
       <ul class="hand-list hand-arrow">
         <li>সরকারি নাম: <em>Indian Statutory Commission</em> (GoI Act 1919 পর্যালোচনার জন্য Nov 1927-এ গঠিত)</li>
@@ -49,13 +45,8 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
   </div>
 
   <h2 class="hand-sec">4. Revolutionary Phase II: HSRA (1928–1931)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">HSRA বিপ্লবী (1928–1931)</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bhagat-singh.jpg" alt="Bhagat Singh" loading="lazy" /><div class="hand-portrait-cap">Bhagat Singh<span class="hand-portrait-sub">HSRA</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/chandrashekhar-azad.jpg" alt="Chandrashekhar Azad" loading="lazy" /><div class="hand-portrait-cap">Chandrashekhar Azad<span class="hand-portrait-sub">HSRA</span></div></div>
-  </div>
-  </div>
+      <div class="hand-float-pair"><div class="hand-mini-fig"><img src="/learn/history-leaders/bhagat-singh.jpg" alt="Bhagat Singh" loading="lazy" /><div class="hand-mini-cap">Bhagat Singh</div></div><div class="hand-mini-fig"><img src="/learn/history-leaders/chandrashekhar-azad.jpg" alt="C. S. Azad" loading="lazy" /><div class="hand-mini-cap">C. S. Azad</div></div></div>
+  
 
   <table class="hand-table">
     <thead>
@@ -74,12 +65,8 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
   </table>
 
   <h2 class="hand-sec">5. Lahore INC Session (December 1929)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">লাহোর অধিবেশনের সভাপতি (1929)</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/jawaharlal-nehru.jpg" alt="Jawaharlal Nehru" loading="lazy" /><div class="hand-portrait-cap">Jawaharlal Nehru<span class="hand-portrait-sub">Purna Swaraj</span></div></div>
-  </div>
-  </div>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/jawaharlal-nehru.jpg" alt="Jawaharlal Nehru" loading="lazy" /><figcaption>Jawaharlal Nehru<span>Lahore, 1929</span></figcaption></figure>
+  
 
   <ul class="hand-list hand-check">
     <li><strong>সভাপতি:</strong> <mark class="hand-green">Jawaharlal Nehru</mark> (<strong>রাবি নদীর</strong> তীরে)</li>
@@ -118,16 +105,8 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Civil Disobedience Movement &amp; Dandi March (1930)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">লবণ সত্যাগ্রহ (1930)</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/sarojini-naidu.jpg" alt="Sarojini Naidu" loading="lazy" /><div class="hand-portrait-cap">Sarojini Naidu<span class="hand-portrait-sub">Dharasana Salt Works</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/abdul-ghaffar-khan.jpg" alt="Abdul Ghaffar Khan" loading="lazy" /><div class="hand-portrait-cap">Abdul Ghaffar Khan<span class="hand-portrait-sub">Frontier Gandhi</span></div></div>
-  </div>
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/salt-march-dandi.jpg" alt="Dandi Salt March (1930)" loading="lazy" /><figcaption class="hand-place-cap">Dandi Salt March (1930) <span class="hand-place-sub">&mdash; Historical photograph</span></figcaption></figure>
-  </div>
-  </div>
+      <figure class="hand-float-place"><img src="/learn/history-places/salt-march-dandi.jpg" alt="Dandi Salt March" loading="lazy" /><figcaption>Dandi Salt March <span>&mdash; 1930</span></figcaption></figure>
+  
 
       <ul class="hand-list hand-arrow">
         <li><strong>প্রেক্ষাপট (11 দফা দাবি):</strong> লাহোর <em>পূর্ণ স্বরাজ</em> প্রস্তাবের পর গান্ধীজি ভাইসরয় Irwin-কে <strong>11 দফা দাবি</strong> (লবণ কর বিলোপসহ) দেন। Irwin অগ্রাহ্য করায় শুরু হয় আইন অমান্য আন্দোলন</li>
@@ -215,12 +194,8 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">6. Dr. B. R. Ambedkar — Key Contributions</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">পুনা প্যাক্ট ও সংবিধানের রূপকার</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/br-ambedkar.jpg" alt="Dr. B. R. Ambedkar" loading="lazy" /><div class="hand-portrait-cap">Dr. B. R. Ambedkar<span class="hand-portrait-sub">Poona Pact, 1932</span></div></div>
-  </div>
-  </div>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/br-ambedkar.jpg" alt="Dr. B. R. Ambedkar" loading="lazy" /><figcaption>Dr. B. R. Ambedkar<span>Poona Pact, 1932</span></figcaption></figure>
+  
 
       <ul class="hand-list hand-check">
         <li><strong>প্রাথমিক আন্দোলন:</strong> <strong>Bahishkrit Hitakarini Sabha (1924)</strong> · <strong>মাহাদ সত্যাগ্রহ (1927)</strong> · <strong>কালারাম মন্দির প্রবেশ আন্দোলন (1930)</strong></li>
@@ -327,12 +302,8 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
   </table>
 
   <h2 class="hand-sec">3. Provincial Elections of 1937 &amp; 28-Month Rule</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">কংগ্রেস নেতা</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/rajendra-prasad.jpg" alt="Dr. Rajendra Prasad" loading="lazy" /><div class="hand-portrait-cap">Dr. Rajendra Prasad<span class="hand-portrait-sub">INC President</span></div></div>
-  </div>
-  </div>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/rajendra-prasad.jpg" alt="Rajendra Prasad" loading="lazy" /><figcaption>Rajendra Prasad<span>INC President</span></figcaption></figure>
+  
 
   <ul class="hand-list hand-check">
     <li><strong>কংগ্রেসের জয়:</strong> 11টি প্রদেশের মধ্যে <strong>8টিতে</strong> কংগ্রেস মন্ত্রিসভা গঠন করে</li>
@@ -350,12 +321,8 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">5. Demand for Pakistan &amp; Lahore Session of Muslim League (1940)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">মুসলিম লিগ নেতা</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/muhammad-ali-jinnah.jpg" alt="M. A. Jinnah" loading="lazy" /><div class="hand-portrait-cap">M. A. Jinnah<span class="hand-portrait-sub">Lahore Resolution, 1940</span></div></div>
-  </div>
-  </div>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/muhammad-ali-jinnah.jpg" alt="M. A. Jinnah" loading="lazy" /><figcaption>M. A. Jinnah<span>Lahore, 1940</span></figcaption></figure>
+  
 
       <ul class="hand-list hand-arrow">
         <li><strong>1930 — মহম্মদ ইকবাল:</strong> এলাহাবাদ অধিবেশনে উত্তর-পশ্চিম ভারতে পৃথক মুসলিম রাষ্ট্রের ধারণা দেন</li>
@@ -532,12 +499,8 @@ export const HISTORY_BN_16_20: Record<string, BengaliChapterOverlay> = {
   </div>
 
   <h2 class="hand-sec">2. Azad Hind Fauj &amp; Provisional Government (1943–1944)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">আজাদ হিন্দ ফৌজের নেতা</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/subhas-chandra-bose.jpg" alt="Subhas Chandra Bose" loading="lazy" /><div class="hand-portrait-cap">Subhas Chandra Bose<span class="hand-portrait-sub">Netaji & INA</span></div></div>
-  </div>
-  </div>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/subhas-chandra-bose.jpg" alt="Subhas Chandra Bose" loading="lazy" /><figcaption>Subhas Chandra Bose<span>Netaji & INA</span></figcaption></figure>
+  
 
   <table class="hand-table">
     <thead>

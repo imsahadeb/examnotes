@@ -142,7 +142,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
       <tr><td><strong>1858</strong></td><td><strong><em>Som Prakash</em></strong></td><td>বাংলা</td><td><strong>দ্বারকানাথ বিদ্যাভূষণ</strong> (VPA লক্ষ্য)</td></tr>
       <tr><td><strong>1868</strong></td><td><strong><em>Amrita Bazar Patrika</em></strong></td><td>বাংলা &rarr; ইংরেজি</td><td><strong>শিশিরকুমার ও মতিলাল ঘোষ</strong></td></tr>
       <tr><td><strong>1878</strong></td><td><strong><em>The Hindu</em></strong></td><td>ইংরেজি</td><td><strong>জি. সুব্রমনিয়াম আয়ার</strong> (মাদ্রাজ)</td></tr>
-      <tr><td><strong>1881</strong></td><td><strong><em>Kesari</em> ও <em>Mahratta</em></strong></td><td>মারাঠি / ইংরেজি</td><td><strong>বাল গঙ্গাধর তিলক</strong></td></tr>
+      <tr><td><strong>1881</strong></td><td><strong><em>Kesari</em> ও <em>Mahratta</em></strong></td><td>মারাঠি / ইংরেজি</td><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="Bal Gangadhar Tilak" loading="lazy" /><span><strong>বাল গঙ্গাধর তিলক</strong></span></div></td></tr>
     </tbody>
   </table>
 
@@ -339,24 +339,13 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
 
 <div class="hand-sheet">
   <h2 class="hand-sec">3. Part B — Key Founders &amp; Reformers (Individual Profiles)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">প্রধান সমাজ ও ধর্ম সংস্কারক</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/raja-ram-mohan-roy.jpg" alt="Raja Ram Mohan Roy" loading="lazy" /><div class="hand-portrait-cap">Raja Ram Mohan Roy<span class="hand-portrait-sub">Brahmo Samaj</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/ishwar-chandra-vidyasagar.jpg" alt="I. C. Vidyasagar" loading="lazy" /><div class="hand-portrait-cap">I. C. Vidyasagar<span class="hand-portrait-sub">Widow Remarriage</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/swami-vivekananda.jpg" alt="Swami Vivekananda" loading="lazy" /><div class="hand-portrait-cap">Swami Vivekananda<span class="hand-portrait-sub">Ramakrishna Mission</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/dayananda-saraswati.jpg" alt="Dayananda Saraswati" loading="lazy" /><div class="hand-portrait-cap">Dayananda Saraswati<span class="hand-portrait-sub">Arya Samaj</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/jyotirao-phule.jpg" alt="Jyotirao Phule" loading="lazy" /><div class="hand-portrait-cap">Jyotirao Phule<span class="hand-portrait-sub">Satyashodhak Samaj</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/syed-ahmad-khan.jpg" alt="Sir Syed Ahmad Khan" loading="lazy" /><div class="hand-portrait-cap">Sir Syed Ahmad Khan<span class="hand-portrait-sub">Aligarh Movement</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><div class="hand-portrait-cap">Annie Besant<span class="hand-portrait-sub">Theosophical Society</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/keshab-chandra-sen.jpg" alt="Keshab Chandra Sen" loading="lazy" /><div class="hand-portrait-cap">Keshab Chandra Sen<span class="hand-portrait-sub">Brahmo Samaj</span></div></div>
-  </div>
-  </div>
+  
 
 
   <div class="hand-row">
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">3.1 Raja Ram Mohan Roy (1772–1833)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/raja-ram-mohan-roy.jpg" alt="Ram Mohan Roy" loading="lazy" /><figcaption>Ram Mohan Roy<span>1772–1833</span></figcaption></figure>
       <ul class="hand-list hand-arrow">
         <li><strong>জন্ম ও বহুভাষাবিদ (Polyglot):</strong> <strong>1772</strong>, রাধানগর (হুগলি) · <strong>10টিরও বেশি ভাষা</strong> জানতেন (<em>বাংলা, সংস্কৃত, ফারসি, আরবি, ইংরেজি, ফরাসি, গ্রিক, লাতিন, হিব্রু</em>)</li>
         <li><strong>উপাধি:</strong> সম্রাট <strong>Akbar II (1830)</strong> প্রদত্ত <strong>&ldquo;Raja&rdquo;</strong> · <em>Father of Indian Renaissance</em> · <em>Father of Modern India</em> · <em>Father of Indian Nationalism</em></li>
@@ -403,6 +392,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </div>
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.3 কেশবচন্দ্র সেন (1838–1884)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/keshab-chandra-sen.jpg" alt="Keshab Chandra Sen" loading="lazy" /><figcaption>Keshab Chandra Sen<span>1838–1884</span></figcaption></figure>
       <ul class="hand-list">
         <li>1857-এ ব্রাহ্মসমাজে যোগ দিয়ে সর্বভারতীয় আন্দোলনে রূপ দেন (তাঁর সফরেই <strong>Prarthana Samaj</strong> ও <strong>Veda Samaj</strong> অনুপ্রাণিত হয়)</li>
         <li><strong>Brahmo Samaj of India (1866)</strong>-র নেতৃত্ব · পত্রিকা <strong><em>Indian Mirror</em> (1861)</strong> ও <em>Indian Reform Association (1870)</em></li>
@@ -435,6 +425,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.6 জ্যোতিরাও ফুলে (1827–90) ও সাবিত্রীবাঈ ফুলে (1831–97)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/jyotirao-phule.jpg" alt="Jyotirao Phule" loading="lazy" /><figcaption>Jyotirao Phule<span>1827–1890</span></figcaption></figure>
       <ul class="hand-list">
         <li>1888 সালে মুম্বইবাসী তাঁকে <strong>&ldquo;মহাত্মা&rdquo;</strong> উপাধি দেন</li>
         <li><strong>সাবিত্রীবাঈ ফুলে</strong> (ভারতের <strong>1ম মহিলা শিক্ষিকা</strong>)-কে নিয়ে <strong>পুনেতে 1ম বালিকা বিদ্যালয় (1848)</strong>, দলিত স্কুল (<strong>1851</strong>) ও <em>বালহত্যা প্রতিবন্ধক গৃহ</em> প্রতিষ্ঠা</li>
@@ -443,6 +434,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </div>
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.7 স্বামী দয়ানন্দ সরস্বতী (1824–1883)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/dayananda-saraswati.jpg" alt="Dayananda Saraswati" loading="lazy" /><figcaption>Dayananda Saraswati<span>Arya Samaj</span></figcaption></figure>
       <ul class="hand-list">
         <li>আসল নাম: <strong>মূল শংকর</strong> (টংকারা, গুজরাট) · গুরু: <strong>স্বামী বিরজানন্দ</strong> (মথুরা)</li>
         <li><strong>Arya Samaj (1875, বোম্বে)</strong> প্রতিষ্ঠাতা; প্রথম <strong><em>Swaraj</em></strong> শব্দটি ব্যবহার করেন ও <strong>&ldquo;India for Indians&rdquo;</strong> ডাক দেন</li>
@@ -455,6 +447,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.8 ব্লাভাটস্কি, অলকট ও অ্যানি বেসান্ত (1847–1933)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><figcaption>Annie Besant<span>Theosophical</span></figcaption></figure>
       <ul class="hand-list">
         <li><strong>ব্লাভাটস্কি (1831–91):</strong> রুশ সাধিকা; বই <em>The Secret Doctrine</em> ও <em>Isis Unveiled</em></li>
         <li><strong>কর্নেল অলকট (1832–1907):</strong> আমেরিকান 1ম সভাপতি; শ্রীলঙ্কায় বৌদ্ধ পুনরুজ্জীবন ও আদিয়ার সদর দপ্তর (1882)</li>
@@ -463,6 +456,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </div>
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.9 স্বামী বিবেকানন্দ (1863–1902)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/swami-vivekananda.jpg" alt="Swami Vivekananda" loading="lazy" /><figcaption>Swami Vivekananda<span>1863–1902</span></figcaption></figure>
       <ul class="hand-list">
         <li>আসল নাম: <strong>নরেন্দ্রনাথ দত্ত</strong> (<strong>12 Jan 1863</strong>, কলকাতা — <strong>জাতীয় যুব দিবস</strong>) · গুরু: <strong>রামকৃষ্ণ পরমহংসদেব</strong></li>
         <li><strong>&ldquo;বিবেকানন্দ&rdquo;</strong> নাম দেন <strong>খেত্রির মহারাজা অজিত সিং</strong>; <strong>কন্যাকুমারী শিলায় (Dec 1892)</strong> ধ্যান</li>
@@ -475,6 +469,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.10 দাদাভাই নওরোজি (1825–1917)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/dadabhai-naoroji.jpg" alt="Dadabhai Naoroji" loading="lazy" /><figcaption>Dadabhai Naoroji<span>1825–1917</span></figcaption></figure>
       <ul class="hand-list">
         <li><strong>&ldquo;ভারতের গ্র্যান্ড ওল্ড ম্যান&rdquo;</strong>; <strong><em>Rast Goftar</em></strong> সম্পাদক ও পারসি সংস্কারের অন্যতম স্থপতি</li>
         <li><strong>East India Association (1866, লন্ডন)</strong> · বই <strong><em>Poverty and Un-British Rule in India</em> (1901)</strong> — <strong>Drain Theory</strong></li>
@@ -594,13 +589,8 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   </table>
 
   <h2 class="hand-sec">1.2 Short Notes — Key Personalities of 1857</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">1857 মহাবিদ্রোহের ঐতিহাসিক কেন্দ্র</div>
+      <figure class="hand-float-place"><img src="/learn/history-places/red-fort-delhi.jpg" alt="Red Fort, Delhi" loading="lazy" /><figcaption>Red Fort, Delhi <span>&mdash; Seat of 1857 Revolt</span></figcaption></figure>
   
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/red-fort-delhi.jpg" alt="Red Fort, Delhi" loading="lazy" /><figcaption class="hand-place-cap">Red Fort, Delhi <span class="hand-place-sub">&mdash; Seat of Bahadur Shah II in 1857</span></figcaption></figure>
-  </div>
-  </div>
 
   <p class="hand-note"><strong>বাহাদুর শাহ II</strong> ও <strong>তাঁতিয়া টোপির</strong> আসল 1858–59 সালের ছবি পাওয়া যায়; অন্যদের ক্ষেত্রে উনিশ শতকের ঐতিহাসিক চিত্র/প্রতিকৃতি ব্যবহৃত হয়েছে।</p>
   <div class="hand-leader-grid">
@@ -992,14 +982,8 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Precursors, Birth of INC &amp; Later Organisations</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">প্রতিষ্ঠাতা ও নরমপন্থী নেতা</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/ao-hume.jpg" alt="A. O. Hume" loading="lazy" /><div class="hand-portrait-cap">A. O. Hume<span class="hand-portrait-sub">INC Founder, 1885</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/dadabhai-naoroji.jpg" alt="Dadabhai Naoroji" loading="lazy" /><div class="hand-portrait-cap">Dadabhai Naoroji<span class="hand-portrait-sub">Grand Old Man</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/gopal-krishna-gokhale.jpg" alt="G. K. Gokhale" loading="lazy" /><div class="hand-portrait-cap">G. K. Gokhale<span class="hand-portrait-sub">Servants of India</span></div></div>
-  </div>
-  </div>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/ao-hume.jpg" alt="A. O. Hume" loading="lazy" /><figcaption>A. O. Hume<span>INC Founder, 1885</span></figcaption></figure>
+  
 
       <ul class="hand-list hand-arrow">
         <li><strong>পূর্বসূরি সংগঠন (1885-এর আগে):</strong>
@@ -1055,6 +1039,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   <p class="hand-note"><strong>গুরুত্বপূর্ণ নোট:</strong> <strong>বাল গঙ্গাধর তিলক</strong> <strong>কখনোই</strong> INC সভাপতি নির্বাচিত হননি। এছাড়া <strong>রাসবিহারী <u>ঘোষ</u></strong> (1907 সুরাট সভাপতি) এবং <strong>রাসবিহারী <u>বসু</u></strong> (বিপ্লবী, INA)-কে গুলিয়ে ফেলবেন না।</p>
 
   <h2 class="hand-sec">3. Moderate Phase vs. Extremist Phase (1885–1907)</h2>
+      <div class="hand-float-pair"><div class="hand-mini-fig"><img src="/learn/history-leaders/dadabhai-naoroji.jpg" alt="Dadabhai Naoroji" loading="lazy" /><div class="hand-mini-cap">Dadabhai Naoroji</div></div><div class="hand-mini-fig"><img src="/learn/history-leaders/gopal-krishna-gokhale.jpg" alt="G. K. Gokhale" loading="lazy" /><div class="hand-mini-cap">G. K. Gokhale</div></div></div>
   <table class="hand-table">
     <thead>
       <tr>
@@ -1075,10 +1060,10 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
       </tr>
       <tr>
         <td><strong>চরমপন্থী (1905 থেকে)</strong><br /><em>স্বদেশী, বয়কট ও নিষ্ক্রিয় প্রতিরোধ</em></td>
-        <td>
+        <td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" /><span>
           <strong>লালা লাজপত রায়</strong> (পাঞ্জাব) · <strong>বিপিনচন্দ্র পাল</strong> (বাংলা) · <strong>বাল গঙ্গাধর তিলক</strong> (মহারাষ্ট্র) · <strong>অরবিন্দ ঘোষ</strong> (বাংলা)<br />
           <em><strong>1907 সুরাট অধিবেশনে</strong> (সভাপতি <strong>রাসবিহারী ঘোষ</strong>) নরমপন্থীদের থেকে আলাদা হয়</em>
-        </td>
+        </span></div></td>
       </tr>
     </tbody>
   </table>
@@ -1190,13 +1175,8 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Lord Curzon's Key Acts &amp; Partition of Bengal (1899–1905)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">কার্জন যুগের ঐতিহাসিক স্মারক</div>
+      <figure class="hand-float-place"><img src="/learn/history-places/victoria-memorial.jpg" alt="Victoria Memorial" loading="lazy" /><figcaption>Victoria Memorial <span>&mdash; Curzon era</span></figcaption></figure>
   
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/victoria-memorial.jpg" alt="Victoria Memorial, Kolkata" loading="lazy" /><figcaption class="hand-place-cap">Victoria Memorial, Kolkata <span class="hand-place-sub">&mdash; Commissioned by Lord Curzon</span></figcaption></figure>
-  </div>
-  </div>
 
       <ul class="hand-list hand-check">
         <li><strong>Indian Universities Act (1904):</strong> বিশ্ববিদ্যালয়ে সরকারি নিয়ন্ত্রণ বৃদ্ধি (<em>Raleigh Comm. 1902</em>)</li>
@@ -1219,15 +1199,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
   </div>
 
   <h2 class="hand-sec">2. Extremist Leaders — Lal, Bal, Pal &amp; Aurobindo</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">লাল–বাল–পাল ও অরবিন্দ</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" /><div class="hand-portrait-cap">Lala Lajpat Rai<span class="hand-portrait-sub">Punjab Kesari</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="Bal Gangadhar Tilak" loading="lazy" /><div class="hand-portrait-cap">Bal Gangadhar Tilak<span class="hand-portrait-sub">Lokmanya</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bipin-chandra-pal.jpg" alt="Bipin Chandra Pal" loading="lazy" /><div class="hand-portrait-cap">Bipin Chandra Pal<span class="hand-portrait-sub">Bengal</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/aurobindo-ghosh.jpg" alt="Aurobindo Ghosh" loading="lazy" /><div class="hand-portrait-cap">Aurobindo Ghosh<span class="hand-portrait-sub">Alipore Case</span></div></div>
-  </div>
-  </div>
+  
 
   <table class="hand-table">
     <thead>
@@ -1244,7 +1216,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
         <td>প্রতিষ্ঠা: <strong>Punjab National Bank (PNB)</strong> · সাপ্তাহিক পত্রিকা: <strong><em>The People</em></strong> ও <strong><em>Punjabi</em></strong> · <strong>Indian Home Rule League of America (USA, 1916/17)</strong></td>
       </tr>
       <tr>
-        <td><strong>বিপিনচন্দ্র পাল</strong><br /><em>(বাংলা)</em></td>
+        <td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-leaders/bipin-chandra-pal.jpg" alt="Bipin Chandra Pal" loading="lazy" /><span><strong>বিপিনচন্দ্র পাল</strong><br /><em>(বাংলা)</em></span></div></td>
         <td><em>ভারতে বিপ্লবী চিন্তার জনক</em></td>
         <td>বই: <strong><em>The Soul of India</em></strong> · পত্রিকা: <strong><em>New India</em></strong> ও <strong><em>Bande Mataram</em></strong> (ইংরেজি সাপ্তাহিক)</td>
       </tr>
@@ -1254,7 +1226,7 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
         <td><strong>গণপতি উৎসব</strong> (1893) শুরু · বই: <strong><em>গীতা রহস্য</em></strong> · পত্রিকা: <strong><em>Maharatta</em></strong> (ইংরেজি) ও <strong><em>Kesari</em></strong> (মারাঠি)</td>
       </tr>
       <tr>
-        <td><strong>অরবিন্দ ঘোষ</strong><br /><em>(বাংলা)</em></td>
+        <td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-leaders/aurobindo-ghosh.jpg" alt="Aurobindo Ghosh" loading="lazy" /><span><strong>অরবিন্দ ঘোষ</strong><br /><em>(বাংলা)</em></span></div></td>
         <td><em>দার্শনিক-বিপ্লবী</em></td>
         <td>বিখ্যাত প্রবন্ধমালা: <strong><em>New Lamps for Old</em></strong> (নরমপন্থীদের সমালোচনা) · পরে <strong>পণ্ডিচেরীতে</strong> অবসর নেন</td>
       </tr>

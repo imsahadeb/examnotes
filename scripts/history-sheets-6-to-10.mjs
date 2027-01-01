@@ -153,7 +153,7 @@ export const HISTORY_CH_6_TO_10 = [
       <tr><td><strong>1858</strong></td><td><strong><em>Som Prakash</em></strong></td><td>Bengali</td><td><strong>Dwarkanath Vidyabhushan</strong> (VPA target)</td></tr>
       <tr><td><strong>1868</strong></td><td><strong><em>Amrita Bazar Patrika</em></strong></td><td>BN &rarr; EN</td><td><strong>Sisir Kumar &amp; Motilal Ghosh</strong></td></tr>
       <tr><td><strong>1878</strong></td><td><strong><em>The Hindu</em></strong></td><td>English</td><td><strong>G. Subramania Iyer</strong> (Madras)</td></tr>
-      <tr><td><strong>1881</strong></td><td><strong><em>Kesari</em> &amp; <em>Mahratta</em></strong></td><td>Marathi / EN</td><td><strong>Bal Gangadhar Tilak</strong></td></tr>
+      <tr><td><strong>1881</strong></td><td><strong><em>Kesari</em> &amp; <em>Mahratta</em></strong></td><td>Marathi / EN</td><td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="Bal Gangadhar Tilak" loading="lazy" /><span><strong>Bal Gangadhar Tilak</strong></span></div></td></tr>
     </tbody>
   </table>
 
@@ -354,24 +354,13 @@ export const HISTORY_CH_6_TO_10 = [
 
 <div class="hand-sheet">
   <h2 class="hand-sec">3. Part B — Key Founders &amp; Reformers (Individual Profiles)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Key Socio-Religious Reformers</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/raja-ram-mohan-roy.jpg" alt="Raja Ram Mohan Roy" loading="lazy" /><div class="hand-portrait-cap">Raja Ram Mohan Roy<span class="hand-portrait-sub">Brahmo Samaj</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/ishwar-chandra-vidyasagar.jpg" alt="I. C. Vidyasagar" loading="lazy" /><div class="hand-portrait-cap">I. C. Vidyasagar<span class="hand-portrait-sub">Widow Remarriage</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/swami-vivekananda.jpg" alt="Swami Vivekananda" loading="lazy" /><div class="hand-portrait-cap">Swami Vivekananda<span class="hand-portrait-sub">Ramakrishna Mission</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/dayananda-saraswati.jpg" alt="Dayananda Saraswati" loading="lazy" /><div class="hand-portrait-cap">Dayananda Saraswati<span class="hand-portrait-sub">Arya Samaj</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/jyotirao-phule.jpg" alt="Jyotirao Phule" loading="lazy" /><div class="hand-portrait-cap">Jyotirao Phule<span class="hand-portrait-sub">Satyashodhak Samaj</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/syed-ahmad-khan.jpg" alt="Sir Syed Ahmad Khan" loading="lazy" /><div class="hand-portrait-cap">Sir Syed Ahmad Khan<span class="hand-portrait-sub">Aligarh Movement</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><div class="hand-portrait-cap">Annie Besant<span class="hand-portrait-sub">Theosophical Society</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/keshab-chandra-sen.jpg" alt="Keshab Chandra Sen" loading="lazy" /><div class="hand-portrait-cap">Keshab Chandra Sen<span class="hand-portrait-sub">Brahmo Samaj</span></div></div>
-  </div>
-  </div>
+  
 
 
   <div class="hand-row">
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:4px;">3.1 Raja Ram Mohan Roy (1772–1833)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/raja-ram-mohan-roy.jpg" alt="Ram Mohan Roy" loading="lazy" /><figcaption>Ram Mohan Roy<span>1772–1833</span></figcaption></figure>
       <ul class="hand-list hand-arrow">
         <li><strong>Birth &amp; Polyglot:</strong> Born <strong>1772</strong>, Radhanagar (Hooghly, Bengal) &middot; worked briefly in EIC revenue service (Rangpur) &middot; fluent in <strong>10+ languages</strong> (<em>Bengali, Sanskrit, Persian, Arabic, English, French, Greek, Latin, Hebrew</em>)</li>
         <li><strong>Titles:</strong> <strong>&ldquo;Raja&rdquo;</strong> conferred by Mughal Emperor <strong>Akbar II (1830)</strong> (sent him to England to plead for higher pension) &middot; <em>Father of Indian Renaissance</em> &middot; <em>Father of Modern India</em> &middot; <em>Father of Indian Nationalism</em></li>
@@ -418,6 +407,7 @@ export const HISTORY_CH_6_TO_10 = [
     </div>
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.3 Keshab Chandra Sen (1838–1884)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/keshab-chandra-sen.jpg" alt="Keshab Chandra Sen" loading="lazy" /><figcaption>Keshab Chandra Sen<span>1838–1884</span></figcaption></figure>
       <ul class="hand-list">
         <li>Dynamic orator who joined Brahmo Samaj (1857) and transformed it into an <strong>all-India movement</strong> (tours inspired <strong>Prarthana Samaj</strong> in Bombay &amp; <strong>Veda Samaj</strong> in Madras!)</li>
         <li>Founded the radical <strong>Brahmo Samaj of India (1866)</strong>; started English newspaper <strong><em>Indian Mirror</em> (1861)</strong> &amp; <em>Indian Reform Association (1870)</em></li>
@@ -450,6 +440,7 @@ export const HISTORY_CH_6_TO_10 = [
   <div class="hand-row">
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.6 Jyotirao Phule (1827–90) &amp; Savitribai Phule (1831–97)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/jyotirao-phule.jpg" alt="Jyotirao Phule" loading="lazy" /><figcaption>Jyotirao Phule<span>1827–1890</span></figcaption></figure>
       <ul class="hand-list">
         <li>Born in the Mali caste (Maharashtra); honoured with the title <strong>&ldquo;Mahatma&rdquo; (1888)</strong> by the people of Bombay</li>
         <li>With wife <strong>Savitribai Phule</strong> (India's <strong>1st female teacher</strong>), opened India's <strong>1st girls' school at Pune (1848)</strong>, a school for untouchables (<strong>1851</strong>), opened his own well to lower castes, and ran <em>Balhatya Pratibandhak Griha</em> (home for pregnant widows)</li>
@@ -458,6 +449,7 @@ export const HISTORY_CH_6_TO_10 = [
     </div>
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.7 Swami Dayanand Saraswati (1824–1883)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/dayananda-saraswati.jpg" alt="Dayananda Saraswati" loading="lazy" /><figcaption>Dayananda Saraswati<span>Arya Samaj</span></figcaption></figure>
       <ul class="hand-list">
         <li>Born <strong>Mul Shankar</strong> at Tankara (Morbi, Gujarat); left home at 21 seeking truth; trained under blind Vedic scholar <strong>Swami Virjanand</strong> at Mathura</li>
         <li>Founded <strong>Arya Samaj (1875, Bombay)</strong>; gave the political call <strong>&ldquo;India for Indians&rdquo;</strong> &amp; was the <strong>first to use the term <em>Swaraj</em></strong> (later popularized by Tilak &amp; Gandhi)</li>
@@ -470,6 +462,7 @@ export const HISTORY_CH_6_TO_10 = [
   <div class="hand-row">
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.8 Blavatsky, Olcott &amp; Annie Besant (1847–1933)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><figcaption>Annie Besant<span>Theosophical</span></figcaption></figure>
       <ul class="hand-list">
         <li><strong>Helena P. Blavatsky (1831–91):</strong> Russian mystic; co-founder of Theosophical Society (1875); authored <em>The Secret Doctrine</em> &amp; <em>Isis Unveiled</em></li>
         <li><strong>Col. H. S. Olcott (1832–1907):</strong> American Civil War officer &amp; 1st President; led Buddhist revival in Sri Lanka &amp; opened Adyar HQ (1882)</li>
@@ -478,6 +471,7 @@ export const HISTORY_CH_6_TO_10 = [
     </div>
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.9 Swami Vivekananda (1863–1902)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/swami-vivekananda.jpg" alt="Swami Vivekananda" loading="lazy" /><figcaption>Swami Vivekananda<span>1863–1902</span></figcaption></figure>
       <ul class="hand-list">
         <li>Born <strong>Narendranath Datta</strong> on <strong>12 Jan 1863</strong>, Calcutta (<strong>National Youth Day</strong>); spiritual disciple of <strong>Ramakrishna Paramahamsa</strong> (<em>Dakshineswar</em>)</li>
         <li>Title <strong>&ldquo;Vivekananda&rdquo;</strong> suggested by <strong>Maharaja of Khetri (Ajit Singh)</strong>; meditated on <strong>Kanyakumari Rock (Dec 1892)</strong> before sailing west</li>
@@ -490,6 +484,7 @@ export const HISTORY_CH_6_TO_10 = [
   <div class="hand-row">
     <div>
       <h3 class="hand-sec" style="font-size:15px;margin-top:6px;">3.10 Dadabhai Naoroji (1825–1917)</h3>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/dadabhai-naoroji.jpg" alt="Dadabhai Naoroji" loading="lazy" /><figcaption>Dadabhai Naoroji<span>1825–1917</span></figcaption></figure>
       <ul class="hand-list">
         <li><strong>&ldquo;Grand Old Man of India&rdquo;</strong>; 1st Indian professor at Elphinstone College, Bombay; co-founder of <strong>Rahnumai Mazdayasnan Sabha (1851)</strong> &amp; editor of <strong><em>Rast Goftar</em></strong> (with <em>S. S. Bengalee &amp; K. R. Cama</em>)</li>
         <li>Founded <strong>East India Association (1866, London)</strong>; author of <strong><em>Poverty and Un-British Rule in India</em> (1901)</strong> — pioneered the economic <strong>Drain Theory</strong></li>
@@ -612,13 +607,8 @@ export const HISTORY_CH_6_TO_10 = [
   </table>
 
   <h2 class="hand-sec">1.2 Short Notes — Key Personalities of 1857</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Seat of the 1857 Revolt</div>
+      <figure class="hand-float-place"><img src="/learn/history-places/red-fort-delhi.jpg" alt="Red Fort, Delhi" loading="lazy" /><figcaption>Red Fort, Delhi <span>&mdash; Seat of 1857 Revolt</span></figcaption></figure>
   
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/red-fort-delhi.jpg" alt="Red Fort, Delhi" loading="lazy" /><figcaption class="hand-place-cap">Red Fort, Delhi <span class="hand-place-sub">&mdash; Seat of Bahadur Shah II in 1857</span></figcaption></figure>
-  </div>
-  </div>
 
   <p class="hand-note">Authentic 1858–59 photographs exist for <strong>Bahadur Shah II</strong> and <strong>Tatya Tope</strong>; others show well-known public-domain 19th-century portraits/engravings.</p>
   <div class="hand-leader-grid">
@@ -1012,14 +1002,8 @@ export const HISTORY_CH_6_TO_10 = [
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Precursors, Birth of INC &amp; Later Organisations</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Founders & Early Moderate Leaders</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/ao-hume.jpg" alt="A. O. Hume" loading="lazy" /><div class="hand-portrait-cap">A. O. Hume<span class="hand-portrait-sub">INC Founder, 1885</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/dadabhai-naoroji.jpg" alt="Dadabhai Naoroji" loading="lazy" /><div class="hand-portrait-cap">Dadabhai Naoroji<span class="hand-portrait-sub">Grand Old Man</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/gopal-krishna-gokhale.jpg" alt="G. K. Gokhale" loading="lazy" /><div class="hand-portrait-cap">G. K. Gokhale<span class="hand-portrait-sub">Servants of India</span></div></div>
-  </div>
-  </div>
+      <figure class="hand-float-fig"><img src="/learn/history-leaders/ao-hume.jpg" alt="A. O. Hume" loading="lazy" /><figcaption>A. O. Hume<span>INC Founder, 1885</span></figcaption></figure>
+  
 
       <ul class="hand-list hand-arrow">
         <li><strong>Precursors (before 1885):</strong>
@@ -1075,6 +1059,7 @@ export const HISTORY_CH_6_TO_10 = [
   <p class="hand-note"><strong>Important Exam Note:</strong> <strong>Bal Gangadhar Tilak</strong> was <strong>NEVER</strong> elected President of the INC. Also do not confuse <strong>Rash Behari <u>Ghosh</u></strong> (1907 Surat President) with <strong>Rash Behari <u>Bose</u></strong> (revolutionary, INA).</p>
 
   <h2 class="hand-sec">3. Moderate Phase vs. Extremist Phase (1885–1907)</h2>
+      <div class="hand-float-pair"><div class="hand-mini-fig"><img src="/learn/history-leaders/dadabhai-naoroji.jpg" alt="Dadabhai Naoroji" loading="lazy" /><div class="hand-mini-cap">Dadabhai Naoroji</div></div><div class="hand-mini-fig"><img src="/learn/history-leaders/gopal-krishna-gokhale.jpg" alt="G. K. Gokhale" loading="lazy" /><div class="hand-mini-cap">G. K. Gokhale</div></div></div>
   <table class="hand-table">
     <thead>
       <tr>
@@ -1095,10 +1080,10 @@ export const HISTORY_CH_6_TO_10 = [
       </tr>
       <tr>
         <td><strong>Extremists (1905 onwards)</strong><br /><em>Passive resistance, Swadeshi &amp; Boycott</em></td>
-        <td>
+        <td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" /><span>
           <strong>Lala Lajpat Rai</strong> (Punjab) · <strong>Bipin Chandra Pal</strong> (Bengal) · <strong>Bal Gangadhar Tilak</strong> (Maharashtra) · <strong>Aurobindo Ghosh</strong> (Bengal)<br />
           <em>Split from Moderates at the <strong>Surat Session (1907)</strong> under <strong>Rash Behari Ghosh</strong></em>
-        </td>
+        </span></div></td>
       </tr>
     </tbody>
   </table>
@@ -1210,13 +1195,8 @@ export const HISTORY_CH_6_TO_10 = [
   <div class="hand-row">
     <div>
       <h2 class="hand-sec">1. Lord Curzon's Key Acts &amp; Partition of Bengal (1899–1905)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Curzon Era Landmark</div>
+      <figure class="hand-float-place"><img src="/learn/history-places/victoria-memorial.jpg" alt="Victoria Memorial" loading="lazy" /><figcaption>Victoria Memorial <span>&mdash; Curzon era</span></figcaption></figure>
   
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/victoria-memorial.jpg" alt="Victoria Memorial, Kolkata" loading="lazy" /><figcaption class="hand-place-cap">Victoria Memorial, Kolkata <span class="hand-place-sub">&mdash; Commissioned by Lord Curzon</span></figcaption></figure>
-  </div>
-  </div>
 
       <ul class="hand-list hand-check">
         <li><strong>Indian Universities Act (1904):</strong> Tightened govt control over universities (<em>Raleigh Comm. 1902</em>)</li>
@@ -1239,15 +1219,7 @@ export const HISTORY_CH_6_TO_10 = [
   </div>
 
   <h2 class="hand-sec">2. Extremist Leaders — Lal, Bal, Pal &amp; Aurobindo</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Lal–Bal–Pal & Aurobindo</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/lala-lajpat-rai.jpg" alt="Lala Lajpat Rai" loading="lazy" /><div class="hand-portrait-cap">Lala Lajpat Rai<span class="hand-portrait-sub">Punjab Kesari</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="Bal Gangadhar Tilak" loading="lazy" /><div class="hand-portrait-cap">Bal Gangadhar Tilak<span class="hand-portrait-sub">Lokmanya</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/bipin-chandra-pal.jpg" alt="Bipin Chandra Pal" loading="lazy" /><div class="hand-portrait-cap">Bipin Chandra Pal<span class="hand-portrait-sub">Bengal</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/aurobindo-ghosh.jpg" alt="Aurobindo Ghosh" loading="lazy" /><div class="hand-portrait-cap">Aurobindo Ghosh<span class="hand-portrait-sub">Alipore Case</span></div></div>
-  </div>
-  </div>
+  
 
   <table class="hand-table">
     <thead>
@@ -1264,7 +1236,7 @@ export const HISTORY_CH_6_TO_10 = [
         <td>Founded <strong>Punjab National Bank (PNB)</strong> · Weekly papers: <strong><em>The People</em></strong> &amp; <strong><em>Punjabi</em></strong> · Founded <strong>Indian Home Rule League of America (USA, 1916/17)</strong> · Swadeshi supporter</td>
       </tr>
       <tr>
-        <td><strong>Bipin Chandra Pal</strong><br /><em>(Bengal)</em></td>
+        <td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-leaders/bipin-chandra-pal.jpg" alt="Bipin Chandra Pal" loading="lazy" /><span><strong>Bipin Chandra Pal</strong><br /><em>(Bengal)</em></span></div></td>
         <td><em>Father of Revolutionary Thoughts in India</em></td>
         <td>Book: <strong><em>The Soul of India</em></strong> · Papers: <strong><em>New India</em></strong> &amp; <strong><em>Bande Mataram</em></strong> (English weekly)</td>
       </tr>
@@ -1274,7 +1246,7 @@ export const HISTORY_CH_6_TO_10 = [
         <td>Started <strong>Ganpati festival</strong> (1893) &amp; Shivaji festival · Book: <strong><em>Geeta Rahasya</em></strong> · Papers: <strong><em>Maharatta</em></strong> (English) &amp; <strong><em>Kesari</em></strong> (Marathi)</td>
       </tr>
       <tr>
-        <td><strong>Aurobindo Ghosh</strong><br /><em>(Bengal)</em></td>
+        <td><div class="hand-gg-cell"><img class="hand-gg-photo" src="/learn/history-leaders/aurobindo-ghosh.jpg" alt="Aurobindo Ghosh" loading="lazy" /><span><strong>Aurobindo Ghosh</strong><br /><em>(Bengal)</em></span></div></td>
         <td><em>Philosopher-Revolutionary</em></td>
         <td>Famous series: <strong><em>New Lamps for Old</em></strong> (critique of Moderates) · Later retired to <strong>Pondicherry</strong></td>
       </tr>

@@ -42,15 +42,8 @@ export const HISTORY_CH_21_TO_24 = [
         <li>Launched by the Muslim League &rarr; brutal <mark class="hand-pink">Great Calcutta Killings</mark> (spread to Noakhali, Bihar, Punjab)</li>
       </ul>
       <h2 class="hand-sec">4. Interim Government (2 September 1946)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Key Interim Govt & Independence Leaders</div>
-  <div class="hand-gallery-row">
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/jawaharlal-nehru.jpg" alt="Jawaharlal Nehru" loading="lazy" /><div class="hand-portrait-cap">Jawaharlal Nehru<span class="hand-portrait-sub">1st Prime Minister</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/vallabhbhai-patel.jpg" alt="Sardar Patel" loading="lazy" /><div class="hand-portrait-cap">Sardar Patel<span class="hand-portrait-sub">Iron Man of India</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/br-ambedkar.jpg" alt="Dr. B. R. Ambedkar" loading="lazy" /><div class="hand-portrait-cap">Dr. B. R. Ambedkar<span class="hand-portrait-sub">Law & Drafting</span></div></div>
-    <div class="hand-portrait-item"><img class="hand-portrait-img" src="/learn/history-leaders/muhammad-ali-jinnah.jpg" alt="M. A. Jinnah" loading="lazy" /><div class="hand-portrait-cap">M. A. Jinnah<span class="hand-portrait-sub">Muslim League</span></div></div>
-  </div>
-  </div>
+      <div class="hand-float-pair"><div class="hand-mini-fig"><img src="/learn/history-leaders/jawaharlal-nehru.jpg" alt="J. Nehru" loading="lazy" /><div class="hand-mini-cap">J. Nehru</div></div><div class="hand-mini-fig"><img src="/learn/history-leaders/vallabhbhai-patel.jpg" alt="Sardar Patel" loading="lazy" /><div class="hand-mini-cap">Sardar Patel</div></div></div>
+  
 
       <ul class="hand-list">
         <li>Vice-President <strong>J. L. Nehru</strong> (External Affairs), <strong>Sardar Patel</strong> (Home), <em>Liaquat Ali Khan</em> (Finance — joined Oct 1946), <em>Rajendra Prasad</em> (Food &amp; Agriculture)</li>
@@ -67,13 +60,8 @@ export const HISTORY_CH_21_TO_24 = [
   </div>
 
   <h2 class="hand-sec">6. Plan Balkan, Mountbatten Plan &amp; Indian Independence Act (1947)</h2>
-  <div class="hand-gallery">
-    <div class="hand-gallery-title">Departure of British Rule</div>
+      <figure class="hand-float-place"><img src="/learn/history-places/gateway-of-india.jpg" alt="Gateway of India" loading="lazy" /><figcaption>Gateway of India <span>&mdash; Last troops, 1948</span></figcaption></figure>
   
-  <div class="hand-place-row single">
-    <figure class="hand-place-card"><img class="hand-place-img" src="/learn/history-places/gateway-of-india.jpg" alt="Gateway of India, Mumbai" loading="lazy" /><figcaption class="hand-place-cap">Gateway of India, Mumbai <span class="hand-place-sub">&mdash; Last British troops departed, 1948</span></figcaption></figure>
-  </div>
-  </div>
 
   <table class="hand-table">
     <thead>
