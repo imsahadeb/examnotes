@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Highlighter, Loader2, MoreVertical, Sparkles, StickyNote, Trash2, X } from "lucide-react";
+import { Highlighter, Loader2, LocateFixed, MoreVertical, Sparkles, StickyNote, Trash2, X } from "lucide-react";
 import { useSession } from "next-auth/react";
+import { DeleteHighlightConfirm } from "@/components/DeleteHighlightConfirm";
 import { ExplainPopup } from "@/components/ExplainPopup";
 import { HighlightNoteModal } from "@/components/HighlightNoteModal";
 import {
@@ -26,6 +27,7 @@ interface BookHighlightsOverlayProps {
   renderKey: string;
   onFlipPrev: () => void;
   onFlipNext: () => void;
+  onJumpToHighlight?: (id: string, quote: string) => void;
   listOpen?: boolean;
   onCloseList?: () => void;
   onCountChange?: (count: number) => void;
@@ -47,6 +49,7 @@ export function BookHighlightsOverlay({
   renderKey,
   onFlipPrev,
   onFlipNext,
+  onJumpToHighlight,
   listOpen = false,
   onCloseList,
   onCountChange,
@@ -58,6 +61,7 @@ export function BookHighlightsOverlay({
   const [mounted, setMounted] = useState(false);
   const [pending, setPending] = useState<PendingSel | null>(null);
   const [saving, setSaving] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<UserHighlightItem | null>(null);
   const [editingItem, setEditingItem] = useState<UserHighlightItem | null>(null);
   const [editingAltNote, setEditingAltNote] = useState<{
     lang: "en" | "bn";
@@ -577,35 +581,61 @@ export function BookHighlightsOverlay({
                         key={h.id}
                         className="rounded-[4px] border border-[#e2e8f0] bg-[#f8fafc] p-2"
                       >
-                        <div className="flex items-start gap-2">
-                          <span
-                            className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full border"
-                            style={{ background: c.swatch, borderColor: c.border }}
-                          />
-                          <span className="line-clamp-2 text-[12px] font-medium leading-snug text-[#111827]">
-                            {h.quote}
-                          </span>
-                        </div>
-                        {h.note && (
-                          <div className="mt-1 line-clamp-2 whitespace-pre-line pl-4 text-[11px] leading-snug text-[#475569]">
-                            {h.note.replace(/\*\*/g, "").replace(/^(Meaning|অর্থ):\s*/i, "")}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onCloseList?.();
+                            onJumpToHighlight?.(h.id, h.quote);
+                          }}
+                          title="Jump to exact page & highlight"
+                          className="block w-full rounded px-0.5 py-0.5 text-left transition hover:bg-[#eff6ff]/70"
+                        >
+                          <div className="flex items-start gap-2">
+                            <span
+                              className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full border"
+                              style={{ background: c.swatch, borderColor: c.border }}
+                            />
+                            <span className="line-clamp-2 text-[12px] font-medium leading-snug text-[#111827]">
+                              {h.quote}
+                            </span>
                           </div>
-                        )}
+                          {h.note && (
+                            <div className="mt-1 line-clamp-2 whitespace-pre-line pl-4 text-[11px] leading-snug text-[#475569]">
+                              {h.note.replace(/\*\*/g, "").replace(/^(Meaning|অর্থ):\s*/i, "")}
+                            </div>
+                          )}
+                        </button>
                         <div className="mt-1.5 flex items-center justify-between gap-1.5 border-t border-[#e2e8f0] pt-1">
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onCloseList?.();
+                                setEditingItem(h);
+                              }}
+                              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-[#1e3a8a] hover:bg-[#eff6ff]"
+                            >
+                              <StickyNote className="h-3 w-3" />
+                              {h.note ? "View Note" : "Add Note"}
+                            </button>
+                            {onJumpToHighlight && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onCloseList?.();
+                                  onJumpToHighlight(h.id, h.quote);
+                                }}
+                                title="Jump to exact page"
+                                className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-[#475569] hover:bg-[#e2e8f0] hover:text-[#1e3a8a]"
+                              >
+                                <LocateFixed className="h-3 w-3" />
+                                Locate
+                              </button>
+                            )}
+                          </div>
                           <button
                             type="button"
-                            onClick={() => {
-                              onCloseList?.();
-                              setEditingItem(h);
-                            }}
-                            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-[#1e3a8a] hover:bg-[#eff6ff]"
-                          >
-                            <StickyNote className="h-3 w-3" />
-                            {h.note ? "View Note" : "Add Note"}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => void deleteHighlight(h)}
+                            onClick={() => setPendingDelete(h)}
                             className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-[#b91c1c] hover:bg-[#fef2f2]"
                           >
                             <Trash2 className="h-3 w-3" />
@@ -621,6 +651,18 @@ export function BookHighlightsOverlay({
           </div>,
           document.body
         )}
+      {pendingDelete && (
+        <DeleteHighlightConfirm
+          quote={pendingDelete.quote}
+          hasNote={Boolean(pendingDelete.note.trim())}
+          onCancel={() => setPendingDelete(null)}
+          onConfirm={() => {
+            const target = pendingDelete;
+            setPendingDelete(null);
+            void deleteHighlight(target);
+          }}
+        />
+      )}
       {pending &&
         createPortal(
           <div

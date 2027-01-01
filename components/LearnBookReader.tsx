@@ -929,6 +929,37 @@ function BookReaderOverlay({
     return false;
   }, []);
 
+  const jumpToHighlightInBook = useCallback((id: string, quote: string) => {
+    const root = bookRootRef.current;
+    if (!root || !pfRef.current) return;
+    const pageNodes = Array.from(root.querySelectorAll<HTMLElement>(".stf__item"));
+    let targetIdx = pageNodes.findIndex((p) =>
+      Boolean(p.querySelector(`mark.ir-user-hl[data-hl-id="${CSS.escape(id)}"]`))
+    );
+    if (targetIdx === -1 && quote.trim()) {
+      const q = quote.trim().replace(/\s+/g, " ");
+      targetIdx = pageNodes.findIndex((p) =>
+        (p.textContent || "").replace(/\s+/g, " ").includes(q)
+      );
+    }
+    if (targetIdx >= 0) {
+      lastFlipSoundAtRef.current = Date.now();
+      pfRef.current.turnToPage(targetIdx);
+      setCurrentPage(targetIdx);
+      window.setTimeout(() => {
+        const mark = root.querySelector<HTMLElement>(
+          `mark.ir-user-hl[data-hl-id="${CSS.escape(id)}"]`
+        );
+        if (mark) {
+          mark.classList.remove("ir-user-hl-flash");
+          void mark.offsetWidth;
+          mark.classList.add("ir-user-hl-flash");
+          window.setTimeout(() => mark.classList.remove("ir-user-hl-flash"), 1600);
+        }
+      }, 380);
+    }
+  }, []);
+
   const pageInstanceKey = flowPages?.key ?? `${props.chapterSlug}-init`;
 
   useEffect(() => {
@@ -2491,6 +2522,7 @@ function BookReaderOverlay({
           renderKey={`${pageInstanceKey}-${pages.length}-${currentPage}-${fontSize}-${fontEn}-${fontBn}-${supportsBn ? lang : "en"}`}
           onFlipPrev={flipPrev}
           onFlipNext={flipNext}
+          onJumpToHighlight={jumpToHighlightInBook}
           listOpen={hlListOpen}
           onCloseList={() => setHlListOpen(false)}
           onCountChange={setHlCount}

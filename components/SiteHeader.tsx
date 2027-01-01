@@ -6,7 +6,6 @@ import { useRouter, usePathname } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Home, Loader2, Menu, Search, X } from "lucide-react";
 import { HeaderAuthButton } from "@/components/HeaderAuthButton";
 import { HeaderContactButton } from "@/components/HeaderContactButton";
-import { HeaderHighlightsButton } from "@/components/HeaderHighlightsButton";
 import {
   DrawerMetaSummary,
   HeaderMetaWidget,
@@ -759,8 +758,6 @@ export function SiteHeader({
             <ClipboardCheck className="h-3.5 w-3.5 text-[#b91c1c]" />
             <span className="hidden sm:inline">Test Series</span>
           </Link>
-
-          <HeaderHighlightsButton />
 
           <HeaderContactButton />
 

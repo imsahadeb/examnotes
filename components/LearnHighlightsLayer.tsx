@@ -10,8 +10,9 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { Highlighter, Loader2, MoreVertical, Sparkles, StickyNote, Trash2, X } from "lucide-react";
+import { Highlighter, Loader2, LocateFixed, MoreVertical, Sparkles, StickyNote, Trash2, X } from "lucide-react";
 import { useSession } from "next-auth/react";
+import { DeleteHighlightConfirm } from "@/components/DeleteHighlightConfirm";
 import { ExplainPopup } from "@/components/ExplainPopup";
 import { HighlightNoteModal } from "@/components/HighlightNoteModal";
 import { cn } from "@/lib/utils";
@@ -369,6 +370,7 @@ export function LearnHighlightsProvider({
 export function LearnHighlightsButton() {
   const ctx = useContext(HighlightsCtx);
   const [open, setOpen] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<UserHighlightItem | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -485,20 +487,34 @@ export function LearnHighlightsButton() {
                       )}
                     </button>
                     <div className="mt-1.5 flex items-center justify-between gap-1.5 border-t border-[#e2e8f0] pt-1">
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setOpen(false);
+                            ctx.setActiveModalId(h.id);
+                          }}
+                          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-[#1e3a8a] hover:bg-[#eff6ff]"
+                        >
+                          <StickyNote className="h-3 w-3" />
+                          {h.note ? "View Note" : "Add Note"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setOpen(false);
+                            ctx.jumpToHighlight(h.id);
+                          }}
+                          title="Jump to exact line in chapter"
+                          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-[#475569] hover:bg-[#e2e8f0] hover:text-[#1e3a8a]"
+                        >
+                          <LocateFixed className="h-3 w-3" />
+                          Locate
+                        </button>
+                      </div>
                       <button
                         type="button"
-                        onClick={() => {
-                          setOpen(false);
-                          ctx.setActiveModalId(h.id);
-                        }}
-                        className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-[#1e3a8a] hover:bg-[#eff6ff]"
-                      >
-                        <StickyNote className="h-3 w-3" />
-                        {h.note ? "View Note" : "Add Note"}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void ctx.deleteHighlight(h.id)}
+                        onClick={() => setPendingDelete(h)}
                         className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold text-[#b91c1c] hover:bg-[#fef2f2]"
                       >
                         <Trash2 className="h-3 w-3" />
@@ -511,6 +527,18 @@ export function LearnHighlightsButton() {
             </ul>
           )}
         </div>
+      )}
+      {pendingDelete && (
+        <DeleteHighlightConfirm
+          quote={pendingDelete.quote}
+          hasNote={Boolean(pendingDelete.note.trim())}
+          onCancel={() => setPendingDelete(null)}
+          onConfirm={() => {
+            const targetId = pendingDelete.id;
+            setPendingDelete(null);
+            void ctx.deleteHighlight(targetId);
+          }}
+        />
       )}
     </div>
   );

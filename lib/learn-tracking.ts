@@ -296,3 +296,32 @@ export function playQuizSound(kind: "correct" | "wrong"): void {
     // Ignore audio errors on restricted devices
   }
 }
+
+export function playWarningSound(): void {
+  if (!isQuizSoundEnabled()) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    // Crisp two-tone caution chime (D5 -> A4) before destructive actions
+    const notes = [
+      { freq: 587.33, start: 0, dur: 0.14 },
+      { freq: 440.0, start: 0.11, dur: 0.2 },
+    ];
+    notes.forEach((n) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(n.freq, now + n.start);
+      gain.gain.setValueAtTime(0.0001, now + n.start);
+      gain.gain.exponentialRampToValueAtTime(0.32, now + n.start + 0.014);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + n.start);
+      osc.stop(now + n.start + n.dur + 0.02);
+    });
+  } catch {
+    // Ignore audio errors on restricted devices
+  }
+}

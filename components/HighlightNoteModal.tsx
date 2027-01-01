@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { FormattedStudyNote } from "@/components/ExplainPopup";
+import { DeleteHighlightConfirm } from "@/components/DeleteHighlightConfirm";
 import { cn } from "@/lib/utils";
 
 type HighlightColor = "yellow" | "pink" | "blue" | "green";
@@ -74,6 +75,7 @@ export function HighlightNoteModal({
   const [draft, setDraft] = useState(item.note || "");
   const [color, setColor] = useState<HighlightColor>(item.color);
   const [saving, setSaving] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -414,7 +416,7 @@ export function HighlightNoteModal({
           {onDelete && !isNew ? (
             <button
               type="button"
-              onClick={onDelete}
+              onClick={() => setConfirmDeleteOpen(true)}
               className="inline-flex items-center gap-1 rounded-[5px] px-2 py-1 font-semibold text-[#b91c1c] transition hover:bg-[#fef2f2]"
             >
               <Trash2 className="h-3.5 w-3.5" />
@@ -480,6 +482,17 @@ export function HighlightNoteModal({
           </div>
         </div>
       </div>
+      {confirmDeleteOpen && onDelete && (
+        <DeleteHighlightConfirm
+          quote={item.quote}
+          hasNote={Boolean(item.note.trim())}
+          onCancel={() => setConfirmDeleteOpen(false)}
+          onConfirm={() => {
+            setConfirmDeleteOpen(false);
+            onDelete();
+          }}
+        />
+      )}
     </div>,
     document.body
   );
