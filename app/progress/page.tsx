@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import type { Session } from "next-auth";
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { auth } from "@/auth";
 import { ProgressDashboardClient } from "@/components/ProgressDashboardClient";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getTestAttemptCountsByTestId } from "@/lib/learn-progress-db";
@@ -20,8 +23,24 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-async function ProgressContent() {
+async function ProgressContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
   await connection();
+  const [session, params] = await Promise.all([
+    auth() as Promise<Session | null>,
+    searchParams,
+  ]);
+  const userId = (session?.user as { id?: string } | undefined)?.id;
+  if (!userId) {
+    const callbackPath = params.tab
+      ? `/progress?tab=${encodeURIComponent(params.tab)}`
+      : "/progress";
+    redirect(`/login?callbackUrl=${encodeURIComponent(callbackPath)}`);
+  }
+
   const [modules, chapters, testCounts] = await Promise.all([
     getCachedLearningModules(),
     getCachedLearningChapters(),
@@ -67,7 +86,11 @@ async function ProgressContent() {
   );
 }
 
-export default function ProgressPage() {
+export default function ProgressPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
   return (
     <div className="flex min-h-screen flex-col bg-[#f8fafc]">
       <SiteHeader hideNavRow />
@@ -90,7 +113,7 @@ export default function ProgressPage() {
             </div>
           }
         >
-          <ProgressContent />
+          <ProgressContent searchParams={searchParams} />
         </Suspense>
       </main>
     </div>

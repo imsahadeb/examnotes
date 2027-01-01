@@ -1,10 +1,21 @@
+import type { Session } from "next-auth";
 import { NextResponse } from "next/server";
+import { auth } from "@/auth";
 import { buildExamPaperById } from "@/lib/test-paper-builder";
 
 export async function GET(
   req: Request,
   context: { params: Promise<{ testId: string }> }
 ) {
+  const session: Session | null = await auth();
+  const userId = (session?.user as { id?: string } | undefined)?.id;
+  if (!userId) {
+    return NextResponse.json(
+      { error: "Please sign in to access mock tests." },
+      { status: 401 }
+    );
+  }
+
   const { testId } = await context.params;
   const url = new URL(req.url);
   const seed = url.searchParams.get("seed") || undefined;

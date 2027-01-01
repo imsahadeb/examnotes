@@ -25,7 +25,12 @@ const draftSchema = z.object({
 export async function GET(req: Request) {
   const session: Session | null = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
-  if (!userId) return NextResponse.json({ draft: null });
+  if (!userId) {
+    return NextResponse.json(
+      { error: "Please sign in to access test drafts." },
+      { status: 401 }
+    );
+  }
 
   const testId = (new URL(req.url).searchParams.get("testId") || "").trim();
   if (!testId) return NextResponse.json({ draft: null });
@@ -45,7 +50,12 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   const session: Session | null = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
-  if (!userId) return NextResponse.json({ ok: true, localOnly: true });
+  if (!userId) {
+    return NextResponse.json(
+      { error: "Please sign in to save test drafts." },
+      { status: 401 }
+    );
+  }
 
   let rawBody: unknown;
   try {
@@ -73,7 +83,12 @@ export async function POST(req: Request) {
 export async function DELETE(req: Request) {
   const session: Session | null = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
-  if (!userId) return NextResponse.json({ ok: true });
+  if (!userId) {
+    return NextResponse.json(
+      { error: "Please sign in to manage test drafts." },
+      { status: 401 }
+    );
+  }
 
   const testId = (new URL(req.url).searchParams.get("testId") || "").trim();
   if (!testId) return NextResponse.json({ ok: true });

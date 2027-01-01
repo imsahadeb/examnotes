@@ -7,7 +7,10 @@ export async function GET() {
   const session: Session | null = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) {
-    return NextResponse.json({ attempts: [] });
+    return NextResponse.json(
+      { error: "Please sign in to view test history." },
+      { status: 401 }
+    );
   }
 
   try {

@@ -20,6 +20,15 @@ const submitSchema = z.object({
 });
 
 export async function POST(req: Request) {
+  const session: Session | null = await auth();
+  const userId = (session?.user as { id?: string } | undefined)?.id;
+  if (!userId) {
+    return NextResponse.json(
+      { error: "Please sign in to submit mock tests." },
+      { status: 401 }
+    );
+  }
+
   let body: unknown;
   try {
     body = await req.json();
@@ -35,10 +44,7 @@ export async function POST(req: Request) {
   const { testId, seed, answers, sectionTimes, questionTimes, timeSpentSec } = parsed.data;
 
   try {
-    const [paper, session] = await Promise.all([
-      buildExamPaperById(testId, seed),
-      auth() as Promise<Session | null>,
-    ]);
+    const paper = await buildExamPaperById(testId, seed);
     if (!paper) {
       return NextResponse.json({ error: "Test not found" }, { status: 404 });
     }
@@ -129,11 +135,10 @@ export async function POST(req: Request) {
         : 0;
     const durationSec = paper.meta.durationMinutes * 60;
 
-    const userId = (session?.user as { id?: string } | undefined)?.id ?? null;
     const userName =
       session?.user?.name ||
       session?.user?.email?.split("@")[0] ||
-      "Guest Learner";
+      "Learner";
 
     const attemptId = await saveTestAttempt({
       userId,
