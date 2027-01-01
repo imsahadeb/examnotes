@@ -11,6 +11,9 @@ const bodySchema = z.object({
   text: z.string().trim().min(2).max(400),
   context: z.string().trim().max(400).optional(),
   lang: z.enum(["en", "bn"]).default("en"),
+  length: z.enum(["short", "medium", "detailed"]).default("short"),
+  langMode: z.enum(["auto", "single", "both"]).default("auto"),
+  customPrompt: z.string().trim().max(300).optional(),
 });
 
 export interface ExplainMcqPayload {
@@ -25,6 +28,11 @@ export interface ExplainBundlePayload {
   mnemonic: string;
   mcq: ExplainMcqPayload | null;
   altEn?: {
+    overview: string;
+    mnemonic: string;
+    mcq: ExplainMcqPayload | null;
+  } | null;
+  altBn?: {
     overview: string;
     mnemonic: string;
     mcq: ExplainMcqPayload | null;
@@ -49,7 +57,7 @@ interface CacheEntry {
 
 const globalExplain = globalThis as unknown as {
   __examNotesExplainRate?: Map<string, number[]>;
-  __examNotesExplainCacheV6?: Map<string, CacheEntry>;
+  __examNotesExplainCacheV8?: Map<string, CacheEntry>;
   __examNotesModelCursor?: number;
   __examNotesModelCooldown?: Map<string, number>;
 };
@@ -115,7 +123,7 @@ function checkRateLimit(userId: string): boolean {
 }
 
 function readCache(key: string): CacheEntry | null {
-  const map = globalExplain.__examNotesExplainCacheV6;
+  const map = globalExplain.__examNotesExplainCacheV8;
   if (!map) return null;
   const hit = map.get(key);
   if (!hit) return null;
@@ -127,10 +135,10 @@ function readCache(key: string): CacheEntry | null {
 }
 
 function writeCache(key: string, entry: CacheEntry) {
-  if (!globalExplain.__examNotesExplainCacheV6) {
-    globalExplain.__examNotesExplainCacheV6 = new Map();
+  if (!globalExplain.__examNotesExplainCacheV8) {
+    globalExplain.__examNotesExplainCacheV8 = new Map();
   }
-  const map = globalExplain.__examNotesExplainCacheV6;
+  const map = globalExplain.__examNotesExplainCacheV8;
   if (map.size >= MAX_CACHE) {
     const oldest = map.keys().next().value;
     if (oldest) map.delete(oldest);
@@ -138,11 +146,24 @@ function writeCache(key: string, entry: CacheEntry) {
   map.set(key, entry);
 }
 
-function buildGenerationConfig(model: string, isBilingual: boolean) {
+function buildGenerationConfig(
+  model: string,
+  isBilingual: boolean,
+  length: "short" | "medium" | "detailed"
+) {
   const m = model.toLowerCase();
+  const baseTokens =
+    length === "detailed" ? 1600 : length === "medium" ? 1300 : 1100;
+  const maxOutputTokens = isBilingual
+    ? length === "detailed"
+      ? 2600
+      : length === "medium"
+      ? 2100
+      : 1800
+    : baseTokens;
   const config: Record<string, unknown> = {
     temperature: 0.25,
-    maxOutputTokens: isBilingual ? 2600 : 1600,
+    maxOutputTokens,
     responseMimeType: "application/json",
   };
   if (
@@ -202,7 +223,8 @@ function parseSingleBundle(obj: Record<string, unknown>): {
 
 function parseBundleJson(
   raw: string,
-  expectBilingual: boolean
+  expectBilingual: boolean,
+  primaryLang: "en" | "bn"
 ): ExplainBundlePayload | null {
   const stripped = raw
     .trim()
@@ -223,7 +245,9 @@ function parseBundleJson(
         const bn = parseSingleBundle(obj.bn as Record<string, unknown>);
         const en = parseSingleBundle(obj.en as Record<string, unknown>);
         if (bn && en) {
-          return { ...bn, altEn: en };
+          return primaryLang === "bn"
+            ? { ...bn, altEn: en, altBn: null }
+            : { ...en, altEn: null, altBn: bn };
         }
       }
       console.warn(
@@ -234,7 +258,7 @@ function parseBundleJson(
     }
 
     const single = parseSingleBundle(obj);
-    return single ? { ...single, altEn: null } : null;
+    return single ? { ...single, altEn: null, altBn: null } : null;
   } catch {
     return null;
   }
@@ -265,9 +289,13 @@ export async function POST(req: Request) {
     );
   }
 
-  const { text, context, lang } = parsed.data;
-  const isBilingual = lang === "bn";
-  const cacheKey = `v6::${isBilingual ? "both" : "en"}::${text.toLowerCase()}::${(context || "")
+  const { text, context, lang, length, langMode, customPrompt } = parsed.data;
+  const isBilingual =
+    langMode === "both" ? true : langMode === "single" ? false : lang === "bn";
+  const customKey = (customPrompt || "").trim().toLowerCase().slice(0, 80);
+  const cacheKey = `v8::${isBilingual ? `both-${lang}` : lang}::${length}::${customKey}::${text.toLowerCase()}::${(
+    context || ""
+  )
     .slice(0, 60)
     .toLowerCase()}`;
   const cached = readCache(cacheKey);
@@ -310,26 +338,64 @@ export async function POST(req: Request) {
     );
   }
 
+  const lenSpec =
+    length === "detailed"
+      ? {
+          meaning: "2-3 crisp sentences with background and significance",
+          facts: "5-6 detailed bullet points with exact year, place, founder/leader, act/treaty, cause & outcome",
+          tip: "2 crisp lines on MCQ traps or chronology",
+          words: "200–260 words",
+          mnWords: "110–135 words",
+          hl: "4–7",
+        }
+      : length === "medium"
+      ? {
+          meaning: "2 crisp sentences",
+          facts: "4-5 clear bullet points with exact year/place/person",
+          tip: "1-2 short lines",
+          words: "145–185 words",
+          mnWords: "90–110 words",
+          hl: "3–6",
+        }
+      : {
+          meaning: "1-2 crisp sentences",
+          facts: "3-4 short bullet points with exact year/place/person",
+          tip: "1 short line",
+          words: "100–130 words",
+          mnWords: "under 85 words",
+          hl: "3–5",
+        };
+
+  const extraRule = customPrompt
+    ? `User preference instruction (follow carefully while keeping the exact JSON format): ${customPrompt}`
+    : "";
+
   const prompt = isBilingual
     ? [
-        "You are a senior faculty mentor for Indian government exams (UPSC Prelims/Mains, SSC CGL, Railways, Banking, WBCS / State PSC).",
-        "Provide an in-depth, high-yield, structured revision note in BOTH Bengali (বাংলা, natural wording keeping standard English exam terms/dates/names in brackets where helpful) AND English in a single JSON response.",
+        "You are an expert tutor for Indian government exams (UPSC, SSC, Railways, Banking, State PSC).",
+        "Provide a structured revision note in BOTH Bengali (বাংলা, natural wording keeping standard English exam terms/dates/names in brackets where helpful) AND English in a single JSON response.",
         "Return ONLY valid JSON with this exact structure (no markdown code fences around the JSON):",
-        `{"bn": {"overview": "অর্থ: (2-3 crisp sentences giving background, who/what/where, and historical or conceptual significance)\\nমূল তথ্য:\\n• (5-6 rich, specific bullet points covering exact year, place, founder/leader, related act/treaty, cause, and long-term impact)\\nপরীক্ষার টিপ: (2 crisp lines covering common MCQ confusions, chronology traps, or 'first/only' distinctions)", "mnemonic": "মনে রাখার কৌশল: (vivid memory trick/acronym/story)\\nদ্রুত সূত্র:\\n• (2-3 crisp ordered cues with exact dates/names)\\nসতর্কতা: (1-2 lines on what exam setters commonly mix up)", "mcq": {"question": "(challenging factual or statement-based exam MCQ)", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(2 crisp sentences explaining why the answer is right and eliminating the main distractor)"}}, "en": {"overview": "Meaning: (2-3 crisp sentences giving background, who/what/where, and historical or conceptual significance)\\nKey Exam Facts:\\n• (5-6 rich, specific bullet points covering exact year, place, founder/leader, related act/treaty, cause, and long-term impact)\\nExam Tip / Trap: (2 crisp lines covering common MCQ confusions, chronology traps, or 'first/only' distinctions)", "mnemonic": "Memory Trick: (vivid memory trick/acronym/story)\\nQuick Cue:\\n• (2-3 crisp ordered cues with exact dates/names)\\nAvoid Confusion: (1-2 lines on what exam setters commonly mix up)", "mcq": {"question": "(challenging factual or statement-based exam MCQ)", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(2 crisp sentences explaining why the answer is right and eliminating the main distractor)"}}}`,
-        "Highlighting rule (VERY IMPORTANT): Inside overview and mnemonic strings (for BOTH bn and en), wrap the 5–9 most exam-important terms (places, seas, leaders, acts, treaties, battles, articles, scientific terms, or centuries like **16th century**) in double asterisks **like this** so they highlight like a textbook marker. Do NOT wrap the section headings in **.",
-        "Aim for ~200-260 words per overview (rich & thorough, zero fluff) and ~110-140 words per mnemonic. answerIndex must be 0, 1, 2, or 3.",
+        `{"bn": {"overview": "অর্থ: (${lenSpec.meaning})\\nমূল তথ্য:\\n• (${lenSpec.facts})\\nপরীক্ষার টিপ: (${lenSpec.tip})", "mnemonic": "মনে রাখার কৌশল: (1 short trick)\\nদ্রুত সূত্র:\\n• (2 short cues)\\nসতর্কতা: (1 short line)", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(1-2 short sentences)"}}, "en": {"overview": "Meaning: (${lenSpec.meaning})\\nKey Exam Facts:\\n• (${lenSpec.facts})\\nExam Tip / Trap: (${lenSpec.tip})", "mnemonic": "Memory Trick: (1 short trick)\\nQuick Cue:\\n• (2 short cues)\\nAvoid Confusion: (1 short line)", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(1-2 short sentences)"}}}`,
+        `Highlighting rule: Inside overview and mnemonic (BOTH bn and en), wrap only the ${lenSpec.hl} most important exam terms (do NOT highlight every noun or headings) in double asterisks **like this**.`,
+        `Target length: about ${lenSpec.words} per overview, and ${lenSpec.mnWords} per mnemonic. answerIndex must be 0, 1, 2, or 3.`,
+        extraRule,
         context ? `Surrounding context: ${context}` : "",
         `Selected text: "${text}"`,
       ]
         .filter(Boolean)
         .join("\n")
     : [
-        "You are a senior faculty mentor for Indian government exams (UPSC Prelims/Mains, SSC CGL, Railways, Banking, WBCS / State PSC).",
-        "Write an in-depth, high-yield, structured revision note in clear, concise English.",
+        "You are an expert tutor for Indian government exams (UPSC, SSC, Railways, Banking, State PSC).",
+        lang === "bn"
+          ? "Write a structured revision note in clear, natural Bengali (বাংলা, keeping standard English exam terms/dates/names in brackets where helpful)."
+          : "Write a structured revision note in clear English.",
         "Return ONLY valid JSON with this exact structure (no markdown code fences around the JSON):",
-        `{"overview": "Meaning: (2-3 crisp sentences giving background, who/what/where, and historical or conceptual significance)\\nKey Exam Facts:\\n• (5-6 rich, specific bullet points covering exact year, place, founder/leader, related act/treaty, cause, and long-term impact)\\nExam Tip / Trap: (2 crisp lines covering common MCQ confusions, chronology traps, or 'first/only' distinctions)", "mnemonic": "Memory Trick: (vivid memory trick/acronym/story)\\nQuick Cue:\\n• (2-3 crisp ordered cues with exact dates/names)\\nAvoid Confusion: (1-2 lines on what exam setters commonly mix up)", "mcq": {"question": "(challenging factual or statement-based exam MCQ)", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(2 crisp sentences explaining why the answer is right and eliminating the main distractor)"}}`,
-        "Highlighting rule (VERY IMPORTANT): Inside overview and mnemonic strings, wrap the 5–9 most exam-important terms (places, seas, leaders, acts, treaties, battles, articles, scientific terms, or centuries like **16th century**) in double asterisks **like this** so they highlight like a textbook marker. Do NOT wrap the section headings in **.",
-        "Aim for ~220-280 words for overview (rich & thorough, zero fluff) and ~120-150 words for mnemonic. answerIndex must be 0, 1, 2, or 3.",
+        lang === "bn"
+          ? `{"overview": "অর্থ: (${lenSpec.meaning})\\nমূল তথ্য:\\n• (${lenSpec.facts})\\nপরীক্ষার টিপ: (${lenSpec.tip})", "mnemonic": "মনে রাখার কৌশল: (1 short trick)\\nদ্রুত সূত্র:\\n• (2 short cues)\\nসতর্কতা: (1 short line)", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(1-2 short sentences)"}}`
+          : `{"overview": "Meaning: (${lenSpec.meaning})\\nKey Exam Facts:\\n• (${lenSpec.facts})\\nExam Tip / Trap: (${lenSpec.tip})", "mnemonic": "Memory Trick: (1 short trick)\\nQuick Cue:\\n• (2 short cues)\\nAvoid Confusion: (1 short line)", "mcq": {"question": "...", "options": ["...", "...", "...", "..."], "answerIndex": 0, "explanation": "(1-2 short sentences)"}}`,
+        `Highlighting rule: Inside overview and mnemonic, wrap only the ${lenSpec.hl} most important exam terms (do NOT highlight every noun or headings) in double asterisks **like this**.`,
+        `Target length: about ${lenSpec.words} for overview, and ${lenSpec.mnWords} for mnemonic. answerIndex must be 0, 1, 2, or 3.`,
+        extraRule,
         context ? `Surrounding context: ${context}` : "",
         `Selected text: "${text}"`,
       ]
@@ -359,7 +425,7 @@ export async function POST(req: Request) {
         signal: controller.signal,
         body: JSON.stringify({
           contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: buildGenerationConfig(model, isBilingual),
+          generationConfig: buildGenerationConfig(model, isBilingual, length),
         }),
       });
 
@@ -451,7 +517,7 @@ export async function POST(req: Request) {
         continue;
       }
 
-      const bundle = parseBundleJson(rawText, isBilingual);
+      const bundle = parseBundleJson(rawText, isBilingual, lang);
       if (!bundle) {
         allRateLimited = false;
         void recordGeminiModelUsage({
