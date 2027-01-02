@@ -200,15 +200,16 @@ export const HISTORY_CH_11_TO_15 = [
     slug: "wwi-home-rule-lucknow-pact-and-rise-of-gandhi",
     title: "WWI, Home Rule, Lucknow Pact & Rise of Gandhi (1914–1918)",
     summary:
-      "Detailed study of the Home Rule League Movement (1916 — Tilak & Annie Besant), the historic Lucknow Pact (1916), Gandhi's return (9 Jan 1915), and his first three Indian satyagrahas — Champaran (1917), Ahmedabad Mill Strike (1918), and Kheda (1918).",
-    readTimeMinutes: 14,
+      "Detailed study of the Home Rule League Movement (1916 — Tilak & Annie Besant), Lucknow Pact (1916), M.K. Gandhi's early life & South Africa phase (1869–1915), and his first three Indian satyagrahas — Champaran (1917), Ahmedabad Mill Strike (1918), and Kheda (1918).",
+    readTimeMinutes: 17,
     keyTakeaways: [
       "Home Rule League Movement (1916) emerged as a response to World War I hardships and was modelled on the Irish Home Rule Movement (brought to India by Annie Besant).",
       "Core demands: self-government (Swaraj) within the British Empire via constitutional means, formation of linguistic-based states, and education in vernacular languages.",
       "Two non-overlapping Indian Leagues: B. G. Tilak's League (Poona/Belgaum, April 1916; 6 branches; Maharatta & Kesari) and Annie Besant's League (Adyar, Madras, Sept 1916; ~200 branches; New India & Commonweal); overseas Indian Home Rule League of America led by Lala Lajpat Rai (New York, 1917).",
       "After Besant's arrest (June 1917), Sir S. Subramania Iyer renounced his Knighthood; the Montagu Declaration (20 Aug 1917), Tilak's 1918 libel suit against Valentine Chirol, and Gandhi renaming the League 'Swarajya Sabha' (1920) marked its transition into mass Gandhian politics.",
       "Lucknow Pact (Dec 1916; INC President: Ambica Charan Mazumdar) achieved Moderate–Extremist reunion, Hindu–Muslim unity (INC–Muslim League pact), and Congress acceptance of Separate Electorates.",
-      "C–A–K Trick: Champaran 1917 (1st Civil Disobedience, Tinkathia indigo), Ahmedabad Mill Strike 1918 (1st Hunger Strike, 35% bonus), Kheda 1918 (1st Non-Cooperation, Sardar Patel emerged).",
+      "M.K. Gandhi: born 2 Oct 1869 (Porbandar, Kathiawar, Gujarat); studied Law in England (1888–91); went to Natal, South Africa in 1893 for Dada Abdullah & Co.; launched Indian Opinion (1903), Tolstoy Farm (1910, with Hermann Kallenbach) & Volunteer Ambulance Corps; returned 9 Jan 1915 (Pravasi Bharatiya Divas, started 2003 under Atal Bihari Vajpayee).",
+      "C–A–K Trick: Champaran 1917 (1st Civil Disobedience, Tinkathia 3/20 indigo, replaced by synthetic dyes, 25% refund), Ahmedabad Mill Strike Mar 1918 (1st Hunger Strike, plague bonus 35% vs 20% offered → 35% won), Kheda 1918 (1st Non-Cooperation, drought <1/4 yield remission, Sardar Patel, Mohanlal Pandya & Ravi Shankar Vyas).",
     ],
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Home Rule League Movement (1916)</h2>
@@ -318,23 +319,58 @@ export const HISTORY_CH_11_TO_15 = [
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Gandhian Phase — Early Satyagrahas (1917–1918)</h2>
+  <h2 class="hand-sec">3. M. K. Gandhi — Early Life &amp; South Africa Phase (1869–1915)</h2>
+
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Milestone</th>
+        <th>Key Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Birth</strong></td><td><strong>2 October 1869</strong> &mdash; <strong>Porbandar</strong>, Kathiawar, Gujarat</td></tr>
+      <tr><td><strong>Education</strong></td><td>Went to <strong>England (1888)</strong> to study <strong>Law</strong>; returned to India in <strong>1891</strong> (3 years)</td></tr>
+      <tr><td><strong>South Africa Departure</strong></td><td><strong>1893</strong> (for <strong>Dada Abdullah &amp; Co.</strong>) &rarr; travelled to <strong>Natal, South Africa</strong> <em>(Note: some exam notes misprint 1898; the historical year is 1893)</em></td></tr>
+      <tr><td><strong>Turning Point Incident</strong></td><td>Faced <strong>racial discrimination</strong> (thrown off a train at Pietermaritzburg despite holding a first-class ticket) &rarr; committed himself to fighting for <strong>Indian workers&apos; rights</strong></td></tr>
+      <tr><td><strong>Major Activities in South Africa</strong></td><td>1. Newspaper: <em><strong>Indian Opinion</strong></em> (started 1903)<br />2. <strong>Tolstoy Farm (1910)</strong> &mdash; co-founded with German architect <strong>Hermann Kallenbach</strong><br />3. <strong>Volunteer Ambulance Corps</strong> (Natal Indian Ambulance Corps, during the Boer War)</td></tr>
+      <tr><td><strong>Return to India</strong></td><td>Left South Africa in <strong>1914</strong> &rarr; arrived at Apollo Bunder, Bombay on <strong>9 January 1915</strong></td></tr>
+      <tr><td><strong>Pravasi Bharatiya Divas</strong></td><td>Observed every <strong>9 January</strong> since <strong>2003</strong> (started under PM <strong>Atal Bihari Vajpayee</strong>) to honour Gandhi&apos;s return and the Indian diaspora</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">4. Initial Movements of Gandhiji — Early Satyagrahas (1917–1918)</h2>
 
   [[visual:history-gandhi-early-satyagrahas]]
 
   <div class="hand-row" style="align-items:start;">
     <div>
-      <h3 class="hand-sub">3.1 Champaran Satyagraha (1917, Bihar)</h3>
+      <h3 class="hand-sub">4.1 Champaran Satyagraha (1917, Bihar)</h3>
       <ul class="hand-list hand-check">
-        <li>Invited by <mark>Rajkumar Shukla</mark>; against forced indigo cultivation (<em>Tinkathia</em>: 3/20th of land). Allies: Rajendra Prasad, J. B. Kripalani, Mahadev Desai &rarr; <strong>25% refund</strong> to ryots &amp; end of Tinkathia</li>
+        <li><strong>Nature:</strong> Gandhi&apos;s <mark>FIRST Civil Disobedience Movement</mark> in India</li>
+        <li><strong>Invitation:</strong> Local indigo peasant <strong>Raj Kumar Shukla</strong> invited Gandhiji during the 1916 Lucknow session to visit <strong>Champaran, Bihar</strong></li>
+        <li><strong>Cause &mdash; Tinkathiya System:</strong> European / British planters forced farmers to cultivate <strong>indigo on 3/20th</strong> of their landholding</li>
+        <li><strong>Economic Context:</strong> Natural indigo was being replaced by cheaper <strong>synthetic (chemical) dyes</strong>, yet planters still forced unfair contracts &amp; dues upon peasants</li>
+        <li><strong>Allies:</strong> Rajendra Prasad, J. B. Kripalani, Mahadev Desai, Mazharul Haque, Narhari Parikh</li>
+        <li><strong>Outcome:</strong> <mark class="hand-green">Tinkathiya system abolished</mark> &amp; farmers awarded <strong>25% compensation / refund</strong> of illegal exactions</li>
       </ul>
-      <h3 class="hand-sub">3.2 Ahmedabad Mill Strike (1918, Gujarat)</h3>
+
+      <h3 class="hand-sub">4.2 Ahmedabad Mill Strike (March 1918, Gujarat)</h3>
       <ul class="hand-list hand-check">
-        <li>Plague bonus dispute (workers wanted <strong>35%</strong>, owners offered 20%). Gandhi's <mark class="hand-pink">1st Hunger Strike</mark>; allied with <em>Anasuya Sarabhai</em> &rarr; 35% wage hike awarded</li>
+        <li><strong>Nature:</strong> Gandhi&apos;s <mark class="hand-pink">FIRST Hunger Strike</mark> (<strong>fast unto death</strong>) in India</li>
+        <li><strong>Cause:</strong> Dispute between cotton mill owners and workers over the <strong>Plague Bonus</strong> (paid during the plague epidemic)</li>
+        <li><strong>Wage / Bonus Gap:</strong> Workers demanded a <strong>35% bonus</strong> (raising index <strong>100 &rarr; 135</strong>), whereas mill owners offered only <strong>20%</strong> (<strong>100 &rarr; 120</strong>)</li>
+        <li><strong>Method &amp; Ally:</strong> Non-violent strike &amp; Gandhi&apos;s fast unto death; supported by <em>Anasuya Sarabhai</em></li>
+        <li><strong>Outcome:</strong> Arbitration awarded the full <strong>35% bonus</strong> to the workers</li>
       </ul>
-      <h3 class="hand-sub">3.3 Kheda Satyagraha (1918, Gujarat)</h3>
+
+      <h3 class="hand-sub">4.3 Kheda Satyagraha (1918, Gujarat)</h3>
       <ul class="hand-list hand-check">
-        <li>Crop failure (&lt;25% normal yield) yet full land revenue demanded. <mark class="hand-green">1st Non-Cooperation</mark>; <strong>Sardar Vallabhbhai Patel</strong> &amp; Indulal Yagnik led revenue suspension for needy peasants</li>
+        <li><strong>Nature:</strong> Gandhi&apos;s <mark class="hand-green">FIRST Non-Cooperation Movement</mark> in India</li>
+        <li><strong>Cause:</strong> Severe <strong>drought &amp; crop failure (1918)</strong> in Kheda district, Gujarat, yet the British insisted on collecting full land revenue</li>
+        <li><strong>Revenue Code Rule:</strong> Under the Revenue Code, if actual harvest fell below <strong>1/4 (less than 25%)</strong> of normal yield (for example, under 10 kg out of a normal 40 kg), farmers were entitled to <strong>tax remission</strong></li>
+        <li><strong>Key Leaders &amp; Followers:</strong> <strong>Sardar Vallabhbhai Patel</strong>, <strong>Mohanlal Pandya</strong>, <strong>Ravi Shankar Vyas</strong>, and <em>Indulal Yagnik</em></li>
+        <li><strong>Outcome:</strong> Revenue collection suspended/remitted for poor peasants unable to pay</li>
       </ul>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;border:1px solid #cbd5e1;border-radius:4px;background:#ffffff;padding:8px;">
@@ -353,11 +389,13 @@ export const HISTORY_CH_11_TO_15 = [
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
       <div>&#x2713; <strong>Home Rule (1916):</strong> Tilak (Poona) &amp; Besant (Madras)</div>
-      <div>&#x2713; <strong>USA League:</strong> Lala Lajpat Rai (1916/17)</div>
       <div>&#x2713; <strong>Lucknow Pact (1916):</strong> Ambica Charan Mazumdar</div>
-      <div>&#x2713; <strong>9 Jan 1915:</strong> Pravasi Bharatiya Divas</div>
-      <div>&#x2713; <strong>Champaran (1917):</strong> Indigo (<em>Tinkathia</em>)</div>
-      <div>&#x2713; <strong>Ahmedabad / Kheda (1918):</strong> Hunger Strike / Tax</div>
+      <div>&#x2713; <strong>Gandhi Birth / Law:</strong> 2 Oct 1869 (Porbandar) &middot; England 1888–91</div>
+      <div>&#x2713; <strong>South Africa (1893):</strong> Dada Abdullah &middot; <em>Indian Opinion</em> &middot; Tolstoy Farm (1910, Kallenbach)</div>
+      <div>&#x2713; <strong>9 Jan 1915:</strong> Return &rarr; Pravasi Bharatiya Divas (2003, Vajpayee)</div>
+      <div>&#x2713; <strong>Champaran (1917):</strong> 1st Civil Disobedience &middot; 3/20 Tinkathia &middot; Synthetic dyes &middot; 25% refund</div>
+      <div>&#x2713; <strong>Ahmedabad (Mar 1918):</strong> 1st Hunger Strike &middot; Plague bonus 35% vs 20% &rarr; 35% won</div>
+      <div>&#x2713; <strong>Kheda (1918):</strong> 1st Non-Cooperation &middot; &lt;1/4 yield remission &middot; Patel, Pandya, Vyas</div>
     </div>
   </div>
 
@@ -370,30 +408,32 @@ export const HISTORY_CH_11_TO_15 = [
     title: "Montagu–Chelmsford Reforms, Rowlatt & Jallianwala (1919)",
     summary:
       "The turbulent year 1919: Montagu Declaration (1917), the Black Rowlatt Act (no vakil, no daleel, no appeal), Jallianwala Bagh massacre (13 April 1919), Hunter Committee, and Dyarchy under the Government of India Act 1919.",
-    readTimeMinutes: 8,
+    readTimeMinutes: 11,
     keyTakeaways: [
-      "The Rowlatt Act (March 1919 — 'Black Act') enabled arrest and detention without trial for up to 2 years, suspending habeas corpus.",
-      "Jallianwala Bagh Massacre occurred on 13 April 1919 (Baisakhi) in Amritsar; General Dyer fired on crowds protesting arrests of Dr. Saifuddin Kitchlew & Dr. Satya Pal.",
-      "Rabindranath Tagore renounced his Knighthood; Gandhi returned Kaiser-i-Hind; the British formed the Hunter Committee to inquire.",
+      "The Rowlatt Act (March 1919 — 'Black / Draconian Act'), passed by the Imperial Legislative Council in Delhi as an extension of the Defence of India Act 1915, enabled police arrest without warrant and detention without trial for up to 2 years ('No Appeal, No Dalil, No Petition / Vakil').",
+      "Jallianwala Bagh Massacre occurred on 13 April 1919 (Baisakhi) in Amritsar; Brig.-General Reginald Dyer blocked the exit and fired on crowds protesting arrests of Dr. Saifuddin Kitchlew & Dr. Satya Pal (~1,000 killed / 2,000 injured per Indian sources vs 379 killed / 1,100 injured per British official report).",
+      "Reactions: Rabindranath Tagore renounced Knighthood (May 1919), C. Sankaran Nair resigned from Viceroy's Council, Gandhi returned Kaiser-i-Hind (1920); Punjab Lt. Governor Sir Michael O'Dwyer supported Dyer and was assassinated by Udham Singh in London (1940).",
       "GoI Act 1919 (Montagu–Chelmsford) introduced provincial Dyarchy (Transferred vs Reserved), central bicameralism, direct elections, and separate provincial budgets.",
     ],
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Rowlatt Act (March 1919)</h2>
+      <h2 class="hand-sec">1. Rowlatt Act &amp; Rowlatt Satyagraha (March–April 1919)</h2>
       <ul class="hand-list hand-arrow">
-        <li>Official name: <em>Anarchical and Revolutionary Crimes Act, 1919</em> (based on <strong>Sedition Committee</strong> chaired by Sir Sidney Rowlatt)</li>
-        <li>Empowered govt to <mark class="hand-pink">detain political suspects without trial</mark> for up to 2 years (suspended <em>habeas corpus</em>)</li>
-        <li>Indians called it the <strong>&ldquo;Black Act&rdquo;</strong> &mdash; <em>&ldquo;Na Vakil, Na Daleel, Na Appeal&rdquo;</em></li>
-        <li>Passed despite <strong>unanimous opposition</strong> by every elected Indian member (M. A. Jinnah, Malaviya &amp; Mazharul Haque resigned)</li>
-        <li>Gandhi launched nationwide <strong>Rowlatt Satyagraha</strong> (6 April 1919)</li>
+        <li><strong>Passed by:</strong> <strong>Imperial Legislative Council, Delhi (March 1919)</strong>; official name: <em>Anarchical and Revolutionary Crimes Act, 1919</em> (based on the Sedition Committee chaired by Sir Sidney Rowlatt)</li>
+        <li><strong>Legal Basis:</strong> Peacetime <strong>extension of the Defence of India Act, 1915</strong> (wartime emergency powers kept alive after WWI)</li>
+        <li><strong>Sweeping Police Powers:</strong> Police empowered to arrest &amp; search <strong>without warrant</strong>; any suspicious person, group, or nationalist could be <mark class="hand-pink">jailed without trial for up to 2 years</mark> (<em>habeas corpus</em> suspended)</li>
+        <li><strong>Known as:</strong> <strong>&ldquo;Black Act&rdquo; / Draconian Act</strong> &mdash; summed up as <em>&ldquo;No Appeal, No Dalil, No Petition&rdquo;</em> (<em>&ldquo;Na Vakil, Na Daleel, Na Appeal&rdquo;</em>)</li>
+        <li><strong>Indian Opposition:</strong> Passed despite <strong>unanimous opposition</strong> by every elected Indian member (M. A. Jinnah, Malaviya &amp; Mazharul Haque resigned)</li>
+        <li><strong>Nationwide Protest:</strong> Gandhiji launched the <strong>Rowlatt Satyagraha (6 April 1919)</strong>; massive protests &amp; arrests broke out across India</li>
       </ul>
     </div>
     <div class="hand-sticky">
       <span class="hand-sticky-title">Key Protest Resignations</span>
-      <b>Knighthood:</b> Rabindranath Tagore<br />
-      <b>Viceroy's Council:</b> C. Sankaran Nair<br />
-      <b>Kaiser-i-Hind:</b> Mahatma Gandhi (later, 1920)
+      <b>Knighthood:</b> Rabindranath Tagore (May 1919)<br />
+      <b>Viceroy&apos;s Council:</b> C. Sankaran Nair<br />
+      <b>Kaiser-i-Hind:</b> Mahatma Gandhi (later, 1920)<br />
+      <em>(Earlier, 1917 Home Rule: S. Subramania Iyer returned Knighthood)</em>
     </div>
   </div>
 
@@ -401,14 +441,35 @@ export const HISTORY_CH_11_TO_15 = [
     <div>
       <h2 class="hand-sec">2. Jallianwala Bagh Massacre (13 April 1919)</h2>
       <figure class="hand-float-place"><img src="/learn/history-places/jallianwala-bagh.jpg" alt="Jallianwala Bagh" loading="lazy" /><figcaption>Jallianwala Bagh <span>&mdash; 13 April 1919</span></figcaption></figure>
-  
 
       <ul class="hand-list">
-        <li><strong>Venue &amp; Day:</strong> Amritsar, Punjab on <strong>Baisakhi day</strong> (13 April 1919)</li>
-        <li><strong>Trigger:</strong> Peaceful assembly protesting Rowlatt Act &amp; arrests of <mark>Dr. Saifuddin Kitchlew &amp; Dr. Satya Pal</mark></li>
-        <li><strong>Perpetrator:</strong> <strong>Brigadier-General Reginald Dyer</strong> blocked the lone narrow exit &amp; ordered firing without warning</li>
-        <li><strong>Official Inquiry:</strong> <mark class="hand-blue">Hunter Committee</mark> (Disorders Inquiry Committee) — censored Dyer lightly; Congress held its own inquiry (<em>Madan Mohan Malaviya</em>, Gandhi, Motilal Nehru)</li>
-        <li><strong>Avenger (1940):</strong> <strong>Udham Singh</strong> assassinated <em>Sir Michael O'Dwyer</em> (former Punjab Lt. Gov) in London</li>
+        <li><strong>Punjab Context:</strong> Punjab saw intense support for the Rowlatt protest; the administration imposed a <strong>ban on public meetings</strong> and restricted political leaders</li>
+        <li><strong>Venue &amp; Day:</strong> Amritsar, Punjab &mdash; <strong>Baisakhi day (13 April 1919)</strong>; local residents &amp; festival-goers gathered peacefully in the enclosed garden</li>
+        <li><strong>Immediate Trigger:</strong> Protest against the Rowlatt Act &amp; the arrest/deportation of <mark>Dr. Saifuddin Kitchlew &amp; Dr. Satyapal</mark></li>
+        <li><strong>Military Action:</strong> <strong>Brigadier-General Reginald Dyer</strong> blocked the lone narrow exit point &amp; ordered troops to open fire without warning</li>
+        <li><strong>Official Inquiry:</strong> <mark class="hand-blue">Hunter Committee</mark> (Disorders Inquiry Committee) censured Dyer lightly; Congress held its own inquiry (<em>Madan Mohan Malaviya</em>, Gandhi, Motilal Nehru)</li>
+      </ul>
+
+      <table class="hand-table" style="margin-top:0.6rem;">
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Killed</th>
+            <th>Injured</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Indian Sources</strong></td><td><strong>~1,000</strong></td><td><strong>~2,000</strong></td></tr>
+          <tr><td><strong>British Official Report</strong></td><td>379</td><td>1,100</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="hand-sub">2.1 Reactions &amp; Aftermath</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>Nationwide &amp; London Reaction:</strong> Sparked intense nationwide protests against both the Rowlatt Act and the massacre; even in <strong>London</strong>, the Act and firing drew strong parliamentary &amp; public criticism</li>
+        <li><strong>Return of Honours:</strong> <strong>Rabindranath Tagore</strong> returned his <strong>Knighthood</strong> (May 1919); <strong>Mahatma Gandhi</strong> later returned the <strong>Kaiser-i-Hind</strong> medal (1920, during Khilafat/NCM); <strong>C. Sankaran Nair</strong> resigned from the Viceroy&apos;s Executive Council</li>
+        <li><strong>Dyer vs O&apos;Dwyer (Key Distinction):</strong> <strong>Brigadier-General Reginald Dyer</strong> was the military officer who ordered the firing; <strong>Sir Michael O&apos;Dwyer</strong> was the <strong>Lt. Governor of Punjab</strong> who backed Martial Law, supported Dyer&apos;s action &amp; defended the Rowlatt Act</li>
+        <li><strong>Avenger (1940):</strong> <strong>Udham Singh</strong> travelled to London and shot <strong>Sir Michael O&apos;Dwyer</strong> dead at Caxton Hall in <strong>1940</strong></li>
       </ul>
     </div>
     <div class="hand-oval">
@@ -426,6 +487,11 @@ export const HISTORY_CH_11_TO_15 = [
   </ul>
 
   <h2 class="hand-sec">4. Montagu–Chelmsford Reforms (GoI Act, 1919)</h2>
+  <ul class="hand-list hand-arrow" style="margin-bottom:0.5rem;">
+    <li><strong>Key Leaders &amp; Sequence:</strong> Viceroy <strong>Lord Chelmsford</strong> &amp; Secretary of State <strong>Edwin Montagu</strong> (1917 India visit &rarr; 1918 Report ready &rarr; <strong>Government of India Act, 1919</strong>)</li>
+    <li><strong>Highlights &amp; Merits:</strong> Declared India an integral part of the British Empire; promised <strong>responsible government</strong> &amp; decentralisation; partial responsibility in provinces; <strong>end of autocracy (despotism)</strong>; granted <strong>Indian women voting rights</strong> (enabling provinces to enfranchise women) &amp; widened Indian participation in elections</li>
+    <li><strong>Key Contrast:</strong> <strong>1919 Act = Dyarchy in Provinces</strong> vs <strong>1935 Act = Dyarchy at the Centre</strong></li>
+  </ul>
   <table class="hand-table">
     <thead>
       <tr>
@@ -445,8 +511,8 @@ export const HISTORY_CH_11_TO_15 = [
     <div>
       <h2 class="hand-sec">5. Lord Chelmsford (1916–1921) — Key Events</h2>
       <ul class="hand-list hand-check">
-        <li><strong>Major Events:</strong> Home Rule Movement &amp; Lucknow Pact (1916) · <strong>August / Montagu Declaration (1917)</strong> · Champaran, Ahmedabad &amp; Kheda (1917–18) · <strong>Rowlatt Act &amp; Jallianwala Bagh (1919)</strong> · <strong>GoI Act 1919</strong> · <strong>Non-Cooperation &amp; Khilafat launch (1920)</strong></li>
-        <li><strong>Other Milestones:</strong> <strong>Saddler University Commission (1917)</strong> · <strong>S. P. Sinha</strong> appointed 1st Indian Governor (Bihar &amp; Orissa, 1920) · 3rd Anglo-Afghan War (1919, Treaty of Rawalpindi)</li>
+        <li><strong>Major Events:</strong> Home Rule Movement &amp; Lucknow Pact (1916) · <strong>August / Montagu Declaration (1917)</strong> · Sabarmati Ashram &rarr; Champaran, Ahmedabad &amp; Kheda (1917–18) · <strong>Rowlatt Act &amp; Jallianwala Bagh (1919)</strong> · <strong>GoI Act 1919</strong> · <strong>Khilafat &amp; Non-Cooperation launch (1920)</strong> · <strong>Death of B. G. Tilak (1 Aug 1920)</strong></li>
+        <li><strong>Other Milestones:</strong> <strong>Women&apos;s University, Poona (SNDT, 1916 — D. K. Karve)</strong> · <strong>Saddler University Commission (1917)</strong> · <strong>S. P. Sinha</strong> appointed 1st Indian Governor (Bihar &amp; Orissa, 1920) · 3rd Anglo-Afghan War (1919, Treaty of Rawalpindi)</li>
       </ul>
     </div>
     <div class="hand-oval-blue">
@@ -460,12 +526,12 @@ export const HISTORY_CH_11_TO_15 = [
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>Rowlatt Act:</strong> Arrest without trial (2 yrs)</div>
-      <div>&#x2713; <strong>13 Apr 1919:</strong> Jallianwala Bagh (Baisakhi)</div>
-      <div>&#x2713; <strong>Hunter Comm.:</strong> Investigated 1919 massacre</div>
-      <div>&#x2713; <strong>GoI Act 1919:</strong> Provincial Dyarchy + Bicameralism</div>
-      <div>&#x2713; <strong>Viceroy (1916–21):</strong> Lord Chelmsford</div>
-      <div>&#x2713; <strong>1940 Avenger:</strong> Udham Singh (London)</div>
+      <div>&#x2713; <strong>Rowlatt Act (1919):</strong> Ext. of Defence of India Act 1915 &middot; No warrant &middot; 2 yrs detention</div>
+      <div>&#x2713; <strong>13 Apr 1919:</strong> Jallianwala Bagh (Baisakhi) &middot; Kitchlew &amp; Satyapal</div>
+      <div>&#x2713; <strong>Casualties:</strong> ~1,000 killed (Indian) vs 379 killed (British)</div>
+      <div>&#x2713; <strong>Honours Returned:</strong> Tagore (Knighthood, 1919) &middot; Gandhi (Kaiser-i-Hind, 1920)</div>
+      <div>&#x2713; <strong>Dyer vs O&apos;Dwyer:</strong> Firing (Brig. Dyer) &middot; Lt. Gov (Michael O&apos;Dwyer &rarr; shot by Udham Singh, 1940)</div>
+      <div>&#x2713; <strong>GoI Act 1919:</strong> Provincial Dyarchy + Bicameralism &middot; Viceroy Chelmsford</div>
     </div>
   </div>
 
@@ -477,33 +543,34 @@ export const HISTORY_CH_11_TO_15 = [
     slug: "non-cooperation-khilafat-and-swaraj-party-1920-1927",
     title: "Non-Cooperation, Khilafat & Swaraj Party (1920–1927)",
     summary:
-      "The Khilafat–NCM alliance (1920–22), Nagpur Session reorganisation, Chauri Chaura incident (Feb 1922) and Bardoli withdrawal, Pro-Changers vs No-Changers, Swaraj Party (1923), and early HRA revolutionaries (1924–25).",
-    readTimeMinutes: 9,
+      "The Khilafat–NCM alliance (1919–22), Nagpur Session (C. Vijayaraghavachariar), Chauri Chaura incident (Feb 1922) & Yerwada Jail, Gaya Session (1922), Swaraj Party vs No-Changers, 1923 Election (42/104 seats), Vithalbhai Patel (1925), S. Satyamurthy, and HRA/Kakori (1925).",
+    readTimeMinutes: 12,
     keyTakeaways: [
-      "The Non-Cooperation Movement (1920) united with the Khilafat Movement (Ali Brothers: Shaukat Ali & Muhammad Ali) and was ratified at the Nagpur Session (Dec 1920).",
-      "On 4 February 1922, protestors burnt the Chauri Chaura police station (Gorakhpur, UP) after police fired on a peaceful march — Gandhi suspended NCM via the Bardoli Resolution (12 Feb 1922).",
-      "Following the Gaya INC Session (Dec 1922), C. R. Das (President) and Motilal Nehru (Secretary) founded the Swaraj Party (Jan 1923) for council entry ('Pro-Changers').",
-      "Gandhi chaired his only INC session at Belgaum (1924); HRA (1924) carried out the Kakori Train Action (1925).",
+      "Khilafat Movement (1919–22) defended the dethroned Caliph of Turkey under Jauhar Brothers (Maulana Mohd. Ali & Shaukat Ali), Maulana Azad, Saifuddin Kitchlew & Mukhtar Ansari; merged with NCM in 1920.",
+      "NCM (launched 1 Aug 1920 by Gandhiji; ratified at Nagpur Session Dec 1920 presided over by C. Vijayaraghavachariar) aimed for Swaraj, justice for Jallianwala & Khilafat support; Gandhi returned Kaiser-i-Hind.",
+      "Chauri Chaura (4 Feb 1922, some texts cite 5 Feb; 22 policemen killed in Gorakhpur, UP) led Gandhi to suspend NCM (opposed by Motilal Nehru & C. R. Das); Gandhi jailed in Yerwada Jail, Poona (6-yr sentence, released after ~2 yrs).",
+      "Swaraj Party (Jan 1923, C. R. Das, Motilal Nehru, Ajmal Khan) formed after Gaya Session (1922) split with No-Changers (C. Rajagopalachari, Patel, Rajendra Prasad, M. A. Ansari); won 42/104 seats in 1923; Vithalbhai Patel became Speaker (1925); S. Satyamurthy led Madras wing (1923); merged back into Congress in 1935.",
     ],
     contentHtml: `<div class="hand-sheet">
   [[visual:history-timeline-1909-1927]]
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Khilafat Movement (1919–1920)</h2>
+      <h2 class="hand-sec">1. Khilafat Movement (1919–1922)</h2>
       <figure class="hand-float-fig"><img src="/learn/history-leaders/abul-kalam-azad.jpg" alt="Maulana Azad" loading="lazy" /><figcaption>Maulana Azad<span>Khilafat & INC</span></figcaption></figure>
   
 
       <ul class="hand-list hand-arrow">
-        <li><strong>Trigger:</strong> Harsh post-WWI treatment of Turkey &amp; threat to the Ottoman Caliph (spiritual head of Muslims)</li>
-        <li><strong>Leaders:</strong> <strong>Ali Brothers</strong> (<em>Shaukat Ali &amp; Muhammad Ali</em>), Maulana Azad, Hakim Ajmal Khan, Hasrat Mohani</li>
-        <li><strong>Unity with INC:</strong> Gandhi backed Khilafat as a golden opportunity for Hindu–Muslim unity &rarr; merged with NCM</li>
+        <li><strong>Trigger:</strong> Post-WWI dethronement of the Ottoman <strong>Khalifa (Caliph)</strong> in Turkey &mdash; Indian Muslims rallied to protect the spiritual head of the Muslim world</li>
+        <li><strong>Khilafat Committee Head &amp; Leaders:</strong> <strong>Jauhar Brothers / Ali Brothers</strong> (<em>Maulana Muhammad Ali &amp; Shaukat Ali</em>), <strong>Maulana Abul Kalam Azad</strong>, <strong>Saifuddin Kitchlew</strong>, <strong>Mukhtar Ansari</strong>, Hakim Ajmal Khan &amp; Hasrat Mohani</li>
+        <li><strong>Unity with INC:</strong> Merged with the <strong>Non-Cooperation Movement in 1920</strong> as a platform for Hindu–Muslim unity</li>
       </ul>
       <h2 class="hand-sec">2. Non-Cooperation Movement (1920–1922)</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>Launch:</strong> <strong>1 August 1920</strong> (same day <em>B. G. Tilak</em> passed away)</li>
-        <li><strong>Special Calcutta (Sept 1920) &rarr; Nagpur (Dec 1920):</strong> Goal changed to <em>&ldquo;Swaraj by peaceful &amp; legitimate means&rdquo;</em>; Congress Working Committee (15) &amp; Tilak Swaraj Fund created</li>
-        <li><strong>Programme:</strong> Boycott of titles, law courts, govt schools, foreign cloth &amp; councils + constructive work (<em>khadi</em>, charkha, national colleges like Jamia Millia, Kashi Vidyapeeth)</li>
+        <li><strong>Launch:</strong> Initiated by <strong>Gandhiji</strong> (initially not Congress) on <strong>1 August 1920</strong> (same day <em>B. G. Tilak</em> passed away)</li>
+        <li><strong>Three Core Aims:</strong> (1) <strong>Swaraj (Self Rule)</strong>, (2) <strong>Justice for Jallianwala Bagh</strong>, and (3) <strong>Support for Khilafat Movement</strong></li>
+        <li><strong>Special Calcutta (Sept 1920) &rarr; Nagpur Session (Dec 1920):</strong> Presided over by <strong>C. Vijayaraghavachariar</strong>; goal shifted to <em>&ldquo;Swaraj by peaceful &amp; legitimate means&rdquo;</em>; CWC (15) &amp; Tilak Swaraj Fund created</li>
+        <li><strong>Special Features &amp; Boycott:</strong> Gandhi returned the <strong>Kaiser-i-Hind</strong> title; boycott of <strong>1919 Act elections</strong>, govt schools, courts &amp; foreign goods + constructive work (<em>khadi</em>, charkha, Jamia Millia, Kashi Vidyapeeth)</li>
       </ul>
     </div>
     <div class="hand-sticky">
@@ -517,10 +584,10 @@ export const HISTORY_CH_11_TO_15 = [
     <div>
       <h2 class="hand-sec">3. Chauri Chaura &amp; Withdrawal (February 1922)</h2>
       <ul class="hand-list">
-        <li><strong>Date &amp; Place:</strong> <mark class="hand-pink">4 February 1922</mark>, Chauri Chaura, <strong>Gorakhpur district (United Provinces / UP)</strong></li>
-        <li><strong>Trigger:</strong> Police fired on a peaceful procession &rarr; angry crowd torched the police station (22 policemen killed)</li>
-        <li><strong>Result:</strong> <strong>Bardoli Resolution (12 Feb 1922)</strong> — Gandhi abruptly suspended NCM, insisting <em>Satyagraha requires strict non-violence</em></li>
-        <li>Gandhi arrested (March 1922) &amp; sentenced to <strong>6 years</strong> (released 1924 on health grounds)</li>
+        <li><strong>Date &amp; Place:</strong> <mark class="hand-pink">4 February 1922</mark> <em>(some textbooks cite 5 Feb)</em>, Chauri Chaura, <strong>Gorakhpur district (United Provinces / UP)</strong></li>
+        <li><strong>Trigger:</strong> Police fired on a peaceful procession &rarr; violent mob set the police station on fire (<strong>22 policemen died</strong>)</li>
+        <li><strong>Result:</strong> <strong>Bardoli Resolution (12 Feb 1922)</strong> &mdash; Gandhi suspended NCM citing strict non-violence; <strong>Motilal Nehru &amp; C. R. Das opposed the suspension</strong></li>
+        <li>Gandhi arrested (March 1922) and lodged in <strong>Yerwada Jail, Poona</strong> (6-year sentence; released on health grounds in Feb 1924 after ~<strong>2 years</strong>)</li>
       </ul>
     </div>
     <div class="hand-oval">
@@ -542,13 +609,15 @@ export const HISTORY_CH_11_TO_15 = [
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>Pro-Changers (Swarajists)</strong></td><td><mark>C. R. Das</mark> (President), <strong>Motilal Nehru</strong> (Secy), Vithalbhai Patel</td><td><strong>&ldquo;End or mend&rdquo;</strong> councils from within &rarr; founded <strong>Swaraj Party (Jan 1923)</strong> after Gaya Session</td></tr>
-      <tr><td><strong>No-Changers</strong></td><td>Sardar Patel, Rajendra Prasad, C. Rajagopalachari</td><td>Boycott councils; focus on Gandhian constructive work (<em>khadi</em>, anti-untouchability)</td></tr>
+      <tr><td><strong>Pro-Changers / Swarajists</strong><br />(<em>Congress–Khilafat Swaraj Party</em>)</td><td><mark>C. R. Das</mark> (President), <strong>Motilal Nehru</strong> (Secy), <strong>Ajmal Khan</strong>, Vithalbhai Patel</td><td>Gaya Session (1922): demand to fight elections failed &rarr; Das &amp; Motilal resigned &rarr; founded <strong>Swaraj Party (Jan 1923)</strong> to oppose British policies inside councils</td></tr>
+      <tr><td><strong>No-Changers</strong></td><td><strong>C. Rajagopalachari</strong>, <strong>Vallabhbhai Patel</strong>, <strong>Rajendra Prasad</strong>, <strong>M. A. Ansari</strong></td><td>Opposed council entry; followed Gandhi&apos;s ideology &mdash; <strong>Charkha &amp; Khadi</strong>, <strong>national schools/colleges</strong>, work against <strong>untouchability</strong> &amp; <strong>boycott of liquor</strong></td></tr>
     </tbody>
   </table>
 
   <ul class="hand-list hand-check">
-    <li><strong>Major Swarajist Win:</strong> <strong>Vithalbhai Patel</strong> elected 1st Indian Speaker of Central Legislative Assembly (1925); blocked repressive Public Safety Bill (1928)</li>
+    <li><strong>1923 Compromise &amp; General Election:</strong> Both camps agreed Swarajists could contest; <strong>Swarajist Manifesto (1923)</strong> issued &rarr; Swarajists won <strong>42 of 104 elected seats</strong> in the Central Legislative Assembly</li>
+    <li><strong>Major Swarajist Achievement:</strong> <strong>Vithalbhai Patel</strong> elected 1st Indian <strong>Speaker (President) of Central Legislative Assembly (1925)</strong>; blocked repressive Public Safety Bill (1928)</li>
+    <li><strong>1925 Decline, Split &amp; Merger:</strong> Widespread communal riots &amp; <strong>death of C. R. Das (1925)</strong> weakened the party &rarr; split into <strong>Responsivists vs Non-Responsivists</strong>. Regional wing: <strong>Swaraj Party, Madras Province (1923) &mdash; S. Satyamurthy</strong>. Ultimately <strong>merged back into Congress in 1935</strong></li>
     <li><strong>Early Revolutionary Phase II:</strong> <strong>HRA (1924, Kanpur)</strong> by Ram Prasad Bismil, Sachin Sanyal &amp; Jogesh Chatterjee &rarr; <strong>Kakori Train Action (9 Aug 1925)</strong></li>
   </ul>
 
@@ -572,11 +641,11 @@ export const HISTORY_CH_11_TO_15 = [
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>1 Aug 1920:</strong> NCM launch (Tilak died)</div>
-      <div>&#x2713; <strong>Feb 1922:</strong> Chauri Chaura (UP) &rarr; Bardoli halt</div>
-      <div>&#x2713; <strong>Jan 1923:</strong> Swaraj Party (Das &amp; M. Nehru)</div>
-      <div>&#x2713; <strong>1924:</strong> Gandhi's only INC (Belgaum)</div>
-      <div>&#x2713; <strong>1925:</strong> Kakori Action (HRA, UP)</div>
+      <div>&#x2713; <strong>1 Aug 1920:</strong> NCM launch (Tilak died) &middot; Nagpur: C. Vijayaraghavachariar</div>
+      <div>&#x2713; <strong>4 Feb 1922:</strong> Chauri Chaura (22 killed) &middot; Yerwada Jail (Poona)</div>
+      <div>&#x2713; <strong>Jan 1923:</strong> Swaraj Party (Das, Motilal, Ajmal Khan) &middot; <strong>42/104 seats</strong></div>
+      <div>&#x2713; <strong>1924 / 1925:</strong> Gandhi (Belgaum) &middot; Vithalbhai Patel (Speaker) &middot; C. R. Das died</div>
+      <div>&#x2713; <strong>Madras / Merger:</strong> S. Satyamurthy (1923) &rarr; Congress merger (1935)</div>
       <div>&#x2713; <strong>Viceroy (1921–26):</strong> Lord Reading</div>
     </div>
   </div>

@@ -349,6 +349,38 @@
       "explanation": "Sir S. Subramania Iyer renounced his Knighthood after Besant's internment in June 1917. Tagore renounced his Knighthood later after Jallianwala Bagh (1919).",
       "examTag": "Practice MCQ",
       "isPyq": false
+    },
+    {
+      "question": "Who co-founded Tolstoy Farm with Mahatma Gandhi in South Africa in 1910?",
+      "options": ["Gopal Krishna Gokhale", "Hermann Kallenbach", "Dada Abdullah", "C. F. Andrews"],
+      "correctIndex": 1,
+      "explanation": "Gandhi established Tolstoy Farm in Transvaal (1910) with his close associate and German architect Hermann Kallenbach.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "In which year was Pravasi Bharatiya Divas (9 January) first celebrated, and under which Prime Minister?",
+      "options": ["2001, Manmohan Singh", "2003, Atal Bihari Vajpayee", "2005, Atal Bihari Vajpayee", "2010, Manmohan Singh"],
+      "correctIndex": 1,
+      "explanation": "Pravasi Bharatiya Divas was instituted in 2003 under PM Atal Bihari Vajpayee to mark Gandhi's return to India on 9 January 1915.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which industrial development undermined natural indigo demand during the Champaran crisis (1917)?",
+      "options": ["Power looms", "Synthetic chemical dyes", "Plastic fibres", "Steam navigation"],
+      "correctIndex": 1,
+      "explanation": "Cheaper synthetic dyes replaced natural indigo, aggravating the hardships of farmers bound under the 3/20 Tinkathia system.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Under the Revenue Code invoked during the Kheda Satyagraha (1918), farmers qualified for tax remission when crop yield fell below what fraction of normal output?",
+      "options": ["1/2 (50%)", "1/3 (33%)", "1/4 (25%)", "1/5 (20%)"],
+      "correctIndex": 2,
+      "explanation": "Under the Revenue Code, if actual harvest was less than one-fourth (25%) of the normal yield, farmers were entitled to revenue remission.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
     }
   ],
   "14": [
@@ -476,6 +508,22 @@
       "explanation": "Madan Mohan Malaviya chaired the Congress inquiry committee (with Motilal Nehru, Gandhi, C. R. Das, and Jayakar).",
       "examTag": "Practice MCQ",
       "isPyq": false
+    },
+    {
+      "question": "The Rowlatt Act (1919) was a peacetime extension of which earlier wartime law?",
+      "options": ["Indian Councils Act, 1909", "Defence of India Act, 1915", "Vernacular Press Act, 1878", "Seditious Meetings Act, 1907"],
+      "correctIndex": 1,
+      "explanation": "The Rowlatt Act extended the emergency detention-without-trial provisions of the Defence of India Act, 1915 into peacetime.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "According to the official British report versus Indian sources, roughly how many people were killed in the Jallianwala Bagh massacre?",
+      "options": ["150 vs 500", "379 vs ~1,000", "600 vs 1,500", "800 vs 2,500"],
+      "correctIndex": 1,
+      "explanation": "British official figures reported 379 dead and 1,100 injured, while Indian sources estimated around 1,000 killed and 2,000 injured.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
     }
   ],
   "15": [
@@ -590,6 +638,30 @@
       "options": ["Nagpur Resolution", "Bardoli Resolution", "Lahore Resolution", "Wardha Resolution"],
       "correctIndex": 1,
       "explanation": "The Congress Working Committee passed the Bardoli Resolution on 12 February 1922 withdrawing NCM.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who presided over the historic 1920 Nagpur Session of the Indian National Congress that ratified Non-Cooperation?",
+      "options": ["Lala Lajpat Rai", "C. Vijayaraghavachariar", "C. R. Das", "Motilal Nehru"],
+      "correctIndex": 1,
+      "explanation": "C. Vijayaraghavachariar presided over the December 1920 Nagpur Session (Lala Lajpat Rai chaired the Special Calcutta Session in Sept 1920).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "How many elected seats did the Swaraj Party win out of 104 in the 1923 Central Legislative Assembly elections?",
+      "options": ["28 seats", "35 seats", "42 seats", "56 seats"],
+      "correctIndex": 2,
+      "explanation": "Contesting on the Swarajist Manifesto (1923), the Swaraj Party captured 42 of the 104 elected seats.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who led the Swaraj Party in Madras Province (1923)?",
+      "options": ["C. Rajagopalachari", "S. Satyamurthy", "P. Tyagaraya Chetty", "Annie Besant"],
+      "correctIndex": 1,
+      "explanation": "S. Satyamurthy led the Madras Province wing of the Swaraj Party (formed in 1923; merged back into Congress in 1935).",
       "examTag": "Practice MCQ",
       "isPyq": false
     }

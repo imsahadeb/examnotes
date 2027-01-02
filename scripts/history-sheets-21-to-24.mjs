@@ -326,4 +326,169 @@ export const HISTORY_CH_21_TO_24 = [
   </div>
 </div>`,
   },
+  {
+    chapterNumber: 25,
+    id: "ch-history-25",
+    slug: "tribal-civil-and-peasant-uprisings",
+    title: "Tribal, Civil & Peasant Uprisings (1763–1924)",
+    summary:
+      "Complete exam guide to all 9 major Tribal Uprisings (Khasi, Bhil, Ramosi, Pagal Panthi, Ahom, Kol, Santhal, Munda & Rampa) and all 9 major Civil & Peasant Uprisings (Sanyasi, Rangpur, Poligar, Velu Thampi, Paika, Indigo, Pabna, Deccan Riots & Eka Movement).",
+    readTimeMinutes: 14,
+    keyTakeaways: [
+      "9 Tribal Uprisings: Khasi (1793–1833; Tirut Singh), Bhil (1819; Trimbakji), Ramosi (1822–87; Chittur Singh, Umaji, V. B. Phadke), Pagal Panthi (1825–35; Karam Shah & Tipu Shah), Ahom (1828–33; Gomdhar Konwar), Kol (1831–32; Singhbhum), Santhal (1855–56; Sidhu & Kanhu), Munda (1899–1900; Birsa Munda / Ulgulan), and Rampa (1922–24; Alluri Sitarama Raju).",
+      "9 Civil & Peasant Uprisings: Sanyasi (1763–1800; Majnu Shah, Bhawani Pathak, Debi Chaudhurani — Anandamath), Rangpur (1783; Dirjinarayan vs Debi Singh — 1st joint Hindu–Muslim uprising), Poligar (1795–1805; Kattabomman Nayakan), Velu Thampi (1808–09; Travancore), Paika (1817; Bakshi Jagabandhu Bidyadhar), Indigo (1859–60; Biswas brothers — Nil Darpan), Pabna (1873–75; Bengal Tenancy Act 1885), Deccan Riots (1874–75; Relief Act 1879), and Eka Movement (1921; Madari Pasi — Oudh Rent Act 1922).",
+      "Key legislation born from uprisings: Santhal Parganas district (after 1855–56), Deccan Agriculturists' Relief Act (1879), Bengal Tenancy Act (1885), tribal land-protection laws (after Munda Ulgulan 1899–1900), and Oudh Rent (Amendment) Act (1922).",
+      "Famous literary links: Bankim Chandra's Anandamath (Sanyasi Revolt) and Dinabandhu Mitra's Nil Darpan (Indigo Revolt, 1858–59).",
+    ],
+    contentHtml: `<div class="hand-sheet">
+  <h2 class="hand-sec">1. Tribal Uprisings (Against British &amp; Their Agents)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Uprising &amp; Period</th>
+        <th>Region / Place</th>
+        <th>Leader(s)</th>
+        <th>Key Context &amp; Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Khasi Uprising</strong><br />(1793–1833; main war 1829–33)</td>
+        <td>Khasi Hills (Meghalaya)</td>
+        <td><strong>Tirut Singh</strong></td>
+        <td>British built a road through Khasi domain linking <strong>Brahmaputra &ndash; Sylhet</strong>; Garos joined the revolt. <strong>Outcome:</strong> Suppressed by superior British force.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Bhil Uprising</strong><br />(1819)</td>
+        <td>Khandesh (Maharashtra)</td>
+        <td>Instigated by <strong>Trimbakji</strong> (rebel minister of Baji Rao II)</td>
+        <td>Bhils resented British occupation after 1818. <strong>Outcome:</strong> British used military force + conciliatory land grants.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Ramosi Uprising</strong><br />(1822–87)</td>
+        <td>Western Ghats</td>
+        <td><strong>Chittur Singh</strong> (1822), <strong>Umaji</strong> (1825–26), <strong>Vasudev Balwant Phadke</strong> <em>(active 1879; d. 1883)</em></td>
+        <td>Lost livelihood after Maratha collapse. <strong>Outcome:</strong> British eventually recruited them as <strong>Hill Police</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Pagal Panthi Revolt</strong><br />(1825–35)</td>
+        <td>North Bengal</td>
+        <td><strong>Karam Shah</strong> (founder) &amp; son <strong>Tipu Shah</strong> (leader)</td>
+        <td>Semi-religious sect uniting <strong>Hajong &amp; Garo tribes</strong> against zamindari oppression. <strong>Outcome:</strong> British initially conceded, later suppressed.</td>
+      </tr>
+      <tr>
+        <td><strong>5. Ahom Revolt</strong><br />(1828–33)</td>
+        <td>Assam</td>
+        <td><strong>Gomdhar Konwar</strong></td>
+        <td>British reneged on promise (made after 1st Burma War) to leave Assam. <strong>Outcome:</strong> Upper Assam given to <strong>Maharaja Purandar Singh Narendra</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>6. Kol Uprising</strong><br />(1831–32)</td>
+        <td>Singhbhum (spread to Ranchi, Hazaribagh, Palamau)</td>
+        <td>No single leader (tribal chiefs)</td>
+        <td>Tribal land transferred to non-tribals; new laws threatened chiefs&apos; power. <strong>Outcome:</strong> Brutally suppressed.</td>
+      </tr>
+      <tr>
+        <td><strong>7. Santhal Rebellion</strong><br />(1855–56)</td>
+        <td>Rajmahal Hills (Damin-i-Koh)</td>
+        <td><strong>Sidhu &amp; Kanhu</strong></td>
+        <td>Against police, zamindars &amp; moneylenders; ban on shifting cultivation; declared area autonomous. <strong>Outcome:</strong> Govt created separate <strong>Santhal Parganas district</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>8. Munda Uprising</strong><br />(1899–1900)</td>
+        <td>South of Ranchi (Jharkhand)</td>
+        <td><strong>Birsa Munda</strong> (<em><strong>Ulgulan</strong></em> = Great Tumult)</td>
+        <td>Began as religious movement; opposed zamindars, moneylenders, forest contractors &amp; missionaries; raised white flag of <em>&ldquo;Birsa Raj&rdquo;</em>. <strong>Outcome:</strong> Birsa died of cholera (1900); led to <strong>tribal land-protection laws</strong> (Chotanagpur Tenancy Act, 1908).</td>
+      </tr>
+      <tr>
+        <td><strong>9. Rampa Rebellion</strong><br />(1922–24)</td>
+        <td>Godavari region, Andhra Pradesh</td>
+        <td><strong>Alluri Sitarama Raju</strong></td>
+        <td>Against oppressive forest laws &amp; moneylenders; inspired by Non-Cooperation Movement; admired Gandhi but believed in armed struggle. <strong>Outcome:</strong> Raju executed (<strong>May 1924</strong>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">2. Civil &amp; Peasant Uprisings (Revenue, Rent &amp; Debt Burden)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Uprising &amp; Period</th>
+        <th>Region / Place</th>
+        <th>Leader(s)</th>
+        <th>Cause, Key Literary Link &amp; Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Sanyasi Revolt</strong><br />(1763–1800)</td>
+        <td>Eastern India (Bengal &amp; Bihar)</td>
+        <td><strong>Majnu Shah Fakir</strong>, <strong>Bhawani Pathak</strong>, <strong>Debi Chaudhurani</strong></td>
+        <td>1770 Bengal famine &amp; restrictions on pilgrimage. Suppressed by <strong>Warren Hastings</strong>. Basis of Bankim Chandra&apos;s classic novel <em><strong>Anandamath</strong></em>.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Peasant Uprising of Rangpur</strong><br />(1783)</td>
+        <td>Rangpur &amp; Dinajpur, Bengal</td>
+        <td><strong>Dirjinarayan</strong></td>
+        <td>High revenue under <strong>Ijaradari system</strong> &amp; brutal contractor <strong>Debi Singh</strong>. Remembered as the <strong>first joint Hindu&ndash;Muslim uprising</strong> against British revenue system.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Poligar Revolt</strong><br />(1795–1805)</td>
+        <td>South India (Tirunelveli / TN)</td>
+        <td><strong>Kattabomman Nayakan</strong></td>
+        <td>Poligars lost sovereignty when EIC took over from the Nawab of Arcot. One of the <strong>earliest anti-British armed resistances</strong> in South India.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Velu Thampi Revolt</strong><br />(1808–09)</td>
+        <td>Travancore (Kerala)</td>
+        <td><strong>Velu Thampi</strong> (Dewan)</td>
+        <td>Opposed harsh <strong>Subsidiary Alliance</strong> burdens. Wounded &amp; died in forest; body hanged posthumously as a warning &mdash; symbol of nobility resisting Subsidiary Alliance.</td>
+      </tr>
+      <tr>
+        <td><strong>5. Paika Rebellion</strong><br />(1817)</td>
+        <td>Odisha (Khurda)</td>
+        <td><strong>Bakshi Jagabandhu Bidyadhar</strong></td>
+        <td>Revenue oppression, salt tax &amp; abolition of <strong>cowrie currency</strong>. Known as <em><strong>Paika Bidroh</strong></em>; seen by some historians as a precursor to 1857.</td>
+      </tr>
+      <tr>
+        <td><strong>6. Indigo Revolt</strong><br />(1859–60)</td>
+        <td>Bengal (Nadia, Pabna)</td>
+        <td><strong>Biswas brothers</strong> (<em>Digambar &amp; Bishnu</em>)</td>
+        <td>Planters forced ryots to grow indigo via coercive <em>satta</em> contracts. Immortalised in <em><strong>Nil Darpan</strong></em> (1858–59) by <strong>Dinabandhu Mitra</strong>. First <em>&ldquo;successful&rdquo;</em> peasant agitation.</td>
+      </tr>
+      <tr>
+        <td><strong>7. Pabna Rebellion</strong><br />(1873–75)</td>
+        <td>East Bengal (Pabna)</td>
+        <td><strong>Ishan Chandra Roy</strong>, <strong>Shambhu Pal</strong>, <strong>Khoodi Mollah</strong></td>
+        <td>Forceful rent enhancement &amp; denial of occupancy rights under <strong>Act X of 1859</strong>; supported by <em>Bankim Chandra &amp; R. C. Dutt</em>. <strong>Outcome:</strong> <strong>Bengal Tenancy Act, 1885</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>8. Deccan Riots</strong><br />(1874–75)</td>
+        <td>Pune &amp; Ahmednagar (Maharashtra)</td>
+        <td>Ryots (no single leader)</td>
+        <td>Revenue hike after cotton boom &amp; crippling debt &mdash; ryots attacked moneylenders&apos; account books &amp; bonds. <strong>Outcome:</strong> Deccan Riots Commission &amp; <strong>Deccan Agriculturists&apos; Relief Act, 1879</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>9. Eka Movement</strong><br />(1921)</td>
+        <td>Northern UP (Awadh)</td>
+        <td><strong>Madari Pasi</strong> <em>(parallel Kisan Sabha by <strong>Baba Ramchandra</strong>)</em></td>
+        <td>Rents demanded <strong>50% above recorded rates</strong>; taluqdar oppression. <strong>Outcome:</strong> <strong>Oudh Rent (Amendment) Act, 1922</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="hand-rev">
+    <div class="hand-rev-head">Quick Revision Box — Key Matches</div>
+    <div class="hand-rev-body">
+      <div>&#x2713; <strong>Sanyasi / Indigo:</strong> <em>Anandamath</em> (Bankim) / <em>Nil Darpan</em> (Dinabandhu Mitra)</div>
+      <div>&#x2713; <strong>Rangpur (1783):</strong> Debi Singh &middot; 1st joint Hindu–Muslim uprising</div>
+      <div>&#x2713; <strong>Paika (1817) / Ahom (1828):</strong> Bakshi Jagabandhu / Gomdhar Konwar</div>
+      <div>&#x2713; <strong>Santhal (1855–56):</strong> Sidhu &amp; Kanhu &rarr; Santhal Parganas</div>
+      <div>&#x2713; <strong>Munda (1899–1900):</strong> Birsa Munda &middot; <em>Ulgulan</em> (Great Tumult)</div>
+      <div>&#x2713; <strong>Pabna / Deccan / Eka:</strong> Act 1885 / Act 1879 / Oudh Rent Act 1922</div>
+      <div>&#x2713; <strong>Rampa (1922–24):</strong> Alluri Sitarama Raju (executed May 1924)</div>
+    </div>
+  </div>
+</div>`,
+  },
 ];

@@ -146,6 +146,88 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </tbody>
   </table>
 
+  <h2 class="hand-sec">3A. মুসলিম সংস্কার আন্দোলন (৫টি প্রধান আন্দোলন)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>আন্দোলন ও সাল</th>
+        <th>প্রতিষ্ঠাতা / নেতা</th>
+        <th>কেন্দ্র / স্থান</th>
+        <th>মূল লক্ষ্য ও পরীক্ষার তথ্য</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Wahabi Movement</strong><br />(1820s–1870s)</td>
+        <td><strong>সৈয়দ আহমদ বেরেলভি</strong> (রায়বেরেলি); প্রেরণা: <em>শাহ ওয়ালিউল্লাহ</em></td>
+        <td><strong>পাটনা</strong> (প্রধান কেন্দ্র); সিতানা</td>
+        <td>শুদ্ধ ইসলামে প্রত্যাবর্তন; ভারত = <em>Dar-ul-Harb</em>; প্রথমে শিখ (পাঞ্জাব) ও পরে ব্রিটিশ বিরোধিতা; <strong>1857 বিদ্রোহে ভূমিকা</strong>; 1870-এর দশকে দমন</td>
+      </tr>
+      <tr>
+        <td><strong>2. Aligarh Movement</strong><br />(1875)</td>
+        <td><strong>Sir Syed Ahmed Khan</strong></td>
+        <td><strong>আলিগড়</strong> (UP)</td>
+        <td>কোরআনের আধুনিক ও যুক্তিবাদী ব্যাখ্যা; ইংরেজি শিক্ষা ও মুসলিম পুনর্জাগরণ; <strong>MAO College (1875)</strong> &rarr; <strong>AMU (1920)</strong>; <strong>1886 Muhammadan Educational Conference</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Faraizi Movement</strong><br />(1818)</td>
+        <td><strong>হাজি শরীয়তউল্লাহ</strong>; পুত্র <strong>দুদু মিয়াঁ</strong> (1840 থেকে)</td>
+        <td><strong>পূর্ববঙ্গ</strong></td>
+        <td><em>Faraiz</em> = ইসলামের বাধ্যতামূলক কর্তব্য; অনৈসলামিক প্রথা দূরীকরণ; <strong>দুদু মিয়াঁর</strong> নেতৃত্বে বিপ্লবী রূপ নেয়</td>
+      </tr>
+      <tr>
+        <td><strong>4. Deoband Movement</strong><br />(1867)</td>
+        <td><strong>কাসিম নানৌতভি</strong> ও <strong>রশিদ আহমদ গঙ্গোহি</strong></td>
+        <td><strong>দারুল উলুম, দেওবন্দ</strong> (সাহারানপুর, UP)</td>
+        <td><strong>রক্ষণশীল ধারা</strong> (আলিগড়ের বিপরীত); কোরআন ও হাদিস প্রচার; বিদেশি শাসনের বিরুদ্ধে জিহাদ ও নৈতিক পুনর্জাগরণ</td>
+      </tr>
+      <tr>
+        <td><strong>5. Ahmadiyya Movement</strong><br />(1889)</td>
+        <td><strong>মির্জা গোলাম আহমদ</strong></td>
+        <td><strong>কাদিয়ান</strong> (গুরুদাসপুর, পাঞ্জাব)</td>
+        <td>জিহাদের বিরোধিতা; মানবতার সার্বজনীন ধর্ম; মসজিদ ও রাষ্ট্রের পৃথকীকরণ; <strong>পাশ্চাত্য উদার শিক্ষার</strong> সমর্থন</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">3B. শিখ সংস্কার আন্দোলন (মূল শিখ ধর্মে প্রত্যাবর্তন)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>আন্দোলন ও সাল</th>
+        <th>প্রতিষ্ঠাতা / প্রেক্ষাপট</th>
+        <th>কেন্দ্র / প্রতিষ্ঠান</th>
+        <th>মূল লক্ষ্য ও পরীক্ষার তথ্য</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Nirankari Movement</strong><br />(1840s)</td>
+        <td><strong>বাবা দয়াল দাস</strong></td>
+        <td>পাঞ্জাব</td>
+        <td><em>নিরঙ্কার</em> = <strong>নিরাকার ঈশ্বর</strong>; মূল শিখ ধর্মে ফেরা; আচার-অনুষ্ঠান ও মূর্তিপূজার বিরোধিতা</td>
+      </tr>
+      <tr>
+        <td><strong>2. Namdhari Movement</strong><br />(1857)</td>
+        <td><strong>বাবা রাম সিং</strong> (<strong>কুকা আন্দোলন</strong> নামেও পরিচিত)</td>
+        <td>পাঞ্জাব</td>
+        <td>মূর্তিপূজা ও গোহত্যার বিরোধিতা; তলোয়ারের বদলে <strong>লাঠি</strong> ব্যবহার; কঠোর নৈতিক শৃঙ্খলা; অনুসারীরা <strong>সাদা পোশাক</strong> পরতেন</td>
+      </tr>
+      <tr>
+        <td><strong>3. Singh Sabha</strong><br />(1873)</td>
+        <td>দুটি কেন্দ্র: <strong>অমৃতসর (1873)</strong> ও <strong>লাহোর (1879)</strong></td>
+        <td><strong>খালসা কলেজ, অমৃতসর (1892)</strong></td>
+        <td>কুসংস্কার ও জাতিভেদ দূরীকরণ; <strong>আধুনিক শিক্ষা ও শিখ মূল্যবোধের</strong> সমন্বয়</td>
+      </tr>
+      <tr>
+        <td><strong>4. Akali Movement</strong><br />(1920)</td>
+        <td><strong>গুরুদ্বারা সংস্কার আন্দোলন</strong> — দুর্নীতিগ্রস্ত <strong>উদাসী মহন্তদের</strong> বিরুদ্ধে</td>
+        <td><strong>S.G.P.C.</strong> গঠন <strong>নভেম্বর 1920</strong></td>
+        <td>গুরুদ্বারাগুলোকে দুর্নীতিগ্রস্ত মহন্তদের হাত থেকে মুক্ত করে <strong>S.G.P.C.</strong> (<em>Shiromani Gurdwara Prabandhak Committee</em>)-র অধীনে আনা</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
@@ -485,6 +567,88 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
+  <h2 class="hand-sec">3A. মুসলিম সংস্কার আন্দোলন (৫টি প্রধান আন্দোলন)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>আন্দোলন ও সাল</th>
+        <th>প্রতিষ্ঠাতা / নেতা</th>
+        <th>কেন্দ্র / স্থান</th>
+        <th>মূল লক্ষ্য ও পরীক্ষার তথ্য</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Wahabi Movement</strong><br />(1820s–1870s)</td>
+        <td><strong>সৈয়দ আহমদ বেরেলভি</strong> (রায়বেরেলি); প্রেরণা: <em>শাহ ওয়ালিউল্লাহ</em></td>
+        <td><strong>পাটনা</strong> (প্রধান কেন্দ্র); সিতানা</td>
+        <td>শুদ্ধ ইসলামে প্রত্যাবর্তন; ভারত = <em>Dar-ul-Harb</em>; প্রথমে শিখ (পাঞ্জাব) ও পরে ব্রিটিশ বিরোধিতা; <strong>1857 বিদ্রোহে ভূমিকা</strong>; 1870-এর দশকে দমন</td>
+      </tr>
+      <tr>
+        <td><strong>2. Aligarh Movement</strong><br />(1875)</td>
+        <td><strong>Sir Syed Ahmed Khan</strong></td>
+        <td><strong>আলিগড়</strong> (UP)</td>
+        <td>কোরআনের আধুনিক ও যুক্তিবাদী ব্যাখ্যা; ইংরেজি শিক্ষা ও মুসলিম পুনর্জাগরণ; <strong>MAO College (1875)</strong> &rarr; <strong>AMU (1920)</strong>; <strong>1886 Muhammadan Educational Conference</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Faraizi Movement</strong><br />(1818)</td>
+        <td><strong>হাজি শরীয়তউল্লাহ</strong>; পুত্র <strong>দুদু মিয়াঁ</strong> (1840 থেকে)</td>
+        <td><strong>পূর্ববঙ্গ</strong></td>
+        <td><em>Faraiz</em> = ইসলামের বাধ্যতামূলক কর্তব্য; অনৈসলামিক প্রথা দূরীকরণ; <strong>দুদু মিয়াঁর</strong> নেতৃত্বে বিপ্লবী রূপ নেয়</td>
+      </tr>
+      <tr>
+        <td><strong>4. Deoband Movement</strong><br />(1867)</td>
+        <td><strong>কাসিম নানৌতভি</strong> ও <strong>রশিদ আহমদ গঙ্গোহি</strong></td>
+        <td><strong>দারুল উলুম, দেওবন্দ</strong> (সাহারানপুর, UP)</td>
+        <td><strong>রক্ষণশীল ধারা</strong> (আলিগড়ের বিপরীত); কোরআন ও হাদিস প্রচার; বিদেশি শাসনের বিরুদ্ধে জিহাদ ও নৈতিক পুনর্জাগরণ</td>
+      </tr>
+      <tr>
+        <td><strong>5. Ahmadiyya Movement</strong><br />(1889)</td>
+        <td><strong>মির্জা গোলাম আহমদ</strong></td>
+        <td><strong>কাদিয়ান</strong> (গুরুদাসপুর, পাঞ্জাব)</td>
+        <td>জিহাদের বিরোধিতা; মানবতার সার্বজনীন ধর্ম; মসজিদ ও রাষ্ট্রের পৃথকীকরণ; <strong>পাশ্চাত্য উদার শিক্ষার</strong> সমর্থন</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">3B. শিখ সংস্কার আন্দোলন (মূল শিখ ধর্মে প্রত্যাবর্তন)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>আন্দোলন ও সাল</th>
+        <th>প্রতিষ্ঠাতা / প্রেক্ষাপট</th>
+        <th>কেন্দ্র / প্রতিষ্ঠান</th>
+        <th>মূল লক্ষ্য ও পরীক্ষার তথ্য</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Nirankari Movement</strong><br />(1840s)</td>
+        <td><strong>বাবা দয়াল দাস</strong></td>
+        <td>পাঞ্জাব</td>
+        <td><em>নিরঙ্কার</em> = <strong>নিরাকার ঈশ্বর</strong>; মূল শিখ ধর্মে ফেরা; আচার-অনুষ্ঠান ও মূর্তিপূজার বিরোধিতা</td>
+      </tr>
+      <tr>
+        <td><strong>2. Namdhari Movement</strong><br />(1857)</td>
+        <td><strong>বাবা রাম সিং</strong> (<strong>কুকা আন্দোলন</strong> নামেও পরিচিত)</td>
+        <td>পাঞ্জাব</td>
+        <td>মূর্তিপূজা ও গোহত্যার বিরোধিতা; তলোয়ারের বদলে <strong>লাঠি</strong> ব্যবহার; কঠোর নৈতিক শৃঙ্খলা; অনুসারীরা <strong>সাদা পোশাক</strong> পরতেন</td>
+      </tr>
+      <tr>
+        <td><strong>3. Singh Sabha</strong><br />(1873)</td>
+        <td>দুটি কেন্দ্র: <strong>অমৃতসর (1873)</strong> ও <strong>লাহোর (1879)</strong></td>
+        <td><strong>খালসা কলেজ, অমৃতসর (1892)</strong></td>
+        <td>কুসংস্কার ও জাতিভেদ দূরীকরণ; <strong>আধুনিক শিক্ষা ও শিখ মূল্যবোধের</strong> সমন্বয়</td>
+      </tr>
+      <tr>
+        <td><strong>4. Akali Movement</strong><br />(1920)</td>
+        <td><strong>গুরুদ্বারা সংস্কার আন্দোলন</strong> — দুর্নীতিগ্রস্ত <strong>উদাসী মহন্তদের</strong> বিরুদ্ধে</td>
+        <td><strong>S.G.P.C.</strong> গঠন <strong>নভেম্বর 1920</strong></td>
+        <td>গুরুদ্বারাগুলোকে দুর্নীতিগ্রস্ত মহন্তদের হাত থেকে মুক্ত করে <strong>S.G.P.C.</strong> (<em>Shiromani Gurdwara Prabandhak Committee</em>)-র অধীনে আনা</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
@@ -500,6 +664,8 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
       <div>&#x2713; <strong>RK Mission (1897, বেলুড়):</strong> বিবেকানন্দ (শিকাগো 1893)</div>
       <div>&#x2713; <strong>পারসি / ওয়াহাবি:</strong> <em>Rast Goftar</em> (নওরোজি) / বেরেলভি</div>
       <div>&#x2713; <strong>Justice Party (1916):</strong> নায়ার ও চেট্টি (সংরক্ষণ)</div>
+      <div>&#x2713; <strong>মুসলিম সংস্কার:</strong> ওয়াহাবি &middot; ফরাজি (1818, শরীয়তউল্লাহ/দুদু মিয়াঁ) &middot; দেওবন্দ (1867) &middot; আলিগড় (1875, MAO&rarr;AMU 1920) &middot; আহমদিয়া (1889)</div>
+      <div>&#x2713; <strong>শিখ সংস্কার:</strong> নিরঙ্কারী (1840s) &middot; নামধারী/কুকা (1857, রাম সিং) &middot; সিং সভা (1873, খালসা 1892) &middot; আকালি/SGPC (Nov 1920)</div>
     </div>
   </div>
 
@@ -922,6 +1088,88 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
+  <h2 class="hand-sec">3A. মুসলিম সংস্কার আন্দোলন (৫টি প্রধান আন্দোলন)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>আন্দোলন ও সাল</th>
+        <th>প্রতিষ্ঠাতা / নেতা</th>
+        <th>কেন্দ্র / স্থান</th>
+        <th>মূল লক্ষ্য ও পরীক্ষার তথ্য</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Wahabi Movement</strong><br />(1820s–1870s)</td>
+        <td><strong>সৈয়দ আহমদ বেরেলভি</strong> (রায়বেরেলি); প্রেরণা: <em>শাহ ওয়ালিউল্লাহ</em></td>
+        <td><strong>পাটনা</strong> (প্রধান কেন্দ্র); সিতানা</td>
+        <td>শুদ্ধ ইসলামে প্রত্যাবর্তন; ভারত = <em>Dar-ul-Harb</em>; প্রথমে শিখ (পাঞ্জাব) ও পরে ব্রিটিশ বিরোধিতা; <strong>1857 বিদ্রোহে ভূমিকা</strong>; 1870-এর দশকে দমন</td>
+      </tr>
+      <tr>
+        <td><strong>2. Aligarh Movement</strong><br />(1875)</td>
+        <td><strong>Sir Syed Ahmed Khan</strong></td>
+        <td><strong>আলিগড়</strong> (UP)</td>
+        <td>কোরআনের আধুনিক ও যুক্তিবাদী ব্যাখ্যা; ইংরেজি শিক্ষা ও মুসলিম পুনর্জাগরণ; <strong>MAO College (1875)</strong> &rarr; <strong>AMU (1920)</strong>; <strong>1886 Muhammadan Educational Conference</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Faraizi Movement</strong><br />(1818)</td>
+        <td><strong>হাজি শরীয়তউল্লাহ</strong>; পুত্র <strong>দুদু মিয়াঁ</strong> (1840 থেকে)</td>
+        <td><strong>পূর্ববঙ্গ</strong></td>
+        <td><em>Faraiz</em> = ইসলামের বাধ্যতামূলক কর্তব্য; অনৈসলামিক প্রথা দূরীকরণ; <strong>দুদু মিয়াঁর</strong> নেতৃত্বে বিপ্লবী রূপ নেয়</td>
+      </tr>
+      <tr>
+        <td><strong>4. Deoband Movement</strong><br />(1867)</td>
+        <td><strong>কাসিম নানৌতভি</strong> ও <strong>রশিদ আহমদ গঙ্গোহি</strong></td>
+        <td><strong>দারুল উলুম, দেওবন্দ</strong> (সাহারানপুর, UP)</td>
+        <td><strong>রক্ষণশীল ধারা</strong> (আলিগড়ের বিপরীত); কোরআন ও হাদিস প্রচার; বিদেশি শাসনের বিরুদ্ধে জিহাদ ও নৈতিক পুনর্জাগরণ</td>
+      </tr>
+      <tr>
+        <td><strong>5. Ahmadiyya Movement</strong><br />(1889)</td>
+        <td><strong>মির্জা গোলাম আহমদ</strong></td>
+        <td><strong>কাদিয়ান</strong> (গুরুদাসপুর, পাঞ্জাব)</td>
+        <td>জিহাদের বিরোধিতা; মানবতার সার্বজনীন ধর্ম; মসজিদ ও রাষ্ট্রের পৃথকীকরণ; <strong>পাশ্চাত্য উদার শিক্ষার</strong> সমর্থন</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">3B. শিখ সংস্কার আন্দোলন (মূল শিখ ধর্মে প্রত্যাবর্তন)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>আন্দোলন ও সাল</th>
+        <th>প্রতিষ্ঠাতা / প্রেক্ষাপট</th>
+        <th>কেন্দ্র / প্রতিষ্ঠান</th>
+        <th>মূল লক্ষ্য ও পরীক্ষার তথ্য</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Nirankari Movement</strong><br />(1840s)</td>
+        <td><strong>বাবা দয়াল দাস</strong></td>
+        <td>পাঞ্জাব</td>
+        <td><em>নিরঙ্কার</em> = <strong>নিরাকার ঈশ্বর</strong>; মূল শিখ ধর্মে ফেরা; আচার-অনুষ্ঠান ও মূর্তিপূজার বিরোধিতা</td>
+      </tr>
+      <tr>
+        <td><strong>2. Namdhari Movement</strong><br />(1857)</td>
+        <td><strong>বাবা রাম সিং</strong> (<strong>কুকা আন্দোলন</strong> নামেও পরিচিত)</td>
+        <td>পাঞ্জাব</td>
+        <td>মূর্তিপূজা ও গোহত্যার বিরোধিতা; তলোয়ারের বদলে <strong>লাঠি</strong> ব্যবহার; কঠোর নৈতিক শৃঙ্খলা; অনুসারীরা <strong>সাদা পোশাক</strong> পরতেন</td>
+      </tr>
+      <tr>
+        <td><strong>3. Singh Sabha</strong><br />(1873)</td>
+        <td>দুটি কেন্দ্র: <strong>অমৃতসর (1873)</strong> ও <strong>লাহোর (1879)</strong></td>
+        <td><strong>খালসা কলেজ, অমৃতসর (1892)</strong></td>
+        <td>কুসংস্কার ও জাতিভেদ দূরীকরণ; <strong>আধুনিক শিক্ষা ও শিখ মূল্যবোধের</strong> সমন্বয়</td>
+      </tr>
+      <tr>
+        <td><strong>4. Akali Movement</strong><br />(1920)</td>
+        <td><strong>গুরুদ্বারা সংস্কার আন্দোলন</strong> — দুর্নীতিগ্রস্ত <strong>উদাসী মহন্তদের</strong> বিরুদ্ধে</td>
+        <td><strong>S.G.P.C.</strong> গঠন <strong>নভেম্বর 1920</strong></td>
+        <td>গুরুদ্বারাগুলোকে দুর্নীতিগ্রস্ত মহন্তদের হাত থেকে মুক্ত করে <strong>S.G.P.C.</strong> (<em>Shiromani Gurdwara Prabandhak Committee</em>)-র অধীনে আনা</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
@@ -1140,6 +1388,88 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
     </tbody>
   </table>
 
+  <h2 class="hand-sec">3A. মুসলিম সংস্কার আন্দোলন (৫টি প্রধান আন্দোলন)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>আন্দোলন ও সাল</th>
+        <th>প্রতিষ্ঠাতা / নেতা</th>
+        <th>কেন্দ্র / স্থান</th>
+        <th>মূল লক্ষ্য ও পরীক্ষার তথ্য</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Wahabi Movement</strong><br />(1820s–1870s)</td>
+        <td><strong>সৈয়দ আহমদ বেরেলভি</strong> (রায়বেরেলি); প্রেরণা: <em>শাহ ওয়ালিউল্লাহ</em></td>
+        <td><strong>পাটনা</strong> (প্রধান কেন্দ্র); সিতানা</td>
+        <td>শুদ্ধ ইসলামে প্রত্যাবর্তন; ভারত = <em>Dar-ul-Harb</em>; প্রথমে শিখ (পাঞ্জাব) ও পরে ব্রিটিশ বিরোধিতা; <strong>1857 বিদ্রোহে ভূমিকা</strong>; 1870-এর দশকে দমন</td>
+      </tr>
+      <tr>
+        <td><strong>2. Aligarh Movement</strong><br />(1875)</td>
+        <td><strong>Sir Syed Ahmed Khan</strong></td>
+        <td><strong>আলিগড়</strong> (UP)</td>
+        <td>কোরআনের আধুনিক ও যুক্তিবাদী ব্যাখ্যা; ইংরেজি শিক্ষা ও মুসলিম পুনর্জাগরণ; <strong>MAO College (1875)</strong> &rarr; <strong>AMU (1920)</strong>; <strong>1886 Muhammadan Educational Conference</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Faraizi Movement</strong><br />(1818)</td>
+        <td><strong>হাজি শরীয়তউল্লাহ</strong>; পুত্র <strong>দুদু মিয়াঁ</strong> (1840 থেকে)</td>
+        <td><strong>পূর্ববঙ্গ</strong></td>
+        <td><em>Faraiz</em> = ইসলামের বাধ্যতামূলক কর্তব্য; অনৈসলামিক প্রথা দূরীকরণ; <strong>দুদু মিয়াঁর</strong> নেতৃত্বে বিপ্লবী রূপ নেয়</td>
+      </tr>
+      <tr>
+        <td><strong>4. Deoband Movement</strong><br />(1867)</td>
+        <td><strong>কাসিম নানৌতভি</strong> ও <strong>রশিদ আহমদ গঙ্গোহি</strong></td>
+        <td><strong>দারুল উলুম, দেওবন্দ</strong> (সাহারানপুর, UP)</td>
+        <td><strong>রক্ষণশীল ধারা</strong> (আলিগড়ের বিপরীত); কোরআন ও হাদিস প্রচার; বিদেশি শাসনের বিরুদ্ধে জিহাদ ও নৈতিক পুনর্জাগরণ</td>
+      </tr>
+      <tr>
+        <td><strong>5. Ahmadiyya Movement</strong><br />(1889)</td>
+        <td><strong>মির্জা গোলাম আহমদ</strong></td>
+        <td><strong>কাদিয়ান</strong> (গুরুদাসপুর, পাঞ্জাব)</td>
+        <td>জিহাদের বিরোধিতা; মানবতার সার্বজনীন ধর্ম; মসজিদ ও রাষ্ট্রের পৃথকীকরণ; <strong>পাশ্চাত্য উদার শিক্ষার</strong> সমর্থন</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">3B. শিখ সংস্কার আন্দোলন (মূল শিখ ধর্মে প্রত্যাবর্তন)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>আন্দোলন ও সাল</th>
+        <th>প্রতিষ্ঠাতা / প্রেক্ষাপট</th>
+        <th>কেন্দ্র / প্রতিষ্ঠান</th>
+        <th>মূল লক্ষ্য ও পরীক্ষার তথ্য</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Nirankari Movement</strong><br />(1840s)</td>
+        <td><strong>বাবা দয়াল দাস</strong></td>
+        <td>পাঞ্জাব</td>
+        <td><em>নিরঙ্কার</em> = <strong>নিরাকার ঈশ্বর</strong>; মূল শিখ ধর্মে ফেরা; আচার-অনুষ্ঠান ও মূর্তিপূজার বিরোধিতা</td>
+      </tr>
+      <tr>
+        <td><strong>2. Namdhari Movement</strong><br />(1857)</td>
+        <td><strong>বাবা রাম সিং</strong> (<strong>কুকা আন্দোলন</strong> নামেও পরিচিত)</td>
+        <td>পাঞ্জাব</td>
+        <td>মূর্তিপূজা ও গোহত্যার বিরোধিতা; তলোয়ারের বদলে <strong>লাঠি</strong> ব্যবহার; কঠোর নৈতিক শৃঙ্খলা; অনুসারীরা <strong>সাদা পোশাক</strong> পরতেন</td>
+      </tr>
+      <tr>
+        <td><strong>3. Singh Sabha</strong><br />(1873)</td>
+        <td>দুটি কেন্দ্র: <strong>অমৃতসর (1873)</strong> ও <strong>লাহোর (1879)</strong></td>
+        <td><strong>খালসা কলেজ, অমৃতসর (1892)</strong></td>
+        <td>কুসংস্কার ও জাতিভেদ দূরীকরণ; <strong>আধুনিক শিক্ষা ও শিখ মূল্যবোধের</strong> সমন্বয়</td>
+      </tr>
+      <tr>
+        <td><strong>4. Akali Movement</strong><br />(1920)</td>
+        <td><strong>গুরুদ্বারা সংস্কার আন্দোলন</strong> — দুর্নীতিগ্রস্ত <strong>উদাসী মহন্তদের</strong> বিরুদ্ধে</td>
+        <td><strong>S.G.P.C.</strong> গঠন <strong>নভেম্বর 1920</strong></td>
+        <td>গুরুদ্বারাগুলোকে দুর্নীতিগ্রস্ত মহন্তদের হাত থেকে মুক্ত করে <strong>S.G.P.C.</strong> (<em>Shiromani Gurdwara Prabandhak Committee</em>)-র অধীনে আনা</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
@@ -1317,6 +1647,89 @@ export const HISTORY_BN_6_10: Record<string, BengaliChapterOverlay> = {
 [[visual:history-timeline-1857-1909]]
 
 <div class="hand-sheet">
+
+  <h2 class="hand-sec">3A. মুসলিম সংস্কার আন্দোলন (৫টি প্রধান আন্দোলন)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>আন্দোলন ও সাল</th>
+        <th>প্রতিষ্ঠাতা / নেতা</th>
+        <th>কেন্দ্র / স্থান</th>
+        <th>মূল লক্ষ্য ও পরীক্ষার তথ্য</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Wahabi Movement</strong><br />(1820s–1870s)</td>
+        <td><strong>সৈয়দ আহমদ বেরেলভি</strong> (রায়বেরেলি); প্রেরণা: <em>শাহ ওয়ালিউল্লাহ</em></td>
+        <td><strong>পাটনা</strong> (প্রধান কেন্দ্র); সিতানা</td>
+        <td>শুদ্ধ ইসলামে প্রত্যাবর্তন; ভারত = <em>Dar-ul-Harb</em>; প্রথমে শিখ (পাঞ্জাব) ও পরে ব্রিটিশ বিরোধিতা; <strong>1857 বিদ্রোহে ভূমিকা</strong>; 1870-এর দশকে দমন</td>
+      </tr>
+      <tr>
+        <td><strong>2. Aligarh Movement</strong><br />(1875)</td>
+        <td><strong>Sir Syed Ahmed Khan</strong></td>
+        <td><strong>আলিগড়</strong> (UP)</td>
+        <td>কোরআনের আধুনিক ও যুক্তিবাদী ব্যাখ্যা; ইংরেজি শিক্ষা ও মুসলিম পুনর্জাগরণ; <strong>MAO College (1875)</strong> &rarr; <strong>AMU (1920)</strong>; <strong>1886 Muhammadan Educational Conference</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Faraizi Movement</strong><br />(1818)</td>
+        <td><strong>হাজি শরীয়তউল্লাহ</strong>; পুত্র <strong>দুদু মিয়াঁ</strong> (1840 থেকে)</td>
+        <td><strong>পূর্ববঙ্গ</strong></td>
+        <td><em>Faraiz</em> = ইসলামের বাধ্যতামূলক কর্তব্য; অনৈসলামিক প্রথা দূরীকরণ; <strong>দুদু মিয়াঁর</strong> নেতৃত্বে বিপ্লবী রূপ নেয়</td>
+      </tr>
+      <tr>
+        <td><strong>4. Deoband Movement</strong><br />(1867)</td>
+        <td><strong>কাসিম নানৌতভি</strong> ও <strong>রশিদ আহমদ গঙ্গোহি</strong></td>
+        <td><strong>দারুল উলুম, দেওবন্দ</strong> (সাহারানপুর, UP)</td>
+        <td><strong>রক্ষণশীল ধারা</strong> (আলিগড়ের বিপরীত); কোরআন ও হাদিস প্রচার; বিদেশি শাসনের বিরুদ্ধে জিহাদ ও নৈতিক পুনর্জাগরণ</td>
+      </tr>
+      <tr>
+        <td><strong>5. Ahmadiyya Movement</strong><br />(1889)</td>
+        <td><strong>মির্জা গোলাম আহমদ</strong></td>
+        <td><strong>কাদিয়ান</strong> (গুরুদাসপুর, পাঞ্জাব)</td>
+        <td>জিহাদের বিরোধিতা; মানবতার সার্বজনীন ধর্ম; মসজিদ ও রাষ্ট্রের পৃথকীকরণ; <strong>পাশ্চাত্য উদার শিক্ষার</strong> সমর্থন</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">3B. শিখ সংস্কার আন্দোলন (মূল শিখ ধর্মে প্রত্যাবর্তন)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>আন্দোলন ও সাল</th>
+        <th>প্রতিষ্ঠাতা / প্রেক্ষাপট</th>
+        <th>কেন্দ্র / প্রতিষ্ঠান</th>
+        <th>মূল লক্ষ্য ও পরীক্ষার তথ্য</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Nirankari Movement</strong><br />(1840s)</td>
+        <td><strong>বাবা দয়াল দাস</strong></td>
+        <td>পাঞ্জাব</td>
+        <td><em>নিরঙ্কার</em> = <strong>নিরাকার ঈশ্বর</strong>; মূল শিখ ধর্মে ফেরা; আচার-অনুষ্ঠান ও মূর্তিপূজার বিরোধিতা</td>
+      </tr>
+      <tr>
+        <td><strong>2. Namdhari Movement</strong><br />(1857)</td>
+        <td><strong>বাবা রাম সিং</strong> (<strong>কুকা আন্দোলন</strong> নামেও পরিচিত)</td>
+        <td>পাঞ্জাব</td>
+        <td>মূর্তিপূজা ও গোহত্যার বিরোধিতা; তলোয়ারের বদলে <strong>লাঠি</strong> ব্যবহার; কঠোর নৈতিক শৃঙ্খলা; অনুসারীরা <strong>সাদা পোশাক</strong> পরতেন</td>
+      </tr>
+      <tr>
+        <td><strong>3. Singh Sabha</strong><br />(1873)</td>
+        <td>দুটি কেন্দ্র: <strong>অমৃতসর (1873)</strong> ও <strong>লাহোর (1879)</strong></td>
+        <td><strong>খালসা কলেজ, অমৃতসর (1892)</strong></td>
+        <td>কুসংস্কার ও জাতিভেদ দূরীকরণ; <strong>আধুনিক শিক্ষা ও শিখ মূল্যবোধের</strong> সমন্বয়</td>
+      </tr>
+      <tr>
+        <td><strong>4. Akali Movement</strong><br />(1920)</td>
+        <td><strong>গুরুদ্বারা সংস্কার আন্দোলন</strong> — দুর্নীতিগ্রস্ত <strong>উদাসী মহন্তদের</strong> বিরুদ্ধে</td>
+        <td><strong>S.G.P.C.</strong> গঠন <strong>নভেম্বর 1920</strong></td>
+        <td>গুরুদ্বারাগুলোকে দুর্নীতিগ্রস্ত মহন্তদের হাত থেকে মুক্ত করে <strong>S.G.P.C.</strong> (<em>Shiromani Gurdwara Prabandhak Committee</em>)-র অধীনে আনা</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">

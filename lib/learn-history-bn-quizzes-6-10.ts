@@ -201,6 +201,38 @@ export const HISTORY_BN_QUIZZES_6_10: Record<string, LearnQuizItem[]> = {
       examTag: "Practice MCQ",
       isPyq: false,
     },
+    {
+      question: "1875 সালে আলিগড়ে MAO College (পরে 1920-এ AMU) কে প্রতিষ্ঠা করেন?",
+      options: ["মির্জা গোলাম আহমদ", "Sir Syed Ahmed Khan", "হাজি শরীয়তউল্লাহ", "রশিদ আহমদ গঙ্গোহি"],
+      correctIndex: 1,
+      explanation: "স্যার সৈয়দ আহমদ খান 1875 সালে MAO College প্রতিষ্ঠা করেন, যা 1920-এ AMU হয়।",
+      examTag: "Practice MCQ",
+      isPyq: false,
+    },
+    {
+      question: "পূর্ববঙ্গে ফরাজি আন্দোলন (1818) কে শুরু করেন (যা পরে দুদু মিয়াঁর নেতৃত্বে বিপ্লবী হয়)?",
+      options: ["সৈয়দ আহমদ বেরেলভি", "Haji Shariatullah", "কাসিম নানৌতভি", "শাহ ওয়ালিউল্লাহ"],
+      correctIndex: 1,
+      explanation: "হাজি শরীয়তউল্লাহ 1818 সালে ফরাজি আন্দোলন শুরু করেন; পুত্র দুদু মিয়াঁ একে বিপ্লবী রূপ দেন।",
+      examTag: "Practice MCQ",
+      isPyq: false,
+    },
+    {
+      question: "1867 সালে রক্ষণশীল দারুল উলুম (দেওবন্দ আন্দোলন) কোথায় প্রতিষ্ঠিত হয়?",
+      options: ["আলিগড়, UP", "দেওবন্দ (সাহারানপুর, UP)", "কাদিয়ান, পাঞ্জাব", "পাটনা, বিহার"],
+      correctIndex: 1,
+      explanation: "কাসিম নানৌতভি ও রশিদ আহমদ গঙ্গোহি 1867 সালে দেওবন্দে (সাহারানপুর, UP) এটি প্রতিষ্ঠা করেন।",
+      examTag: "Practice MCQ",
+      isPyq: false,
+    },
+    {
+      question: "বাবা রাম সিং 1857 সালে কোন শিখ সংস্কার আন্দোলন (কুকা আন্দোলন) শুরু করেন?",
+      options: ["নিরঙ্কারী আন্দোলন", "নামধারী আন্দোলন", "সিং সভা", "আকালি আন্দোলন"],
+      correctIndex: 1,
+      explanation: "বাবা রাম সিং নামধারী (কুকা) আন্দোলন শুরু করেন; অনুসারীরা সাদা পোশাক পরতেন ও গোহত্যার বিরোধিতা করতেন।",
+      examTag: "Practice MCQ",
+      isPyq: false,
+    },
   ],
   "revolt-of-1857-councils-acts-ilbert-bill": [
     {

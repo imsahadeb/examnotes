@@ -198,6 +198,38 @@
       "explanation": "Lord William Bentinck passed Bengal Sati Regulation XVII in December 1829.",
       "examTag": "Practice MCQ",
       "isPyq": false
+    },
+    {
+      "question": "Who founded the MAO College at Aligarh in 1875 (later Aligarh Muslim University in 1920)?",
+      "options": ["Mirza Ghulam Ahmad", "Sir Syed Ahmed Khan", "Haji Shariatullah", "Rashid Ahmad Gangohi"],
+      "correctIndex": 1,
+      "explanation": "Sir Syed Ahmed Khan founded the Muhammadan Anglo-Oriental (MAO) College in 1875, which became AMU in 1920.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "The Faraizi Movement (1818) in East Bengal was founded by whom (later turned revolutionary under Dudu Mian)?",
+      "options": ["Syed Ahmed Barelvi", "Haji Shariatullah", "Qasim Nanautavi", "Shah Waliullah"],
+      "correctIndex": 1,
+      "explanation": "Haji Shariatullah started the Faraizi Movement (1818); his son Dudu Mian gave it a revolutionary turn from 1840.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Where was Darul Uloom (the orthodox Deoband Movement) established in 1867?",
+      "options": ["Aligarh, UP", "Deoband (Saharanpur, UP)", "Qadian, Punjab", "Patna, Bihar"],
+      "correctIndex": 1,
+      "explanation": "Qasim Nanautavi and Rashid Ahmad Gangohi founded Darul Uloom at Deoband (Saharanpur, UP) in 1867.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which Sikh reform movement (also called the Kuka Movement, 1857) was founded by Baba Ram Singh?",
+      "options": ["Nirankari Movement", "Namdhari Movement", "Singh Sabha", "Akali Movement"],
+      "correctIndex": 1,
+      "explanation": "Baba Ram Singh founded the Namdhari (Kuka) Movement in 1857; followers wore white clothes and opposed cow slaughter.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
     }
   ],
   "8": [

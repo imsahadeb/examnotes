@@ -395,5 +395,103 @@
       "examTag": "Practice MCQ",
       "isPyq": false
     }
+  ],
+  "25": [
+    {
+      "question": "Who led the Khasi Uprising against the British road linking Brahmaputra and Sylhet?",
+      "options": ["Gomdhar Konwar", "Tirut Singh", "Sidhu", "Alluri Sitarama Raju"],
+      "correctIndex": 1,
+      "explanation": "Tirut Singh led the Khasi Hills resistance (supported by the Garos) against British road construction through Khasi territory.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who led the Ahom Revolt (1828–33) in Assam after the British broke their First Burma War promise?",
+      "options": ["Tirut Singh", "Gomdhar Konwar", "Karam Shah", "Chittur Singh"],
+      "correctIndex": 1,
+      "explanation": "Gomdhar Konwar led the Ahom Revolt; the British later handed Upper Assam to Maharaja Purandar Singh Narendra.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "The Pagal Panthi Revolt (1825–35) in North Bengal was founded by Karam Shah and led by his son:",
+      "options": ["Dudu Mian", "Tipu Shah", "Majnu Shah", "Khoodi Mollah"],
+      "correctIndex": 1,
+      "explanation": "Tipu Shah led Hajong and Garo tribes under the semi-religious Pagal Panthi sect against zamindari oppression.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which tribal rebellion (1855–56) led by Sidhu & Kanhu resulted in the creation of a separate district?",
+      "options": ["Kol Uprising", "Santhal Rebellion", "Munda Uprising", "Bhil Uprising"],
+      "correctIndex": 1,
+      "explanation": "Following the Santhal Rebellion in the Rajmahal Hills, the government carved out the separate Santhal Parganas district.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "What does the term 'Ulgulan' associated with Birsa Munda's revolt (1899–1900) mean?",
+      "options": ["Peaceful protest", "Great Tumult", "Forest law", "White flag"],
+      "correctIndex": 1,
+      "explanation": "'Ulgulan' means 'Great Tumult'; Birsa Munda raised the white flag of 'Birsa Raj' south of Ranchi.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who led the Rampa Rebellion (1922–24) in the Godavari region of Andhra Pradesh?",
+      "options": ["Birsa Munda", "Alluri Sitarama Raju", "Bakshi Jagabandhu", "Velu Thampi"],
+      "correctIndex": 1,
+      "explanation": "Alluri Sitarama Raju admired Gandhi but believed in armed struggle against forest laws; he was executed in May 1924.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which uprising formed the historical basis of Bankim Chandra Chatterjee's famous novel 'Anandamath'?",
+      "options": ["Indigo Revolt", "Sanyasi Revolt", "Pabna Rebellion", "Paika Rebellion"],
+      "correctIndex": 1,
+      "explanation": "The Sanyasi Revolt (1763–1800), led by Majnu Shah Fakir, Bhawani Pathak & Debi Chaudhurani, inspired 'Anandamath'.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Which 1783 rebellion in Bengal against contractor Debi Singh is regarded as the first joint Hindu–Muslim uprising against British revenue policy?",
+      "options": ["Rangpur Uprising", "Pabna Rebellion", "Indigo Revolt", "Sanyasi Revolt"],
+      "correctIndex": 0,
+      "explanation": "Led by Dirjinarayan in Rangpur and Dinajpur, peasants united across communities against the brutal Ijaradari system.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who led the Paika Rebellion (Paika Bidroh) in Odisha in 1817?",
+      "options": ["Kattabomman Nayakan", "Velu Thampi", "Bakshi Jagabandhu Bidyadhar", "Madari Pasi"],
+      "correctIndex": 2,
+      "explanation": "Bakshi Jagabandhu Bidyadhar led the 1817 Paika Rebellion against revenue oppression, salt tax & abolition of cowrie currency.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who authored the play 'Nil Darpan' (1858–59) depicting the plight of Bengal's indigo peasants?",
+      "options": ["Bankim Chandra", "Dinabandhu Mitra", "R. C. Dutt", "Biswas brothers"],
+      "correctIndex": 1,
+      "explanation": "Dinabandhu Mitra wrote 'Nil Darpan' highlighting coercive satta contracts during the Indigo Revolt (1859–60).",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "The Pabna Rebellion (1873–75) in East Bengal led directly to which landmark legislation?",
+      "options": ["Deccan Relief Act, 1879", "Bengal Tenancy Act, 1885", "Oudh Rent Act, 1922", "Act X of 1859"],
+      "correctIndex": 1,
+      "explanation": "Led by Ishan Chandra Roy, Shambhu Pal & Khoodi Mollah, the agitation resulted in the Bengal Tenancy Act of 1885.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    },
+    {
+      "question": "Who led the Eka Movement (1921) in northern UP against rents 50% above recorded rates?",
+      "options": ["Tipu Shah", "Madari Pasi", "Ishan Chandra Roy", "Umaji"],
+      "correctIndex": 1,
+      "explanation": "Madari Pasi led the Eka Movement (with Baba Ramchandra leading a parallel Kisan Sabha), culminating in the Oudh Rent Act 1922.",
+      "examTag": "Practice MCQ",
+      "isPyq": false
+    }
   ]
 }

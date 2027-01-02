@@ -157,6 +157,88 @@ export const HISTORY_CH_6_TO_10 = [
     </tbody>
   </table>
 
+  <h2 class="hand-sec">3A. Muslim Reform Movements (All 5 Major Movements)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Movement &amp; Year</th>
+        <th>Founder / Leader(s)</th>
+        <th>Centre / Place</th>
+        <th>Core Agenda &amp; Key Exam Facts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Wahabi Movement</strong><br />(1820s–1870s)</td>
+        <td><strong>Syed Ahmed Barelvi</strong> (Rae Bareli); inspired by <em>Shah Waliullah</em></td>
+        <td><strong>Patna</strong> (India HQ); Sitana (NW Frontier)</td>
+        <td>Return to pure Islam; India = <em>Dar-ul-Harb</em>; fought Sikhs (Punjab) first, then British; active in <strong>1857 Revolt</strong>; crushed by British by 1870s</td>
+      </tr>
+      <tr>
+        <td><strong>2. Aligarh Movement</strong><br />(1875)</td>
+        <td><strong>Sir Syed Ahmed Khan</strong></td>
+        <td><strong>Aligarh</strong> (UP)</td>
+        <td>Modern &amp; rational interpretation of Quran; English education &amp; Muslim regeneration; <strong>MAO College (1875)</strong> &rarr; <strong>AMU (1920)</strong>; <strong>Muhammadan Educational Conference (1886)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Faraizi Movement</strong><br />(1818)</td>
+        <td><strong>Haji Shariatullah</strong>; son <strong>Dudu Mian</strong> (from 1840)</td>
+        <td><strong>East Bengal</strong></td>
+        <td><em>Faraiz</em> = obligatory duties of Islam; purify Islam &amp; remove un-Islamic practices; turned revolutionary under <strong>Dudu Mian</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4. Deoband Movement</strong><br />(1867)</td>
+        <td><strong>Muhammad Qasim Nanautavi</strong> &amp; <strong>Rashid Ahmad Gangohi</strong></td>
+        <td><strong>Darul Uloom, Deoband</strong> (Saharanpur, UP)</td>
+        <td><strong>Orthodox school</strong> (opposite of Aligarh); popularised Quran &amp; Hadis; jihad against foreign rule; moral regeneration of Muslims</td>
+      </tr>
+      <tr>
+        <td><strong>5. Ahmadiyya Movement</strong><br />(1889)</td>
+        <td><strong>Mirza Ghulam Ahmad</strong></td>
+        <td><strong>Qadian</strong> (Gurdaspur, Punjab)</td>
+        <td>Opposed jihad; universal religion of humanity; separation of Mosque &amp; State; supported <strong>Western liberal education</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">3B. Sikh Reform Movements (Return to Original Sikhism)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Movement &amp; Year</th>
+        <th>Founder / Key Context</th>
+        <th>Place / Institution</th>
+        <th>Core Objectives &amp; Exam Facts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Nirankari Movement</strong><br />(1840s)</td>
+        <td><strong>Baba Dayal Das</strong></td>
+        <td>Punjab (Rawalpindi)</td>
+        <td><em>Nirankar</em> = <strong>formless God</strong>; return to original Sikhism; rejected rituals &amp; idol worship</td>
+      </tr>
+      <tr>
+        <td><strong>2. Namdhari Movement</strong><br />(1857)</td>
+        <td><strong>Baba Ram Singh</strong> (also called <strong>Kuka Movement</strong>)</td>
+        <td>Punjab (Bhaini Sahib)</td>
+        <td>Opposed idol worship &amp; cow slaughter; carried a <strong>stick (<em>lathi</em>) instead of sword</strong>; strict moral code; followers wore <strong>white clothes</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Singh Sabha</strong><br />(1873)</td>
+        <td>Two centres: <strong>Amritsar (1873)</strong> &amp; <strong>Lahore (1879)</strong></td>
+        <td><strong>Khalsa College, Amritsar (1892)</strong></td>
+        <td>Rid Sikhism of superstitions; remove caste distinctions; combined <strong>modern education + Sikh values</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4. Akali Movement</strong><br />(1920)</td>
+        <td><strong>Gurdwara Reform Movement</strong> vs corrupt <strong>Udasi Mahants</strong></td>
+        <td><strong>S.G.P.C.</strong> formed <strong>November 1920</strong></td>
+        <td>Free Gurdwaras from corrupt mahants &amp; bring them under <strong>S.G.P.C.</strong> (<em>Shiromani Gurdwara Prabandhak Committee</em>)</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
@@ -500,6 +582,88 @@ export const HISTORY_CH_6_TO_10 = [
     </div>
   </div>
 
+  <h2 class="hand-sec">3A. Muslim Reform Movements (All 5 Major Movements)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Movement &amp; Year</th>
+        <th>Founder / Leader(s)</th>
+        <th>Centre / Place</th>
+        <th>Core Agenda &amp; Key Exam Facts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Wahabi Movement</strong><br />(1820s–1870s)</td>
+        <td><strong>Syed Ahmed Barelvi</strong> (Rae Bareli); inspired by <em>Shah Waliullah</em></td>
+        <td><strong>Patna</strong> (India HQ); Sitana (NW Frontier)</td>
+        <td>Return to pure Islam; India = <em>Dar-ul-Harb</em>; fought Sikhs (Punjab) first, then British; active in <strong>1857 Revolt</strong>; crushed by British by 1870s</td>
+      </tr>
+      <tr>
+        <td><strong>2. Aligarh Movement</strong><br />(1875)</td>
+        <td><strong>Sir Syed Ahmed Khan</strong></td>
+        <td><strong>Aligarh</strong> (UP)</td>
+        <td>Modern &amp; rational interpretation of Quran; English education &amp; Muslim regeneration; <strong>MAO College (1875)</strong> &rarr; <strong>AMU (1920)</strong>; <strong>Muhammadan Educational Conference (1886)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Faraizi Movement</strong><br />(1818)</td>
+        <td><strong>Haji Shariatullah</strong>; son <strong>Dudu Mian</strong> (from 1840)</td>
+        <td><strong>East Bengal</strong></td>
+        <td><em>Faraiz</em> = obligatory duties of Islam; purify Islam &amp; remove un-Islamic practices; turned revolutionary under <strong>Dudu Mian</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4. Deoband Movement</strong><br />(1867)</td>
+        <td><strong>Muhammad Qasim Nanautavi</strong> &amp; <strong>Rashid Ahmad Gangohi</strong></td>
+        <td><strong>Darul Uloom, Deoband</strong> (Saharanpur, UP)</td>
+        <td><strong>Orthodox school</strong> (opposite of Aligarh); popularised Quran &amp; Hadis; jihad against foreign rule; moral regeneration of Muslims</td>
+      </tr>
+      <tr>
+        <td><strong>5. Ahmadiyya Movement</strong><br />(1889)</td>
+        <td><strong>Mirza Ghulam Ahmad</strong></td>
+        <td><strong>Qadian</strong> (Gurdaspur, Punjab)</td>
+        <td>Opposed jihad; universal religion of humanity; separation of Mosque &amp; State; supported <strong>Western liberal education</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">3B. Sikh Reform Movements (Return to Original Sikhism)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Movement &amp; Year</th>
+        <th>Founder / Key Context</th>
+        <th>Place / Institution</th>
+        <th>Core Objectives &amp; Exam Facts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Nirankari Movement</strong><br />(1840s)</td>
+        <td><strong>Baba Dayal Das</strong></td>
+        <td>Punjab (Rawalpindi)</td>
+        <td><em>Nirankar</em> = <strong>formless God</strong>; return to original Sikhism; rejected rituals &amp; idol worship</td>
+      </tr>
+      <tr>
+        <td><strong>2. Namdhari Movement</strong><br />(1857)</td>
+        <td><strong>Baba Ram Singh</strong> (also called <strong>Kuka Movement</strong>)</td>
+        <td>Punjab (Bhaini Sahib)</td>
+        <td>Opposed idol worship &amp; cow slaughter; carried a <strong>stick (<em>lathi</em>) instead of sword</strong>; strict moral code; followers wore <strong>white clothes</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Singh Sabha</strong><br />(1873)</td>
+        <td>Two centres: <strong>Amritsar (1873)</strong> &amp; <strong>Lahore (1879)</strong></td>
+        <td><strong>Khalsa College, Amritsar (1892)</strong></td>
+        <td>Rid Sikhism of superstitions; remove caste distinctions; combined <strong>modern education + Sikh values</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4. Akali Movement</strong><br />(1920)</td>
+        <td><strong>Gurdwara Reform Movement</strong> vs corrupt <strong>Udasi Mahants</strong></td>
+        <td><strong>S.G.P.C.</strong> formed <strong>November 1920</strong></td>
+        <td>Free Gurdwaras from corrupt mahants &amp; bring them under <strong>S.G.P.C.</strong> (<em>Shiromani Gurdwara Prabandhak Committee</em>)</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
@@ -515,6 +679,8 @@ export const HISTORY_CH_6_TO_10 = [
       <div>&#x2713; <strong>RK Mission (1897, Belur):</strong> Vivekananda (Chicago 1893)</div>
       <div>&#x2713; <strong>Parsi / Wahabi:</strong> <em>Rast Goftar</em> (Naoroji) / Barelvi (1831)</div>
       <div>&#x2713; <strong>Justice Party (1916):</strong> Nair &amp; Chetty (Communal G.O.)</div>
+      <div>&#x2713; <strong>Muslim Reforms:</strong> Wahabi (Barelvi) &middot; Faraizi (1818, Shariatullah/Dudu Mian) &middot; Deoband (1867, Nanautavi/Gangohi) &middot; Aligarh (1875, MAO&rarr;AMU 1920) &middot; Ahmadiyya (1889, Mirza Ghulam Ahmad)</div>
+      <div>&#x2713; <strong>Sikh Reforms:</strong> Nirankari (1840s, Dayal Das) &middot; Namdhari/Kuka (1857, Ram Singh) &middot; Singh Sabha (1873, Khalsa Coll. 1892) &middot; Akali/SGPC (Nov 1920)</div>
     </div>
   </div>
 
@@ -940,6 +1106,88 @@ export const HISTORY_CH_6_TO_10 = [
     </div>
   </div>
 
+  <h2 class="hand-sec">3A. Muslim Reform Movements (All 5 Major Movements)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Movement &amp; Year</th>
+        <th>Founder / Leader(s)</th>
+        <th>Centre / Place</th>
+        <th>Core Agenda &amp; Key Exam Facts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Wahabi Movement</strong><br />(1820s–1870s)</td>
+        <td><strong>Syed Ahmed Barelvi</strong> (Rae Bareli); inspired by <em>Shah Waliullah</em></td>
+        <td><strong>Patna</strong> (India HQ); Sitana (NW Frontier)</td>
+        <td>Return to pure Islam; India = <em>Dar-ul-Harb</em>; fought Sikhs (Punjab) first, then British; active in <strong>1857 Revolt</strong>; crushed by British by 1870s</td>
+      </tr>
+      <tr>
+        <td><strong>2. Aligarh Movement</strong><br />(1875)</td>
+        <td><strong>Sir Syed Ahmed Khan</strong></td>
+        <td><strong>Aligarh</strong> (UP)</td>
+        <td>Modern &amp; rational interpretation of Quran; English education &amp; Muslim regeneration; <strong>MAO College (1875)</strong> &rarr; <strong>AMU (1920)</strong>; <strong>Muhammadan Educational Conference (1886)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Faraizi Movement</strong><br />(1818)</td>
+        <td><strong>Haji Shariatullah</strong>; son <strong>Dudu Mian</strong> (from 1840)</td>
+        <td><strong>East Bengal</strong></td>
+        <td><em>Faraiz</em> = obligatory duties of Islam; purify Islam &amp; remove un-Islamic practices; turned revolutionary under <strong>Dudu Mian</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4. Deoband Movement</strong><br />(1867)</td>
+        <td><strong>Muhammad Qasim Nanautavi</strong> &amp; <strong>Rashid Ahmad Gangohi</strong></td>
+        <td><strong>Darul Uloom, Deoband</strong> (Saharanpur, UP)</td>
+        <td><strong>Orthodox school</strong> (opposite of Aligarh); popularised Quran &amp; Hadis; jihad against foreign rule; moral regeneration of Muslims</td>
+      </tr>
+      <tr>
+        <td><strong>5. Ahmadiyya Movement</strong><br />(1889)</td>
+        <td><strong>Mirza Ghulam Ahmad</strong></td>
+        <td><strong>Qadian</strong> (Gurdaspur, Punjab)</td>
+        <td>Opposed jihad; universal religion of humanity; separation of Mosque &amp; State; supported <strong>Western liberal education</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">3B. Sikh Reform Movements (Return to Original Sikhism)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Movement &amp; Year</th>
+        <th>Founder / Key Context</th>
+        <th>Place / Institution</th>
+        <th>Core Objectives &amp; Exam Facts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Nirankari Movement</strong><br />(1840s)</td>
+        <td><strong>Baba Dayal Das</strong></td>
+        <td>Punjab (Rawalpindi)</td>
+        <td><em>Nirankar</em> = <strong>formless God</strong>; return to original Sikhism; rejected rituals &amp; idol worship</td>
+      </tr>
+      <tr>
+        <td><strong>2. Namdhari Movement</strong><br />(1857)</td>
+        <td><strong>Baba Ram Singh</strong> (also called <strong>Kuka Movement</strong>)</td>
+        <td>Punjab (Bhaini Sahib)</td>
+        <td>Opposed idol worship &amp; cow slaughter; carried a <strong>stick (<em>lathi</em>) instead of sword</strong>; strict moral code; followers wore <strong>white clothes</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Singh Sabha</strong><br />(1873)</td>
+        <td>Two centres: <strong>Amritsar (1873)</strong> &amp; <strong>Lahore (1879)</strong></td>
+        <td><strong>Khalsa College, Amritsar (1892)</strong></td>
+        <td>Rid Sikhism of superstitions; remove caste distinctions; combined <strong>modern education + Sikh values</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4. Akali Movement</strong><br />(1920)</td>
+        <td><strong>Gurdwara Reform Movement</strong> vs corrupt <strong>Udasi Mahants</strong></td>
+        <td><strong>S.G.P.C.</strong> formed <strong>November 1920</strong></td>
+        <td>Free Gurdwaras from corrupt mahants &amp; bring them under <strong>S.G.P.C.</strong> (<em>Shiromani Gurdwara Prabandhak Committee</em>)</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
@@ -1160,6 +1408,88 @@ export const HISTORY_CH_6_TO_10 = [
     </tbody>
   </table>
 
+  <h2 class="hand-sec">3A. Muslim Reform Movements (All 5 Major Movements)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Movement &amp; Year</th>
+        <th>Founder / Leader(s)</th>
+        <th>Centre / Place</th>
+        <th>Core Agenda &amp; Key Exam Facts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Wahabi Movement</strong><br />(1820s–1870s)</td>
+        <td><strong>Syed Ahmed Barelvi</strong> (Rae Bareli); inspired by <em>Shah Waliullah</em></td>
+        <td><strong>Patna</strong> (India HQ); Sitana (NW Frontier)</td>
+        <td>Return to pure Islam; India = <em>Dar-ul-Harb</em>; fought Sikhs (Punjab) first, then British; active in <strong>1857 Revolt</strong>; crushed by British by 1870s</td>
+      </tr>
+      <tr>
+        <td><strong>2. Aligarh Movement</strong><br />(1875)</td>
+        <td><strong>Sir Syed Ahmed Khan</strong></td>
+        <td><strong>Aligarh</strong> (UP)</td>
+        <td>Modern &amp; rational interpretation of Quran; English education &amp; Muslim regeneration; <strong>MAO College (1875)</strong> &rarr; <strong>AMU (1920)</strong>; <strong>Muhammadan Educational Conference (1886)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Faraizi Movement</strong><br />(1818)</td>
+        <td><strong>Haji Shariatullah</strong>; son <strong>Dudu Mian</strong> (from 1840)</td>
+        <td><strong>East Bengal</strong></td>
+        <td><em>Faraiz</em> = obligatory duties of Islam; purify Islam &amp; remove un-Islamic practices; turned revolutionary under <strong>Dudu Mian</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4. Deoband Movement</strong><br />(1867)</td>
+        <td><strong>Muhammad Qasim Nanautavi</strong> &amp; <strong>Rashid Ahmad Gangohi</strong></td>
+        <td><strong>Darul Uloom, Deoband</strong> (Saharanpur, UP)</td>
+        <td><strong>Orthodox school</strong> (opposite of Aligarh); popularised Quran &amp; Hadis; jihad against foreign rule; moral regeneration of Muslims</td>
+      </tr>
+      <tr>
+        <td><strong>5. Ahmadiyya Movement</strong><br />(1889)</td>
+        <td><strong>Mirza Ghulam Ahmad</strong></td>
+        <td><strong>Qadian</strong> (Gurdaspur, Punjab)</td>
+        <td>Opposed jihad; universal religion of humanity; separation of Mosque &amp; State; supported <strong>Western liberal education</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">3B. Sikh Reform Movements (Return to Original Sikhism)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Movement &amp; Year</th>
+        <th>Founder / Key Context</th>
+        <th>Place / Institution</th>
+        <th>Core Objectives &amp; Exam Facts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Nirankari Movement</strong><br />(1840s)</td>
+        <td><strong>Baba Dayal Das</strong></td>
+        <td>Punjab (Rawalpindi)</td>
+        <td><em>Nirankar</em> = <strong>formless God</strong>; return to original Sikhism; rejected rituals &amp; idol worship</td>
+      </tr>
+      <tr>
+        <td><strong>2. Namdhari Movement</strong><br />(1857)</td>
+        <td><strong>Baba Ram Singh</strong> (also called <strong>Kuka Movement</strong>)</td>
+        <td>Punjab (Bhaini Sahib)</td>
+        <td>Opposed idol worship &amp; cow slaughter; carried a <strong>stick (<em>lathi</em>) instead of sword</strong>; strict moral code; followers wore <strong>white clothes</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Singh Sabha</strong><br />(1873)</td>
+        <td>Two centres: <strong>Amritsar (1873)</strong> &amp; <strong>Lahore (1879)</strong></td>
+        <td><strong>Khalsa College, Amritsar (1892)</strong></td>
+        <td>Rid Sikhism of superstitions; remove caste distinctions; combined <strong>modern education + Sikh values</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4. Akali Movement</strong><br />(1920)</td>
+        <td><strong>Gurdwara Reform Movement</strong> vs corrupt <strong>Udasi Mahants</strong></td>
+        <td><strong>S.G.P.C.</strong> formed <strong>November 1920</strong></td>
+        <td>Free Gurdwaras from corrupt mahants &amp; bring them under <strong>S.G.P.C.</strong> (<em>Shiromani Gurdwara Prabandhak Committee</em>)</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
@@ -1337,6 +1667,89 @@ export const HISTORY_CH_6_TO_10 = [
 [[visual:history-timeline-1857-1909]]
 
 <div class="hand-sheet">
+
+  <h2 class="hand-sec">3A. Muslim Reform Movements (All 5 Major Movements)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Movement &amp; Year</th>
+        <th>Founder / Leader(s)</th>
+        <th>Centre / Place</th>
+        <th>Core Agenda &amp; Key Exam Facts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Wahabi Movement</strong><br />(1820s–1870s)</td>
+        <td><strong>Syed Ahmed Barelvi</strong> (Rae Bareli); inspired by <em>Shah Waliullah</em></td>
+        <td><strong>Patna</strong> (India HQ); Sitana (NW Frontier)</td>
+        <td>Return to pure Islam; India = <em>Dar-ul-Harb</em>; fought Sikhs (Punjab) first, then British; active in <strong>1857 Revolt</strong>; crushed by British by 1870s</td>
+      </tr>
+      <tr>
+        <td><strong>2. Aligarh Movement</strong><br />(1875)</td>
+        <td><strong>Sir Syed Ahmed Khan</strong></td>
+        <td><strong>Aligarh</strong> (UP)</td>
+        <td>Modern &amp; rational interpretation of Quran; English education &amp; Muslim regeneration; <strong>MAO College (1875)</strong> &rarr; <strong>AMU (1920)</strong>; <strong>Muhammadan Educational Conference (1886)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Faraizi Movement</strong><br />(1818)</td>
+        <td><strong>Haji Shariatullah</strong>; son <strong>Dudu Mian</strong> (from 1840)</td>
+        <td><strong>East Bengal</strong></td>
+        <td><em>Faraiz</em> = obligatory duties of Islam; purify Islam &amp; remove un-Islamic practices; turned revolutionary under <strong>Dudu Mian</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4. Deoband Movement</strong><br />(1867)</td>
+        <td><strong>Muhammad Qasim Nanautavi</strong> &amp; <strong>Rashid Ahmad Gangohi</strong></td>
+        <td><strong>Darul Uloom, Deoband</strong> (Saharanpur, UP)</td>
+        <td><strong>Orthodox school</strong> (opposite of Aligarh); popularised Quran &amp; Hadis; jihad against foreign rule; moral regeneration of Muslims</td>
+      </tr>
+      <tr>
+        <td><strong>5. Ahmadiyya Movement</strong><br />(1889)</td>
+        <td><strong>Mirza Ghulam Ahmad</strong></td>
+        <td><strong>Qadian</strong> (Gurdaspur, Punjab)</td>
+        <td>Opposed jihad; universal religion of humanity; separation of Mosque &amp; State; supported <strong>Western liberal education</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">3B. Sikh Reform Movements (Return to Original Sikhism)</h2>
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>Movement &amp; Year</th>
+        <th>Founder / Key Context</th>
+        <th>Place / Institution</th>
+        <th>Core Objectives &amp; Exam Facts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Nirankari Movement</strong><br />(1840s)</td>
+        <td><strong>Baba Dayal Das</strong></td>
+        <td>Punjab (Rawalpindi)</td>
+        <td><em>Nirankar</em> = <strong>formless God</strong>; return to original Sikhism; rejected rituals &amp; idol worship</td>
+      </tr>
+      <tr>
+        <td><strong>2. Namdhari Movement</strong><br />(1857)</td>
+        <td><strong>Baba Ram Singh</strong> (also called <strong>Kuka Movement</strong>)</td>
+        <td>Punjab (Bhaini Sahib)</td>
+        <td>Opposed idol worship &amp; cow slaughter; carried a <strong>stick (<em>lathi</em>) instead of sword</strong>; strict moral code; followers wore <strong>white clothes</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Singh Sabha</strong><br />(1873)</td>
+        <td>Two centres: <strong>Amritsar (1873)</strong> &amp; <strong>Lahore (1879)</strong></td>
+        <td><strong>Khalsa College, Amritsar (1892)</strong></td>
+        <td>Rid Sikhism of superstitions; remove caste distinctions; combined <strong>modern education + Sikh values</strong></td>
+      </tr>
+      <tr>
+        <td><strong>4. Akali Movement</strong><br />(1920)</td>
+        <td><strong>Gurdwara Reform Movement</strong> vs corrupt <strong>Udasi Mahants</strong></td>
+        <td><strong>S.G.P.C.</strong> formed <strong>November 1920</strong></td>
+        <td>Free Gurdwaras from corrupt mahants &amp; bring them under <strong>S.G.P.C.</strong> (<em>Shiromani Gurdwara Prabandhak Committee</em>)</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">

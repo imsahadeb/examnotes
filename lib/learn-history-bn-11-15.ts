@@ -196,7 +196,7 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   "wwi-home-rule-lucknow-pact-and-rise-of-gandhi": {
     title: "WWI, Home Rule, Lucknow Pact & Rise of Gandhi (1914–1918)",
     summary:
-      "তিলক ও অ্যানি বেসান্তের Home Rule League (1916)-এর বিস্তারিত অধ্যায়, Lucknow Pact (1916), গান্ধীজির প্রত্যাবর্তন (9 Jan 1915) এবং প্রথম তিনটি সত্যাগ্রহ — Champaran, Ahmedabad ও Kheda।",
+      "তিলক ও অ্যানি বেসান্তের Home Rule League (1916), Lucknow Pact (1916), গান্ধীজির প্রাথমিক জীবন ও দক্ষিণ আফ্রিকা পর্ব (1869–1915) এবং প্রথম তিনটি সত্যাগ্রহ — Champaran, Ahmedabad ও Kheda-র বিস্তারিত অধ্যায়।",
     contentHtml: `<div class="hand-sheet">
   <h2 class="hand-sec">1. Home Rule League Movement (1916)</h2>
       <div class="hand-float-pair"><div class="hand-mini-fig"><img src="/learn/history-leaders/annie-besant.jpg" alt="Annie Besant" loading="lazy" /><div class="hand-mini-cap">Annie Besant</div></div><div class="hand-mini-fig"><img src="/learn/history-leaders/bal-gangadhar-tilak.jpg" alt="B. G. Tilak" loading="lazy" /><div class="hand-mini-cap">B. G. Tilak</div></div></div>
@@ -305,23 +305,58 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     </div>
   </div>
 
-  <h2 class="hand-sec">3. Gandhian Phase — Early Satyagrahas (1917–1918)</h2>
+  <h2 class="hand-sec">3. M. K. Gandhi — প্রাথমিক জীবন ও দক্ষিণ আফ্রিকা পর্ব (1869–1915)</h2>
+
+  <table class="hand-table">
+    <thead>
+      <tr>
+        <th>পর্যায়</th>
+        <th>গুরুত্বপূর্ণ তথ্য</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>জন্ম</strong></td><td><strong>2 October 1869</strong> &mdash; <strong>পোরবন্দর</strong>, কাথিয়াওয়াড়, গুজরাট</td></tr>
+      <tr><td><strong>শিক্ষা</strong></td><td>আইন (<strong>Law</strong>) পড়তে <strong>ইংল্যান্ডে যান (1888)</strong>; 3 বছর পর <strong>1891</strong> সালে ভারতে ফেরেন</td></tr>
+      <tr><td><strong>দক্ষিণ আফ্রিকা গমন</strong></td><td><strong>1893</strong> (<strong>Dada Abdullah &amp; Co.</strong>-এর মামলায়) &rarr; <strong>নাটাল, দক্ষিণ আফ্রিকা</strong> <em>(দ্রষ্টব্য: কিছু নোটে 1898 ছাপা থাকে; সঠিক ঐতিহাসিক সাল 1893)</em></td></tr>
+      <tr><td><strong>টার্নিং পয়েন্ট ঘটনা</strong></td><td><strong>বর্ণবৈষম্যের শিকার</strong> (পিটারমারিটজবার্গ স্টেশনে প্রথম শ্রেণির টিকিট থাকা সত্ত্বেও ট্রেন থেকে নামিয়ে দেওয়া হয়) &rarr; <strong>ভারতীয় শ্রমিকদের অধিকার</strong> রক্ষার আন্দোলন শুরু</td></tr>
+      <tr><td><strong>দক্ষিণ আফ্রিকায় প্রধান কাজ</strong></td><td>1. পত্রিকা: <em><strong>Indian Opinion</strong></em> (1903)<br />2. <strong>Tolstoy Farm (1910)</strong> &mdash; জার্মান স্থপতি <strong>Hermann Kallenbach</strong>-এর সহযোগিতায়<br />3. <strong>Volunteer Ambulance Corps</strong> (বোয়ার যুদ্ধে স্বেচ্ছাসেবী অ্যাম্বুলেন্স দল)</td></tr>
+      <tr><td><strong>ভারতে প্রত্যাবর্তন</strong></td><td>1914 সালে দক্ষিণ আফ্রিকা ত্যাগ &rarr; <strong>9 January 1915</strong> বোম্বের অ্যাপোলো বন্দরে পৌঁছান</td></tr>
+      <tr><td><strong>প্রবাসী ভারতীয় দিবস</strong></td><td>প্রতি বছর <strong>9 January</strong>; শুরু হয় <strong>2003</strong> সালে প্রধানমন্ত্রী <strong>অটল বিহারী বাজপেয়ী</strong>-র সময়ে</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="hand-sec">4. গান্ধীজির প্রাথমিক আন্দোলন ও সত্যাগ্রহ (1917–1918)</h2>
 
   [[visual:history-gandhi-early-satyagrahas]]
 
   <div class="hand-row" style="align-items:start;">
     <div>
-      <h3 class="hand-sub">3.1 Champaran Satyagraha (1917, বিহার)</h3>
+      <h3 class="hand-sub">4.1 Champaran Satyagraha (1917, বিহার)</h3>
       <ul class="hand-list hand-check">
-        <li><mark>Rajkumar Shukla</mark>-র আমন্ত্রণে; জোরপূর্বক নীল চাষ (<em>Tinkathia</em>: 3/20 জমি)-এর বিরুদ্ধে &rarr; <strong>25% অর্থ ফেরত</strong> ও তিনকাঠিয়া প্রথা বাতিল</li>
+        <li><strong>ধরন:</strong> ভারতে গান্ধীজির <mark>১ম আইন অমান্য আন্দোলন (Civil Disobedience)</mark></li>
+        <li><strong>আমন্ত্রণ:</strong> স্থানীয় নীলচাষী <strong>রাজকুমার শুক্লা</strong> গান্ধীজিকে বিহারের <strong>চম্পারণে</strong> আসার আমন্ত্রণ জানান</li>
+        <li><strong>কারণ — তিনকাঠিয়া প্রথা:</strong> ইউরোপীয় / ব্রিটিশ নীলকররা কৃষকদের জমির <strong>3/20 অংশে</strong> জোরপূর্বক নীল চাষ করাত</li>
+        <li><strong>অর্থনৈতিক প্রেক্ষাপট:</strong> বাজারে সস্তা <strong>কৃত্রিম রং (Synthetic dyes)</strong> আসায় প্রাকৃতিক নীলের চাহিদা কমে যায়, তবুও নীলকররা অন্যায় কর আদায় চালিয়ে যায়</li>
+        <li><strong>সহযোগী:</strong> রাজেন্দ্র প্রসাদ, J. B. Kripalani, মহাদেব দেশাই</li>
+        <li><strong>ফলাফল:</strong> <mark class="hand-green">তিনকাঠিয়া প্রথা বাতিল</mark> ও কৃষকদের <strong>25% ক্ষতিপূরণ / অর্থ ফেরত</strong> দেওয়া হয়</li>
       </ul>
-      <h3 class="hand-sub">3.2 Ahmedabad Mill Strike (1918, গুজরাট)</h3>
+
+      <h3 class="hand-sub">4.2 Ahmedabad Mill Strike (March 1918, গুজরাট)</h3>
       <ul class="hand-list hand-check">
-        <li>প্লেগ বোনাস বিরোধ (দাবি <strong>35%</strong>, মালিক 20%)। গান্ধীজির <mark class="hand-pink">১ম অনশন (Hunger Strike)</mark>; সঙ্গী <em>অনসূয়া সারাভাই</em> &rarr; 35% মজুরি বৃদ্ধি মঞ্জুর</li>
+        <li><strong>ধরন:</strong> ভারতে গান্ধীজির <mark class="hand-pink">১ম অনশন (Hunger Strike / আমরণ অনশন)</mark></li>
+        <li><strong>কারণ:</strong> সুতিবস্ত্র কারখানার মালিক ও শ্রমিকদের মধ্যে <strong>প্লেগ বোনাস (Plague Bonus)</strong> নিয়ে বিরোধ</li>
+        <li><strong>দাবি বনাম প্রস্তাব:</strong> শ্রমিকদের দাবি ছিল <strong>35% বোনাস</strong> (<strong>100 &rarr; 135</strong>), কিন্তু মালিকরা দিতে রাজি হন মাত্র <strong>20%</strong> (<strong>100 &rarr; 120</strong>)</li>
+        <li><strong>পদ্ধতি ও সঙ্গী:</strong> অহিংস ধর্মঘট ও গান্ধীজির আমরণ অনশন; সঙ্গী ছিলেন <em>অনসূয়া সারাভাই</em></li>
+        <li><strong>ফলাফল:</strong> সালিশির মাধ্যমে শ্রমিকরা পুরো <strong>35% বোনাস</strong> লাভ করেন</li>
       </ul>
-      <h3 class="hand-sub">3.3 Kheda Satyagraha (1918, গুজরাট)</h3>
+
+      <h3 class="hand-sub">4.3 Kheda Satyagraha (1918, গুজরাট)</h3>
       <ul class="hand-list hand-check">
-        <li>ফসল নষ্ট (&lt;25% ফলন) হলেও পূর্ণ কর দাবি। <mark class="hand-green">১ম অসহযোগ</mark>; <strong>সর্দার বল্লভভাই প্যাটেল</strong> ও ইন্দুলাল যাগনিকের নেতৃত্বে কর স্থগিত</li>
+        <li><strong>ধরন:</strong> ভারতে গান্ধীজির <mark class="hand-green">১ম অসহযোগ আন্দোলন (Non-Cooperation)</mark></li>
+        <li><strong>কারণ:</strong> <strong>1918 সালে খরা ও ফসল নষ্ট</strong> হলেও ব্রিটিশ সরকার পূর্ণ খাজনা দাবি করে</li>
+        <li><strong>রাজস্ব বিধি (Revenue Code):</strong> নিয়ম অনুযায়ী স্বাভাবিক ফসলের <strong>1/4 অংশের কম (&lt;25%)</strong> ফলন হলে (যেমন 40 কেজির বদলে 10 কেজির কম) কৃষকদের <strong>কর মওকুফ / স্থগিত (Remission)</strong> পাওয়ার অধিকার ছিল</li>
+        <li><strong>প্রধান নেতা ও সহযোগী:</strong> <strong>সর্দার বল্লভভাই প্যাটেল</strong>, <strong>মোহনলাল পান্ড্য</strong>, <strong>রবিশঙ্কর ব্যাস</strong> ও <em>ইন্দুলাল যাগনিক</em></li>
+        <li><strong>ফলাফল:</strong> দরিদ্র কৃষকদের কাছ থেকে খাজনা আদায় স্থগিত রাখা হয়</li>
       </ul>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;border:1px solid #cbd5e1;border-radius:4px;background:#ffffff;padding:8px;">
@@ -340,11 +375,13 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
       <div>&#x2713; <strong>Home Rule (1916):</strong> তিলক (পুনা) ও বেসান্ত (মাদ্রাজ)</div>
-      <div>&#x2713; <strong>USA League:</strong> লালা লাজপত রায় (1916/17)</div>
       <div>&#x2713; <strong>Lucknow Pact (1916):</strong> Ambica Charan Mazumdar</div>
-      <div>&#x2713; <strong>9 Jan 1915:</strong> Pravasi Bharatiya Divas</div>
-      <div>&#x2713; <strong>Champaran (1917):</strong> নীল চাষ (<em>Tinkathia</em>)</div>
-      <div>&#x2713; <strong>Ahmedabad / Kheda (1918):</strong> অনশন / কর মওকুফ</div>
+      <div>&#x2713; <strong>জন্ম ও শিক্ষা:</strong> 2 Oct 1869 (পোরবন্দর) &middot; ইংল্যান্ড 1888–91</div>
+      <div>&#x2713; <strong>দক্ষিণ আফ্রিকা (1893):</strong> Dada Abdullah &middot; <em>Indian Opinion</em> &middot; Tolstoy Farm (1910, Kallenbach)</div>
+      <div>&#x2713; <strong>9 Jan 1915:</strong> প্রত্যাবর্তন &rarr; প্রবাসী ভারতীয় দিবস (2003, বাজপেয়ী)</div>
+      <div>&#x2713; <strong>Champaran (1917):</strong> ১ম আইন অমান্য &middot; 3/20 তিনকাঠিয়া &middot; কৃত্রিম রং &middot; 25% ফেরত</div>
+      <div>&#x2713; <strong>Ahmedabad (মার্চ 1918):</strong> ১ম অনশন &middot; প্লেগ বোনাস 35% বনাম 20% &rarr; 35% জয়</div>
+      <div>&#x2713; <strong>Kheda (1918):</strong> ১ম অসহযোগ &middot; &lt;1/4 ফলনে কর মওকুফ &middot; প্যাটেল, পান্ড্য, ব্যাস</div>
     </div>
   </div>
 
@@ -355,7 +392,8 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
       "দুটি ভারতীয় লীগ: তিলক (পুনা/বেলগাঁও, এপ্রিল 1916; 6টি শাখা) ও অ্যানি বেসান্ত (আদ্যার/মাদ্রাজ, সেপ্টেম্বর 1916; ~200টি শাখা); বিদেশে লালা লাজপত রায় (নিউ ইয়র্ক, 1917)।",
       "বেসান্তের গ্রেপ্তারের (জুন 1917) প্রতিবাদে Sir S. Subramania Iyer নাইটহুড ত্যাগ করেন; 1920 সালে গান্ধীজি এর নাম দেন 'Swarajya Sabha'।",
       "Lucknow Pact (Dec 1916; A. C. Mazumdar) নরমপন্থী-চরমপন্থী ও INC-Muslim League উভয়ের মিলন ঘটায়।",
-      "C–A–K ট্রিক: Champaran (1917, নীল), Ahmedabad (1918, 1ম অনশন), Kheda (1918, কর মওকুফ)।",
+      "M.K. Gandhi: জন্ম 2 Oct 1869 (পোরবন্দর), ইংল্যান্ডে আইন (1888–91), দক্ষিণ আফ্রিকা (1893, Dada Abdullah), Indian Opinion (1903), Tolstoy Farm (1910, Hermann Kallenbach), প্রত্যাবর্তন 9 Jan 1915 (প্রবাসী ভারতীয় দিবস, 2003, বাজপেয়ী)।",
+      "C–A–K ট্রিক: Champaran (1917, ১ম আইন অমান্য, 3/20 তিনকাঠিয়া ও কৃত্রিম রং, 25% ফেরত), Ahmedabad (মার্চ 1918, ১ম অনশন, 35% বনাম 20% প্লেগ বোনাস), Kheda (1918, ১ম অসহযোগ, <1/4 ফলনে কর মওকুফ; প্যাটেল, পান্ড্য ও ব্যাস)।",
     ],
     quiz: [],
   },
@@ -366,20 +404,22 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     contentHtml: `<div class="hand-sheet">
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Rowlatt Act (March 1919)</h2>
+      <h2 class="hand-sec">1. Rowlatt Act ও Rowlatt Satyagraha (মার্চ–এপ্রিল 1919)</h2>
       <ul class="hand-list hand-arrow">
-        <li>সরকারি নাম: <em>Anarchical and Revolutionary Crimes Act, 1919</em> (Sedition Committee — Sir Sidney Rowlatt)</li>
-        <li><mark class="hand-pink">বিনা বিচারে 2 বছর আটক</mark> রাখার ক্ষমতা (<em>habeas corpus</em> স্থগিত)</li>
-        <li>ভারতীয়রা নাম দেয় <strong>&ldquo;Black Act&rdquo;</strong> &mdash; <em>&ldquo;না উকিল, না দলিল, না আপিল&rdquo;</em></li>
-        <li>সব নির্বাচিত ভারতীয় সদস্যের বিরোধিতা সত্ত্বেও পাস (Jinnah, Malaviya পদত্যাগ করেন)</li>
-        <li>গান্ধীজি 6 April 1919 <strong>Rowlatt Satyagraha</strong> শুরু করেন</li>
+        <li><strong>পাস করে:</strong> <strong>Imperial Legislative Council, দিল্লি (মার্চ 1919)</strong>; সরকারি নাম: <em>Anarchical and Revolutionary Crimes Act, 1919</em> (Sedition Committee — Sir Sidney Rowlatt)</li>
+        <li><strong>আইনি ভিত্তি:</strong> যুদ্ধকালীন জরুরি <strong>Defence of India Act, 1915</strong>-এর সম্প্রসারণ</li>
+        <li><strong>পুলিশের ক্ষমতা:</strong> <strong>বিনা ওয়ারেন্টে</strong> তল্লাশি ও গ্রেফতার; যে কোনো সন্দেহভাজন ব্যক্তি/গোষ্ঠী/জাতীয়তাবাদীকে <mark class="hand-pink">বিনা বিচারে 2 বছর আটক</mark> রাখার ক্ষমতা (<em>habeas corpus</em> স্থগিত)</li>
+        <li><strong>পরিচিতি:</strong> <strong>&ldquo;Black Act&rdquo; / দমনমূলক আইন</strong> &mdash; <em>&ldquo;No Appeal, No Dalil, No Petition&rdquo;</em> (<em>&ldquo;না উকিল, না দলিল, না আপিল&rdquo;</em>)</li>
+        <li><strong>ভারতীয় বিরোধিতা:</strong> সব নির্বাচিত ভারতীয় সদস্যের বিরোধিতা সত্ত্বেও পাস (Jinnah, Malaviya, Mazharul Haque পদত্যাগ করেন)</li>
+        <li><strong>দেশব্যাপী আন্দোলন:</strong> গান্ধীজি <strong>6 April 1919</strong> <strong>Rowlatt Satyagraha</strong> শুরু করেন; দেশজুড়ে ব্যাপক বিক্ষোভ ও গ্রেফতার হয়</li>
       </ul>
     </div>
     <div class="hand-sticky">
       <span class="hand-sticky-title">Key Protest Resignations</span>
-      <b>Knighthood ত্যাগ:</b> রবীন্দ্রনাথ ঠাকুর<br />
+      <b>Knighthood ত্যাগ:</b> রবীন্দ্রনাথ ঠাকুর (মে 1919)<br />
       <b>Viceroy Council:</b> C. Sankaran Nair<br />
-      <b>Kaiser-i-Hind:</b> মহাত্মা গান্ধী (1920)
+      <b>Kaiser-i-Hind:</b> মহাত্মা গান্ধী (1920)<br />
+      <em>(পূর্বে 1917 Home Rule-এ: S. Subramania Iyer নাইটহুড ত্যাগ করেন)</em>
     </div>
   </div>
 
@@ -387,14 +427,35 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     <div>
       <h2 class="hand-sec">2. Jallianwala Bagh Massacre (13 April 1919)</h2>
       <figure class="hand-float-place"><img src="/learn/history-places/jallianwala-bagh.jpg" alt="Jallianwala Bagh" loading="lazy" /><figcaption>Jallianwala Bagh <span>&mdash; 13 April 1919</span></figcaption></figure>
-  
 
       <ul class="hand-list">
-        <li><strong>স্থান ও দিন:</strong> অমৃতসর, পাঞ্জাব — <strong>বৈশাখী উৎসবের দিনে</strong> (13 April 1919)</li>
-        <li><strong>কারণ:</strong> Rowlatt Act ও <mark>Dr. Saifuddin Kitchlew ও Dr. Satya Pal</mark>-এর গ্রেফতারের প্রতিবাদে শান্তিপূর্ণ সমাবেশ</li>
-        <li><strong>ঘাতক:</strong> <strong>Brigadier-General Reginald Dyer</strong> একমাত্র পথ বন্ধ করে বিনা সতর্কতায় গুলি চালান</li>
+        <li><strong>পাঞ্জাবের প্রেক্ষাপট:</strong> Rowlatt প্রতিবাদের ব্যাপক সমর্থনের কারণে সরকার <strong>জনসভা নিষিদ্ধ</strong> করে ও রাজনৈতিক নেতাদের ওপর বিধিনিষেধ আরোপ করে</li>
+        <li><strong>স্থান ও দিন:</strong> অমৃতসর, পাঞ্জাব &mdash; <strong>বৈশাখী উৎসবের দিনে (13 April 1919)</strong></li>
+        <li><strong>কারণ:</strong> Rowlatt Act ও <mark>Dr. Saifuddin Kitchlew এবং Dr. Satyapal</mark>-এর গ্রেফতারের প্রতিবাদে শান্তিপূর্ণ সমাবেশ</li>
+        <li><strong>সামরিক আক্রমণ:</strong> <strong>Brigadier-General Reginald Dyer</strong> একমাত্র সরু বহির্গমন পথ বন্ধ করে বিনা সতর্কতায় গুলি চালান</li>
         <li><strong>তদন্ত কমিটি:</strong> <mark class="hand-blue">Hunter Committee</mark>; কংগ্রেসের নিজস্ব তদন্তের সভাপতি <em>মদনমোহন মালব্য</em></li>
-        <li><strong>প্রতিশোধ (1940):</strong> <strong>উধম সিং</strong> লন্ডনে <em>Sir Michael O'Dwyer</em>-কে হত্যা করেন</li>
+      </ul>
+
+      <table class="hand-table" style="margin-top:0.6rem;">
+        <thead>
+          <tr>
+            <th>উৎস</th>
+            <th>নিহত</th>
+            <th>আহত</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ভারতীয় সূত্র</strong></td><td><strong>~1,000</strong></td><td><strong>~2,000</strong></td></tr>
+          <tr><td><strong>ব্রিটিশ সরকারি হিসাব</strong></td><td>379</td><td>1,100</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="hand-sub">2.1 প্রতিক্রিয়া ও পরবর্তী ঘটনাপ্রবাহ</h3>
+      <ul class="hand-list hand-check">
+        <li><strong>দেশব্যাপী ও লন্ডনের প্রতিক্রিয়া:</strong> আইন ও হত্যাকাণ্ডের বিরুদ্ধে সারা দেশে প্রবল বিক্ষোভ হয়; এমনকি <strong>লন্ডনেও</strong> Rowlatt Act ও গুলিবর্ষণের তীব্র সমালোচনা হয়</li>
+        <li><strong>উপাধি ত্যাগ:</strong> <strong>রবীন্দ্রনাথ ঠাকুর</strong> <strong>Knighthood</strong> (মে 1919), <strong>মহাত্মা গান্ধী</strong> পরে <strong>Kaiser-i-Hind</strong> (1920) ত্যাগ করেন এবং <strong>C. Sankaran Nair</strong> Viceroy-র Council থেকে পদত্যাগ করেন</li>
+        <li><strong>ডায়ার বনাম ও&apos;ডায়ার:</strong> <strong>Brig. Gen. Reginald Dyer</strong> গুলির নির্দেশ দেন; আর পাঞ্জাবের লেফটেন্যান্ট গভর্নর <strong>Sir Michael O&apos;Dwyer</strong> ডায়ার ও Rowlatt Act-কে সমর্থন করেন</li>
+        <li><strong>প্রতিশোধ (1940):</strong> <strong>উধম সিং</strong> লন্ডনের Caxton Hall-এ <strong>Sir Michael O&apos;Dwyer</strong>-কে গুলি করে হত্যা করেন</li>
       </ul>
     </div>
     <div class="hand-oval">
@@ -412,6 +473,11 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   </ul>
 
   <h2 class="hand-sec">4. Montagu–Chelmsford Reforms (GoI Act, 1919)</h2>
+  <ul class="hand-list hand-arrow" style="margin-bottom:0.5rem;">
+    <li><strong>নেতৃত্ব ও ক্রম:</strong> ভাইসরয় <strong>Lord Chelmsford</strong> ও ভারতসচিব <strong>Edwin Montagu</strong> (1917 ভারত সফর &rarr; 1918 রিপোর্ট &rarr; <strong>GoI Act, 1919</strong>)</li>
+    <li><strong>মূল বৈশিষ্ট্য ও গুণ:</strong> ভারত ব্রিটিশ সাম্রাজ্যের অবিচ্ছেদ্য অংশ; <strong>দায়িত্বশীল সরকার</strong> ও বিকেন্দ্রীকরণ; প্রদেশে আংশিক দায়িত্ব; <strong>স্বৈরতন্ত্রের অবসান</strong>; প্রদেশগুলোর মাধ্যমে <strong>ভারতীয় নারীদের ভোটাধিকার</strong> ও নির্বাচনে ভারতীয় অংশগ্রহণ বৃদ্ধি</li>
+    <li><strong>তুলনা:</strong> <strong>1919 আইন = প্রদেশে দ্বৈত শাসন (Dyarchy)</strong> বনাম <strong>1935 আইন = কেন্দ্রে দ্বৈত শাসন</strong></li>
+  </ul>
   <table class="hand-table">
     <thead>
       <tr>
@@ -431,8 +497,8 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     <div>
       <h2 class="hand-sec">5. Lord Chelmsford (1916–1921) — Key Events</h2>
       <ul class="hand-list hand-check">
-        <li><strong>প্রধান ঘটনাবলি:</strong> Home Rule ও Lucknow Pact (1916) · <strong>August / Montagu ঘোষণা (1917)</strong> · চম্পারণ, আমেদাবাদ ও খেদা (1917–18) · <strong>Rowlatt Act ও জালিয়ানওয়ালাবাগ (1919)</strong> · <strong>GoI Act 1919</strong> · <strong>অসহযোগ ও খিলাফত শুরু (1920)</strong></li>
-        <li><strong>অন্যান্য সংস্কার:</strong> <strong>Saddler University Commission (1917)</strong> · <strong>S. P. Sinha</strong> 1ম ভারতীয় গভর্নর (বিহার ও ওড়িশা, 1920) · 3য় Anglo-Afghan যুদ্ধ (1919, রাওয়ালপিন্ডি চুক্তি)</li>
+        <li><strong>প্রধান ঘটনাবলি:</strong> Home Rule ও Lucknow Pact (1916) · <strong>August / Montagu ঘোষণা (1917)</strong> · সবরমতী আশ্রম &rarr; চম্পারণ, আমেদাবাদ ও খেদা (1917–18) · <strong>Rowlatt Act ও জালিয়ানওয়ালাবাগ (1919)</strong> · <strong>GoI Act 1919</strong> · <strong>খিলাফত ও অসহযোগ শুরু (1920)</strong> · <strong>তিলকের মৃত্যু (1 Aug 1920)</strong></li>
+        <li><strong>অন্যান্য সংস্কার:</strong> <strong>মহিলা বিশ্ববিদ্যালয়, পুনে (SNDT, 1916 — D. K. Karve)</strong> · <strong>Saddler University Commission (1917)</strong> · <strong>S. P. Sinha</strong> 1ম ভারতীয় গভর্নর (বিহার ও ওড়িশা, 1920) · 3য় Anglo-Afghan যুদ্ধ (1919, রাওয়ালপিন্ডি চুক্তি)</li>
       </ul>
     </div>
     <div class="hand-oval-blue">
@@ -446,21 +512,21 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>Rowlatt Act:</strong> বিনা বিচারে 2 বছর আটক</div>
-      <div>&#x2713; <strong>13 Apr 1919:</strong> জালিয়ানওয়ালাবাগ (বৈশাখী)</div>
-      <div>&#x2713; <strong>Hunter Comm.:</strong> 1919 হত্যাকাণ্ডের তদন্ত</div>
-      <div>&#x2713; <strong>GoI Act 1919:</strong> প্রাদেশিক Dyarchy</div>
-      <div>&#x2713; <strong>Viceroy (1916–21):</strong> Lord Chelmsford</div>
-      <div>&#x2713; <strong>1940 প্রতিশোধ:</strong> উধম সিং (লন্ডন)</div>
+      <div>&#x2713; <strong>Rowlatt Act (1919):</strong> Defence of India Act 1915-এর সম্প্রসারণ &middot; বিনা ওয়ারেন্টে 2 বছর আটক</div>
+      <div>&#x2713; <strong>13 Apr 1919:</strong> জালিয়ানওয়ালাবাগ (বৈশাখী) &middot; কিচলু ও সত্যপাল</div>
+      <div>&#x2713; <strong>হতাহত:</strong> ~1,000 নিহত (ভারতীয়) বনাম 379 নিহত (ব্রিটিশ)</div>
+      <div>&#x2713; <strong>উপাধি ত্যাগ:</strong> রবীন্দ্রনাথ (Knighthood, 1919) &middot; গান্ধী (Kaiser-i-Hind, 1920)</div>
+      <div>&#x2713; <strong>ডায়ার বনাম ও&apos;ডায়ার:</strong> গুলি (Brig. Dyer) &middot; লে. গভর্নর (O&apos;Dwyer &rarr; উধম সিং, 1940)</div>
+      <div>&#x2713; <strong>GoI Act 1919:</strong> প্রাদেশিক Dyarchy &middot; Viceroy Chelmsford</div>
     </div>
   </div>
 
   
 </div>`,
     keyTakeaways: [
-      "Rowlatt Act (1919) বিনা বিচারে 2 বছর আটক রাখার ক্ষমতা দেয় — 'Black Act' নামে পরিচিত।",
-      "13 April 1919 বৈশাখী দিনে অমৃতসরের জালিয়ানওয়ালাবাগে জেনারেল ডায়ার নির্বিচারে গুলি চালান।",
-      "প্রতিবাদে রবীন্দ্রনাথ ঠাকুর নাইটহুড ত্যাগ করেন; তদন্তের জন্য ব্রিটিশ সরকার Hunter Committee বসায়।",
+      "Rowlatt Act (মার্চ 1919 — 'Black Act'), Defence of India Act 1915-এর সম্প্রসারণ হিসেবে দিল্লিতে পাস হয়; বিনা ওয়ারেন্টে ও বিনা বিচারে 2 বছর আটক রাখার ক্ষমতা দেয়।",
+      "13 April 1919 বৈশাখী দিনে অমৃতসরের জালিয়ানওয়ালাবাগে ব্রিগেডিয়ার-জেনারেল ডায়ার গুলি চালান (ভারতীয় সূত্র: ~1,000 নিহত, 2,000 আহত; ব্রিটিশ সূত্র: 379 নিহত, 1,100 আহত)।",
+      "প্রতিবাদে রবীন্দ্রনাথ ঠাকুর নাইটহুড (মে 1919) ও গান্ধীজি Kaiser-i-Hind (1920) ত্যাগ করেন; পাঞ্জাবের লে. গভর্নর Sir Michael O'Dwyer-কে 1940 সালে লন্ডনে উধম সিং হত্যা করেন।",
       "GoI Act 1919 প্রাদেশিক Dyarchy, কেন্দ্রীয় দ্বিকক্ষ আইনসভা ও আলাদা প্রাদেশিক বাজেট চালু করে।",
     ],
     quiz: [],
@@ -468,26 +534,27 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   "non-cooperation-khilafat-and-swaraj-party-1920-1927": {
     title: "Non-Cooperation, Khilafat & Swaraj Party (1920–1927)",
     summary:
-      "খিলাফত ও অসহযোগ আন্দোলন (1920–22), নাগপুর অধিবেশন, চৌরি চৌরা ঘটনা (Feb 1922) ও প্রত্যাহার, স্বরাজ দল গঠন (1923) এবং কাকোরি ট্রেন অ্যাকশন (1925)।",
+      "খিলাফত ও অসহযোগ আন্দোলন (1919–22), নাগপুর অধিবেশন (C. Vijayaraghavachariar), চৌরি চৌরা (Feb 1922) ও ইয়ারওয়াড়া জেল, গয়া অধিবেশন (1922), স্বরাজ দল (42/104 আসন), বিঠলভাই প্যাটেল (1925), এস. সত্যমূর্তি এবং কাকোরি ট্রেন অ্যাকশন।",
     contentHtml: `<div class="hand-sheet">
   [[visual:history-timeline-1909-1927]]
 
   <div class="hand-row">
     <div>
-      <h2 class="hand-sec">1. Khilafat Movement (1919–1920)</h2>
+      <h2 class="hand-sec">1. Khilafat Movement (1919–1922)</h2>
       <figure class="hand-float-fig"><img src="/learn/history-leaders/abul-kalam-azad.jpg" alt="Maulana Azad" loading="lazy" /><figcaption>Maulana Azad<span>Khilafat & INC</span></figcaption></figure>
   
 
       <ul class="hand-list hand-arrow">
-        <li><strong>কারণ:</strong> প্রথম বিশ্বযুদ্ধের পর তুরস্ক ও খলিফার মর্যাদার ওপর আঘাত</li>
-        <li><strong>নেতৃবৃন্দ:</strong> <strong>আলি ভ্রাতৃদ্বয়</strong> (<em>শওকত ও মহম্মদ আলি</em>), মৌলানা আজাদ, হাকিম আজমল খান</li>
-        <li><strong>কংগ্রেসের সাথে ঐক্য:</strong> হিন্দু–মুসলিম ঐক্যের লক্ষ্যে গান্ধীজি এটিকে অসহযোগ আন্দোলনের সাথে যুক্ত করেন</li>
+        <li><strong>কারণ:</strong> প্রথম বিশ্বযুদ্ধের পর তুরস্কে <strong>খলিফাকে পদচ্যুত</strong> করার বিরুদ্ধে ভারতীয় মুসলিমদের প্রতিবাদ</li>
+        <li><strong>খিলাফত কমিটির প্রধান ও নেতৃবৃন্দ:</strong> <strong>জওহর ভ্রাতৃদ্বয় / আলি ভ্রাতৃদ্বয়</strong> (<em>মৌলানা মহম্মদ আলি ও শওকত আলি</em>), <strong>মৌলানা আবুল কালাম আজাদ</strong>, <strong>সৈফুদ্দিন কিচলু</strong>, <strong>মুখতার আনসারি</strong> ও হাকিম আজমল খান</li>
+        <li><strong>কংগ্রেসের সাথে ঐক্য:</strong> <strong>1920</strong> সালে অসহযোগ আন্দোলনের (NCM) সাথে যুক্ত হয়</li>
       </ul>
       <h2 class="hand-sec">2. Non-Cooperation Movement (1920–1922)</h2>
       <ul class="hand-list hand-arrow">
-        <li><strong>শুরু:</strong> <strong>1 August 1920</strong> (সেই দিনই <em>বাল গঙ্গাধর তিলক</em> প্রয়াত হন)</li>
-        <li><strong>নাগপুর অধিবেশন (Dec 1920):</strong> অসহযোগ প্রস্তাব অনুমোদন; 15 সদস্যের CWC ও তিলক স্বরাজ ফান্ড গঠন</li>
-        <li><strong>কর্মসূচি:</strong> খেতাব, আদালত, সরকারি স্কুল, বিদেশি বস্ত্র ও আইনসভা বয়কট + খাদি, চরকা ও জাতীয় শিক্ষা</li>
+        <li><strong>শুরু:</strong> <strong>গান্ধীজি</strong> শুরু করেন (প্রথমে কংগ্রেস নয়) — <strong>1 August 1920</strong> (সেই দিনই <em>বাল গঙ্গাধর তিলক</em> প্রয়াত হন)</li>
+        <li><strong>৩টি লক্ষ্য:</strong> (১) <strong>স্বরাজ</strong>, (২) <strong>জালিয়ানওয়ালাবাগের বিচার</strong>, (৩) <strong>খিলাফত আন্দোলনকে সমর্থন</strong></li>
+        <li><strong>নাগপুর অধিবেশন (Dec 1920):</strong> সভাপতি <strong>C. Vijayaraghavachariar</strong>; অসহযোগ প্রস্তাব অনুমোদন, 15 সদস্যের CWC ও তিলক স্বরাজ ফান্ড গঠন</li>
+        <li><strong>বিশেষ বৈশিষ্ট্য ও বয়কট:</strong> গান্ধীজি <strong>Kaiser-i-Hind</strong> উপাধি ফেরত দেন; <strong>1919 আইনের নির্বাচন</strong>, সরকারি স্কুল, আদালত ও বিদেশি পণ্য বয়কট + খাদি ও চরকা</li>
       </ul>
     </div>
     <div class="hand-sticky">
@@ -501,10 +568,10 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
     <div>
       <h2 class="hand-sec">3. Chauri Chaura &amp; Withdrawal (February 1922)</h2>
       <ul class="hand-list">
-        <li><strong>তারিখ ও স্থান:</strong> <mark class="hand-pink">4 February 1922</mark>, চৌরি চৌরা, <strong>গোরখপুর জেলা (উত্তরপ্রদেশ)</strong></li>
-        <li><strong>কারণ:</strong> শান্তিপূর্ণ মিছিলে পুলিশ গুলি চালালে জনতা থানায় আগুন দেয় (22 পুলিশ নিহত)</li>
-        <li><strong>ফলাফল:</strong> <strong>Bardoli Resolution (12 Feb 1922)</strong> — অহিংস নীতি ভঙ্গ হওয়ায় গান্ধীজি আন্দোলন প্রত্যাহার করেন</li>
-        <li>গান্ধীজি গ্রেফতার (মার্চ 1922, 6 বছরের সাজা; 1924-এ মুক্তি)</li>
+        <li><strong>তারিখ ও স্থান:</strong> <mark class="hand-pink">4 February 1922</mark> <em>(কিছু বইয়ে 5 Feb)</em>, চৌরি চৌরা, <strong>গোরখপুর জেলা (উত্তরপ্রদেশ)</strong></li>
+        <li><strong>কারণ:</strong> শান্তিপূর্ণ মিছিলে পুলিশ গুলি চালালে জনতা থানায় আগুন দেয় (<strong>22 পুলিশ নিহত</strong>)</li>
+        <li><strong>ফলাফল:</strong> <strong>Bardoli Resolution (12 Feb 1922)</strong> — গান্ধীজি আন্দোলন স্থগিত করেন; <strong>মতিলাল নেহরু ও C. R. Das স্থগিতের বিরোধিতা করেন</strong></li>
+        <li>গান্ধীজি গ্রেফতার (মার্চ 1922) ও পুনের <strong>ইয়ারওয়াড়া জেলে</strong> বন্দি (6 বছরের সাজা; প্রায় <strong>2 বছর</strong> পর 1924-এ মুক্তি)</li>
       </ul>
     </div>
     <div class="hand-oval">
@@ -526,13 +593,15 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>Pro-Changers (Swarajists)</strong></td><td><mark>C. R. Das</mark> (সভাপতি), <strong>Motilal Nehru</strong> (সম্পাদক), Vithalbhai Patel</td><td>কাউন্সিলে ঢুকে ভেতর থেকে বিরোধিতা &rarr; <strong>Swaraj Party (Jan 1923)</strong> গঠন</td></tr>
-      <tr><td><strong>No-Changers</strong></td><td>সর্দার প্যাটেল, রাজেন্দ্র প্রসাদ, C. Rajagopalachari</td><td>কাউন্সিল বয়কট; গান্ধীবাদী গঠনমূলক কাজে (খাদি, অস্পৃশ্যতা দূরীকরণ) জোর</td></tr>
+      <tr><td><strong>Pro-Changers / Swarajists</strong><br />(<em>Congress–Khilafat Swaraj Party</em>)</td><td><mark>C. R. Das</mark> (সভাপতি), <strong>Motilal Nehru</strong> (সম্পাদক), <strong>আজমল খান</strong>, Vithalbhai Patel</td><td>গয়া অধিবেশনে (1922) নির্বাচনে লড়ার প্রস্তাব নাকচ হলে ইস্তফা দিয়ে <strong>Swaraj Party (Jan 1923)</strong> গঠন</td></tr>
+      <tr><td><strong>No-Changers</strong></td><td><strong>C. Rajagopalachari</strong>, <strong>সর্দার প্যাটেল</strong>, <strong>রাজেন্দ্র প্রসাদ</strong>, <strong>M. A. Ansari</strong></td><td>কাউন্সিল বয়কট; <strong>চরকা ও খাদি</strong>, <strong>জাতীয় স্কুল/কলেজ</strong>, <strong>অস্পৃশ্যতা দূরীকরণ</strong> ও <strong>মদ্যপান বর্জন</strong></td></tr>
     </tbody>
   </table>
 
   <ul class="hand-list hand-check">
+    <li><strong>1923 সমঝোতা ও নির্বাচন:</strong> উভয় পক্ষের সম্মতিতে <strong>Swarajist Manifesto (1923)</strong>; কেন্দ্রীয় আইনসভার <strong>104টির মধ্যে 42টি আসনে জয়</strong></li>
     <li><strong>স্বরাজ দলের সাফল্য:</strong> <strong>Vithalbhai Patel</strong> 1925 সালে Central Legislative Assembly-র 1ম ভারতীয় স্পিকার নির্বাচিত হন</li>
+    <li><strong>1925 বিভাজন ও 1935 বিলোপ:</strong> সাম্প্রদায়িক দাঙ্গা ও <strong>C. R. Das-এর মৃত্যু (1925)</strong>; <strong>Responsivists বনাম Non-Responsivists</strong> বিভাজন; মাদ্রাজ প্রদেশে (1923) নেতৃত্ব দেন <strong>S. Satyamurthy</strong>; <strong>1935</strong> সালে কংগ্রেসে পুনর্মিলন</li>
     <li><strong>বিপ্লবী দ্বিতীয় পর্যায়:</strong> <strong>HRA (1924, কানপুর)</strong> — বিসমিল, শচীন সান্যাল &rarr; <strong>Kakori Train Action (9 Aug 1925)</strong></li>
   </ul>
 
@@ -556,11 +625,11 @@ export const HISTORY_BN_11_15: Record<string, BengaliChapterOverlay> = {
   <div class="hand-rev">
     <div class="hand-rev-head">Quick Revision Box</div>
     <div class="hand-rev-body">
-      <div>&#x2713; <strong>1 Aug 1920:</strong> NCM শুরু (তিলকের মৃত্যু)</div>
-      <div>&#x2713; <strong>Feb 1922:</strong> চৌরি চৌরা (UP) &rarr; প্রত্যাহার</div>
-      <div>&#x2713; <strong>Jan 1923:</strong> স্বরাজ দল (C. R. Das ও মতিলাল)</div>
-      <div>&#x2713; <strong>1924:</strong> গান্ধীর একমাত্র INC (বেলগাঁও)</div>
-      <div>&#x2713; <strong>1925:</strong> কাকোরি ট্রেন অ্যাকশন (HRA)</div>
+      <div>&#x2713; <strong>1 Aug 1920:</strong> NCM শুরু (তিলকের মৃত্যু) &middot; নাগপুর: C. Vijayaraghavachariar</div>
+      <div>&#x2713; <strong>4 Feb 1922:</strong> চৌরি চৌরা (22 নিহত) &middot; ইয়ারওয়াড়া জেল (পুনে)</div>
+      <div>&#x2713; <strong>Jan 1923:</strong> স্বরাজ দল (C. R. Das, মতিলাল, আজমল খান) &middot; <strong>42/104 আসন</strong></div>
+      <div>&#x2713; <strong>1924 / 1925:</strong> গান্ধী (বেলগাঁও) &middot; বিঠলভাই (স্পিকার) &middot; C. R. Das মৃত্যু</div>
+      <div>&#x2713; <strong>মাদ্রাজ / বিলোপ:</strong> S. Satyamurthy (1923) &rarr; কংগ্রেসে মিলন (1935)</div>
       <div>&#x2713; <strong>Viceroy (1921–26):</strong> Lord Reading</div>
     </div>
   </div>
