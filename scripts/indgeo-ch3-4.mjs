@@ -1,7 +1,7 @@
 import { pyq, prac } from "./indgeo-quiz-helper.mjs";
 
-const fig = (src, alt, caption) =>
-  `<figure class="my-6 border-y border-[#e5e7eb] py-4"><img src="${src}" alt="${alt}" loading="lazy" class="w-full h-auto block mx-auto" /><figcaption class="mt-2.5 text-[12px] leading-relaxed text-[#6b7280] text-center">${caption}</figcaption></figure>`;
+const fig = (src, alt, caption, w = 864, h = 1152) =>
+  `<figure class="my-6 border-y border-[#e5e7eb] py-4"><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="eager" class="w-full h-auto block mx-auto" /><figcaption class="mt-2.5 text-[12px] leading-relaxed text-[#6b7280] text-center">${caption}</figcaption></figure>`;
 
 // ===========================================================================
 // CHAPTER 3 — Indian River System (PDF p. 41–59, sections 3.1–3.7) — FULL EN + BN

@@ -616,6 +616,7 @@ function BookReaderOverlay({
       const horizPad = isPhoneBox ? 24 : 63;
       const innerW = Math.max(200, Math.floor(pageW - horizPad - 4));
       const maxH = Math.max(220, Math.floor(bookBox.h - (isPhoneBox ? 116 : 134)));
+      const imgMaxH = Math.max(220, maxH - 72);
       const splitRows = innerW < 460;
 
       const measurer = document.createElement("div");
@@ -626,6 +627,7 @@ function BookReaderOverlay({
       measurer.style.top = "0";
       measurer.style.width = `${innerW}px`;
       measurer.style.setProperty("--nb-fs", `${fontSize}px`);
+      measurer.style.setProperty("--ir-book-img-max-h", `${imgMaxH}px`);
       measurer.style.fontSize =
         lang === "en" && fontEn === "caveat"
           ? `${(fontSize * 1.14).toFixed(2)}px`
@@ -676,9 +678,8 @@ function BookReaderOverlay({
 
           for (const b of blocks) {
             if (b.kind === "token" && b.tokenType && b.tokenId) {
-              heights.push(
-                estimateTokenHeight(b.tokenType, b.tokenId, innerW, props.visuals)
-              );
+              const est = estimateTokenHeight(b.tokenType, b.tokenId, innerW, props.visuals);
+              heights.push(b.tokenType === "visual" ? Math.min(est, maxH - 8) : est);
               continue;
             }
             if (b.tableGroupId && b.tableHeadHtml && !tableHeadHeights.has(b.tableGroupId)) {
@@ -689,7 +690,20 @@ function BookReaderOverlay({
               );
             }
             measurer.innerHTML = b.html || "";
-            heights.push(measurer.getBoundingClientRect().height + 8);
+            let measuredH = measurer.getBoundingClientRect().height;
+            const imgs = measurer.querySelectorAll("img");
+            if (imgs.length > 0) {
+              for (const img of Array.from(imgs)) {
+                if (img.naturalWidth === 0 && img.getBoundingClientRect().height < 20) {
+                  const attrW = Number(img.getAttribute("width") || 0);
+                  const attrH = Number(img.getAttribute("height") || 0);
+                  const ratio = attrW > 0 && attrH > 0 ? attrH / attrW : 0.75;
+                  measuredH += Math.min(imgMaxH, Math.round(innerW * ratio));
+                }
+              }
+              measuredH = Math.min(measuredH, maxH - 4);
+            }
+            heights.push(measuredH + 8);
           }
 
           const packed: Array<{ label: string; html: string }> = [];
@@ -1553,12 +1567,16 @@ function BookReaderOverlay({
         lang === "bn" &&
         supportsBn &&
         Boolean(chData?.bnContent ?? getBengaliChapter(props.moduleSlug, page.chapterSlug));
+      const isPhoneRender = bookBox.w < 640;
+      const renderMaxH = Math.max(220, Math.floor(bookBox.h - (isPhoneRender ? 116 : 134)));
+      const renderImgMaxH = Math.max(220, renderMaxH - 72);
       return (
         <div
           className="ir-book-prose rich-prose"
           style={
             {
               "--nb-fs": `${fontSize}px`,
+              "--ir-book-img-max-h": `${renderImgMaxH}px`,
               fontSize: `${fontSize}px`,
               lineHeight: useBnLh ? 1.58 : 1.46,
             } as React.CSSProperties

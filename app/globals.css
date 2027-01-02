@@ -862,7 +862,30 @@ html[data-font-bn="noto-serif"] {
   color: var(--ir-ink);
 }
 .ir-book-prose figure {
-  margin: 0.75rem 0;
+  margin: 0.5rem 0 !important;
+  padding-top: 0.55rem !important;
+  padding-bottom: 0.55rem !important;
+}
+.ir-book-prose.rich-prose figure img {
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: var(--ir-book-img-max-h, 480px) !important;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto !important;
+}
+.ir-book-prose.rich-prose figure svg {
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: var(--ir-book-img-max-h, 480px) !important;
+  display: block;
+  margin: 0 auto !important;
+}
+.ir-book-prose figure figcaption {
+  margin-top: 0.45rem !important;
+  line-height: 1.35 !important;
 }
 
 /* Clean Zerodha-style calculator range slider */
